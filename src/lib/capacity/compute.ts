@@ -494,7 +494,7 @@ export function applyDriverReport(computed: Dims, capacity: Dims, report: SpaceR
  *   · публикует диспетчер нажатием, автопубликации нет. Снимает база:
  *     следующая отметка точки, 12 часов, пломба или «мест нет» от водителя
  *     (app.capacity_offer_live). Погрузка догруза — впереди машины
- *     (app.capacity_pickup_ahead).
+ *     и не в стороне от пути (app.capacity_pickup_ahead, зеркало — pickupAhead).
  */
 
 export type OnTheWay = {
@@ -561,4 +561,45 @@ export function onTheWaySegment(orders: readonly TripOrderInput[], driver: Drive
 export function capToDriver(input: Dims, driverFree: Dims): Dims {
   const cap = (v: number | null, top: number | null) => (top === null ? v : v === null ? top : Math.min(v, top));
   return { ldm: cap(input.ldm, driverFree.ldm), kg: cap(input.kg, driverFree.kg), pallets: cap(input.pallets, driverFree.pallets) };
+}
+
+/* ── Погрузка догруза впереди машины (24.11.2026) ─────────────────────
+ *
+ * Зеркало app.capacity_pickup_ahead (20261205160000_capacity_pickup_detour):
+ * для места в пути погрузка догруза
+ *   · не дальше от конца отрезка, чем машина (впереди, а не позади);
+ *   · не в стороне: машина → погрузка → конец отрезка не длиннее, чем
+ *     машина → конец × 1,3 + 30 км. Без этого погрузка в Лахти проходила
+ *     для машины Турку → Хельсинки: до Хельсинки от Лахти ближе.
+ * Все точки — по сетке 0,1°, расстояния по прямой (гаверсинус, как
+ * app.km_between). Нет координат — нельзя.
+ */
+
+export const PICKUP_DETOUR_FACTOR = 1.3;
+export const PICKUP_DETOUR_KM = 30;
+
+type LatLon = { lat: number | null; lon: number | null };
+
+const grid = (v: number) => Math.round(v * 10) / 10;
+
+/** Километры между точками по гаверсинусу — как app.km_between. */
+export function kmBetween(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const h =
+    Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
+  return (2 * 6371000 * Math.asin(Math.sqrt(h))) / 1000;
+}
+
+/** Погрузка впереди машины и не в стороне от пути до конца отрезка. vehicle и to — уже по сетке (точки from и to предложения). */
+export function pickupAhead(vehicle: LatLon, pickup: LatLon, to: LatLon): boolean {
+  if (vehicle.lat === null || vehicle.lon === null || pickup.lat === null || pickup.lon === null || to.lat === null || to.lon === null) {
+    return false;
+  }
+  const v = { lat: vehicle.lat, lon: vehicle.lon };
+  const k = { lat: grid(pickup.lat), lon: grid(pickup.lon) };
+  const end = { lat: to.lat, lon: to.lon };
+  const direct = kmBetween(v, end);
+  const fromPickup = kmBetween(k, end);
+  if (fromPickup > direct) return false;
+  return kmBetween(v, k) + fromPickup <= direct * PICKUP_DETOUR_FACTOR + PICKUP_DETOUR_KM;
 }

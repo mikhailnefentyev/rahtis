@@ -3358,7 +3358,9 @@ export const de = {
       close: 'Schließen',
       saved: 'Freier Platz gemeldet',
       queued: 'Wird gesendet, sobald wieder Empfang besteht',
-      last: 'Zuletzt gemeldet',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Freier Platz',
+      lastSealed: 'verplombt',
       none: 'Noch nicht gemeldet',
     },
     nav: { tasks: 'Aufträge', earnings: 'Verdienst', map: 'Karte', inbox: 'Nachrichten', profile: 'Profil' },
@@ -3398,7 +3400,8 @@ export const de = {
     next: 'Als Nächstes',
     window: 'Zeit',
     contact: 'Kontakt',
-    unit: 'Einheit',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Anhänger', CONTAINER: 'Container', CARGO: 'Fahrzeug' },
     weight: 'Gewicht',
     seal: 'Plombe erforderlich',
     loaded: 'Beladen',

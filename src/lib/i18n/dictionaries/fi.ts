@@ -3623,7 +3623,9 @@ export const fi = {
       close: 'Sulje',
       saved: 'Vapaa tila ilmoitettu',
       queued: 'Lähtee, kun yhteys palaa',
-      last: 'Viimeksi ilmoitettu',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Vapaa tila',
+      lastSealed: 'sinetöity',
       none: 'Ei vielä ilmoitettu',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -3664,7 +3666,8 @@ export const fi = {
     next: 'Seuraavaksi',
     window: 'Aika',
     contact: 'Yhteyshenkilö',
-    unit: 'Yksikkö',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Perävaunu', CONTAINER: 'Kontti', CARGO: 'Kalusto' },
     weight: 'Paino',
     seal: 'Sinetti vaaditaan',
     loaded: 'Lastattu',

@@ -3358,7 +3358,9 @@ export const lv = {
       close: 'Aizvērt',
       saved: 'Brīvā vieta paziņota',
       queued: 'Tiks nosūtīts, kad būs savienojums',
-      last: 'Pēdējoreiz ziņots',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Brīvā vieta',
+      lastSealed: 'noplombēts',
       none: 'Vēl nav ziņots',
     },
     nav: { tasks: 'Uzdevumi', earnings: 'Ienākumi', map: 'Karte', inbox: 'Ziņas', profile: 'Profils' },
@@ -3398,7 +3400,8 @@ export const lv = {
     next: 'Tālāk',
     window: 'Laiks',
     contact: 'Kontaktpersona',
-    unit: 'Vienība',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Piekabe', CONTAINER: 'Konteiners', CARGO: 'Transportlīdzeklis' },
     weight: 'Svars',
     seal: 'Nepieciešama plomba',
     loaded: 'Piekrauta',

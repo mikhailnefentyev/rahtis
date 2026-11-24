@@ -19,7 +19,7 @@ import { shipperTrustByOrder } from '@/lib/trust/status';
 import { matchDesk, type FreeSource, type OrderMatch } from '@/lib/desk/match';
 import { todayInHelsinki } from '@/lib/dates';
 import { loadCarrierCapacity, publishable, shownFree } from '@/lib/capacity/load';
-import { spaceLabel } from '@/lib/capacity/compute';
+import { spaceText } from '@/components/domain/capacity/CabotageNote';
 import type { TripCapacity } from '@/components/domain/capacity/CapacityLine';
 
 export async function generateMetadata({
@@ -313,13 +313,14 @@ export default async function DeskPage({
     if (!p.driver && ((!p.offerable && !p.offer) || (p.mode === 'NEVER' && !p.offer))) continue;
     const live = p.offer?.status === 'PUBLISHED';
     const free = live && p.offer
-      ? { ldm: p.offer.free_ldm === null ? null : Number(p.offer.free_ldm), kg: p.offer.free_kg, pallets: null }
+      ? { ldm: p.offer.free_ldm === null ? null : Number(p.offer.free_ldm), kg: p.offer.free_kg, pallets: p.offer.free_pallets }
       : shownFree(p);
     for (const id of p.orderIds) {
       capacityByOrder[id] = {
         vehicleId: p.vehicleId,
         anchorOrderId: p.anchorOrderId,
-        label: spaceLabel(free, locale),
+        /* С паллетоместами, когда они известны, — как на странице места (24.11.2026). */
+        label: spaceText(t, locale, free),
         published: live,
         offerId: p.offer?.id ?? null,
         /* Идущий рейс — по слову водителя до следующей выгрузки (24.11.2026). */

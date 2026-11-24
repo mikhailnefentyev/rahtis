@@ -58,7 +58,9 @@ export const sv = {
       close: 'Stäng',
       saved: 'Ledigt utrymme rapporterat',
       queued: 'Skickas när anslutningen är tillbaka',
-      last: 'Senast rapporterat',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Ledigt utrymme',
+      lastSealed: 'plomberad',
       none: 'Inte rapporterat än',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -99,7 +101,8 @@ export const sv = {
     next: 'Härnäst',
     window: 'Tid',
     contact: 'Kontaktperson',
-    unit: 'Enhet',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Släp', CONTAINER: 'Container', CARGO: 'Fordon' },
     weight: 'Vikt',
     seal: 'Plombering krävs',
     loaded: 'Lastad',

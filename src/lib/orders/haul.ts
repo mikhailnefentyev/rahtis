@@ -117,3 +117,13 @@ export function stopTitle(
 
   return t.stopKind[role];
 }
+
+/**
+ * Подпись единицы на карточке водителя — по виду перевозки (24.11.2026).
+ * Прежняя «Прицеп / контейнер» стояла и над «Фургон»: у экспресса
+ * единицы заказчика нет, подпись — нейтральная («Kalusto»).
+ */
+export function unitLabel(t: Dictionary, haulKind: HaulKind): string {
+  if (haulKind === 'TRAILER' || haulKind === 'CONTAINER') return t.driverApp.unitOf[haulKind];
+  return t.driverApp.unitOf.CARGO;
+}

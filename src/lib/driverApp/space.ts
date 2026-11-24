@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { sharesSpace } from '@/lib/orders/haul';
+import { sharesBody } from './spaceStops';
 import { createClient } from '@/lib/supabase/server';
 import type { DriverTask } from './tasks';
 
@@ -19,7 +19,7 @@ export type DriverSpaceContext = {
 
 /** Лист нужен только идущему рейсу экспресса, где кузов можно делить. */
 export function spaceTask(task: Pick<DriverTask, 'status' | 'haul_kind'>): boolean {
-  return task.status === 'IN_PROGRESS' && sharesSpace(task.haul_kind);
+  return sharesBody(task);
 }
 
 type Raw = {

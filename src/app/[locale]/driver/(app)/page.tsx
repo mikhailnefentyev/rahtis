@@ -7,7 +7,7 @@ import { getDriver } from '@/lib/driverApp/session';
 import { getDriverTasks, nextStop, type DriverTask } from '@/lib/driverApp/tasks';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getDriverI18n } from '@/lib/driverApp/i18n';
-import { stopTitle } from '@/lib/orders/haul';
+import { stopTitle, unitLabel } from '@/lib/orders/haul';
 import { GaugeIcon } from '../training/icons';
 import { DeclineTask } from './DeclineTask';
 import { PushSetup } from './PushSetup';
@@ -15,7 +15,8 @@ import { ShiftBar } from './ShiftBar';
 import { DriverInbox } from './DriverInbox';
 import { EtaReport } from './EtaReport';
 import { SpaceReport } from './SpaceReport';
-import { getSpaceContext, spaceTask } from '@/lib/driverApp/space';
+import { getSpaceContext } from '@/lib/driverApp/space';
+import { spaceStopsLeft } from '@/lib/driverApp/spaceStops';
 import { TaskTabs } from './TaskTabs';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import { createClient } from '@/lib/supabase/server';
@@ -139,7 +140,12 @@ export default async function DriverHome({
           ))}
           {visible.map((task) => (
             <li key={task.id}>
-              <TaskCard task={task} locale={locale} ownTrailer={ownTrailer.get(task.id) ?? null} />
+              <TaskCard
+                task={task}
+                locale={locale}
+                ownTrailer={ownTrailer.get(task.id) ?? null}
+                spaceOpen={spaceStopsLeft(task, tasks)}
+              />
             </li>
           ))}
         </ul>
@@ -149,11 +155,22 @@ export default async function DriverHome({
   );
 }
 
-async function TaskCard({ task, locale, ownTrailer = null }: { task: DriverTask; locale: Locale; ownTrailer?: string | null }) {
+async function TaskCard({
+  task,
+  locale,
+  ownTrailer = null,
+  spaceOpen = false,
+}: {
+  task: DriverTask;
+  locale: Locale;
+  ownTrailer?: string | null;
+  /** Идущий экспресс, где кузов делят, и у машины впереди погрузка или выгрузка (spaceStopsLeft). */
+  spaceOpen?: boolean;
+}) {
   const [{ t, f }, space] = await Promise.all([
     getDriverI18n(locale),
     /* Свободное место в кузове — идущий экспресс, где кузов делят (24.11.2026). */
-    spaceTask(task) ? getSpaceContext(task.id) : Promise.resolve(null),
+    spaceOpen ? getSpaceContext(task.id) : Promise.resolve(null),
   ]);
   const stop = nextStop(task) ?? task.stops[0];
   /* Единица заказчика (перецеп, контейнер) или свой прицеп рейса. */
@@ -169,7 +186,8 @@ async function TaskCard({ task, locale, ownTrailer = null }: { task: DriverTask;
       <div className="flex flex-col gap-3 px-4 py-4">
         <dl className="grid grid-cols-2 gap-3">
           <div>
-            <dt className="label-micro">{t.driverApp.unit}</dt>
+            {/* Подпись по виду перевозки: у фургона нет «прицепа / контейнера» (прогон 24.11.2026). */}
+            <dt className="label-micro">{unitLabel(t, task.haul_kind)}</dt>
             <dd className="font-mono text-xl font-bold tracking-tight">{unit ?? t.haulKind[task.haul_kind]}</dd>
           </div>
           <div>

@@ -58,7 +58,9 @@ export const da = {
       close: 'Luk',
       saved: 'Ledig plads meldt',
       queued: 'Sendes, når du har forbindelse',
-      last: 'Sidst meldt',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Ledig plads',
+      lastSealed: 'plomberet',
       none: 'Ikke meldt endnu',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -99,7 +101,8 @@ export const da = {
     next: 'Næste',
     window: 'Tid',
     contact: 'Kontaktperson',
-    unit: 'Enhed',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Trailer', CONTAINER: 'Container', CARGO: 'Køretøj' },
     weight: 'Vægt',
     seal: 'Plombe påkrævet',
     loaded: 'Læsset',

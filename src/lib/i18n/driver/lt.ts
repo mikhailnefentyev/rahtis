@@ -58,7 +58,9 @@ export const lt = {
       close: 'Uždaryti',
       saved: 'Laisva vieta pranešta',
       queued: 'Bus išsiųsta, kai atsiras ryšys',
-      last: 'Paskutinį kartą pranešta',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Laisva vieta',
+      lastSealed: 'užplombuota',
       none: 'Dar nepranešta',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -99,7 +101,8 @@ export const lt = {
     next: 'Toliau',
     window: 'Laikas',
     contact: 'Kontaktinis asmuo',
-    unit: 'Priekaba / konteineris',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Priekaba', CONTAINER: 'Konteineris', CARGO: 'Transporto priemonė' },
     weight: 'Svoris',
     seal: 'Reikalinga plomba',
     loaded: 'Pakrauta',

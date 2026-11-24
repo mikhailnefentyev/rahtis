@@ -58,7 +58,9 @@ export const pl = {
       close: 'Zamknij',
       saved: 'Wolne miejsce zgłoszone',
       queued: 'Zostanie wysłane, gdy wróci zasięg',
-      last: 'Ostatnio zgłoszono',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Wolne miejsce',
+      lastSealed: 'zaplombowany',
       none: 'Jeszcze nie zgłoszono',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -99,7 +101,8 @@ export const pl = {
     next: 'Następny',
     window: 'Godzina',
     contact: 'Osoba kontaktowa',
-    unit: 'Jednostka',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Naczepa', CONTAINER: 'Kontener', CARGO: 'Pojazd' },
     weight: 'Waga',
     seal: 'Wymagana plomba',
     loaded: 'Załadowana',

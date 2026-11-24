@@ -3358,7 +3358,9 @@ export const et = {
       close: 'Sulge',
       saved: 'Vaba ruum teatatud',
       queued: 'Saadetakse, kui ühendus taastub',
-      last: 'Viimati teatatud',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Vaba ruum',
+      lastSealed: 'plommitud',
       none: 'Veel teatamata',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -3399,7 +3401,8 @@ export const et = {
     next: 'Järgmine',
     window: 'Aeg',
     contact: 'Kontaktisik',
-    unit: 'Haagis/konteiner',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Haagis', CONTAINER: 'Konteiner', CARGO: 'Sõiduk' },
     weight: 'Kaal',
     seal: 'Plomm nõutud',
     loaded: 'Koormaga',

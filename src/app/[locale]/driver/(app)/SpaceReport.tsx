@@ -199,7 +199,7 @@ export function SpaceReportView({
         <p className="text-[15px]">
           {saved ? <span className="font-semibold text-ok">✓ {s.saved}: </span> : <span className="text-ink-muted">{s.last} {f.time(last.reportedAt)}: </span>}
           {last.sealed ? (
-            <span className="font-semibold">{s.sealed}</span>
+            <span className="font-semibold">{s.lastSealed}</span>
           ) : (
             <span className="font-mono font-semibold">
               {last.freePallets}

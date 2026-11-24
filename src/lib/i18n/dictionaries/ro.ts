@@ -3500,7 +3500,9 @@ export const ro = {
       close: 'Închideți',
       saved: 'Spațiul liber a fost anunțat',
       queued: 'Se trimite când revine semnalul',
-      last: 'Ultimul anunț',
+      /* Строка над кнопкой: «Vapaa tila 19.47: sinetöity» — не «последнее сообщение», это не чат (24.11.2026). */
+      last: 'Spațiu liber',
+      lastSealed: 'sigilat',
       none: 'Încă nu ați anunțat',
     },
     /* Нижнее меню: короткие формы, принятые в приложениях на этом языке. Заголовки разделов — полные. */
@@ -3541,7 +3543,8 @@ export const ro = {
     next: 'Următorul',
     window: 'Ora',
     contact: 'Contact',
-    unit: 'Unitate',
+    /* Подпись единицы на карточке — по виду перевозки (unitLabel); у фургона и грузовика — нейтральная (24.11.2026). */
+    unitOf: { TRAILER: 'Remorcă', CONTAINER: 'Container', CARGO: 'Vehicul' },
     weight: 'Greutate',
     seal: 'Sigiliu obligatoriu',
     loaded: 'Încărcat',

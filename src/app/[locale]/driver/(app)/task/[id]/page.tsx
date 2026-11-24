@@ -8,7 +8,7 @@ import { isLocale, type Locale } from '@/lib/i18n';
 import { driverLocaleOf, getDriverI18n } from '@/lib/driverApp/i18n';
 import { OrderChat } from '@/components/domain/OrderChat';
 import { isTransfer } from '@/lib/orders/transfer';
-import { stopTitle } from '@/lib/orders/haul';
+import { stopTitle, unitLabel } from '@/lib/orders/haul';
 import { Arrive } from './Arrive';
 import { CmrMissing, CmrReminder } from './CmrMissing';
 import { Confirmation } from './Confirmation';
@@ -20,7 +20,8 @@ import { ReportAddress, RouteChanges, RouteNotice, type DriverRouteChange } from
 import { createClient } from '@/lib/supabase/server';
 import { EtaReport } from '../../EtaReport';
 import { SpaceReport } from '../../SpaceReport';
-import { getSpaceContext, spaceTask } from '@/lib/driverApp/space';
+import { getSpaceContext } from '@/lib/driverApp/space';
+import { askSpaceAfter, spaceStopsLeft } from '@/lib/driverApp/spaceStops';
 
 /**
  * Задание водителя.
@@ -52,8 +53,12 @@ export default async function DriverTaskPage({
   const checkStopId = task.stops.find((s) => s.role === 'PICKUP')?.id ?? null;
   /* Три запроса разом, а не друг за другом (22.11.2026): экран рейса открывался втрое дольше, чем нужно. */
   const supabase = await createClient();
-  /* Свободное место в кузове — только идущий экспресс, где кузов делят (24.11.2026). */
-  const sharesBody = spaceTask(task);
+  /*
+   * Свободное место в кузове — только идущий экспресс, где кузов делят, и
+   * пока у машины впереди погрузка или выгрузка: после последней выгрузки
+   * пустой машины спрашивать не о чем (сквозной прогон 24.11.2026).
+   */
+  const sharesBody = spaceStopsLeft(task, tasks);
   const [photos, { data: changeRows }, { data: tripTrailers }, space] = await Promise.all([
     running ? getTripPhotos(task.id) : Promise.resolve([]),
     active ? supabase.rpc('driver_route_changes', { p_order_id: task.id }) : Promise.resolve({ data: [] }),
@@ -143,7 +148,7 @@ export default async function DriverTaskPage({
             last={index === task.stops.length - 1}
             hasCmr={hasCmr}
             plates={stop.id === checkStopId ? plates : null}
-            space={Boolean(space)}
+            askSpace={Boolean(space) && askSpaceAfter(task, tasks, stop)}
           />
         ))}
       </ol>
@@ -179,9 +184,6 @@ export default async function DriverTaskPage({
  */
 const INSPECT = new Set(['PICKUP', 'DELIVERY', 'TRAILER_RETURN']);
 
-/* Погрузка и выгрузка меняют место в кузове — после них вопрос «Paljonko tilaa jäi?». */
-const SPACE_ROLES = new Set(['PICKUP', 'EXTRA_LOAD', 'DELIVERY', 'EXTRA_UNLOAD']);
-
 function confirmationAt(role: string, unit: boolean): 'load' | 'unload' | null {
   if (role === 'EXTRA_LOAD' || (role === 'PICKUP' && !unit)) return 'load';
   if (role === 'DELIVERY' || role === 'EXTRA_UNLOAD') return 'unload';
@@ -197,7 +199,7 @@ async function StopItem({
   last,
   hasCmr,
   plates,
-  space,
+  askSpace,
 }: {
   task: DriverTask;
   photos: TripPhoto[];
@@ -208,8 +210,11 @@ async function StopItem({
   hasCmr: boolean;
   /** Первая погрузка: номера для подтверждения. */
   plates: { truck: string | null; trailer: string | null } | null;
-  /** Лист свободного места на этом рейсе есть — после погрузки и выгрузки спросить. */
-  space: boolean;
+  /**
+   * После отметки спросить «Paljonko tilaa jäi?»: лист на рейсе есть,
+   * точка — погрузка или выгрузка и у машины впереди ещё есть такие.
+   */
+  askSpace: boolean;
 }) {
   const { t, m, f } = await getDriverI18n(locale);
   const done = Boolean(stop.completed_at);
@@ -279,7 +284,7 @@ async function StopItem({
                   )}
                   {stop.trailer_loaded != null && (
                     <div>
-                      {t.driverApp.unit}: {stop.trailer_loaded ? t.driverApp.loaded : t.driverApp.emptyUnit}
+                      {unitLabel(t, task.haul_kind)}: {stop.trailer_loaded ? t.driverApp.loaded : t.driverApp.emptyUnit}
                     </div>
                   )}
                   {stop.cargo_weight_kg != null && (
@@ -371,7 +376,7 @@ async function StopItem({
                     plates={plates}
                     photosExpected={INSPECT.has(stop.role)}
                     photosTaken={photos.filter((photo) => photo.stopId === stop.id).length}
-                    spaceOrderId={space && SPACE_ROLES.has(stop.role) ? task.id : null}
+                    spaceOrderId={askSpace ? task.id : null}
                   />
                 </StopGate>
               </div>
