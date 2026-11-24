@@ -81,6 +81,16 @@ export function carriesUnit(haulKind: HaulKind): boolean {
 }
 
 /**
+ * Можно ли делить кузов с другими грузами — только тогда водитель
+ * сообщает свободное место (24.11.2026). Перецеп и контейнер — единица
+ * заказчика, самосвал — сыпучий груз целиком. Совпадает с
+ * GROUPAGE_HAULS в capacity/compute.ts и с проверкой driver_space_report.
+ */
+export function sharesSpace(haulKind: HaulKind): boolean {
+  return !carriesUnit(haulKind) && haulKind !== 'TIPPER';
+}
+
+/**
  * Названия точек, зависящие от того, что тянут.
  *
  * Ролей у точки шесть, а различаются между полуприцепом и контейнером

@@ -1725,6 +1725,103 @@ export type Database = {
           },
         ]
       }
+      driver_space_reports: {
+        Row: {
+          capacity_pallets: number | null
+          company_id: string
+          driver_id: string | null
+          event_id: string
+          free_pallets: number
+          id: string
+          order_id: string
+          photo_path: string | null
+          received_at: string
+          reported_at: string
+          sealed: boolean
+          stackable: boolean
+          stop_id: string | null
+          trailer_id: string | null
+          vehicle_id: string
+        }
+        Insert: {
+          capacity_pallets?: number | null
+          company_id: string
+          driver_id?: string | null
+          event_id: string
+          free_pallets: number
+          id?: string
+          order_id: string
+          photo_path?: string | null
+          received_at?: string
+          reported_at: string
+          sealed?: boolean
+          stackable?: boolean
+          stop_id?: string | null
+          trailer_id?: string | null
+          vehicle_id: string
+        }
+        Update: {
+          capacity_pallets?: number | null
+          company_id?: string
+          driver_id?: string | null
+          event_id?: string
+          free_pallets?: number
+          id?: string
+          order_id?: string
+          photo_path?: string | null
+          received_at?: string
+          reported_at?: string
+          sealed?: boolean
+          stackable?: boolean
+          stop_id?: string | null
+          trailer_id?: string | null
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_space_reports_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_space_reports_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_space_reports_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_space_reports_stop_id_fkey"
+            columns: ["stop_id"]
+            isOneToOne: false
+            referencedRelation: "order_stops"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_space_reports_trailer_id_fkey"
+            columns: ["trailer_id"]
+            isOneToOne: false
+            referencedRelation: "trailers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_space_reports_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       driver_breaks: {
         Row: {
           client_event_id: string | null
@@ -9609,6 +9706,20 @@ export type Database = {
         Returns: undefined
       }
       driver_site_state: { Args: never; Returns: Json }
+      driver_space_context: { Args: { p_order_id: string }; Returns: Json }
+      driver_space_report: {
+        Args: {
+          p_at?: string
+          p_event_id?: string
+          p_free_pallets: number
+          p_order_id: string
+          p_photo_path?: string
+          p_sealed?: boolean
+          p_stackable?: boolean
+          p_stop_id?: string
+        }
+        Returns: Json
+      }
       driver_tasks: {
         Args: never
         Returns: {

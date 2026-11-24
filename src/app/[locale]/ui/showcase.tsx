@@ -42,6 +42,11 @@ import {
 import { CabColorPicker } from '@/components/domain/CabColorPicker';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import { EtaReportView } from '../driver/(app)/EtaReport';
+import { SpaceReportView } from '../driver/(app)/SpaceReport';
+import { CapacityLine } from '@/components/domain/capacity/CapacityLine';
+import { DriverSpaceNote } from '@/components/domain/capacity/DriverSpaceNote';
+import { spaceText } from '@/components/domain/capacity/CabotageNote';
+import { applyDriverReport, spaceLabel } from '@/lib/capacity/compute';
 import type { CabColor } from '@/lib/fleet/cabColors';
 import { useI18n } from '@/lib/i18n/provider';
 
@@ -113,6 +118,23 @@ export function UiKitShowcase({ deadlines }: { deadlines: DemoDeadlines }) {
               save={async (etaAt) => ({ ok: true, etaAt, updatedAt: etaAt })}
             />
           </div>
+        </Section>
+
+        <Section title="Свободное место (водитель)">
+          {/* Отправка — заглушка: витрина не ходит в базу. Вопрос после отметки — askSpace('demo-order', …). */}
+          <div className="max-w-[390px] rounded-card border border-line bg-surface p-4">
+            <SpaceReportView
+              capacityPallets={34}
+              last={{ freePallets: 12, sealed: false, stackable: true, reportedAt: deadlines.etaUpdated, hasPhoto: false }}
+              online
+              listenOrderId="demo-order"
+              send={async () => true}
+            />
+          </div>
+        </Section>
+
+        <Section title="Свободное место (кабинет перевозчика)">
+          <SpaceCarrierDemo reportedAt={deadlines.etaUpdated} />
         </Section>
 
         <Section title="Палитра">
@@ -650,6 +672,46 @@ export function CabColorsDemo() {
             </figcaption>
           </figure>
         ))}
+      </div>
+    </div>
+  );
+}
+
+/* Слово водителя поверх расчёта: заметная разница (6 ldm против 4 ldm) и пломба. */
+function SpaceCarrierDemo({ reportedAt }: { reportedAt: string }) {
+  const { t, f, locale } = useI18n();
+  const semi = { ldm: 13.6, kg: 24000, pallets: null };
+  const computed = { ldm: 6, kg: 9000, pallets: null };
+  const base = { id: 'r1', vehicleId: 'v1', orderId: 'o1', capacityPallets: 34, photoPath: null, reportedAt };
+  const differs = applyDriverReport(computed, semi, { ...base, freePallets: 10, sealed: false, stackable: true })!;
+  const sealed = applyDriverReport(computed, semi, { ...base, freePallets: 0, sealed: true, stackable: false })!;
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <Card>
+        <CardBody className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Plate>ABC-123</Plate>
+            <span className="text-[14px] font-semibold">Helsinki → Oulu</span>
+            <Badge tone="neutral">{t.capacity.statusHidden}</Badge>
+          </div>
+          <p className="text-[13px]">{t.capacity.freeLine.replace('{space}', spaceText(t, locale, differs.free))}</p>
+          <DriverSpaceNote t={t} locale={locale} driver={differs} time={f.time(reportedAt)} photoUrl="/media/peravaunu-hero.webp" />
+          <p className="text-[12px] text-ink-faint">{t.capacity.driverStarted}</p>
+        </CardBody>
+      </Card>
+      <div className="rounded-card border border-line bg-surface p-4">
+        <CapacityLine
+          capacity={{
+            vehicleId: 'v1',
+            anchorOrderId: 'o1',
+            label: spaceLabel(sealed.free, locale),
+            published: false,
+            offerId: null,
+            canPublish: false,
+            driver: sealed,
+            driverPhotoUrl: null,
+          }}
+        />
       </div>
     </div>
   );

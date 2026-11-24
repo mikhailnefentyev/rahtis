@@ -9,7 +9,7 @@ import { createClient } from '@/lib/supabase/server';
 import { correctFree, worthOffering } from './compute';
 import { explainCapacityError as explain } from './explain';
 import { isDocsGateError } from '@/lib/forwarders/docsGate';
-import { loadCarrierCapacity, offerInsert, syncCapacity } from './load';
+import { loadCarrierCapacity, offerInsert, shownFree, syncCapacity } from './load';
 
 /*
  * Догрузы: публикация, отзыв, режим — перевозчик; запрос и отмена —
@@ -61,7 +61,11 @@ export async function publishCapacityAction(formData: FormData): Promise<void> {
     return;
   }
 
-  const free = correctFree(p.free, p.capacity, {
+  /*
+   * Пустое поле — то, что видит диспетчер: слово водителя, если есть,
+   * иначе расчёт (24.11.2026). Публикует всё равно только диспетчер.
+   */
+  const free = correctFree(shownFree(p), p.capacity, {
     ldm: decimal(formData, 'free_ldm'),
     kg: (() => {
       const tonnes = decimal(formData, 'free_t');

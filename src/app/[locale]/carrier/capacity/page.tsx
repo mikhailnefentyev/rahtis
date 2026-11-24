@@ -8,7 +8,8 @@ import { CabotageNote, spaceText, vehicleText } from '@/components/domain/capaci
 import { requireRole } from '@/lib/auth/guard';
 import { decideCapacityRequestAction, publishCapacityAction, withdrawCapacityAction } from '@/lib/capacity/actions';
 import { isCabotage } from '@/lib/capacity/compute';
-import { loadCarrierCapacity, syncCapacity, type FleetProposal } from '@/lib/capacity/load';
+import { loadCarrierCapacity, shownFree, syncCapacity, type FleetProposal } from '@/lib/capacity/load';
+import { DriverSpaceNote } from '@/components/domain/capacity/DriverSpaceNote';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
 import { createClient } from '@/lib/supabase/server';
@@ -47,7 +48,8 @@ export default async function CarrierCapacityPage({ params }: { params: Promise<
   }
 
   const requests = requestsRes.error ? [] : (requestsRes.data ?? []);
-  const visible = proposals.filter((p) => p.offerable || p.offer);
+  /* Рейс уже идёт, но водитель сообщил место — диспетчер видит его (24.11.2026). */
+  const visible = proposals.filter((p) => p.offerable || p.offer || p.driver);
   const day = (d: string) => f.date(`${d}T12:00:00Z`);
   const dates = (a: string, b: string) => (a === b ? day(a) : `${day(a)} – ${day(b)}`);
 
@@ -156,9 +158,11 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
   const c = t.capacity;
   const offer = p.offer;
   const live = offer?.status === 'PUBLISHED';
+  /* Опубликованное — как опубликовано; иначе слово водителя, если есть, иначе расчёт. */
   const shown = offer
     ? { ldm: offer.free_ldm === null ? null : Number(offer.free_ldm), kg: offer.free_kg, pallets: offer.free_pallets }
-    : p.free;
+    : shownFree(p);
+  const canPublish = p.offerable || Boolean(offer);
   const day = (d: string) => f.date(`${d}T12:00:00Z`);
   const cabotage = isCabotage(companyCountry, p.from.country, p.to.country);
 
@@ -180,9 +184,14 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
           {c.freeLine.replace('{space}', spaceText(t, locale, shown))}
           <span className="text-ink-muted">
             {' · '}
-            {c.computed.replace('{space}', spaceText(t, locale, p.free))} · {vehicleText(t, p.vehicleClass, p.body)}
+            {/* Со словом водителя расчёт показан в его блоке ниже. */}
+            {!p.driver && <>{c.computed.replace('{space}', spaceText(t, locale, p.free))} · </>}
+            {vehicleText(t, p.vehicleClass, p.body)}
           </span>
         </p>
+        {p.driver && (
+          <DriverSpaceNote t={t} locale={locale} driver={p.driver} time={f.time(p.driver.report.reportedAt)} photoUrl={p.driverPhotoUrl} />
+        )}
         <p className="font-mono text-[12px] text-ink-faint">{p.refs.join(' · ')}</p>
         {p.legs.length > 1 && (
           <ul className="flex flex-col gap-0.5 text-[12.5px] text-ink-muted">
@@ -195,7 +204,10 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
         )}
         <CabotageNote t={t} show={cabotage} />
 
-        {p.mode !== 'NEVER' && (
+        {/* Начатый отрезок показать другим нельзя (capacity_offer_live) — слово водителя только для своих. */}
+        {!canPublish && p.driver && <p className="text-[12px] text-ink-faint">{c.driverStarted}</p>}
+
+        {p.mode !== 'NEVER' && canPublish && (
           <div className="flex flex-wrap items-end gap-2">
             <form action={publishCapacityAction} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="locale" value={locale} />
@@ -243,7 +255,7 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
             )}
           </div>
         )}
-        {!live && <p className="text-[12px] text-ink-faint">{c.privacyHint}</p>}
+        {!live && canPublish && <p className="text-[12px] text-ink-faint">{c.privacyHint}</p>}
       </CardBody>
     </Card>
   );

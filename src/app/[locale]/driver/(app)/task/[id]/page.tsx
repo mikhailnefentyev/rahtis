@@ -19,6 +19,8 @@ import { QueuedMark, StopDot, StopGate, TaskBanner, TaskProgress } from './TaskP
 import { ReportAddress, RouteChanges, RouteNotice, type DriverRouteChange } from './RouteChanges';
 import { createClient } from '@/lib/supabase/server';
 import { EtaReport } from '../../EtaReport';
+import { SpaceReport } from '../../SpaceReport';
+import { getSpaceContext, spaceTask } from '@/lib/driverApp/space';
 
 /**
  * Задание водителя.
@@ -50,10 +52,13 @@ export default async function DriverTaskPage({
   const checkStopId = task.stops.find((s) => s.role === 'PICKUP')?.id ?? null;
   /* Три запроса разом, а не друг за другом (22.11.2026): экран рейса открывался втрое дольше, чем нужно. */
   const supabase = await createClient();
-  const [photos, { data: changeRows }, { data: tripTrailers }] = await Promise.all([
+  /* Свободное место в кузове — только идущий экспресс, где кузов делят (24.11.2026). */
+  const sharesBody = spaceTask(task);
+  const [photos, { data: changeRows }, { data: tripTrailers }, space] = await Promise.all([
     running ? getTripPhotos(task.id) : Promise.resolve([]),
     active ? supabase.rpc('driver_route_changes', { p_order_id: task.id }) : Promise.resolve({ data: [] }),
     running && checkStopId ? supabase.rpc('driver_trip_trailers') : Promise.resolve({ data: [] }),
+    sharesBody ? getSpaceContext(task.id) : Promise.resolve(null),
   ]);
   const routeChanges: DriverRouteChange[] = (changeRows ?? []).map((r) => ({
     id: r.id,
@@ -107,6 +112,13 @@ export default async function DriverTaskPage({
       {active && <RouteChanges orderId={task.id} changes={routeChanges} />}
       {active && <RouteNotice />}
 
+      {/* «Paljonko tilaa jäi?» — в любой момент рейса; после погрузки и выгрузки спрашивает сам. */}
+      {space && (
+        <section className="rounded-card border border-line bg-surface px-4 py-3">
+          <SpaceReport context={space} />
+        </section>
+      )}
+
       {running && allDone && lastStop && <CmrMissing orderId={task.id} stopId={lastStop.id} hasCmr={hasCmr} />}
 
       {(task.trailer_plate || task.trailer || task.comment) && (
@@ -131,6 +143,7 @@ export default async function DriverTaskPage({
             last={index === task.stops.length - 1}
             hasCmr={hasCmr}
             plates={stop.id === checkStopId ? plates : null}
+            space={Boolean(space)}
           />
         ))}
       </ol>
@@ -166,6 +179,9 @@ export default async function DriverTaskPage({
  */
 const INSPECT = new Set(['PICKUP', 'DELIVERY', 'TRAILER_RETURN']);
 
+/* Погрузка и выгрузка меняют место в кузове — после них вопрос «Paljonko tilaa jäi?». */
+const SPACE_ROLES = new Set(['PICKUP', 'EXTRA_LOAD', 'DELIVERY', 'EXTRA_UNLOAD']);
+
 function confirmationAt(role: string, unit: boolean): 'load' | 'unload' | null {
   if (role === 'EXTRA_LOAD' || (role === 'PICKUP' && !unit)) return 'load';
   if (role === 'DELIVERY' || role === 'EXTRA_UNLOAD') return 'unload';
@@ -181,6 +197,7 @@ async function StopItem({
   last,
   hasCmr,
   plates,
+  space,
 }: {
   task: DriverTask;
   photos: TripPhoto[];
@@ -191,6 +208,8 @@ async function StopItem({
   hasCmr: boolean;
   /** Первая погрузка: номера для подтверждения. */
   plates: { truck: string | null; trailer: string | null } | null;
+  /** Лист свободного места на этом рейсе есть — после погрузки и выгрузки спросить. */
+  space: boolean;
 }) {
   const { t, m, f } = await getDriverI18n(locale);
   const done = Boolean(stop.completed_at);
@@ -352,6 +371,7 @@ async function StopItem({
                     plates={plates}
                     photosExpected={INSPECT.has(stop.role)}
                     photosTaken={photos.filter((photo) => photo.stopId === stop.id).length}
+                    spaceOrderId={space && SPACE_ROLES.has(stop.role) ? task.id : null}
                   />
                 </StopGate>
               </div>

@@ -5,6 +5,7 @@ import { useI18n } from '@/lib/i18n/provider';
 import { askPosition } from '@/lib/orders/position';
 import { useOutbox } from '../../../OutboxProvider';
 import { useQueuedPhotos } from './PhotoCapture';
+import { askSpace } from '../../SpaceReport';
 
 /**
  * Отметка точки водителем.
@@ -19,6 +20,7 @@ export function StopDone({
   plates = null,
   photosExpected = false,
   photosTaken = 0,
+  spaceOrderId = null,
 }: {
   stopId: string;
   /** На точке положен осмотр со снимками (забор, сдача, возврат). */
@@ -27,6 +29,11 @@ export function StopDone({
   photosTaken?: number;
   /** Первая погрузка: номера, которые водитель подтверждает (заполнены из рейса). */
   plates?: { truck: string | null; trailer: string | null } | null;
+  /**
+   * Погрузка или выгрузка экспресса, где кузов делят (24.11.2026): после
+   * отметки — необязательный вопрос «Paljonko tilaa jäi?» (SpaceReport).
+   */
+  spaceOrderId?: string | null;
 }) {
   const { t } = useI18n();
   const { enqueue } = useOutbox();
@@ -60,7 +67,10 @@ export function StopDone({
         fields.lon = String(position.lon);
         if (position.accuracyM != null) fields.accuracy = String(position.accuracyM);
       }
-      if (await enqueue('COMPLETE', fields)) setNote('');
+      if (await enqueue('COMPLETE', fields)) {
+        setNote('');
+        if (spaceOrderId) askSpace(spaceOrderId, stopId);
+      }
     } finally {
       setBusy(false);
     }

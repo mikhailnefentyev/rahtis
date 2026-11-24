@@ -6,14 +6,18 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import type { Database, Json } from '@/types/database';
 import {
+  activeReport,
+  applyDriverReport,
   coarsePlace,
   effectiveMode,
   proposalsForVehicle,
   vehicleCapacity,
   worthOffering,
   type Dims,
+  type DriverSpace,
   type Proposal,
   type PublishMode,
+  type SpaceReport,
   type TripOrderInput,
 } from './compute';
 
@@ -55,6 +59,8 @@ type TripRow = {
     time: string | null;
     kg: number | null;
     done: boolean;
+    /** Время отметки (с 20261205140000_driver_space_reports; до миграции — нет). */
+    done_at?: string | null;
   }[];
 };
 
@@ -69,7 +75,20 @@ export type FleetProposal = Proposal & {
   offer: OfferRow | null;
   /** Перевозчик уже снимал место этого отрезка — сами не публикуем и не спрашиваем снова. */
   withdrawn: boolean;
+  /**
+   * Слово водителя (24.11.2026): действует до следующей отметки погрузки
+   * или выгрузки машины, но не дольше 12 часов. Есть — место отрезка
+   * показывается по нему, а free остаётся расчётом для сравнения.
+   */
+  driver: DriverSpace | null;
+  /** Ссылка на фото кузова к слову водителя — на десять минут, только в кабинете. */
+  driverPhotoUrl: string | null;
 };
+
+/** Место, которое видит диспетчер: слово водителя, иначе расчёт. */
+export function shownFree(p: Pick<FleetProposal, 'free' | 'driver'>): Dims {
+  return p.driver ? p.driver.free : p.free;
+}
 
 const LIVE = new Set(['DRAFT', 'PUBLISHED']);
 const num = (v: unknown): number | null => (v === null || v === undefined || v === '' ? null : Number(v));
@@ -92,6 +111,8 @@ export function buildProposals(
   settings: readonly { company_id: string; vehicle_id: string | null; mode: string }[],
   offers: readonly OfferRow[],
   today: string = todayInHelsinki(),
+  reports: readonly SpaceReport[] = [],
+  now: number = Date.now(),
 ): FleetProposal[] {
   const byVehicle = new Map<string, TripRow[]>();
   for (const row of trips) {
@@ -137,8 +158,13 @@ export function buildProposals(
       .map((s) => ({ vehicleId: s.vehicle_id, mode: s.mode }));
     const mode = effectiveMode(companySettings, vehicleId);
 
+    /* Отметки погрузки и выгрузки заказов отрезка: после них слово водителя устаревает. */
+    const marksOf = (ids: readonly string[]) =>
+      rows.filter((r) => ids.includes(r.order_id)).flatMap((r) => (r.stops ?? []).map((s) => s.done_at ?? null));
+
     for (const p of proposalsForVehicle(vehicleId, capacity, orders, today)) {
       const mine = offers.filter((o) => o.vehicle_id === vehicleId && o.order_id && p.orderIds.includes(o.order_id));
+      const report = reports.length ? activeReport(reports, vehicleId, p.orderIds, marksOf(p.orderIds), now) : null;
       out.push({
         ...p,
         from: coarsePlace(p.from),
@@ -152,6 +178,8 @@ export function buildProposals(
         offer: mine.find((o) => LIVE.has(o.status)) ?? null,
         /* Заполненное место — тоже решение человека: заново автоматом не публикуем (22.11.2026). */
         withdrawn: mine.some((o) => o.status === 'WITHDRAWN' || o.status === 'FILLED'),
+        driver: applyDriverReport(p.free, capacity, report),
+        driverPhotoUrl: null,
       });
     }
   }
@@ -196,14 +224,61 @@ export function offerInsert(p: FleetProposal, free: Dims, auto: boolean): Databa
 export const loadCarrierCapacity = cache(async (): Promise<{ proposals: FleetProposal[]; ok: boolean }> => {
   const supabase = await createClient();
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
-  const [trips, settings, offers] = await Promise.all([
+  const [trips, settings, offers, reports] = await Promise.all([
     supabase.rpc('capacity_fleet_trips'),
     supabase.from('capacity_publish_settings').select('company_id, vehicle_id, mode'),
     supabase.from('capacity_offers').select('*').gte('created_at', since).order('created_at', { ascending: false }).limit(500),
+    loadDriverReports(),
   ]);
   if (trips.error || settings.error || offers.error) return { proposals: [], ok: false };
-  return { proposals: buildProposals(readTrips(trips.data), settings.data ?? [], offers.data ?? []), ok: true };
+  const proposals = buildProposals(readTrips(trips.data), settings.data ?? [], offers.data ?? [], todayInHelsinki(), reports);
+  await signDriverPhotos(proposals);
+  return { proposals, ok: true };
 });
+
+/**
+ * Слова водителей машин компании за 12 часов — под сессией диспетчера
+ * (RLS: только своя компания). Таблицы ещё нет (миграция не применена)
+ * или сбой — пусто: место показывается по расчёту, как раньше.
+ */
+async function loadDriverReports(): Promise<SpaceReport[]> {
+  const supabase = await createClient();
+  const since = new Date(Date.now() - 12 * 60 * 60_000).toISOString();
+  const { data, error } = await supabase
+    .from('driver_space_reports')
+    .select('id, vehicle_id, order_id, free_pallets, capacity_pallets, sealed, stackable, photo_path, reported_at')
+    .gte('reported_at', since)
+    .order('reported_at', { ascending: false })
+    .limit(500);
+  if (error) return [];
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    vehicleId: r.vehicle_id,
+    orderId: r.order_id,
+    freePallets: r.free_pallets,
+    capacityPallets: r.capacity_pallets,
+    sealed: r.sealed,
+    stackable: r.stackable,
+    photoPath: r.photo_path,
+    reportedAt: r.reported_at,
+  }));
+}
+
+/*
+ * Миниатюра фото кузова: ссылка на десять минут, выписанная сессией
+ * диспетчера — политика fleet-docs пускает только свою компанию.
+ */
+async function signDriverPhotos(proposals: FleetProposal[]): Promise<void> {
+  const paths = [...new Set(proposals.map((p) => p.driver?.report.photoPath).filter((x): x is string => Boolean(x)))];
+  if (paths.length === 0) return;
+  const supabase = await createClient();
+  const { data } = await supabase.storage.from('fleet-docs').createSignedUrls(paths, 600);
+  const urlOf = new Map((data ?? []).map((s) => [s.path, s.signedUrl]));
+  for (const p of proposals) {
+    const path = p.driver?.report.photoPath;
+    if (path) p.driverPhotoUrl = urlOf.get(path) ?? null;
+  }
+}
 
 /**
  * Ночной расчёт (и после смены режима или принятия запроса):

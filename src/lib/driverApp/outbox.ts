@@ -16,8 +16,9 @@ import type { DeliveryState } from './outboxPolicy';
  * SITE — работа на объекте: прибытие, рейс, конец дня, новый пункт приёмки.
  * FUEL — заправка (с фото чека). DEFECT — дефект машины или прицепа (с фото).
  * INSPECTION — ежедневный осмотр машины перед выездом.
+ * SPACE — свободное место в кузове со слов водителя (с фото кузова или без).
  */
-export type OutboxKind = 'SHIFT' | 'ARRIVE' | 'COMPLETE' | 'UPLOAD' | 'SITE' | 'FUEL' | 'DEFECT' | 'INSPECTION';
+export type OutboxKind = 'SHIFT' | 'ARRIVE' | 'COMPLETE' | 'UPLOAD' | 'SITE' | 'FUEL' | 'DEFECT' | 'INSPECTION' | 'SPACE';
 
 export type OutboxEvent = {
   /** Идентификатор действия: по нему сервер отличает повтор от нового. */

@@ -17,6 +17,8 @@
  *   · «отрезок» (run) — непрерывная часть маршрута, где в машине есть
  *     груз; свободное место отрезка — наименьшее по его участкам.
  * Паллеты в RAHTIS не моделируются: их число перевозчик вписывает сам.
+ * Исключение — слово водителя (24.11.2026, внизу модуля): он считает
+ * EUR-паллетоместа, а метры из них выводятся как 0,4 ldm на место.
  */
 
 export type Dims = { ldm: number | null; kg: number | null; pallets: number | null };
@@ -353,4 +355,122 @@ export function correctFree(computed: Dims, capacity: Dims, input: Partial<Dims>
     kg: clamp(input.kg, computed.kg, capacity.kg, 60000, 1),
     pallets: clamp(input.pallets, computed.pallets, capacity.pallets, 66, 1),
   };
+}
+
+/* ── Слово водителя (24.11.2026) ─────────────────────────────────────
+ *
+ * Расчёт не видит кузова: укладка, груз вне системы, частичная выгрузка,
+ * пломба. Водитель после отметки погрузки или выгрузки (или в любой
+ * момент рейса) говорит, сколько EUR-паллетомест осталось. Его слово
+ * заменяет расчёт места на отрезке до следующей отметки погрузки или
+ * выгрузки на этой машине, но не дольше 12 часов. Прибытие на точку
+ * место не меняет и слово не гасит. Вес остаётся расчётным: водитель
+ * его не знает. Пломба — ноль во всём: догрузить нельзя.
+ */
+
+/** EUR-паллета 1,2 × 0,8 м: на полу шириной 2,4 м место занимает 0,4 погрузочного метра. */
+export const LDM_PER_PALLET = 0.4;
+/** Предел колонки базы (driver_space_reports, capacity_offers). */
+export const MAX_PALLETS = 66;
+/** Вместимость машины неизвестна — счётчик листа водителя до полуприцепа 13,6 м. */
+export const FALLBACK_PALLETS = 34;
+/** Сколько живёт слово водителя без новых отметок. */
+export const REPORT_TTL_MS = 12 * 60 * 60_000;
+/** Разница с расчётом, с которой кабинет предупреждает: 2 погрузочных метра — 5 мест. */
+export const REPORT_GAP_LDM = 2;
+/** Часы телефона могут спешить: столько «из будущего» ещё принимаем (как app.client_time). */
+const CLOCK_SKEW_MS = 5 * 60_000;
+
+/** Паллетоместа из погрузочных метров — вниз; неизвестно — неизвестно. */
+export function palletPlaces(ldm: number | null | undefined): number | null {
+  if (ldm === null || ldm === undefined || !Number.isFinite(ldm) || ldm <= 0) return null;
+  return Math.min(Math.floor(ldm / LDM_PER_PALLET + 1e-6), MAX_PALLETS);
+}
+
+/** Погрузочные метры из паллетомест, до 0,1 м. */
+export function palletsToLdm(pallets: number): number {
+  return Math.round(Math.max(pallets, 0) * LDM_PER_PALLET * 10) / 10;
+}
+
+/** Верх счётчика у водителя: вместимость машины в местах, иначе запасной предел. */
+export function reportCap(capacityPallets: number | null | undefined): number {
+  return capacityPallets && capacityPallets > 0 ? Math.min(capacityPallets, MAX_PALLETS) : FALLBACK_PALLETS;
+}
+
+/** Число мест с телефона: целое, от 0 до верха; мусор — null. */
+export function clampPallets(value: unknown, cap: number): number | null {
+  const n = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value) : Number.NaN;
+  if (!Number.isFinite(n)) return null;
+  return Math.min(Math.max(Math.round(n), 0), cap);
+}
+
+export type SpaceReport = {
+  id: string;
+  vehicleId: string;
+  orderId: string;
+  freePallets: number;
+  /** Вместимость в местах, от которой считал водитель (база); пусто — неизвестна. */
+  capacityPallets: number | null;
+  sealed: boolean;
+  stackable: boolean;
+  photoPath: string | null;
+  /** ISO, время нажатия на телефоне. */
+  reportedAt: string;
+};
+
+/**
+ * Действующее слово водителя для отрезка: та же машина, заказ отрезка,
+ * не старше 12 часов и после него не было отметки погрузки или выгрузки
+ * (marks — время отметок точек отрезка, ISO). Из нескольких — последнее.
+ */
+export function activeReport(
+  reports: readonly SpaceReport[],
+  vehicleId: string,
+  orderIds: readonly string[],
+  marks: readonly (string | null | undefined)[],
+  now: number,
+): SpaceReport | null {
+  const markTimes = marks.map((m) => (m ? Date.parse(m) : Number.NaN)).filter((m) => Number.isFinite(m));
+  let best: SpaceReport | null = null;
+  let bestAt = Number.NEGATIVE_INFINITY;
+  for (const r of reports) {
+    if (r.vehicleId !== vehicleId || !orderIds.includes(r.orderId)) continue;
+    const at = Date.parse(r.reportedAt);
+    if (!Number.isFinite(at) || at > now + CLOCK_SKEW_MS || now - at >= REPORT_TTL_MS) continue;
+    /* Отметка позже слова — место после неё уже другое. */
+    if (markTimes.some((m) => m > at)) continue;
+    if (at > bestAt) {
+      best = r;
+      bestAt = at;
+    }
+  }
+  return best;
+}
+
+export type DriverSpace = {
+  report: SpaceReport;
+  /** Действующее место: метры и места со слов водителя, вес — расчётный. */
+  free: Dims;
+  /** Расчёт для сравнения; места — из расчётных метров. */
+  computed: Dims;
+  /** Слово водителя и расчёт расходятся заметно — кабинет предупреждает. */
+  differs: boolean;
+};
+
+/** «Сказано или посчитано»: слово водителя поверх расчёта отрезка. Нет слова — null. */
+export function applyDriverReport(computed: Dims, capacity: Dims, report: SpaceReport | null): DriverSpace | null {
+  if (!report) return null;
+  const cap = palletPlaces(capacity.ldm) ?? report.capacityPallets;
+  const pallets = report.sealed ? 0 : Math.min(Math.max(Math.round(report.freePallets), 0), cap ?? MAX_PALLETS);
+  const ldmFromPallets = palletsToLdm(pallets);
+  const ldm = capacity.ldm === null ? ldmFromPallets : Math.min(ldmFromPallets, capacity.ldm);
+  const free: Dims = {
+    ldm,
+    kg: report.sealed ? 0 : computed.kg,
+    pallets,
+  };
+  const computedView: Dims = { ...computed, pallets: computed.pallets ?? palletPlaces(computed.ldm) ?? (computed.ldm === 0 ? 0 : null) };
+  /* Пломба — не расхождение, а запрет догрузки: значка «Sinetöity» достаточно. */
+  const differs = !report.sealed && computed.ldm !== null && Math.abs(computed.ldm - ldm) >= REPORT_GAP_LDM - 1e-9;
+  return { report, free, computed: computedView, differs };
 }

@@ -14,6 +14,8 @@ import { PushSetup } from './PushSetup';
 import { ShiftBar } from './ShiftBar';
 import { DriverInbox } from './DriverInbox';
 import { EtaReport } from './EtaReport';
+import { SpaceReport } from './SpaceReport';
+import { getSpaceContext, spaceTask } from '@/lib/driverApp/space';
 import { TaskTabs } from './TaskTabs';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import { createClient } from '@/lib/supabase/server';
@@ -148,7 +150,11 @@ export default async function DriverHome({
 }
 
 async function TaskCard({ task, locale, ownTrailer = null }: { task: DriverTask; locale: Locale; ownTrailer?: string | null }) {
-  const { t, f } = await getDriverI18n(locale);
+  const [{ t, f }, space] = await Promise.all([
+    getDriverI18n(locale),
+    /* Свободное место в кузове — идущий экспресс, где кузов делят (24.11.2026). */
+    spaceTask(task) ? getSpaceContext(task.id) : Promise.resolve(null),
+  ]);
   const stop = nextStop(task) ?? task.stops[0];
   /* Единица заказчика (перецеп, контейнер) или свой прицеп рейса. */
   const unit = task.trailer_plate ?? ownTrailer ?? (task.container_feet ? `${task.container_feet} ft` : null);
@@ -200,6 +206,9 @@ async function TaskCard({ task, locale, ownTrailer = null }: { task: DriverTask;
             current={stop.eta_at ? { etaAt: stop.eta_at, updatedAt: stop.eta_updated_at ?? null } : null}
           />
         )}
+
+        {/* «Ilmoita vapaa tila» — в любой момент, пока рейс идёт. */}
+        {space && <SpaceReport context={space} />}
 
         {task.status === 'AWAIT_DRIVER' ? (
           <>

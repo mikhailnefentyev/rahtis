@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { normalizeIntlPhone } from '@/lib/country';
 import { driverLocaleOf, getDriverI18n } from '@/lib/driverApp/i18n';
 import { checkEta } from '@/lib/driverApp/etaReport';
+import { clampPallets, MAX_PALLETS } from '@/lib/capacity/compute';
 import { getDriver } from '@/lib/driverApp/session';
 import { nextStop, type DriverTask } from '@/lib/driverApp/tasks';
 import { FLASH_COOKIE, flashError } from '@/lib/forms/flash';
@@ -375,6 +376,9 @@ export async function applyDriverEventAction(formData: FormData): Promise<EventR
     case 'INSPECTION':
       result = await addInspection(formData);
       break;
+    case 'SPACE':
+      result = await addSpaceReport(formData);
+      break;
     default:
       result = { status: 'rejected' };
   }
@@ -579,6 +583,72 @@ async function addDefect(formData: FormData): Promise<EventResult> {
   if (result.status === 'rejected' && photo && created) await createAdminClient().storage.from('fleet-docs').remove([photo]);
   if (result.status === 'ok' && defectId) await notifyDefect(defectId);
   return result;
+}
+
+const UUID = /^[0-9a-f-]{36}$/i;
+
+/**
+ * «Paljonko tilaa jäi?» — свободное место в кузове со слов водителя
+ * (24.11.2026). Идёт через очередь, как отметки: без связи в порту
+ * сообщение ждёт на телефоне вместе с фото, а временем считается нажатие —
+ * поэтому сообщение, ушедшее позже следующей отметки, кабинет сам
+ * признает устаревшим (отметка позже слова).
+ *
+ * Сначала строка (driver_space_report под сессией водителя — база решает,
+ * его ли это идущий рейс), потом фото: в fleet-docs, в папку компании,
+ * которую вернула база, под именем действия; затем та же функция
+ * прикладывает путь. Не дошло фото — повтор всего действия: строка второй
+ * раз не пишется, файл ложится по тому же пути. Отказ по существу —
+ * файла ещё нет, убирать нечего.
+ */
+async function addSpaceReport(formData: FormData): Promise<EventResult> {
+  const eventId = str(formData, 'event_id');
+  const orderId = str(formData, 'order_id');
+  const stopId = str(formData, 'stop_id');
+  const free = clampPallets(str(formData, 'free_pallets'), MAX_PALLETS);
+  if (!UUID.test(eventId) || !UUID.test(orderId) || (stopId && !UUID.test(stopId)) || free === null) {
+    return { status: 'rejected' };
+  }
+
+  const supabase = await createClient();
+  const args = {
+    p_order_id: orderId,
+    p_free_pallets: free,
+    p_sealed: formData.get('sealed') === '1',
+    p_stackable: formData.get('stackable') === '1',
+    p_stop_id: stopId || undefined,
+    p_at: str(formData, 'pressed_at') || undefined,
+    p_event_id: eventId,
+  };
+  const { data, error } = await supabase.rpc('driver_space_report', args);
+  if (error) return outcome(error);
+
+  const file = formData.get('file');
+  if (!(file instanceof File) || file.size === 0) return { status: 'ok' };
+  /* Негодный файл не повод терять само сообщение: оно уже записано. */
+  if (file.size > 10 * 1024 * 1024 || !PHOTO_TYPES.includes(file.type)) return { status: 'ok' };
+
+  const company = (data as { company_id?: string } | null)?.company_id;
+  if (!company || !UUID.test(company)) return { status: 'ok' };
+  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+  const path = `${company}/space/${eventId}.${ext}`;
+
+  const { error: uploadError } = await createAdminClient()
+    .storage.from('fleet-docs')
+    .upload(path, file, { contentType: file.type, upsert: true });
+  if (uploadError) return { status: 'retry' };
+
+  const { error: photoError } = await supabase.rpc('driver_space_report', { ...args, p_photo_path: path });
+  if (photoError) {
+    const result = outcome(photoError);
+    if (result.status === 'rejected') {
+      await createAdminClient().storage.from('fleet-docs').remove([path]);
+      /* Сообщение записано, не приложилось только фото. */
+      return { status: 'ok' };
+    }
+    return result;
+  }
+  return { status: 'ok' };
 }
 
 /**

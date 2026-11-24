@@ -18,7 +18,7 @@ import { forwarderPolicyByOrder } from '@/lib/forwarders/status';
 import { shipperTrustByOrder } from '@/lib/trust/status';
 import { matchDesk, type FreeSource, type OrderMatch } from '@/lib/desk/match';
 import { todayInHelsinki } from '@/lib/dates';
-import { loadCarrierCapacity } from '@/lib/capacity/load';
+import { loadCarrierCapacity, shownFree } from '@/lib/capacity/load';
 import { spaceLabel } from '@/lib/capacity/compute';
 import type { TripCapacity } from '@/components/domain/capacity/CapacityLine';
 
@@ -309,11 +309,12 @@ export default async function DeskPage({
   const { proposals } = await loadCarrierCapacity();
   const capacityByOrder: Record<string, TripCapacity> = {};
   for (const p of proposals) {
-    if ((!p.offerable && !p.offer) || (p.mode === 'NEVER' && !p.offer)) continue;
+    /* Слово водителя видно диспетчеру и на идущем рейсе, и при «не показывать» (24.11.2026). */
+    if (!p.driver && ((!p.offerable && !p.offer) || (p.mode === 'NEVER' && !p.offer))) continue;
     const live = p.offer?.status === 'PUBLISHED';
     const free = live && p.offer
       ? { ldm: p.offer.free_ldm === null ? null : Number(p.offer.free_ldm), kg: p.offer.free_kg, pallets: null }
-      : p.free;
+      : shownFree(p);
     for (const id of p.orderIds) {
       capacityByOrder[id] = {
         vehicleId: p.vehicleId,
@@ -322,6 +323,8 @@ export default async function DeskPage({
         published: live,
         offerId: p.offer?.id ?? null,
         canPublish: p.offerable && p.mode !== 'NEVER',
+        driver: p.driver,
+        driverPhotoUrl: p.driverPhotoUrl,
       };
     }
   }
