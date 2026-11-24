@@ -5146,6 +5146,9 @@ export const pl = {
     driverStackable: "Można ładować na górę",
     driverPhoto: "Zdjęcie przestrzeni ładunkowej",
     driverStarted: "Przewóz już się rozpoczął, więc tego miejsca nie można już pokazać innym. Zgłoszenie kierowcy jest dla Twoich dyspozytorów.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Według zgłoszenia kierowcy, do następnego rozładunku",
+    pickupBehind: "Pojazd minął już miejsce załadunku.",
     palletsLabel: "Miejsca paletowe",
     pallets: "miejsca paletowe: {count}",
     update: "Aktualizuj",

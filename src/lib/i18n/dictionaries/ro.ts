@@ -5302,6 +5302,9 @@ export const ro = {
     driverStackable: "Se poate încărca deasupra",
     driverPhoto: "Fotografie cu spațiul de încărcare",
     driverStarted: "Transportul a început deja, așa că acest spațiu nu mai poate fi arătat altora. Anunțul șoferului este pentru dispecerii dumneavoastră.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Conform anunțului șoferului, până la următoarea descărcare",
+    pickupBehind: "Vehiculul a trecut deja de locul de încărcare.",
     palletsLabel: "Locuri de palet",
     pallets: "Locuri de palet: {count}",
     update: "Actualizați",

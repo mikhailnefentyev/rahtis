@@ -18,6 +18,8 @@ export type TripCapacity = {
   /** Слово водителя о месте (24.11.2026); label тогда уже по нему. */
   driver?: DriverSpace | null;
   driverPhotoUrl?: string | null;
+  /** Машина уже в пути: публикация — по слову водителя до следующей выгрузки (24.11.2026). */
+  onTheWay?: boolean;
 };
 
 /**
@@ -62,6 +64,9 @@ export function CapacityLine({ capacity }: { capacity: TripCapacity }) {
           )}
         </span>
       </div>
+      {capacity.onTheWay && !capacity.published && capacity.canPublish && (
+        <p className="text-[12px] text-ink-muted">{c.onTheWayHint}</p>
+      )}
       {capacity.driver && (
         <DriverSpaceNote
           t={t}

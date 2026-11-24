@@ -5149,6 +5149,9 @@ export const lt = {
     driverStackable: "Galima krauti ant viršaus",
     driverPhoto: "Krovinių skyriaus nuotrauka",
     driverStarted: "Pervežimas jau prasidėjo, todėl šios vietos nebegalima rodyti kitiems. Vairuotojo pranešimas skirtas jūsų dispečeriams.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Pagal vairuotojo pranešimą, iki kito iškrovimo",
+    pickupBehind: "Transporto priemonė jau pravažiavo pakrovimo vietą.",
     palletsLabel: "Padėklų vietos",
     pallets: "padėklų vietų: {count}",
     update: "Atnaujinti",

@@ -18,7 +18,7 @@ import { forwarderPolicyByOrder } from '@/lib/forwarders/status';
 import { shipperTrustByOrder } from '@/lib/trust/status';
 import { matchDesk, type FreeSource, type OrderMatch } from '@/lib/desk/match';
 import { todayInHelsinki } from '@/lib/dates';
-import { loadCarrierCapacity, shownFree } from '@/lib/capacity/load';
+import { loadCarrierCapacity, publishable, shownFree } from '@/lib/capacity/load';
 import { spaceLabel } from '@/lib/capacity/compute';
 import type { TripCapacity } from '@/components/domain/capacity/CapacityLine';
 
@@ -322,7 +322,9 @@ export default async function DeskPage({
         label: spaceLabel(free, locale),
         published: live,
         offerId: p.offer?.id ?? null,
-        canPublish: p.offerable && p.mode !== 'NEVER',
+        /* Идущий рейс — по слову водителя до следующей выгрузки (24.11.2026). */
+        canPublish: publishable(p) && p.mode !== 'NEVER',
+        onTheWay: !p.offerable && p.started && p.onTheWay !== null,
         driver: p.driver,
         driverPhotoUrl: p.driverPhotoUrl,
       };

@@ -36,6 +36,10 @@ export type TripStopInput = {
   time: string | null;
   weightKg: number | null;
   completed: boolean;
+  /** Точка в базе — граница места в пути (24.11.2026). */
+  id?: string | null;
+  /** ISO, когда точку отметили пройденной. */
+  doneAt?: string | null;
 };
 
 export type TripOrderInput = {
@@ -473,4 +477,88 @@ export function applyDriverReport(computed: Dims, capacity: Dims, report: SpaceR
   /* Пломба — не расхождение, а запрет догрузки: значка «Sinetöity» достаточно. */
   const differs = !report.sealed && computed.ldm !== null && Math.abs(computed.ldm - ldm) >= REPORT_GAP_LDM - 1e-9;
   return { report, free, computed: computedView, differs };
+}
+
+/* ── Место машины в пути (решение владельца 24.11.2026) ───────────────
+ *
+ * Отрезок начался — прежде предлагать было поздно. Теперь по слову
+ * водителя можно показать место на оставшемся пути до следующей
+ * выгрузки:
+ *   · слово действует (activeReport: не перекрыто отметкой, < 12 ч),
+ *     без пломбы и с местами больше нуля;
+ *   · от последней пройденной точки до ближайшей непройденной выгрузки,
+ *     и ближайшая непройденная точка рейса — именно выгрузка: перед
+ *     погрузкой место водителя ещё уменьшится (лучше недодать);
+ *   · место — паллетоместа водителя (→ ldm) и расчётный вес; диспетчер
+ *     может только уменьшить;
+ *   · публикует диспетчер нажатием, автопубликации нет. Снимает база:
+ *     следующая отметка точки, 12 часов, пломба или «мест нет» от водителя
+ *     (app.capacity_offer_live). Погрузка догруза — впереди машины
+ *     (app.capacity_pickup_ahead).
+ */
+
+export type OnTheWay = {
+  reportId: string;
+  /** Последняя пройденная точка (город, сетка 0,1° — при показе). */
+  from: Place;
+  /** Ближайшая выгрузка. */
+  to: Place;
+  untilStopId: string;
+  availableFrom: string;
+  availableTo: string;
+  free: Dims;
+};
+
+/** Порядок непройденных точек: время по плану, без даты — после датированных; в заказе — по номеру. */
+function pendingKey(stop: TripStopInput, orderIndex: number): string {
+  const at = stamp(stop, 'start') ?? '9999-12-31 23:59';
+  return `${at}|${String(orderIndex).padStart(4, '0')}|${String(stop.sequence).padStart(6, '0')}`;
+}
+
+/**
+ * Какой отрезок можно предложить по слову водителя, когда машина уже в
+ * пути. orders — заказы отрезка (run), driver — applyDriverReport.
+ * Нельзя — null.
+ */
+export function onTheWaySegment(orders: readonly TripOrderInput[], driver: DriverSpace | null, today: string): OnTheWay | null {
+  if (!driver || driver.report.sealed || driver.report.freePallets <= 0) return null;
+  if (!orders.every((o) => GROUPAGE_HAULS.has(o.haulKind))) return null;
+
+  const all = orders.flatMap((o, i) => o.stops.map((s) => ({ s, i })));
+  const done = all.filter((x) => x.s.completed);
+  if (done.length === 0) return null;
+
+  const pending = all.filter((x) => !x.s.completed).sort((a, b) => (pendingKey(a.s, a.i) < pendingKey(b.s, b.i) ? -1 : 1));
+  const next = pending[0];
+  if (!next || !UNLOAD_ROLES.has(next.s.role) || !next.s.id) return null;
+
+  /* Где машина сейчас: последняя отметка по времени, без времени — по плану. */
+  const doneAt = (x: { s: TripStopInput }) => (x.s.doneAt ? Date.parse(x.s.doneAt) : Number.NaN);
+  const last = done.reduce((a, b) => {
+    const ta = doneAt(a);
+    const tb = doneAt(b);
+    if (Number.isFinite(ta) && Number.isFinite(tb)) return tb > ta ? b : a;
+    if (Number.isFinite(tb) !== Number.isFinite(ta)) return Number.isFinite(tb) ? b : a;
+    return pendingKey(b.s, b.i) > pendingKey(a.s, a.i) ? b : a;
+  });
+
+  const free: Dims = { ldm: driver.free.ldm, kg: driver.free.kg, pallets: driver.free.pallets };
+  if (!worthOffering(free)) return null;
+
+  const until = next.s.date && next.s.date > today ? next.s.date : today;
+  return {
+    reportId: driver.report.id,
+    from: placeOf(last.s),
+    to: placeOf(next.s),
+    untilStopId: next.s.id,
+    availableFrom: today,
+    availableTo: until,
+    free,
+  };
+}
+
+/** Поправка диспетчера к месту в пути: только вниз от слова водителя и расчётного веса. */
+export function capToDriver(input: Dims, driverFree: Dims): Dims {
+  const cap = (v: number | null, top: number | null) => (top === null ? v : v === null ? top : Math.min(v, top));
+  return { ldm: cap(input.ldm, driverFree.ldm), kg: cap(input.kg, driverFree.kg), pallets: cap(input.pallets, driverFree.pallets) };
 }

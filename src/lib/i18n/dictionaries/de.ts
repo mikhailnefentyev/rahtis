@@ -5147,6 +5147,9 @@ export const de = {
     driverStackable: "Oben beladbar",
     driverPhoto: "Foto vom Laderaum",
     driverStarted: "Der Transport hat bereits begonnen, daher kann dieser Laderaum anderen nicht mehr angezeigt werden. Die Fahrermeldung ist für Ihre Disposition.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Laut Meldung des Fahrers, bis zur nächsten Entladung",
+    pickupBehind: "Das Fahrzeug hat den Ladeort bereits passiert.",
     palletsLabel: "Palettenstellplätze",
     pallets: "{count} Palettenstellplätze",
     update: "Aktualisieren",

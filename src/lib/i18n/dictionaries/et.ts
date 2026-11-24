@@ -5107,6 +5107,9 @@ export const et = {
     driverStackable: "Peale saab laadida",
     driverPhoto: "Foto veoruumist",
     driverStarted: "Vedu on juba alanud, seega seda ruumi ei saa enam teistele näidata. Juhi teade on dispetšerile teadmiseks.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Juhi teate järgi, kuni järgmise mahalaadimiseni",
+    pickupBehind: "Sõiduk on laadimiskohast juba möödunud.",
     palletsLabel: "Alusekohad",
     pallets: "alusekohti: {count}",
     update: "Uuenda",

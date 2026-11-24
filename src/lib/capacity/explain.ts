@@ -25,6 +25,8 @@ export function explainCapacityError(t: Dictionary, error: { code?: string; mess
     case '22023':
       if (error.message?.includes('помещается')) return c.noFit;
       if (error.message?.includes('Даты')) return c.badDates;
+      /* Место в пути: погрузка позади машины (app.capacity_pickup_ahead, 24.11.2026). */
+      if (error.message?.includes('позади')) return c.pickupBehind;
       return c.badPrice;
     default:
       return t.error.generic;

@@ -402,6 +402,7 @@ export type Database = {
           computed_ldm: number | null
           created_at: string
           created_by: string | null
+          driver_report_id: string | null
           free_kg: number | null
           free_ldm: number | null
           free_pallets: number | null
@@ -418,6 +419,7 @@ export type Database = {
           to_lat: number | null
           to_lon: number | null
           trip_order_ids: string[]
+          until_stop_id: string | null
           updated_at: string
           vehicle_class: Database["public"]["Enums"]["vehicle_class"] | null
           vehicle_id: string
@@ -433,6 +435,7 @@ export type Database = {
           computed_ldm?: number | null
           created_at?: string
           created_by?: string | null
+          driver_report_id?: string | null
           free_kg?: number | null
           free_ldm?: number | null
           free_pallets?: number | null
@@ -449,6 +452,7 @@ export type Database = {
           to_lat?: number | null
           to_lon?: number | null
           trip_order_ids?: string[]
+          until_stop_id?: string | null
           updated_at?: string
           vehicle_class?: Database["public"]["Enums"]["vehicle_class"] | null
           vehicle_id: string
@@ -464,6 +468,7 @@ export type Database = {
           computed_ldm?: number | null
           created_at?: string
           created_by?: string | null
+          driver_report_id?: string | null
           free_kg?: number | null
           free_ldm?: number | null
           free_pallets?: number | null
@@ -480,6 +485,7 @@ export type Database = {
           to_lat?: number | null
           to_lon?: number | null
           trip_order_ids?: string[]
+          until_stop_id?: string | null
           updated_at?: string
           vehicle_class?: Database["public"]["Enums"]["vehicle_class"] | null
           vehicle_id?: string
@@ -10922,6 +10928,13 @@ export type Database = {
         Args: { p_limit?: number }
         Returns: {
           name: string
+        }[]
+      }
+      retention_space_report_candidates: {
+        Args: { p_limit?: number }
+        Returns: {
+          id: string
+          photo_path: string
         }[]
       }
       retention_fuel_candidates: {

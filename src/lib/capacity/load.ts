@@ -10,11 +10,13 @@ import {
   applyDriverReport,
   coarsePlace,
   effectiveMode,
+  onTheWaySegment,
   proposalsForVehicle,
   vehicleCapacity,
   worthOffering,
   type Dims,
   type DriverSpace,
+  type OnTheWay,
   type Proposal,
   type PublishMode,
   type SpaceReport,
@@ -49,6 +51,8 @@ type TripRow = {
   combo_ldm: number | null;
   combo_kg: number | null;
   stops: {
+    /** Точка (с 20261205150000_capacity_on_the_way; до миграции — нет). */
+    id?: string;
     sequence: number;
     role: string;
     city: string;
@@ -83,7 +87,18 @@ export type FleetProposal = Proposal & {
   driver: DriverSpace | null;
   /** Ссылка на фото кузова к слову водителя — на десять минут, только в кабинете. */
   driverPhotoUrl: string | null;
+  /**
+   * Отрезок уже начался, но по слову водителя место можно показать до
+   * следующей выгрузки (24.11.2026). Публикует только диспетчер.
+   */
+  onTheWay: OnTheWay | null;
 };
+
+/** Есть что показать другим: отрезок не начался, либо начался и есть место в пути по слову водителя. */
+export function publishable(p: Pick<FleetProposal, 'offerable' | 'started' | 'offer' | 'onTheWay'>): boolean {
+  if (p.offerable) return true;
+  return p.started ? p.onTheWay !== null : p.offer !== null;
+}
 
 /** Место, которое видит диспетчер: слово водителя, иначе расчёт. */
 export function shownFree(p: Pick<FleetProposal, 'free' | 'driver'>): Dims {
@@ -151,6 +166,8 @@ export function buildProposals(
         time: s.time,
         weightKg: num(s.kg),
         completed: Boolean(s.done),
+        id: s.id ?? null,
+        doneAt: s.done_at ?? null,
       })),
     }));
     const companySettings = settings
@@ -165,6 +182,8 @@ export function buildProposals(
     for (const p of proposalsForVehicle(vehicleId, capacity, orders, today)) {
       const mine = offers.filter((o) => o.vehicle_id === vehicleId && o.order_id && p.orderIds.includes(o.order_id));
       const report = reports.length ? activeReport(reports, vehicleId, p.orderIds, marksOf(p.orderIds), now) : null;
+      const driver = applyDriverReport(p.free, capacity, report);
+      const way = p.started ? onTheWaySegment(orders.filter((o) => p.orderIds.includes(o.id)), driver, today) : null;
       out.push({
         ...p,
         from: coarsePlace(p.from),
@@ -178,8 +197,9 @@ export function buildProposals(
         offer: mine.find((o) => LIVE.has(o.status)) ?? null,
         /* Заполненное место — тоже решение человека: заново автоматом не публикуем (22.11.2026). */
         withdrawn: mine.some((o) => o.status === 'WITHDRAWN' || o.status === 'FILLED'),
-        driver: applyDriverReport(p.free, capacity, report),
+        driver,
         driverPhotoUrl: null,
+        onTheWay: way ? { ...way, from: coarsePlace(way.from), to: coarsePlace(way.to) } : null,
       });
     }
   }
@@ -213,6 +233,29 @@ export function offerInsert(p: FleetProposal, free: Dims, auto: boolean): Databa
     vehicle_class: p.vehicleClass as Database['public']['Enums']['vehicle_class'],
     status: 'PUBLISHED',
     auto,
+  };
+}
+
+/**
+ * Место машины в пути (24.11.2026): отрезок — от последней пройденной
+ * точки до ближайшей выгрузки, основание — слово водителя. Город, даты и
+ * координаты база всё равно выставит сама по точкам (capacity_offer_stamp).
+ */
+export function onTheWayInsert(p: FleetProposal, way: OnTheWay, free: Dims): Database['public']['Tables']['capacity_offers']['Insert'] {
+  return {
+    ...offerInsert(p, free, false),
+    from_city: way.from.city || '—',
+    from_country: way.from.country,
+    from_lat: way.from.lat,
+    from_lon: way.from.lon,
+    to_city: way.to.city || '—',
+    to_country: way.to.country,
+    to_lat: way.to.lat,
+    to_lon: way.to.lon,
+    available_from: way.availableFrom,
+    available_to: way.availableTo,
+    driver_report_id: way.reportId,
+    until_stop_id: way.untilStopId,
   };
 }
 

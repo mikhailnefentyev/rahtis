@@ -183,3 +183,43 @@ export async function purgeOldInspections(): Promise<{ removed: number; errors: 
   const { data, error } = await createAdminClient().rpc('retention_purge_inspections', { p_limit: 2000 });
   return { removed: data ?? 0, errors: error ? [error.message] : [] };
 }
+
+/**
+ * Слова водителей о свободном месте и фото кузова — 90 дней с сообщения
+ * (решение владельца 24.11.2026, политика 8.4). Сначала фото в
+ * fleet-docs/{компания}/space/, потом строки — тот же порядок и те же
+ * пределы, что у фото рейсов. Строки без фото, а также всё, что этот
+ * маршрут не успел, удаляет сама база (app.purge_driver_space_reports,
+ * cron); фото таких строк потом убирает purgeFleetOrphans.
+ */
+export async function purgeOldSpaceReports(): Promise<PhotoRetentionResult> {
+  const admin = createAdminClient();
+  const result: PhotoRetentionResult = { candidates: 0, removed: 0, errors: [] };
+
+  for (let round = 0; round < MAX_ROUNDS; round += 1) {
+    const { data: rows, error } = await admin.rpc('retention_space_report_candidates', { p_limit: BATCH });
+    if (error) {
+      result.errors.push(error.message);
+      break;
+    }
+    if (!rows || rows.length === 0) break;
+    result.candidates += rows.length;
+
+    const { error: storageError } = await admin.storage.from('fleet-docs').remove(rows.map((row) => row.photo_path));
+    if (storageError) {
+      result.errors.push(storageError.message);
+      break;
+    }
+
+    const { error: deleteError } = await admin.from('driver_space_reports').delete().in('id', rows.map((row) => row.id));
+    if (deleteError) {
+      result.errors.push(deleteError.message);
+      break;
+    }
+    result.removed += rows.length;
+
+    if (rows.length < BATCH) break;
+  }
+
+  return result;
+}

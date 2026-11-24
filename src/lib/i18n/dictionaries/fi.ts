@@ -5434,6 +5434,9 @@ export const fi = {
     driverStackable: "Päälle voi kuormata",
     driverPhoto: "Kuva kuormatilasta",
     driverStarted: "Kuljetus on jo alkanut, joten tätä tilaa ei voi enää näyttää muille. Kuljettajan ilmoitus on ajojärjestelyn tiedoksi.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Kuljettajan ilmoituksen mukaan, seuraavaan purkuun asti",
+    pickupBehind: "Ajoneuvo on jo ohittanut lastauspaikan.",
     palletsLabel: "Lavapaikat",
     pallets: "{count} lavapaikkaa",
     update: "Päivitä",

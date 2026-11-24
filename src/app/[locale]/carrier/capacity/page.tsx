@@ -8,7 +8,7 @@ import { CabotageNote, spaceText, vehicleText } from '@/components/domain/capaci
 import { requireRole } from '@/lib/auth/guard';
 import { decideCapacityRequestAction, publishCapacityAction, withdrawCapacityAction } from '@/lib/capacity/actions';
 import { isCabotage } from '@/lib/capacity/compute';
-import { loadCarrierCapacity, shownFree, syncCapacity, type FleetProposal } from '@/lib/capacity/load';
+import { loadCarrierCapacity, publishable, shownFree, syncCapacity, type FleetProposal } from '@/lib/capacity/load';
 import { DriverSpaceNote } from '@/components/domain/capacity/DriverSpaceNote';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
@@ -162,7 +162,9 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
   const shown = offer
     ? { ldm: offer.free_ldm === null ? null : Number(offer.free_ldm), kg: offer.free_kg, pallets: offer.free_pallets }
     : shownFree(p);
-  const canPublish = p.offerable || Boolean(offer);
+  /* Машина уже в пути: показать можно по слову водителя до следующей выгрузки (24.11.2026). */
+  const way = !p.offerable && p.started ? p.onTheWay : null;
+  const canPublish = publishable(p);
   const day = (d: string) => f.date(`${d}T12:00:00Z`);
   const cabotage = isCabotage(companyCountry, p.from.country, p.to.country);
 
@@ -204,11 +206,17 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
         )}
         <CabotageNote t={t} show={cabotage} />
 
-        {/* Начатый отрезок показать другим нельзя (capacity_offer_live) — слово водителя только для своих. */}
+        {/* Начатый отрезок без места в пути (пломба, мало места, впереди погрузка) — слово водителя только для своих. */}
         {!canPublish && p.driver && <p className="text-[12px] text-ink-faint">{c.driverStarted}</p>}
+        {way && p.mode !== 'NEVER' && (
+          <p className="text-[12px] text-ink-muted">
+            {c.onTheWayHint}: {way.from.city} → {way.to.city}
+          </p>
+        )}
 
-        {p.mode !== 'NEVER' && canPublish && (
+        {p.mode !== 'NEVER' && (canPublish || offer) && (
           <div className="flex flex-wrap items-end gap-2">
+            {canPublish && (
             <form action={publishCapacityAction} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="vehicle_id" value={p.vehicleId} />
@@ -244,6 +252,7 @@ function ProposalCard({ p, locale, i18n, companyCountry }: { p: FleetProposal; l
                 {live ? c.update : c.publish}
               </Button>
             </form>
+            )}
             {offer && (
               <form action={withdrawCapacityAction}>
                 <input type="hidden" name="locale" value={locale} />

@@ -5310,6 +5310,9 @@ export const en = {
     driverStackable: "Can load on top",
     driverPhoto: "Photo of the load space",
     driverStarted: "The trip has already started, so this space can no longer be shown to others. The driver’s report is for your dispatchers.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "According to the driver’s report, until the next unloading",
+    pickupBehind: "The vehicle has already passed the loading place.",
     palletsLabel: "Pallet places",
     pallets: "{count} pallet places",
     update: "Update",

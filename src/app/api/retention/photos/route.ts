@@ -1,5 +1,5 @@
 import { bearerMatches } from '@/lib/auth/bearer';
-import { purgeExpiredDefects, purgeExpiredFuel, purgeExpiredTripPhotos, purgeFleetOrphans, purgeOldInspections } from '@/lib/retention/photos';
+import { purgeExpiredDefects, purgeExpiredFuel, purgeExpiredTripPhotos, purgeFleetOrphans, purgeOldInspections, purgeOldSpaceReports } from '@/lib/retention/photos';
 import { purgeOldEmailDrafts, purgeOldSignInDevices } from '@/lib/retention/signIns';
 
 /**
@@ -28,6 +28,8 @@ export async function POST(request: Request) {
   const fuel = await purgeExpiredFuel();
   /* Закрытые дефекты с фото — 24 месяца после закрытия (политика, «Kaluston huolto ja vikailmoitukset»). */
   const defects = await purgeExpiredDefects();
+  /* Слова водителей о месте и фото кузова — 90 дней (24.11.2026); до сироток, чтобы фото ушли со строкой. */
+  const spaceReports = await purgeOldSpaceReports();
   /* Документы и фото fleet-docs без строки (удалённая машина, оборванная загрузка), 15.11.2026. */
   const fleetOrphans = await purgeFleetOrphans();
   /* Осмотры машин водителями — 24 месяца с осмотра (15.11.2026). */
@@ -36,6 +38,6 @@ export async function POST(request: Request) {
   const signIns = await purgeOldSignInDevices();
   /* Черновики из писем старше 30 дней (6.11.2026). */
   const emailDrafts = await purgeOldEmailDrafts();
-  const failed = result.errors.length > 0 || fuel.errors.length > 0 || defects.errors.length > 0 || fleetOrphans.errors.length > 0 || inspections.errors.length > 0 || signIns.errors.length > 0 || emailDrafts.errors.length > 0;
-  return Response.json({ ...result, fuel, defects, fleetOrphans, inspections, signIns, emailDrafts }, { status: failed ? 207 : 200 });
+  const failed = result.errors.length > 0 || fuel.errors.length > 0 || defects.errors.length > 0 || fleetOrphans.errors.length > 0 || spaceReports.errors.length > 0 || inspections.errors.length > 0 || signIns.errors.length > 0 || emailDrafts.errors.length > 0;
+  return Response.json({ ...result, fuel, defects, spaceReports, fleetOrphans, inspections, signIns, emailDrafts }, { status: failed ? 207 : 200 });
 }

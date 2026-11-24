@@ -5121,6 +5121,9 @@ export const sv = {
     driverStackable: "Kan lastas ovanpå",
     driverPhoto: "Foto av lastutrymmet",
     driverStarted: "Transporten har redan börjat, så utrymmet kan inte längre visas för andra. Förarens rapport är till för trafikledningen.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Enligt förarens rapport, fram till nästa lossning",
+    pickupBehind: "Fordonet har redan passerat lastningsplatsen.",
     palletsLabel: "Pallplatser",
     pallets: "{count} pallplatser",
     update: "Uppdatera",

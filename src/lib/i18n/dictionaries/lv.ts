@@ -5147,6 +5147,9 @@ export const lv = {
     driverStackable: "Var kraut virsū",
     driverPhoto: "Kravas telpas foto",
     driverStarted: "Pārvadājums jau ir sācies, tāpēc šo vietu vairs nevar rādīt citiem. Vadītāja ziņojums ir jūsu dispečeriem.",
+    /* Место машины в пути по слову водителя (24.11.2026). */
+    onTheWayHint: "Saskaņā ar vadītāja ziņojumu, līdz nākamajai izkraušanai",
+    pickupBehind: "Transportlīdzeklis jau ir pabraucis garām iekraušanas vietai.",
     palletsLabel: "Paletu vietas",
     pallets: "paletu vietas: {count}",
     update: "Atjaunināt",

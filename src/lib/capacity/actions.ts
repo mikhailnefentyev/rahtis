@@ -6,10 +6,10 @@ import { requireRole } from '@/lib/auth/guard';
 import { flashError } from '@/lib/forms/flash';
 import { defaultLocale, getDictionary, isLocale, type Locale } from '@/lib/i18n';
 import { createClient } from '@/lib/supabase/server';
-import { correctFree, worthOffering } from './compute';
+import { capToDriver, correctFree, worthOffering } from './compute';
 import { explainCapacityError as explain } from './explain';
 import { isDocsGateError } from '@/lib/forwarders/docsGate';
-import { loadCarrierCapacity, offerInsert, shownFree, syncCapacity } from './load';
+import { loadCarrierCapacity, offerInsert, onTheWayInsert, publishable, shownFree, syncCapacity, type FleetProposal } from './load';
 
 /*
  * Догрузы: публикация, отзыв, режим — перевозчик; запрос и отмена —
@@ -51,13 +51,21 @@ export async function publishCapacityAction(formData: FormData): Promise<void> {
   const orderId = text(formData, 'order_id');
   const { proposals } = await loadCarrierCapacity();
   const p = proposals.find((x) => x.vehicleId === vehicleId && x.orderIds.includes(orderId));
-  if (!p || (!p.offerable && !p.offer)) {
+  if (!p || !publishable(p)) {
     await flashError(t.capacity.gone);
     revalidateCarrier(locale);
     return;
   }
   if (p.mode === 'NEVER') {
     await flashError(t.capacity.modeNever);
+    return;
+  }
+
+  /* Машина уже в пути: место по слову водителя до следующей выгрузки (24.11.2026). */
+  if (!p.offerable && p.started && p.onTheWay) {
+    const error = await publishOnTheWay(p, formData);
+    if (error) await flashError(error === 'tooSmall' ? t.capacity.tooSmall : explain(t, error));
+    revalidateCarrier(locale);
     return;
   }
 
@@ -95,6 +103,69 @@ export async function publishCapacityAction(formData: FormData): Promise<void> {
     : await supabase.from('capacity_offers').insert(offerInsert(p, free, false));
   if (error) await flashError(explain(t, error));
   revalidateCarrier(locale);
+}
+
+/**
+ * Место в пути. Поправка диспетчера — только вниз от слова водителя и
+ * расчётного веса. Прежнее предложение отрезка (до выезда) к этому
+ * времени уже не живо — его закрывает capacity_expire; живое место в
+ * пути до той же выгрузки обновляется, иное закрывается и заменяется
+ * новым. Проверяет и выставляет отрезок сама база (capacity_offer_stamp).
+ */
+async function publishOnTheWay(
+  p: FleetProposal,
+  formData: FormData,
+): Promise<'tooSmall' | { code?: string; message?: string } | null> {
+  const way = p.onTheWay!;
+  const free = capToDriver(
+    correctFree(way.free, p.capacity, {
+      ldm: decimal(formData, 'free_ldm'),
+      kg: (() => {
+        const tonnes = decimal(formData, 'free_t');
+        return tonnes === undefined ? undefined : Math.round(tonnes * 1000);
+      })(),
+      pallets: decimal(formData, 'free_pallets'),
+    }),
+    way.free,
+  );
+  if (!worthOffering(free)) return 'tooSmall';
+
+  const supabase = await createClient();
+  const expired = await supabase.rpc('capacity_expire');
+  if (expired.error) return expired.error;
+
+  const { data: current, error: readError } = await supabase
+    .from('capacity_offers')
+    .select('id, driver_report_id, until_stop_id')
+    .eq('vehicle_id', p.vehicleId)
+    .eq('order_id', p.anchorOrderId)
+    .in('status', ['DRAFT', 'PUBLISHED'])
+    .maybeSingle();
+  if (readError) return readError;
+
+  const row = onTheWayInsert(p, way, free);
+  if (current && current.driver_report_id && current.until_stop_id === way.untilStopId) {
+    const { error } = await supabase
+      .from('capacity_offers')
+      .update({
+        free_ldm: row.free_ldm,
+        free_kg: row.free_kg,
+        free_pallets: row.free_pallets,
+        computed_ldm: row.computed_ldm,
+        computed_kg: row.computed_kg,
+        driver_report_id: way.reportId,
+        status: 'PUBLISHED',
+        auto: false,
+      })
+      .eq('id', current.id);
+    return error;
+  }
+  if (current) {
+    const { error } = await supabase.from('capacity_offers').update({ status: 'EXPIRED' }).eq('id', current.id);
+    if (error) return error;
+  }
+  const { error } = await supabase.from('capacity_offers').insert(row);
+  return error;
 }
 
 /** Снять место: другие его больше не видят, ждущие запросы истекают (триггер). */
