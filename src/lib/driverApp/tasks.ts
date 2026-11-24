@@ -35,6 +35,10 @@ export type DriverStop = {
   arrived_at: string | null;
   completed_at: string | null;
   damage_note: string | null;
+  /** Оценка прибытия (driver_tasks с 20261205120000_driver_stop_eta; до миграции — нет). */
+  eta_at?: string | null;
+  eta_source?: 'ROUTE' | 'TRAFFIC' | 'CARRIER' | null;
+  eta_updated_at?: string | null;
 };
 
 export type DriverTask = {

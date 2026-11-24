@@ -13,6 +13,7 @@ import { DeclineTask } from './DeclineTask';
 import { PushSetup } from './PushSetup';
 import { ShiftBar } from './ShiftBar';
 import { DriverInbox } from './DriverInbox';
+import { EtaReport } from './EtaReport';
 import { TaskTabs } from './TaskTabs';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import { createClient } from '@/lib/supabase/server';
@@ -187,6 +188,17 @@ async function TaskCard({ task, locale, ownTrailer = null }: { task: DriverTask;
               </p>
             )}
           </div>
+        )}
+
+        {/* Время прибытия на следующую точку — водитель сообщает сам, пока не приехал (24.11.2026). */}
+        {task.status === 'IN_PROGRESS' && stop && !stop.arrived_at && !stop.completed_at && (
+          <EtaReport
+            locale={locale}
+            stopId={stop.id}
+            country={stop.country}
+            place={stop.place_name ?? stop.company_name ?? stop.city}
+            current={stop.eta_at ? { etaAt: stop.eta_at, updatedAt: stop.eta_updated_at ?? null } : null}
+          />
         )}
 
         {task.status === 'AWAIT_DRIVER' ? (

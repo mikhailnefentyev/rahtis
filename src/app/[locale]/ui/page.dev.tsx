@@ -37,5 +37,7 @@ function demoDeadlines() {
     urgent: new Date(now + 95 * 1000).toISOString(),
     /** Дедлайн уже прошёл: планировщик вот-вот вернёт заказ на стол. */
     expired: new Date(now - minute).toISOString(),
+    eta: new Date(now + 40 * minute).toISOString(),
+    etaUpdated: new Date(now - 5 * minute).toISOString(),
   };
 }

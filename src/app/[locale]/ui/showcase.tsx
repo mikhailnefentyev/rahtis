@@ -41,6 +41,7 @@ import {
 } from '@/components/ui';
 import { CabColorPicker } from '@/components/domain/CabColorPicker';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
+import { EtaReportView } from '../driver/(app)/EtaReport';
 import type { CabColor } from '@/lib/fleet/cabColors';
 import { useI18n } from '@/lib/i18n/provider';
 
@@ -65,6 +66,9 @@ export type DemoDeadlines = {
   normal: string;
   urgent: string;
   expired: string;
+  /** Оценка прибытия для листа водителя: через 40 минут, обновлена 5 минут назад. */
+  eta: string;
+  etaUpdated: string;
 };
 
 export function UiKitShowcase({ deadlines }: { deadlines: DemoDeadlines }) {
@@ -95,6 +99,20 @@ export function UiKitShowcase({ deadlines }: { deadlines: DemoDeadlines }) {
       <div className="flex flex-col gap-12">
         <Section title="Цвет кабины">
           <CabColorsDemo />
+        </Section>
+
+        <Section title="Время прибытия (водитель)">
+          {/* Сохранение здесь — заглушка: витрина не ходит в базу. */}
+          <div className="max-w-[390px] rounded-card border border-line bg-surface p-4">
+            <EtaReportView
+              country="PL"
+              place="DB Schenker, Gdańsk"
+              current={{ etaAt: deadlines.eta, updatedAt: deadlines.etaUpdated }}
+              online
+              marksQueued={false}
+              save={async (etaAt) => ({ ok: true, etaAt, updatedAt: etaAt })}
+            />
+          </div>
         </Section>
 
         <Section title="Палитра">

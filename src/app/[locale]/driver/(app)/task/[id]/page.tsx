@@ -18,6 +18,7 @@ import { StopDone } from './StopDone';
 import { QueuedMark, StopDot, StopGate, TaskBanner, TaskProgress } from './TaskProgress';
 import { ReportAddress, RouteChanges, RouteNotice, type DriverRouteChange } from './RouteChanges';
 import { createClient } from '@/lib/supabase/server';
+import { EtaReport } from '../../EtaReport';
 
 /**
  * Задание водителя.
@@ -301,6 +302,14 @@ async function StopItem({
 
                 <StopGate stopId={stop.id} when="beforeArrive">
                   <Arrive stopId={stop.id} />
+                  {/* Пока едет — может сказать, когда будет (24.11.2026). */}
+                  <EtaReport
+                    locale={locale}
+                    stopId={stop.id}
+                    country={stop.country}
+                    place={stop.place_name ?? stop.company_name ?? stop.city}
+                    current={stop.eta_at ? { etaAt: stop.eta_at, updatedAt: stop.eta_updated_at ?? null } : null}
+                  />
                 </StopGate>
 
                 <StopGate stopId={stop.id} when="afterArrive">

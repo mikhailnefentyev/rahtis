@@ -5,7 +5,9 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { normalizeIntlPhone } from '@/lib/country';
 import { driverLocaleOf, getDriverI18n } from '@/lib/driverApp/i18n';
+import { checkEta } from '@/lib/driverApp/etaReport';
 import { getDriver } from '@/lib/driverApp/session';
+import { nextStop, type DriverTask } from '@/lib/driverApp/tasks';
 import { FLASH_COOKIE, flashError } from '@/lib/forms/flash';
 import { isLocale, type Locale, defaultLocale } from '@/lib/i18n';
 import { cancelOrderAction } from '@/lib/orders/matching';
@@ -682,4 +684,70 @@ export async function reportDifferentAddressAction(_previous: DriverState, formD
   }
   revalidateDriver(locale);
   return { error: null, done: true };
+}
+
+/* ── Время прибытия от водителя (24.11.2026) ────────────────────── */
+
+export type DriverEtaState =
+  | { ok: true; etaAt: string; updatedAt: string }
+  | { ok: false; error: string };
+
+/**
+ * «Ilmoita saapumisaika»: водитель называет время прибытия на следующую
+ * точку. Идёт той же set_stop_eta, что у перевозчика в кабинете, с
+ * источником CARRIER и под сессией водителя: база пускает назначенного
+ * водителя сама (assigned_driver_id = current_driver_id()), а слово
+ * водителя, как и перевозчика, пробки не перетирают.
+ *
+ * Не через очередь телефона, а напрямую (24.11.2026): оценка — слово о
+ * «сейчас». Отправленная из очереди через час, она была бы уже неправдой,
+ * а отказ базы (точка уже пройдена) водитель увидел бы общим «не
+ * принято». Без связи лист говорит об этом сразу и ничего не шлёт.
+ *
+ * Перед вызовом — сверка с заданием водителя: так отказ называется
+ * словами («рейс не идёт», «уже на месте»), а не одним кодом 55000, за
+ * которым в базе две разные причины.
+ */
+export async function reportStopEtaAction(formData: FormData): Promise<DriverEtaState> {
+  const locale = toLocale(formData.get('locale'));
+  const { t } = await getDriverI18n(locale);
+  const e = t.driverApp.eta;
+  const stopId = str(formData, 'stop_id');
+  const eta = str(formData, 'eta');
+
+  const check = checkEta(eta);
+  if (check !== 'ok') return { ok: false, error: e.errWindow };
+
+  const supabase = await createClient();
+  const { data: tasks, error: tasksError } = await supabase.rpc('driver_tasks');
+  if (tasksError) return { ok: false, error: e.errFailed };
+
+  const task = ((tasks ?? []) as unknown as DriverTask[]).find((x) => x.stops.some((s) => s.id === stopId));
+  if (!task) return { ok: false, error: e.errFailed };
+  if (task.status !== 'IN_PROGRESS') return { ok: false, error: e.errNotRunning };
+  const stop = task.stops.find((s) => s.id === stopId);
+  if (stop?.arrived_at || stop?.completed_at) return { ok: false, error: e.errArrived };
+  if (nextStop(task)?.id !== stopId) return { ok: false, error: e.errNotNext };
+
+  const { data, error } = await supabase.rpc('set_stop_eta', {
+    p_stop_id: stopId,
+    p_eta: new Date(eta).toISOString(),
+    p_source: 'CARRIER',
+  });
+
+  if (error) {
+    /* Между сверкой и вызовом точку могли отметить — тот же отказ, что выше. */
+    if (error.code === '22023') return { ok: false, error: e.errWindow };
+    if (error.code === '55000') return { ok: false, error: /не идёт/.test(error.message) ? e.errNotRunning : e.errArrived };
+    console.error('время прибытия водителя не записано:', error.code, error.message);
+    return { ok: false, error: e.errFailed };
+  }
+
+  revalidateDriver(locale);
+  const row = data as { eta_at: string | null; eta_updated_at: string | null } | null;
+  return {
+    ok: true,
+    etaAt: row?.eta_at ?? new Date(eta).toISOString(),
+    updatedAt: row?.eta_updated_at ?? new Date().toISOString(),
+  };
 }
