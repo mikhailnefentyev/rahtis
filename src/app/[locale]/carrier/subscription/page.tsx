@@ -12,10 +12,8 @@ import {
   subscriptionLadderCents,
   subscriptionMonthCharged,
 } from '@/lib/config';
-import { operationsInstant } from '@/lib/dates';
 import { isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
-import { fetchAll } from '@/lib/money/paging';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { AnnualForm } from './AnnualForm';
@@ -52,28 +50,13 @@ export default async function SubscriptionPage({ params }: { params: Promise<{ l
   /* Последний день месяца — граница, по которой база решает, покрыт ли месяц годом и бесплатным периодом. */
   const monthEnd = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
   /*
-   * Полночь 1-го числа по Хельсинки (22.11.2026). Прежде стояло «+02:00» —
-   * зимнее смещение: с апреля по октябрь месяц начинался на час позже, и
-   * рейс, закрытый в первый час месяца, в счёт машин не попадал.
+   * Машины в использовании за месяц — из базы, тем же правилом, что и сбор
+   * (24.11.2026): не только с закрытым рейсом, а любая, которой в этом
+   * месяце пользовались в RAHTIS (public.carrier_vehicles_in_use →
+   * app.vehicles_in_use). Служебным клиентом: функция открыта только ему.
    */
-  const monthStartInstant = operationsInstant(monthStart, '00:00', 'Europe/Helsinki');
-  const monthStartIso = monthStartInstant === null ? `${monthStart}T00:00:00+02:00` : new Date(monthStartInstant).toISOString();
-
-  /* Заказы — служебным клиентом: колонки orders открыты перевозчику выборочно. Только свои. */
-  const [{ data: orders }, { data: fees }, { data: plans }, { data: terms }] = await Promise.all([
-    /* Страницами: `.limit(5000)` сервер обрезал до тысячи строк. */
-    fetchAll((a, b) =>
-      admin
-        .from('orders')
-        .select('assigned_vehicle_id')
-        .eq('assigned_company_id', company.id)
-        .eq('status', 'DONE')
-        .gte('closed_at', monthStartIso)
-        .not('assigned_vehicle_id', 'is', null)
-        .order('closed_at')
-        .order('id')
-        .range(a, b),
-    ),
+  const [{ data: inUse, error: inUseError }, { data: fees }, { data: plans }, { data: terms }] = await Promise.all([
+    admin.rpc('carrier_vehicles_in_use', { p_company_id: company.id, p_month: monthStart }),
     supabase
       .from('carrier_subscription_fees')
       .select('id, month, kind, active_vehicles, net_cents, gross_cents, vat_bps')
@@ -84,7 +67,9 @@ export default async function SubscriptionPage({ params }: { params: Promise<{ l
     admin.from('legal_documents').select('version').eq('kind', 'TERMS').eq('status', 'ACTIVE').maybeSingle(),
   ]);
 
-  const active = new Set(orders.map((o) => o.assigned_vehicle_id)).size;
+  /* База недоступна или миграция ещё не выложена — оценка 0, страница работает. */
+  if (inUseError) console.error(inUseError);
+  const active = inUse ?? 0;
   /* Переведённым с подряда сбор — с 1.1.2027 (companies.subscription_fees_from); год вперёд — не раньше. */
   const feesFrom = company.subscription_fees_from ?? null;
   const pendingStart = feesFrom && !subscriptionMonthCharged(monthStart, feesFrom) ? feesFrom : null;

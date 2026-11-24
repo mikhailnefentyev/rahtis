@@ -66,16 +66,16 @@ const fi: LandingCopy = {
     },
     {
       title: "GPS ja polttoaine",
-      text: "Sijainti omasta seurantajärjestelmästä: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet tai ABAX. Polttoaine tankkauskortin raportista, kuskin merkinnöistä ja GPS:stä.",
+      text: "Sijainti omasta seurantajärjestelmästä, integraatiot pilottikäytössä: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara tai Webfleet; ABAX tulossa. Polttoaine tankkauskortin raportista, kuskin merkinnöistä ja GPS:stä.",
     },
     {
       title: "Työaika, palkka ja kannattavuus",
-      text: "Vuorot ja tauot sovelluksesta, palkka kilometreiltä, tunneilta, TES:n mukaan tai sovittuna nettopalkkana. Auton kannattavuus: tulot miinus polttoaine, palkat ja kiinteät kulut.",
+      text: "Vuorot ja tauot sovelluksesta, palkka-arvio kilometreiltä, tunneilta, TES:n taulukoilla tai sovittuna nettopalkkana. Auton kannattavuus: tulot miinus polttoaine, palkat ja kiinteät kulut.",
     },
   ],
   priceTitle: "Hinta",
   priceText:
-    "Ensimmäinen auto maksutta, jokainen seuraava {price} (alv 0 %) kuukaudessa – vain niistä autoista, jotka ajoivat kuussa. Ei prosenttia tarjouspöydän eikä omien asiakkaiden keikoista. Ensimmäinen kuukausi ilmaiseksi.",
+    "Ensimmäinen auto maksutta, jokainen seuraava käytössä oleva auto {price} (alv 0 %) kuukaudessa. Ei prosenttia tarjouspöydän eikä omien asiakkaiden keikoista. Ensimmäinen kuukausi ilmaiseksi.",
   faqTitle: "Kysyttyä",
   faq: [
     {
@@ -100,7 +100,7 @@ const fi: LandingCopy = {
     },
     {
       q: "Mitä se maksaa?",
-      a: "Ensimmäinen auto on maksuton. Jokaisesta seuraavasta {price} (alv 0 %) kuukaudessa, vain ajaneista autoista. {from} autosta alkaen hinta tarjouksen mukaan. Vuoden etukäteen maksaen −{discount} %. Ensimmäinen kuukausi on ilmainen.",
+      a: "Ensimmäinen auto on maksuton. Jokaisesta seuraavasta käytössä olevasta autosta {price} (alv 0 %) kuukaudessa. {from} autosta alkaen hinta tarjouksen mukaan. Vuoden etukäteen maksaen −{discount} %. Ensimmäinen kuukausi on ilmainen.",
     },
   ],
   finalTitle: "Ota ensimmäinen vaihtokeikka",
@@ -176,16 +176,16 @@ const en: LandingCopy = {
     },
     {
       title: "GPS and fuel",
-      text: "Position from your own tracking system: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet or ABAX. Fuel from the fuel card report, driver entries and GPS.",
+      text: "Position from your own tracking system, integrations in pilot use: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara or Webfleet; ABAX coming soon. Fuel from the fuel card report, driver entries and GPS.",
     },
     {
       title: "Working time, pay and profit",
-      text: "Shifts and breaks from the app; pay per kilometre, per hour, under the Finnish collective agreement or as an agreed net pay. Profit per truck: revenue minus fuel, pay and fixed costs.",
+      text: "Shifts and breaks from the app; a pay estimate per kilometre, per hour, with the Finnish collective agreement tables or as an agreed net pay. Profit per truck: revenue minus fuel, pay and fixed costs.",
     },
   ],
   priceTitle: "Price",
   priceText:
-    "First truck free, each further truck {price} (excl. VAT) a month – only for trucks that drove that month. No percentage on load-board jobs or on your own customers’ jobs. First month free.",
+    "First truck free, each further truck in use {price} (excl. VAT) a month. No percentage on load-board jobs or on your own customers’ jobs. First month free.",
   faqTitle: "FAQ",
   faq: [
     {
@@ -210,7 +210,7 @@ const en: LandingCopy = {
     },
     {
       q: "What does it cost?",
-      a: "The first truck is free. Each further truck costs {price} (excl. VAT) a month, only if it drove. From {from} trucks the price is on request. {discount}% off when you pay a year in advance. The first month is free.",
+      a: "The first truck is free. Each further truck in use costs {price} (excl. VAT) a month. From {from} trucks the price is on request. {discount}% off when you pay a year in advance. The first month is free.",
     },
   ],
   finalTitle: "Take your first swap",
@@ -286,16 +286,16 @@ const sv: LandingCopy = {
     },
     {
       title: "GPS och bränsle",
-      text: "Position från ditt eget spårningssystem: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet eller ABAX. Bränsle från tankkortsrapporten, förarens anteckningar och GPS.",
+      text: "Position från ditt eget spårningssystem, integrationerna i pilotdrift: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara eller Webfleet; ABAX kommer snart. Bränsle från tankkortsrapporten, förarens anteckningar och GPS.",
     },
     {
       title: "Arbetstid, lön och lönsamhet",
-      text: "Pass och raster från appen, lön per kilometer, per timme, enligt finskt kollektivavtal eller som avtalad nettolön. Bilens lönsamhet: intäkter minus bränsle, löner och fasta kostnader.",
+      text: "Pass och raster från appen; en löneuppskattning per kilometer, per timme, med tabellerna i det finska kollektivavtalet eller som avtalad nettolön. Bilens lönsamhet: intäkter minus bränsle, löner och fasta kostnader.",
     },
   ],
   priceTitle: "Pris",
   priceText:
-    "Första bilen gratis, varje ytterligare bil {price} (exkl. moms) i månaden – bara för bilar som har kört under månaden. Ingen procentavgift på uppdrag från lastbörsen eller från egna kunder. Första månaden gratis.",
+    "Första bilen gratis, varje ytterligare bil i bruk {price} (exkl. moms) i månaden. Ingen procentavgift på uppdrag från lastbörsen eller från egna kunder. Första månaden gratis.",
   faqTitle: "Vanliga frågor",
   faq: [
     {
@@ -320,7 +320,7 @@ const sv: LandingCopy = {
     },
     {
       q: "Vad kostar det?",
-      a: "Första bilen är gratis. Varje ytterligare bil kostar {price} (exkl. moms) i månaden, bara om den har kört. Från {from} bilar pris på begäran. Betala ett år i förväg: −{discount} %. Första månaden är gratis.",
+      a: "Första bilen är gratis. Varje ytterligare bil i bruk kostar {price} (exkl. moms) i månaden. Från {from} bilar pris på begäran. Betala ett år i förväg: −{discount} %. Första månaden är gratis.",
     },
   ],
   finalTitle: "Ta ditt första trailerbyte",
@@ -396,16 +396,16 @@ const et: LandingCopy = {
     },
     {
       title: "GPS ja kütus",
-      text: "Asukoht sinu oma jälgimissüsteemist: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet või ABAX. Kütus kütusekaardi aruandest, juhi märgetest ja GPS-ist.",
+      text: "Asukoht sinu oma jälgimissüsteemist, liidestused on pilootkasutuses: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara või Webfleet; ABAX tulekul. Kütus kütusekaardi aruandest, juhi märgetest ja GPS-ist.",
     },
     {
       title: "Tööaeg, palk ja tasuvus",
-      text: "Vahetused ja pausid rakendusest, palk kilomeetrite või tundide järgi, kollektiivlepingu (TES) järgi või kokkulepitud netopalgana. Auto tasuvus: tulud miinus kütus, palgad ja püsikulud.",
+      text: "Vahetused ja pausid rakendusest; palgahinnang kilomeetrite või tundide järgi, Soome kollektiivlepingu (TES) tabelitega või kokkulepitud netopalgana. Auto tasuvus: tulud miinus kütus, palgad ja püsikulud.",
     },
   ],
   priceTitle: "Hind",
   priceText:
-    "Esimene auto tasuta, iga järgmine {price} (km-ta) kuus – ainult nende autode eest, mis kuu jooksul sõitsid. Veobörsi ega oma klientide vedudelt protsenti ei võeta. Esimene kuu tasuta.",
+    "Esimene auto tasuta, iga järgmine kasutuses olev auto {price} (km-ta) kuus. Veobörsi ega oma klientide vedudelt protsenti ei võeta. Esimene kuu tasuta.",
   faqTitle: "Korduma kippuvad küsimused",
   faq: [
     {
@@ -430,7 +430,7 @@ const et: LandingCopy = {
     },
     {
       q: "Mis see maksab?",
-      a: "Esimene auto on tasuta. Iga järgmine maksab {price} (km-ta) kuus, ainult sõitnud autode eest. Alates {from} autost hind päringu alusel. Aasta ette makstes −{discount} %. Esimene kuu on tasuta.",
+      a: "Esimene auto on tasuta. Iga järgmine kasutuses olev auto maksab {price} (km-ta) kuus. Alates {from} autost hind päringu alusel. Aasta ette makstes −{discount} %. Esimene kuu on tasuta.",
     },
   ],
   finalTitle: "Võta esimene haagisevahetus",
@@ -506,16 +506,16 @@ const lv: LandingCopy = {
     },
     {
       title: "GPS un degviela",
-      text: "Atrašanās vieta no jūsu monitoringa sistēmas: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet vai ABAX. Degviela no degvielas kartes atskaites, vadītāja ierakstiem un GPS.",
+      text: "Atrašanās vieta no jūsu monitoringa sistēmas, integrācijas pilota režīmā: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara vai Webfleet; ABAX drīzumā. Degviela no degvielas kartes atskaites, vadītāja ierakstiem un GPS.",
     },
     {
       title: "Darba laiks, alga un rentabilitāte",
-      text: "Maiņas un pārtraukumi no lietotnes, alga par kilometriem, stundām, pēc darba koplīguma (TES) vai kā norunāta neto alga. Auto rentabilitāte: ieņēmumi mīnus degviela, algas un pastāvīgās izmaksas.",
+      text: "Maiņas un pārtraukumi no lietotnes, algas aplēse par kilometriem, stundām, pēc Somijas darba koplīguma (TES) tabulām vai kā norunāta neto alga. Auto rentabilitāte: ieņēmumi mīnus degviela, algas un pastāvīgās izmaksas.",
     },
   ],
   priceTitle: "Cena",
   priceText:
-    "Pirmais auto bez maksas, katrs nākamais {price} (bez PVN) mēnesī – tikai par tiem auto, kas mēneša laikā brauca. Nekādu procentu ne no kravu biržas, ne no savu klientu reisiem. Pirmais mēnesis bez maksas.",
+    "Pirmais auto bez maksas, katrs nākamais lietošanā esošais auto {price} (bez PVN) mēnesī. Nekādu procentu ne no kravu biržas, ne no savu klientu reisiem. Pirmais mēnesis bez maksas.",
   faqTitle: "Biežāk uzdotie jautājumi",
   faq: [
     {
@@ -540,7 +540,7 @@ const lv: LandingCopy = {
     },
     {
       q: "Cik tas maksā?",
-      a: "Pirmais auto ir bez maksas. Katrs nākamais maksā {price} (bez PVN) mēnesī, tikai ja tas brauca. No {from} automašīnām – cena pēc pieprasījuma. Samaksājot gadu uz priekšu −{discount} %. Pirmais mēnesis ir bez maksas.",
+      a: "Pirmais auto ir bez maksas. Katrs nākamais lietošanā esošais auto maksā {price} (bez PVN) mēnesī. No {from} automašīnām – cena pēc pieprasījuma. Samaksājot gadu uz priekšu −{discount} %. Pirmais mēnesis ir bez maksas.",
     },
   ],
   finalTitle: "Paņemiet pirmo maiņas reisu",
@@ -616,16 +616,16 @@ const lt: LandingCopy = {
     },
     {
       title: "GPS ir kuras",
-      text: "Vieta iš jūsų sekimo sistemos: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet ar ABAX. Kuras iš kuro kortelės ataskaitos, vairuotojo įrašų ir GPS.",
+      text: "Vieta iš jūsų sekimo sistemos, integracijos veikia bandomuoju režimu: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara ar Webfleet; ABAX netrukus. Kuras iš kuro kortelės ataskaitos, vairuotojo įrašų ir GPS.",
     },
     {
       title: "Darbo laikas, atlyginimas ir pelningumas",
-      text: "Pamainos ir pertraukos iš programėlės, atlyginimas už kilometrus, valandas, pagal kolektyvinę sutartį (TES) arba sutartas grynasis atlyginimas. Sunkvežimio pelningumas: pajamos minus kuras, atlyginimai ir pastovios išlaidos.",
+      text: "Pamainos ir pertraukos iš programėlės, apytikslis atlyginimas už kilometrus, valandas, pagal Suomijos kolektyvinės sutarties (TES) lenteles arba sutartas grynasis atlyginimas. Sunkvežimio pelningumas: pajamos minus kuras, atlyginimai ir pastovios išlaidos.",
     },
   ],
   priceTitle: "Kaina",
   priceText:
-    "Pirmas sunkvežimis nemokamai, už kiekvieną kitą – {price} (be PVM) per mėnesį, tik jei jis tą mėnesį važiavo. Jokių procentų nei nuo krovinių biržos, nei nuo savų klientų reisų. Pirmas mėnuo nemokamai.",
+    "Pirmas sunkvežimis nemokamai, už kiekvieną kitą naudojamą – {price} (be PVM) per mėnesį. Jokių procentų nei nuo krovinių biržos, nei nuo savų klientų reisų. Pirmas mėnuo nemokamai.",
   faqTitle: "Dažni klausimai",
   faq: [
     {
@@ -650,7 +650,7 @@ const lt: LandingCopy = {
     },
     {
       q: "Kiek tai kainuoja?",
-      a: "Pirmas sunkvežimis nemokamas. Kiekvienas kitas kainuoja {price} (be PVM) per mėnesį, tik jei važiavo. Nuo {from} sunkvežimių – kaina pagal užklausą. Sumokėjus metams iš anksto −{discount} %. Pirmas mėnuo nemokamas.",
+      a: "Pirmas sunkvežimis nemokamas. Kiekvienas kitas naudojamas sunkvežimis kainuoja {price} (be PVM) per mėnesį. Nuo {from} sunkvežimių – kaina pagal užklausą. Sumokėjus metams iš anksto −{discount} %. Pirmas mėnuo nemokamas.",
     },
   ],
   finalTitle: "Paimkite pirmą keitimo reisą",
@@ -726,16 +726,16 @@ const pl: LandingCopy = {
     },
     {
       title: "GPS i paliwo",
-      text: "Pozycja z Twojego systemu śledzenia: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet lub ABAX. Paliwo z raportu karty paliwowej, wpisów kierowcy i GPS.",
+      text: "Pozycja z Twojego systemu śledzenia, integracje w fazie pilotażowej: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara lub Webfleet; ABAX wkrótce. Paliwo z raportu karty paliwowej, wpisów kierowcy i GPS.",
     },
     {
       title: "Czas pracy, wynagrodzenie i rentowność",
-      text: "Zmiany i przerwy z aplikacji, wynagrodzenie od kilometra, od godziny, według fińskiego układu zbiorowego (TES) albo jako uzgodniona stawka netto. Rentowność pojazdu: przychody minus paliwo, wynagrodzenia i koszty stałe.",
+      text: "Zmiany i przerwy z aplikacji, szacunkowe wynagrodzenie od kilometra, od godziny, według tabel fińskiego układu zbiorowego (TES) albo jako uzgodniona stawka netto. Rentowność pojazdu: przychody minus paliwo, wynagrodzenia i koszty stałe.",
     },
   ],
   priceTitle: "Cena",
   priceText:
-    "Pierwszy pojazd gratis, za każdy kolejny {price} netto (bez VAT) miesięcznie – tylko za pojazdy, które w danym miesiącu jeździły. Bez prowizji od zleceń z giełdy ani od zleceń własnych klientów. Pierwszy miesiąc za darmo.",
+    "Pierwszy pojazd gratis, za każdy kolejny pojazd w użyciu {price} netto (bez VAT) miesięcznie. Bez prowizji od zleceń z giełdy ani od zleceń własnych klientów. Pierwszy miesiąc za darmo.",
   faqTitle: "Częste pytania",
   faq: [
     {
@@ -760,7 +760,7 @@ const pl: LandingCopy = {
     },
     {
       q: "Ile to kosztuje?",
-      a: "Pierwszy pojazd jest bezpłatny. Każdy kolejny kosztuje {price} netto (bez VAT) miesięcznie, tylko jeśli jeździł. Od {from} pojazdów cena na zapytanie. Płacąc za rok z góry −{discount} %. Pierwszy miesiąc jest darmowy.",
+      a: "Pierwszy pojazd jest bezpłatny. Każdy kolejny pojazd w użyciu kosztuje {price} netto (bez VAT) miesięcznie. Od {from} pojazdów cena na zapytanie. Płacąc za rok z góry −{discount} %. Pierwszy miesiąc jest darmowy.",
     },
   ],
   finalTitle: "Weź pierwsze zlecenie wymiany",
@@ -836,16 +836,16 @@ const de: LandingCopy = {
     },
     {
       title: "GPS und Kraftstoff",
-      text: "Position aus Ihrem eigenen Telematiksystem: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet oder ABAX. Kraftstoff aus dem Tankkartenbericht, den Einträgen des Fahrers und GPS.",
+      text: "Position aus Ihrem eigenen Telematiksystem, Integrationen im Pilotbetrieb: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara oder Webfleet; ABAX folgt in Kürze. Kraftstoff aus dem Tankkartenbericht, den Einträgen des Fahrers und GPS.",
     },
     {
       title: "Arbeitszeit, Lohn und Rentabilität",
-      text: "Schichten und Pausen aus der App, Lohn nach Kilometern, nach Stunden, nach finnischem Tarifvertrag oder als vereinbarter Nettolohn. Rentabilität je Lkw: Erlöse minus Kraftstoff, Löhne und Fixkosten.",
+      text: "Schichten und Pausen aus der App, Lohnschätzung nach Kilometern, nach Stunden, mit den Tabellen des finnischen Tarifvertrags oder als vereinbarter Nettolohn. Rentabilität je Lkw: Erlöse minus Kraftstoff, Löhne und Fixkosten.",
     },
   ],
   priceTitle: "Preis",
   priceText:
-    "Erster Lkw kostenlos, jeder weitere {price} (zzgl. MwSt.) im Monat – nur für Lkw, die in dem Monat gefahren sind. Keine Prozente auf Aufträge aus der Frachtenbörse oder von eigenen Kunden. Erster Monat kostenlos.",
+    "Erster Lkw kostenlos, jeder weitere genutzte Lkw {price} (zzgl. MwSt.) im Monat. Keine Prozente auf Aufträge aus der Frachtenbörse oder von eigenen Kunden. Erster Monat kostenlos.",
   faqTitle: "Häufige Fragen",
   faq: [
     {
@@ -870,7 +870,7 @@ const de: LandingCopy = {
     },
     {
       q: "Was kostet das?",
-      a: "Der erste Lkw ist kostenlos. Jeder weitere kostet {price} (zzgl. MwSt.) im Monat, nur wenn er in dem Monat gefahren ist. Ab {from} Lkw Preis auf Anfrage. Ein Jahr im Voraus: −{discount} %. Der erste Monat ist kostenlos.",
+      a: "Der erste Lkw ist kostenlos. Jeder weitere genutzte Lkw kostet {price} (zzgl. MwSt.) im Monat. Ab {from} Lkw Preis auf Anfrage. Ein Jahr im Voraus: −{discount} %. Der erste Monat ist kostenlos.",
     },
   ],
   finalTitle: "Übernehmen Sie Ihren ersten Trailertausch",
@@ -946,16 +946,16 @@ const ru: LandingCopy = {
     },
     {
       title: "GPS и топливо",
-      text: "Местоположение из вашей системы мониторинга: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet или ABAX. Топливо — из отчёта по топливной карте, записей водителя и GPS.",
+      text: "Местоположение из вашей системы мониторинга, интеграции в пилотном режиме: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara или Webfleet; ABAX — скоро. Топливо — из отчёта по топливной карте, записей водителя и GPS.",
     },
     {
       title: "Рабочее время, зарплата и рентабельность",
-      text: "Смены и перерывы из приложения, зарплата за километры, за часы, по финскому коллективному договору (TES) или как оговорённая сумма на руки. Рентабельность машины: доходы минус топливо, зарплаты и постоянные расходы.",
+      text: "Смены и перерывы из приложения, ориентировочная зарплата за километры, за часы, по тарифным таблицам финского коллективного договора (TES) или как оговорённая сумма на руки. Рентабельность машины: доходы минус топливо, зарплаты и постоянные расходы.",
     },
   ],
   priceTitle: "Цена",
   priceText:
-    "Первая машина бесплатно, каждая следующая — {price} (без НДС) в месяц, и только если она в этом месяце работала. Никаких процентов ни с рейсов с биржи, ни с рейсов своих клиентов. Первый месяц бесплатно.",
+    "Первая машина бесплатно, каждая следующая используемая машина — {price} (без НДС) в месяц. Никаких процентов ни с рейсов с биржи, ни с рейсов своих клиентов. Первый месяц бесплатно.",
   faqTitle: "Вопросы и ответы",
   faq: [
     {
@@ -980,7 +980,7 @@ const ru: LandingCopy = {
     },
     {
       q: "Сколько это стоит?",
-      a: "Первая машина бесплатно. Каждая следующая — {price} (без НДС) в месяц, только если она работала. От {from} машин — цена по запросу. При оплате года вперёд −{discount} %. Первый месяц бесплатно.",
+      a: "Первая машина бесплатно. Каждая следующая используемая машина — {price} (без НДС) в месяц. От {from} машин — цена по запросу. При оплате года вперёд −{discount} %. Первый месяц бесплатно.",
     },
   ],
   finalTitle: "Возьмите первый рейс на перецепку",
@@ -1057,16 +1057,16 @@ const ro: LandingCopy = {
     },
     {
       title: "GPS și combustibil",
-      text: "Poziția din propriul sistem de monitorizare: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet sau ABAX. Combustibilul din raportul cardului de combustibil, din înregistrările șoferului și din GPS.",
+      text: "Poziția din propriul sistem de monitorizare, integrări în utilizare pilot: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara sau Webfleet; ABAX în curând. Combustibilul din raportul cardului de combustibil, din înregistrările șoferului și din GPS.",
     },
     {
       title: "Timp de lucru, salariu și profit",
-      text: "Ture și pauze din aplicație; salariu pe kilometru, pe oră, conform contractului colectiv de muncă finlandez sau ca salariu net convenit. Profit pe camion: venituri minus combustibil, salarii și costuri fixe.",
+      text: "Ture și pauze din aplicație; o estimare a salariului pe kilometru, pe oră, cu tabelele contractului colectiv de muncă finlandez sau ca salariu net convenit. Profit pe camion: venituri minus combustibil, salarii și costuri fixe.",
     },
   ],
   priceTitle: "Preț",
   priceText:
-    "Primul camion este gratuit, fiecare camion în plus costă {price} (fără TVA) pe lună – doar pentru camioanele care au circulat în luna respectivă. Fără procent din comenzile de pe bursă sau din comenzile clienților proprii. Prima lună este gratuită.",
+    "Primul camion este gratuit, fiecare camion utilizat în plus costă {price} (fără TVA) pe lună. Fără procent din comenzile de pe bursă sau din comenzile clienților proprii. Prima lună este gratuită.",
   faqTitle: "Întrebări frecvente",
   faq: [
     {
@@ -1091,7 +1091,7 @@ const ro: LandingCopy = {
     },
     {
       q: "Cât costă?",
-      a: "Primul camion este gratuit. Fiecare camion în plus costă {price} (fără TVA) pe lună, doar dacă a circulat. De la {from} camioane, prețul se stabilește la cerere. Reducere de {discount}% la plata anticipată pe un an. Prima lună este gratuită.",
+      a: "Primul camion este gratuit. Fiecare camion utilizat în plus costă {price} (fără TVA) pe lună. De la {from} camioane, prețul se stabilește la cerere. Reducere de {discount}% la plata anticipată pe un an. Prima lună este gratuită.",
     },
   ],
   finalTitle: "Faceți primul schimb",

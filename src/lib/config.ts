@@ -166,6 +166,26 @@ export const SUBSCRIPTION_LADDER: readonly { from: number; to: number | null; ce
   { from: 2, to: null, cents: SUBSCRIPTION_UNIT_CENTS },
 ];
 
+/**
+ * Какая машина «активная» за месяц (решение владельца 24.11.2026): любая,
+ * которой в этом месяце пользовались в RAHTIS, а не только с закрытым
+ * рейсом. Список — таблицы, по которым app.vehicles_in_use (миграция
+ * 20261205110000_billing_vehicle_use) ищет использование; кабинет берёт
+ * число из базы (public.carrier_vehicles_in_use), здесь — справка и
+ * проверка в тесте, что список и SQL не разошлись.
+ */
+export const VEHICLE_USE_SOURCES = [
+  'orders',
+  'site_days',
+  'driver_shifts',
+  'fuel_entries',
+  'vehicle_costs',
+  'maintenance_records',
+  'vehicle_inspections',
+  'vehicle_defects',
+  'gps_units',
+] as const;
+
 /** Сколько машин из n активных платные: все, кроме первой. */
 export function billedVehicles(vehicles: number): number {
   return Math.max(vehicles - 1, 0);

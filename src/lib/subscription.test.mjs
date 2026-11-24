@@ -47,3 +47,29 @@ test('год вперёд не раньше начала начислений', 
   assert.equal(annualPlanStart('2027-03-01', '2027-01-01'), '2027-03-01');
   assert.equal(annualPlanStart('2026-12-01', null), '2026-12-01');
 });
+
+/*
+ * 24.11.2026: платная машина — любая, использованная в RAHTIS за месяц.
+ * Список источников в config.ts и функция app.vehicles_in_use не должны
+ * разойтись: каждая таблица из списка есть в SQL, и наоборот.
+ */
+import { readFileSync } from 'node:fs';
+import { VEHICLE_USE_SOURCES } from './config.ts';
+
+test('машина в использовании: список источников совпадает с SQL', () => {
+  const sql = readFileSync(new URL('../../supabase/migrations/20261205110000_billing_vehicle_use.sql', import.meta.url), 'utf8');
+  const body = sql.slice(sql.indexOf('create or replace function app.vehicles_in_use'), sql.indexOf('revoke all on function app.vehicles_in_use'));
+  const tables = new Set([...body.matchAll(/from public\.(\w+)/g)].map((m) => m[1]).filter((t) => t !== 'vehicles'));
+  assert.deepEqual([...tables].sort(), [...VEHICLE_USE_SOURCES].sort());
+});
+
+test('сбор за месяц считает машины через app.vehicles_in_use, а не только рейсы', () => {
+  const sql = readFileSync(new URL('../../supabase/migrations/20261205110000_billing_vehicle_use.sql', import.meta.url), 'utf8');
+  const fee = sql.slice(sql.indexOf('create or replace function public.issue_monthly_subscriptions'));
+  assert.match(fee, /app\.vehicles_in_use\(v_month, v_end\)/);
+  assert.doesNotMatch(fee, /o\.status = 'DONE'/);
+  /* Остальное как было: первая бесплатна, лестница, год, тестовые, SUBSCRIBER, бесплатный период, начало начислений. */
+  for (const piece of ['greatest(least(a.vehicles', 'app.subscription_ladder_cents', 'carrier_annual_plans', 'not c.is_test', "c.partnership = 'SUBSCRIBER'", 'app.free_until', 'subscription_fees_from', '2550']) {
+    assert.ok(fee.includes(piece), piece);
+  }
+});

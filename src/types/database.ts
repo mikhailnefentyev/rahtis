@@ -10095,6 +10095,10 @@ export type Database = {
         Returns: undefined
       }
       invoice_subscription_fees: { Args: { p_month: string }; Returns: number }
+      carrier_vehicles_in_use: {
+        Args: { p_company_id: string; p_month: string }
+        Returns: number
+      }
       issue_monthly_subscriptions: {
         Args: { p_month: string }
         Returns: number

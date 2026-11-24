@@ -87,7 +87,7 @@ const fi: LandingCopy = {
   faq: [
     {
       q: "Mitä RAHTIS maksaa huolitsijalle?",
-      a: "Ei mitään. Ei kuukausimaksua, ei prosenttia keikoista, ja rajapinta on maksuton. Kuukausimaksun maksavat kuljetusliikkeet ajaneista autoistaan.",
+      a: "Ei mitään. Ei kuukausimaksua, ei prosenttia keikoista, ja rajapinta on maksuton. Kuukausimaksun maksavat kuljetusliikkeet käytössä olevista autoistaan.",
     },
     {
       q: "Kenen kanssa sopimus tehdään?",
@@ -198,7 +198,7 @@ const en: LandingCopy = {
   faq: [
     {
       q: "What does RAHTIS cost a forwarder?",
-      a: "Nothing. No monthly fee, no percentage on jobs, and the API is free. Carriers pay a monthly fee for the vehicles that drove.",
+      a: "Nothing. No monthly fee, no percentage on jobs, and the API is free. Carriers pay a monthly fee per vehicle in use.",
     },
     {
       q: "Who is the agreement with?",
@@ -309,7 +309,7 @@ const sv: LandingCopy = {
   faq: [
     {
       q: "Vad kostar RAHTIS för en speditör?",
-      a: "Ingenting. Ingen månadsavgift, ingen procent på uppdragen, och API:et är gratis. Månadsavgiften betalas av åkerierna, för de fordon som har kört.",
+      a: "Ingenting. Ingen månadsavgift, ingen procent på uppdragen, och API:et är gratis. Månadsavgiften betalas av åkerierna, per fordon i bruk.",
     },
     {
       q: "Med vem sluts avtalet?",
@@ -420,7 +420,7 @@ const et: LandingCopy = {
   faq: [
     {
       q: "Mis maksab RAHTIS ekspediitorile?",
-      a: "Mitte midagi. Kuutasu pole, vedudelt protsenti ei võeta ja API on tasuta. Kuutasu maksavad vedajad nende autode eest, mis sõitsid.",
+      a: "Mitte midagi. Kuutasu pole, vedudelt protsenti ei võeta ja API on tasuta. Kuutasu maksavad vedajad iga kasutuses oleva auto eest.",
     },
     {
       q: "Kellega leping sõlmitakse?",
@@ -531,7 +531,7 @@ const lv: LandingCopy = {
   faq: [
     {
       q: "Cik RAHTIS maksā ekspeditoram?",
-      a: "Neko. Nav mēneša maksas, nav procentu no reisiem, un API ir bez maksas. Mēneša maksu maksā pārvadātāji par saviem auto, kas brauca.",
+      a: "Neko. Nav mēneša maksas, nav procentu no reisiem, un API ir bez maksas. Mēneša maksu maksā pārvadātāji par katru savu lietošanā esošo auto.",
     },
     {
       q: "Ar ko tiek slēgts līgums?",
@@ -642,7 +642,7 @@ const lt: LandingCopy = {
   faq: [
     {
       q: "Kiek RAHTIS kainuoja ekspeditoriui?",
-      a: "Nieko. Jokio mėnesinio mokesčio, jokių procentų nuo reisų, o API nemokama. Mėnesinį mokestį moka vežėjai už savo mašinas, kurios važiavo.",
+      a: "Nieko. Jokio mėnesinio mokesčio, jokių procentų nuo reisų, o API nemokama. Mėnesinį mokestį moka vežėjai už kiekvieną savo naudojamą mašiną.",
     },
     {
       q: "Su kuo sudaroma sutartis?",
@@ -753,7 +753,7 @@ const pl: LandingCopy = {
   faq: [
     {
       q: "Ile RAHTIS kosztuje spedytora?",
-      a: "Nic. Bez abonamentu, bez procentu od przewozów, a API jest bezpłatne. Abonament płacą przewoźnicy – za pojazdy, które jeździły.",
+      a: "Nic. Bez abonamentu, bez procentu od przewozów, a API jest bezpłatne. Abonament płacą przewoźnicy – za pojazdy w użyciu.",
     },
     {
       q: "Z kim zawieram umowę?",
@@ -864,7 +864,7 @@ const de: LandingCopy = {
   faq: [
     {
       q: "Was kostet RAHTIS einen Spediteur?",
-      a: "Nichts. Keine Monatsgebühr, keine Prozente auf Aufträge, und die API ist kostenlos. Die Monatsgebühr zahlen die Transportunternehmen für ihre Fahrzeuge, die gefahren sind.",
+      a: "Nichts. Keine Monatsgebühr, keine Prozente auf Aufträge, und die API ist kostenlos. Die Monatsgebühr zahlen die Transportunternehmen je genutztes Fahrzeug.",
     },
     {
       q: "Mit wem kommt der Vertrag zustande?",
@@ -975,7 +975,7 @@ const ru: LandingCopy = {
   faq: [
     {
       q: "Сколько RAHTIS стоит экспедитору?",
-      a: "Нисколько. Ни абонентской платы, ни процента с рейсов, API тоже бесплатен. Абонентскую плату вносят перевозчики — за машины, которые работали.",
+      a: "Нисколько. Ни абонентской платы, ни процента с рейсов, API тоже бесплатен. Абонентскую плату вносят перевозчики — за каждую используемую машину.",
     },
     {
       q: "С кем заключается договор?",
@@ -1087,7 +1087,7 @@ const ro: LandingCopy = {
   faq: [
     {
       q: "Cât costă RAHTIS pentru o casă de expediții?",
-      a: "Nimic. Fără abonament lunar, fără procent din comenzi, iar API-ul este gratuit. Transportatorii plătesc un abonament lunar pentru vehiculele care au efectuat curse.",
+      a: "Nimic. Fără abonament lunar, fără procent din comenzi, iar API-ul este gratuit. Transportatorii plătesc un abonament lunar pentru fiecare vehicul utilizat.",
     },
     {
       q: "Cu cine se încheie contractul?",

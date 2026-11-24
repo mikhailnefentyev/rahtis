@@ -30,7 +30,8 @@ const pct = (bps: number) => `${bps / 100} %`;
 const euroFi = (cents: number) => (cents / 100).toFixed(2).replace('.', ',');
 
 const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland and Germany';
-const GPS = 'Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet and ABAX';
+/* Интеграции в пилоте (24.11.2026): ни одна не проверена на живом аккаунте клиента; ABAX ждёт регистрации приложения. */
+const GPS = 'Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara and Webfleet; ABAX coming soon';
 
 const LANG_NAME: Record<Locale, string> = {
   fi: 'Suomi',
@@ -58,7 +59,7 @@ const SUMMARY = `> RAHTIS (${SITE_URL}) is a transport management system (TMS) a
 function pricing(): string {
   return `## Pricing (all prices excl. VAT)
 
-- Carrier subscription (own customers, own jobs, full TMS): charged per active vehicle per month — only vehicles that completed a job during the month; a parked vehicle costs nothing. The first active vehicle is free:
+- Carrier subscription (own customers, own jobs, full TMS): charged per vehicle in use per month. The first vehicle is free:
 ${ladderLines().join('\n')}
   - from ${ON_REQUEST_FROM} vehicles: price on request
 - Paying a year in advance: ${pct(ANNUAL_DISCOUNT_BPS)} off. First month free for new companies. No set-up fee, no multi-year contract.
@@ -100,16 +101,16 @@ const CARRIER = `## For carriers (TMS)
 - Fleet: tractor units, rigids and trailers, each vehicle approved separately; equipment such as ADR, reefer and tail lift.
 - Vehicle combinations: PPV (tractor unit + semi-trailer), puolikas (tractor unit + tipper semi-trailer), low-loader (tractor unit + low-loader semi-trailer), kasetti (tipper truck + drawbar tipper trailer, Finland's 76-tonne combination), TPV (rigid + drawbar trailer) and container chassis; the maximum permitted weight per country and the payload are calculated from the carrier's own vehicles.
 - Fuel from three sources — fuel card report, driver entries and GPS — on one chart; export to PDF and CSV.
-- GPS from the carrier's own tracking system via an API key: ${GPS}.
+- GPS integrations in pilot use, via an API key from the carrier's own tracking system: ${GPS}. The first connection is checked together with the customer. Position, plus fuel and odometer where the tracking system provides them; refuels are reported by Mapon and Ruptela and estimated from jumps in the tank level with the other systems.
 - Profitability per vehicle and for the whole fleet: job revenue minus fuel, driver pay, leasing or depreciation, insurance, vehicle tax, repairs and tyres; PDF and CSV export.
-- Parts, tyre and breakdown suppliers in nine countries; a purchase goes straight into the vehicle's profitability.
-- Drivers: invited by link or code; shifts and breaks from the driver app; estimated pay per kilometre, as a percentage of job value, per hour, under the Finnish collective agreement (TES: basic hours plus overtime, evening, night and Sunday premiums) or as an agreed net pay per day, month or trip. The driver sees it in the app.
+- Search links to parts and tyre suppliers and breakdown numbers in nine countries; the carrier records the purchase against the vehicle, and it shows in the vehicle's profitability. No ordering or prices in RAHTIS.
+- Drivers: invited by link or code; shifts and breaks from the driver app; a pay estimate (not payroll) per kilometre, as a percentage of job value, per hour, with the tables of the Finnish collective agreement (TES: basic hours, period overtime, evening, night and public holiday supplements; per diems and special supplements are not included) or as an agreed net pay per day, month or trip. The driver sees the estimate in the app.
 - Own customers: add a job and give it to your own vehicle, or let your customer order straight to your vehicle; tracking link for the customer; the whole price is the carrier's.
 - Orders from email: each company gets its own forwarding address. A customer's order email (text, PDF or photo attachments) becomes an order draft to check under "Needs your action", matched to the vehicle named in the order by its registration plate (plate formats of EU and EEA countries). A later email with the same order number is shown as a change to accept or reject. An order can also be pasted as text or uploaded as a PDF or photo.
 - Return loads: load-board jobs near each drop-off with the empty kilometres to the pickup; saved lanes send an alert when a matching job is posted.
 - Free space on the way: a carrier can offer spare capacity in a truck already on the road; shippers send a request with their own order and price, and an accepted request becomes a direct order for that truck. Addresses and the registration plate are shown only after acceptance.
 - Own currency per company: EUR, SEK, NOK, DKK or PLN.
-- Driver pay by country: templates for Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania and Poland with per diems by the country of each day; an agreed net pay per day, month or trip is shown with its lawful structure (base salary, per diems, taxable part) and the employer cost.
+- Driver pay estimate by country: pay templates for Finland (TES), Poland, Estonia, Latvia, Lithuania and Norway; per diem templates for Poland, Estonia, Latvia, Lithuania, Sweden, Denmark and Norway, by the country of each day; an agreed net pay per day, month or trip is shown with its lawful structure (base salary, per diems, taxable part) and the employer cost.
 - Verified badge: company checks and Finnish contractor's liability reports (tilaajavastuu) in one package; shippers see it in RAHTIS or through a share link. The badge disappears by itself when a report expires.
 - Weekly report of jobs, earnings and documents.`;
 
@@ -117,7 +118,7 @@ const DRIVER = `## Driver app
 
 - Progressive web app in 12 languages: Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German.
 - Stops in order, navigation, arrival and completion with a tap, load and damage photos, signature, CMR scanned to PDF; works offline (ports, pits) and sends entries when back online.
-- Map of over 4,800 rest, wash, fuel and service places for truck drivers in the nine countries.
+- Map of nearly 4,900 truck parking and fuel places in the nine countries; showers and workshops in the Nordics and Estonia.
 - Training (${SITE_URL}/en/driver/training): short quizzes in the driver app's language on the tachograph and driving and rest times, cargo securing, weights and dimensions, the daily vehicle check, ADR, occupational safety, first aid and road safety; beginner and experienced levels, a cheat sheet per topic and practice exercises (plan a shift, secure a load, axle loads, spot defects on a truck, ADR plates and equipment). Open without signing in; for a driver, progress is saved to the account.`;
 
 const EXCHANGE = `## Freight exchange (load board) and direct orders
@@ -156,8 +157,8 @@ const TRAILER_SWAP_SECTION = `## Trailer swaps in ports (for carriers)
 - Page: ${SITE_URL}${trailerSwapPath('en')} (${SITE_URL}${trailerSwapPath('fi')}).
 - For carriers doing unaccompanied semi-trailer swaps between ports, terminals and customers. Ports and ferry/container terminals in all nine countries, for example Helsinki Vuosaari, Turku and HaminaKotka (FI), Muuga and Paldiski (EE), Riga and Ventspils (LV), Klaipėda (LT), Kapellskär, Stockholm and Gothenburg (SE), Oslo (NO), Copenhagen and Esbjerg (DK), Gdynia and Świnoujście (PL), Travemünde, Rostock, Kiel and Hamburg (DE).
 - Load-board jobs near the carrier's trucks ranked by empty kilometres; own customers' jobs with a tracking link; order e-mails become drafts for the truck named in the order.
-- Driver app in 12 languages with stops, arrival, photos, signature, CMR scanner, offline mode; trailers and combinations with maximum weights by country; GPS and fuel integrations; working time, driver pay and profit per truck.
-- Price: the carrier subscription above — first active vehicle free, no percentage on any job.`;
+- Driver app in 12 languages with stops, arrival, photos, signature, CMR scanner, offline mode; trailers and combinations with maximum weights by country; GPS integrations (pilot) and fuel; working time, driver pay estimate and profit per truck.
+- Price: the carrier subscription above — first vehicle free, no percentage on any job.`;
 
 const ABOUT = `## Company
 
@@ -170,7 +171,7 @@ const ABOUT = `## Company
 
 const FI = `## Suomeksi
 
-RAHTIS on kalustonhallintajärjestelmä ja kuljetusten hallintajärjestelmä (TMS) sekä rahtipörssi kuljetusliikkeille ja rahdinantajille: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola ja Saksa. Kuljetusliike hallitsee samassa paikassa kalustoa ja ajoneuvoyhdistelmiä, kuljettajia, polttoainetta, GPS-seurantaa, kannattavuutta, työaikaa, rahtikirjoja ja omia asiakkaitaan. Tarjouspöydältä eli rahtipörssistä hyväksytyt kuljetusliikkeet ottavat irtoperien vaihtoja, konttikuljetuksia ja pikakuljetuksia. Asiakkaan tilaussähköpostista syntyy tilausluonnos tilauksessa mainitulle autolle. Maansiirtoon kippiautoilla: kuormat punnituksineen, siirtoasiakirjat rakennusjätteelle ja pilaantuneelle maa-ainekselle, tunnit ja laskut työmaalta (${SITE_URL}/fi/maansiirto). Huolitsijoille: ${SITE_URL}${forwardersPath('fi')}. Perävaunun vaihto satamissa: ${SITE_URL}${trailerSwapPath('fi')}. Kuljetussopimus syntyy aina suoraan rahdinantajan ja kuljetusliikkeen välillä, eikä keikoista peritä prosenttia; rahdinantajalle palvelu on maksuton. Kuljetusliikkeen kuukausimaksu vain ajaneista autoista: ensimmäinen auto maksutta, jokainen seuraava ${euroFi(SUBSCRIPTION_LADDER[SUBSCRIPTION_LADDER.length - 1].cents)} € kuukaudessa (alv 0 %), ${ON_REQUEST_FROM} autosta alkaen tarjouksen mukaan; vuosi etukäteen −${ANNUAL_DISCOUNT_BPS / 100} %, ensimmäinen kuukausi maksutta. Ylläpitäjä ${APP.operator.legalName} (Y-tunnus ${APP.operator.businessId}).`;
+RAHTIS on kalustonhallintajärjestelmä ja kuljetusten hallintajärjestelmä (TMS) sekä rahtipörssi kuljetusliikkeille ja rahdinantajille: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola ja Saksa. Kuljetusliike hallitsee samassa paikassa kalustoa ja ajoneuvoyhdistelmiä, kuljettajia, polttoainetta, GPS-seurantaa, kannattavuutta, työaikaa, rahtikirjoja ja omia asiakkaitaan. Tarjouspöydältä eli rahtipörssistä hyväksytyt kuljetusliikkeet ottavat irtoperien vaihtoja, konttikuljetuksia ja pikakuljetuksia. Asiakkaan tilaussähköpostista syntyy tilausluonnos tilauksessa mainitulle autolle. Maansiirtoon kippiautoilla: kuormat punnituksineen, siirtoasiakirjat rakennusjätteelle ja pilaantuneelle maa-ainekselle, tunnit ja laskut työmaalta (${SITE_URL}/fi/maansiirto). Huolitsijoille: ${SITE_URL}${forwardersPath('fi')}. Perävaunun vaihto satamissa: ${SITE_URL}${trailerSwapPath('fi')}. Kuljetussopimus syntyy aina suoraan rahdinantajan ja kuljetusliikkeen välillä, eikä keikoista peritä prosenttia; rahdinantajalle palvelu on maksuton. Kuljetusliikkeen kuukausimaksu käytössä olevista autoista: ensimmäinen auto maksutta, jokainen seuraava ${euroFi(SUBSCRIPTION_LADDER[SUBSCRIPTION_LADDER.length - 1].cents)} € kuukaudessa (alv 0 %), ${ON_REQUEST_FROM} autosta alkaen tarjouksen mukaan; vuosi etukäteen −${ANNUAL_DISCOUNT_BPS / 100} %, ensimmäinen kuukausi maksutta. Ylläpitäjä ${APP.operator.legalName} (Y-tunnus ${APP.operator.businessId}).`;
 
 /** Короткая справка: суть, цены, ссылки на каждый язык. */
 export function llmsTxt(): string {
@@ -178,7 +179,7 @@ export function llmsTxt(): string {
 
 ${SUMMARY}
 
-- Carriers: TMS with fleet, vehicle combinations and legal weights, fuel, GPS integration (${GPS}), profitability per vehicle, drivers and pay by country, own customers, orders from forwarded emails, return loads, driver app.
+- Carriers: TMS with fleet, vehicle combinations and legal weights, fuel, GPS integrations in pilot use (${GPS}), profitability per vehicle, drivers and pay estimates by country, own customers, orders from forwarded emails, return loads, driver app.
 - Shippers and forwarders: freight exchange and direct orders for trailer swaps, containers and express transport; free space in trucks already on the way; live status, photos and proof of delivery for every job; free REST API.
 - For freight forwarders (${SITE_URL}${forwardersPath('en')}): find carriers and publish loads once; free, no commission, agreement directly with the carrier.
 - Trailer swaps in ports (${SITE_URL}${trailerSwapPath('en')}): load-board jobs in Finnish ports, own customers, driver app with CMR scanner; first truck free.
