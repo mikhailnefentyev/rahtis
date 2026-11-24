@@ -266,6 +266,15 @@ export function onTheWayInsert(p: FleetProposal, way: OnTheWay, free: Dims): Dat
  */
 export const loadCarrierCapacity = cache(async (): Promise<{ proposals: FleetProposal[]; ok: boolean }> => {
   const supabase = await createClient();
+  /*
+   * Место в пути гаснет по слову водителя (пломба, «полный», отметка
+   * точки, 12 ч) без записи в capacity_offers — заказчики его уже не
+   * видят (capacity_offer_live), а строка остаётся PUBLISHED до
+   * syncCapacity. Закрыть истёкшее своей компании до чтения, иначе
+   * кабинет и стол пишут «Näkyy muille» (E2E 24.11.2026). Сбой — не
+   * повод не показать страницу.
+   */
+  await supabase.rpc('capacity_expire');
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const [trips, settings, offers, reports] = await Promise.all([
     supabase.rpc('capacity_fleet_trips'),
