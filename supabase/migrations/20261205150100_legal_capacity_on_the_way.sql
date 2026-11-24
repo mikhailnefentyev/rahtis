@@ -106,6 +106,15 @@ begin
     $t$Published space is removed when the transport has passed the start of the section or the date has passed.$t$,
     $t$Published space is removed when the transport has passed the start of the section or the date has passed. Where the vehicle is already on its way, the carrier may offer its free space on the remaining part of the route up to the next unloading point, on the basis of the free space reported by the driver in the service at that time; the additional load may then only be collected from a point on the route ahead of the vehicle. The carrier is responsible for the accuracy of the space it offers and for confirming the additional load. The offer ends when the vehicle reaches its next stop, when the driver's report expires (no later than 12 hours after it was made) or when the driver reports the load space as sealed or full.$t$);
 
+  -- PRIVACY 2, «Vapaa tila kuljetuksessa» (20261106220100_legal_groupage): слово водителя и фото кузова
+  v_path := pg_temp.path_of(v_privacy, 2, 'Vapaa tila kuljetuksessa:');
+  perform pg_temp.swap(v_privacy, v_path, 'fi',
+    $t$Tiedot säilytetään samoin kuin toimeksiantojen tiedot.$t$,
+    $t$Kuljettaja voi ilmoittaa sovelluksessa ajoneuvon vapaan kuormatilan kuljetuksen aikana (vapaat EUR-lavapaikat, onko kuormatila sinetöity ja voiko kuorman päälle kuormata) ja liittää ilmoitukseen kuvan kuormatilasta; tallennamme lisäksi ilmoituksen ajan, kuljettajan, ajoneuvon ja kuljetuksen. Ilmoituksen ja kuvan näkevät vain kuljetusliike ja palvelun ylläpito, ja kuljetusliike käyttää niitä lisäkuormien suunnitteluun; tilaajille näytetään vain kuljetusliikkeen itse julkaisema vapaa tila, ei ilmoitusta eikä kuvaa. Kuljettajan ilmoitukset ja kuvat säilytetään kohdan 8.4 mukaisesti 90 päivää. Muut tiedot säilytetään samoin kuin toimeksiantojen tiedot.$t$);
+  perform pg_temp.swap(v_privacy, v_path, 'en',
+    $t$The data is kept in the same way as the data of assignments.$t$,
+    $t$The driver may report in the app the free load space of the vehicle during a transport (free EUR pallet places, whether the load space is sealed and whether goods may be loaded on top) and attach a photo of the load space to the report; we also record the time of the report, the driver, the vehicle and the transport. Only the carrier and the service administrators see the report and the photo, and the carrier uses them to plan additional loads; customers are shown only the free space that the carrier itself publishes, not the report or the photo. Drivers' reports and photos are kept for 90 days in accordance with clause 8.4. Other data is kept in the same way as the data of assignments.$t$);
+
   -- PRIVACY 8.4: 90 дней
   perform pg_temp.swap(v_privacy, '{8,4}', 'fi',
     $t$Määräajan umpeuduttua tiedot poistetaan automaattisesti;$t$,

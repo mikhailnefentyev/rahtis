@@ -602,7 +602,8 @@ const UUID = /^[0-9a-f-]{36}$/i;
  * файла ещё нет, убирать нечего.
  */
 async function addSpaceReport(formData: FormData): Promise<EventResult> {
-  const eventId = str(formData, 'event_id');
+  /* База пишет uuid строчными: путь фото должен совпасть с её проверкой. */
+  const eventId = str(formData, 'event_id').toLowerCase();
   const orderId = str(formData, 'order_id');
   const stopId = str(formData, 'stop_id');
   const free = clampPallets(str(formData, 'free_pallets'), MAX_PALLETS);
@@ -628,7 +629,10 @@ async function addSpaceReport(formData: FormData): Promise<EventResult> {
   /* Негодный файл не повод терять само сообщение: оно уже записано. */
   if (file.size > 10 * 1024 * 1024 || !PHOTO_TYPES.includes(file.type)) return { status: 'ok' };
 
-  const company = (data as { company_id?: string } | null)?.company_id;
+  const saved = data as { company_id?: string; has_photo?: boolean } | null;
+  /* Повтор после того, как фото уже приложено: файл не перезаписываем. */
+  if (saved?.has_photo) return { status: 'ok' };
+  const company = saved?.company_id;
   if (!company || !UUID.test(company)) return { status: 'ok' };
   const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
   const path = `${company}/space/${eventId}.${ext}`;

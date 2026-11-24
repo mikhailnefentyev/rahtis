@@ -142,7 +142,7 @@ revoke all on function app.space_capacity_pallets(uuid) from public, anon, authe
  * компании, которую называет эта функция, и зовёт её ещё раз (24.11.2026).
  * Так отказ по существу не оставляет файла без строки.
  *
- * Возвращает {id, company_id, free_pallets, capacity_pallets, reported_at}.
+ * Возвращает {id, company_id, free_pallets, capacity_pallets, reported_at, has_photo}.
  */
 create or replace function public.driver_space_report(
   p_order_id uuid,
@@ -188,7 +188,8 @@ begin
     end if;
     return jsonb_build_object(
       'id', v_row.id, 'company_id', v_row.company_id, 'free_pallets', v_row.free_pallets,
-      'capacity_pallets', v_row.capacity_pallets, 'reported_at', v_row.reported_at);
+      'capacity_pallets', v_row.capacity_pallets, 'reported_at', v_row.reported_at,
+      'has_photo', v_row.photo_path is not null);
   end if;
 
   select * into v_order from public.orders where id = p_order_id;
@@ -226,11 +227,16 @@ begin
   /* Два одновременных повтора: второй вставки не было — берём первую. */
   if v_row.id is null then
     select * into v_row from public.driver_space_reports where event_id = p_event_id;
+    /* Чужая строка с тем же event_id — не отдаём ни её, ни папку её компании (ревью 24.11.2026). */
+    if v_row.driver_id is distinct from v_driver then
+      raise exception 'Сообщение не ваше.' using errcode = '42501';
+    end if;
   end if;
 
   return jsonb_build_object(
     'id', v_row.id, 'company_id', v_row.company_id, 'free_pallets', v_row.free_pallets,
-    'capacity_pallets', v_row.capacity_pallets, 'reported_at', v_row.reported_at);
+    'capacity_pallets', v_row.capacity_pallets, 'reported_at', v_row.reported_at,
+      'has_photo', v_row.photo_path is not null);
 end;
 $$;
 

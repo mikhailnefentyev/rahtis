@@ -147,6 +147,20 @@ as $$
       and r.order_id = any (p_order_ids)
       and o.status = 'IN_PROGRESS'
       and o.assigned_vehicle_id = p_vehicle_id
+      and o.assigned_company_id = r.company_id
+      /*
+       * Все заказы отрезка — этой машины и этой компании: trip_order_ids
+       * пишет клиент, а точки этих заказов (город, сетка, даты) база
+       * копирует в предложение, которое видят другие (ревью 24.11.2026).
+       */
+      and not exists (
+        select 1 from unnest(p_order_ids) as x(id)
+        where x.id is not null
+          and not exists (
+            select 1 from public.orders xo
+            where xo.id = x.id and xo.assigned_vehicle_id = p_vehicle_id and xo.assigned_company_id = r.company_id
+          )
+      )
       and r.reported_at > now() - interval '12 hours'
       and not r.sealed
       and r.free_pallets > 0
@@ -240,14 +254,37 @@ begin
     end if;
   end if;
 
+  /*
+   * Место в пути без слова водителя (сообщение удалено: срок хранения,
+   * удаление заказа) не становится обычным местом с датой — закрывается.
+   */
+  if tg_op = 'UPDATE' and old.driver_report_id is not null
+     and (new.driver_report_id is null or (old.until_stop_id is not null and new.until_stop_id is null))
+     and new.status in ('DRAFT', 'PUBLISHED') then
+    /* Точку-границу удалили (on delete set null) — не ронять удаление точки, а закрыть место. */
+    new.status := 'EXPIRED';
+  end if;
+
   /* Место машины в пути — по слову водителя до следующей выгрузки. */
   if new.driver_report_id is not null then
     v_ids := array_append(coalesce(new.trip_order_ids, '{}'::uuid[]), new.order_id);
+    if tg_op = 'UPDATE' and old.driver_report_id is null then
+      raise exception 'Обычное место не становится местом в пути — новое предложение.' using errcode = '55000';
+    end if;
+
+    /* Слово водителя — только этой машины и компании (ревью 24.11.2026). */
+    if not exists (
+      select 1 from public.driver_space_reports r
+      where r.id = new.driver_report_id and r.vehicle_id = new.vehicle_id and r.company_id = new.company_id
+    ) then
+      raise exception 'Сообщение водителя не этой машины.' using errcode = '42501';
+    end if;
 
     if new.status in ('DRAFT', 'PUBLISHED') and (
       tg_op = 'INSERT'
       or new.driver_report_id is distinct from old.driver_report_id
       or new.until_stop_id is distinct from old.until_stop_id
+      or new.trip_order_ids is distinct from old.trip_order_ids
       or new.status is distinct from old.status
     ) then
       if new.order_id is null
@@ -272,6 +309,18 @@ begin
       new.to_lon := v_until.lon;
       new.available_from := v_today;
       new.available_to := greatest(v_today, coalesce(v_until.scheduled_date, v_today));
+    elsif tg_op = 'UPDATE' then
+      /* Отрезок и даты места в пути выставляет только база — прямая правка их не меняет (ревью 24.11.2026). */
+      new.from_city := old.from_city;
+      new.from_country := old.from_country;
+      new.from_lat := old.from_lat;
+      new.from_lon := old.from_lon;
+      new.to_city := old.to_city;
+      new.to_country := old.to_country;
+      new.to_lat := old.to_lat;
+      new.to_lon := old.to_lon;
+      new.available_from := old.available_from;
+      new.available_to := old.available_to;
     end if;
 
     select * into v_report from public.driver_space_reports where id = new.driver_report_id;
@@ -402,11 +451,20 @@ grant execute on function public.capacity_expire() to authenticated, service_rol
 
 /*
  * Для места в пути: погрузка догруза (сетка 0,1°) не дальше от конца
- * отрезка, чем машина. Машина — свежий GPS (не старше 30 минут, тоже по
- * сетке), иначе последняя пройденная точка (from_* предложения). Нет
- * координат — нельзя. Обычное место — всегда да.
+ * отрезка, чем машина. Машина — последняя пройденная точка (from_*
+ * предложения, уже показанная другим). Свежий GPS (не старше 30 минут,
+ * тоже по сетке) — только при p_live, то есть только на стороне
+ * перевозчика (capacity_request_decide): в подсказках и запросе
+ * заказчика ответ «да/нет» по живой точке позволил бы, перебирая
+ * погрузки, найти машину (ревью 24.11.2026). Нет координат — нельзя.
+ * Обычное место — всегда да.
  */
-create or replace function app.capacity_pickup_ahead(p_offer_id uuid, p_lat double precision, p_lon double precision)
+create or replace function app.capacity_pickup_ahead(
+  p_offer_id uuid,
+  p_lat double precision,
+  p_lon double precision,
+  p_live boolean default false
+)
 returns boolean
 language sql
 stable
@@ -425,7 +483,8 @@ as $$
     left join lateral (
       select round(u.lat::numeric, 1)::double precision as lat, round(u.lon::numeric, 1)::double precision as lon
       from public.gps_units u
-      where u.vehicle_id = p.vehicle_id
+      where p_live
+        and u.vehicle_id = p.vehicle_id
         and u.lat is not null and u.lon is not null
         and u.position_at > now() - interval '30 minutes'
       order by u.position_at desc
@@ -435,7 +494,7 @@ as $$
   ), false);
 $$;
 
-revoke all on function app.capacity_pickup_ahead(uuid, double precision, double precision) from public, anon, authenticated;
+revoke all on function app.capacity_pickup_ahead(uuid, double precision, double precision, boolean) from public, anon, authenticated;
 
 
 -- ── Подсказки заказчику ────────────────────────────────────────────
@@ -720,7 +779,7 @@ begin
   end if;
 
   /* Место в пути: пока ждали ответа, машина могла проехать погрузку (24.11.2026). */
-  if not app.capacity_pickup_ahead(v_offer.id, v_request.from_lat, v_request.from_lon) then
+  if not app.capacity_pickup_ahead(v_offer.id, v_request.from_lat, v_request.from_lon, true) then
     raise exception 'Место погрузки позади машины.' using errcode = '22023';
   end if;
 
