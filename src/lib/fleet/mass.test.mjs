@@ -78,9 +78,10 @@ test('FI: полуприцепы по таблице Traficom 2019 — 2+3 42 т
 
 test('FI: расстояние между крайними осями — 52 т от 11,8 м, меньше — меньше; без размеров — верхняя граница', () => {
   const tractor = { ...tractor3, couplingM: 3.6 };
-  assert.deepEqual(legalMassKg('FI', tractor, [{ ...semi3, couplingM: 8.2 }]), { kg: 52_000, basis: 'exact' });
+  /* 24.11.2026: «до» — 28 т тягача зависят от колёс, а сумма тележек тягача и полуприцепа — от расстояния между ними. */
+  assert.deepEqual(legalMassKg('FI', tractor, [{ ...semi3, couplingM: 8.2 }]), { kg: 52_000, basis: 'upper' });
   /* 3,6 + 7,0 = 10,6 м → 20 + 3,2 × 8,8 = 48,16 т */
-  assert.deepEqual(legalMassKg('FI', tractor, [{ ...semi3, couplingM: 7.0 }]), { kg: 48_160, basis: 'exact' });
+  assert.deepEqual(legalMassKg('FI', tractor, [{ ...semi3, couplingM: 7.0 }]), { kg: 48_160, basis: 'upper' });
   assert.deepEqual(legalMassKg('FI', tractor3, [semi3]), { kg: 52_000, basis: 'upper' });
   /* 76 т — от 19,3 м */
   assert.equal(legalMassKg('FI', { ...nuppi5, couplingM: 9.0 }, [{ ...cassette4, couplingM: 10.3 }]).kg, 76_000);
@@ -140,4 +141,62 @@ test('конструктор: тягач + самосвальный полупр
   assert.equal(s.kind, 'PUOLIKAS');
   assert.equal(s.payloadKg, 31000);
   assert.deepEqual(s.bodies, ['TIPPER']);
+});
+
+/*
+ * 24.11.2026: сверено с Tieliikennelaki 729/2018, liite 6.1–6.3 и 6.6
+ * (asetus 1257/1992 не действует с 1.6.2020). Таблица по осям — потолок,
+ * масса сцепки — ещё и сумма пределов машины и прицепов.
+ */
+const full = (axles, twinWheels = false) => ({ kind: 'FULL', axles, twinWheels });
+const truck = (axles) => ({ kind: 'TRUCK', axles });
+
+test('FI liite 6.6: сцепка по числу осей — 5 осей 44, 6 — 53, 7 — 60, 8 — 64/68, 9 — 69/76, 10 — 74/76, 11 — 76 т', () => {
+  assert.equal(legalMassKg('FI', truck(3), [full(2)]).kg, 44_000);
+  assert.equal(legalMassKg('FI', truck(3), [full(3)]).kg, 53_000);
+  assert.equal(legalMassKg('FI', truck(3), [full(4)]).kg, 60_000);
+  assert.equal(legalMassKg('FI', truck(4), [full(4)]).kg, 64_000);
+  assert.equal(legalMassKg('FI', truck(4), [full(4, true)]).kg, 68_000);
+  assert.equal(legalMassKg('FI', truck(5), [full(4)]).kg, 69_000);
+  assert.equal(legalMassKg('FI', truck(5), [full(4, true)]).kg, 76_000);
+  assert.equal(legalMassKg('FI', truck(5), [full(5)]).kg, 74_000);
+  assert.equal(legalMassKg('FI', truck(5), [full(5, true)]).kg, 76_000);
+  assert.equal(legalMassKg('FI', truck(5), [full(6)]).kg, 76_000);
+  /* Без расстояния между крайними осями всё тяжелее 44 т — только «до». */
+  assert.equal(legalMassKg('FI', truck(5), [full(4, true)]).basis, 'upper');
+});
+
+test('FI: PPV 2+3 — 42 т точно (18 + 24), хотя пятиосной сцепке таблица разрешает 44 т', () => {
+  assert.deepEqual(legalMassKg('FI', tractor2, [semi3]), { kg: 42_000, basis: 'exact' });
+  /* Сдвоенные колёса полуприцепа ничего не добавляют: у тележки прицепа надбавки нет. */
+  assert.deepEqual(legalMassKg('FI', tractor2, [{ ...semi3, twinWheels: true }]), { kg: 42_000, basis: 'exact' });
+});
+
+test('FI: puolikas 3+3 — до 52 т (28 + 24), не 53 т, даже на сдвоенных колёсах', () => {
+  assert.deepEqual(legalMassKg('FI', tractor3, [{ ...semi3, twinWheels: true }]), { kg: 52_000, basis: 'upper' });
+  /* 52 т — от 11,8 м между крайними осями; на 11,0 м — 20 + 3,2 × 9,2 = 49,44 т. */
+  assert.equal(legalMassKg('FI', { ...tractor3, couplingM: 3.6 }, [{ ...semi3, twinWheels: true, couplingM: 7.4 }]).kg, 49_440);
+});
+
+test('FI: четыре оси — тягач 2 + полуприцеп 2 — 36 т по таблице (18 + 20 = 38 больше)', () => {
+  assert.deepEqual(legalMassKg('FI', tractor2, [{ kind: 'SEMI', axles: 2, twinWheels: false }]), { kg: 36_000, basis: 'exact' });
+});
+
+test('FI: прицеп с центральной осью — 50 т, но не больше машины и тележки: 3 + 2 — до 48 т', () => {
+  assert.equal(legalMassKg('FI', truck(3), [{ kind: 'CENTER_AXLE', axles: 2, twinWheels: true }]).kg, 48_000);
+  assert.equal(legalMassKg('FI', truck(4), [{ kind: 'CENTER_AXLE', axles: 3, twinWheels: true }]).kg, 50_000);
+});
+
+test('FI: одиночные машины liite 6.3 — 18 т точно, 28/35/42 т — «до»', () => {
+  assert.deepEqual(legalMassKg('FI', truck(2), []), { kg: 18_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('FI', truck(3), []), { kg: 28_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('FI', truck(4), []), { kg: 35_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('FI', truck(5), []), { kg: 42_000, basis: 'upper' });
+});
+
+test('DK: одиночный грузовик с 1.1.2026 — 20 и 28 т; DE: трёхосный 26 т — «до»', () => {
+  assert.equal(legalMassKg('DK', truck(2), [], { on: '2025-12-31' }).kg, 18_000);
+  assert.equal(legalMassKg('DK', truck(2), [], { on: '2026-01-01' }).kg, 20_000);
+  assert.equal(legalMassKg('DK', truck(3), [], { on: '2026-01-01' }).kg, 28_000);
+  assert.deepEqual(legalMassKg('DE', truck(3), []), { kg: 26_000, basis: 'upper' });
 });

@@ -842,15 +842,15 @@ export const fi = {
     schedules: { MANUAL: 'Kun painan Lähetä-nappia', WEEKLY: 'Joka viikko (ma)', BIWEEKLY: 'Joka toinen viikko (ma)' },
   },
   seo: {
-    homeTitle: 'Rahtipörssi ja TMS-ohjelmisto kuljetusliikkeille',
+    homeTitle: 'Kalustonhallinta, TMS ja rahtipörssi kuljetusliikkeille',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Kuljetusten hallintajärjestelmä ja rahtipörssi kuljetusliikkeille: kalusto, kuljettajat, rahtikirjat ja suorat tilaukset. Irtoperät, kontit ja pikakuljetukset.',
+    homeMeta: 'Kalustonhallintajärjestelmä ja rahtipörssi kuljetusliikkeille: autot, kuljettajat, rahtikirjat ja suorat tilaukset. Irtoperät, kontit ja pikakuljetukset.',
     applyTitle: 'Liity kuljetusliikkeenä tai rahdinantajana',
     termsTitle: 'Käyttöehdot kuljetusliikkeille ja rahdinantajille',
     privacyTitle: 'Tietosuojaseloste: henkilötietojen käsittely',
     /* What the platform does, as a list for the schema.org card (answer engines read it). */
     features: [
-      'Kaluston ja kuljettajien hallinta',
+      'Kalustonhallinta: autot, perävaunut, yhdistelmät ja kuljettajat',
       'Ajoneuvoyhdistelmät: suurin sallittu massa ja kantavuus kunkin maan säännöillä',
       'Polttoaine kolmesta lähteestä (polttoainekortti, kuljettajan merkinnät, GPS), vienti PDF- ja CSV-muotoon',
       'GPS omasta seurantajärjestelmästä API-avaimella: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara, Webfleet, ABAX',
@@ -1509,6 +1509,7 @@ export const fi = {
     comboAxles: "Akselit",
     comboEu: "EU",
     comboNote: "Esimerkit tavallisella akselimäärällä. Tarkka raja lasketaan omien autojesi rekisterimassoista, omamassoista ja ääriakselien välistä.",
+    comboFiNote: "* Enimmäisarvo (tieliikennelaki 729/2018, liite 6). Kolmiakselinen kuorma- tai vetoauto saa olla 28 t vain, jos kahdessa akselissa on paripyörät tai toinen taka-akseli on ohjaava vähintään 385 mm:n renkain ja vetävä akseli paripyörin ja ilmajousin – muuten 25–26 t. Yli 44 t edellyttää riittävää ääriakseliväliä (52 t: 11,8 m), telimassat riippuvat akseliväleistä, ja 68/76 t edellyttää, että vähintään 65 % perävaunun massasta on paripyörillä.",
     comboPpv: "PPV · vetoauto + puoliperävaunu",
     comboPpvText: "Kapelli, umpikori tai kylmäkone: 13,6 m, 33 EUR-lavaa.",
     comboPuolikas: "Puolikas · vetoauto + kippipuoliperävaunu",

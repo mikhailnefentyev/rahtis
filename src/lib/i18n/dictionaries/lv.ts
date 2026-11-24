@@ -1369,6 +1369,7 @@ export const lv = {
     comboAxles: "Asis",
     comboEu: "ES",
     comboNote: "Piemēri ar tipisku asu skaitu. Precīzo robežu aprēķina pēc jūsu transportlīdzekļu datiem: reģistrētās masas, pašmasas un attāluma starp galējām asīm.",
+    comboFiNote: "* Augšējā robeža (Somijas Ceļu satiksmes likums 729/2018, 6. pielikums). Trīsasu kravas automobilis vai vilcējs drīkst būt 28 t tikai tad, ja divām asīm ir dubultriteņi vai viena aizmugurējā ass ir stūrējama ar vismaz 385 mm riepām un dzenošajai asij ir dubultriteņi un pneimatiskā piekare – citādi 25–26 t. Virs 44 t vajadzīgs pietiekams attālums starp galējām asīm (52 t: 11,8 m), asu grupas slodze atkarīga no attāluma starp asīm, un 68/76 t prasa, lai vismaz 65 % piekabes masas balstītos uz dubultriteņiem.",
     comboPpv: "Puspiekabes sastāvs · vilcējs + puspiekabe",
     comboPpvText: "Tents, furgons vai refrižerators: 13,6 m, 33 eiropaletes.",
     comboPuolikas: "Zemes darbu sastāvs · vilcējs + pašizgāzēja puspiekabe",

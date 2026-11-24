@@ -1369,6 +1369,7 @@ export const lt = {
     comboAxles: "Ašys",
     comboEu: "ES",
     comboNote: "Pavyzdžiai su įprastu ašių skaičiumi. Tiksli riba skaičiuojama pagal jūsų transporto priemones: registracijos dokumentuose nurodytas mases, nuosavą masę ir atstumą tarp kraštinių ašių.",
+    comboFiNote: "* Viršutinė riba (Suomijos kelių eismo įstatymas 729/2018, 6 priedas). Triašis sunkvežimis ar vilkikas gali sverti 28 t tik tada, kai dvi ašys turi dvigubus ratus arba viena galinė ašis yra vairuojamoji su ne siauresnėmis kaip 385 mm padangomis, o varančioji ašis turi dvigubus ratus ir pneumatinę pakabą; kitaip 25–26 t. Virš 44 t reikia pakankamo atstumo tarp kraštinių ašių (52 t – 11,8 m), ašių grupės apkrova priklauso nuo atstumų tarp ašių, o 68/76 t – kad ne mažiau kaip 65 % priekabos masės tektų ratams su dvigubomis padangomis.",
     comboPpv: "Puspriekabės junginys · vilkikas + puspriekabė",
     comboPpvText: "Tentinė, furgono tipo ar refrižeratorinė: 13,6 m, 33 europaletės.",
     comboPuolikas: "Žemės darbų junginys · vilkikas + savivartė puspriekabė",

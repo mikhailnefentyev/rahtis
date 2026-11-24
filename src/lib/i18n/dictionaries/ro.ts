@@ -1435,6 +1435,7 @@ export const ro = {
     comboAxles: "Axe",
     comboEu: "UE",
     comboNote: "Exemple pe baza unei configurații tipice de axe. Limita exactă se calculează din propriile vehicule: masele din certificatele de înmatriculare, masele proprii și distanța dintre prima și ultima axă.",
+    comboFiNote: "* Valoare maximă (Legea finlandeză a circulației rutiere 729/2018, anexa 6). Un camion sau cap tractor cu trei axe poate avea 28 t doar dacă două axe au roți jumelate sau o axă spate este virătoare, cu anvelope de cel puțin 385 mm, iar axa motoare are roți jumelate și suspensie pneumatică – altfel 25–26 t. Peste 44 t este necesară o distanță suficientă între prima și ultima axă (52 t: 11,8 m), sarcina pe grupul de axe depinde de distanțele dintre axe, iar 68/76 t cer ca cel puțin 65% din masa remorcii să fie pe roți jumelate.",
     comboPpv: "PPV · cap tractor + semiremorcă",
     comboPpvText: "Prelată, box sau frigorific: 13,6 m, 33 de europaleți.",
     comboPuolikas: "Puolikas · cap tractor + semiremorcă basculantă",

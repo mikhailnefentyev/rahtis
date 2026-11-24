@@ -1369,6 +1369,7 @@ export const sv = {
     comboAxles: "Axlar",
     comboEu: "EU",
     comboNote: "Exempel med ett vanligt antal axlar. Den exakta gränsen räknas fram ur dina fordon: registrerade vikter, tjänstevikt och avståndet mellan första och sista axeln.",
+    comboFiNote: "* Högsta värde (finska vägtrafiklagen 729/2018, bilaga 6). En treaxlig lastbil eller dragbil får väga 28 t bara om två axlar har parmonterade hjul, eller om en bakaxel är styrande med däck på minst 385 mm och drivaxeln har parmonterade hjul och luftfjädring – annars 25–26 t. Över 44 t krävs tillräckligt avstånd mellan första och sista axeln (52 t: 11,8 m), boggitrycket beror på axelavstånden och 68/76 t kräver att minst 65 % av släpets vikt vilar på parmonterade hjul.",
     comboPpv: "Trailerekipage · dragbil + påhängsvagn",
     comboPpvText: "Kapell, skåp eller kyl: 13,6 m, 33 EUR-pallar.",
     comboPuolikas: "Tippekipage · dragbil + tipptrailer",

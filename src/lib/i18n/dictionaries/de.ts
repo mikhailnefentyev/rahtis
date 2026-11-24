@@ -1369,6 +1369,7 @@ export const de = {
     comboAxles: "Achsen",
     comboEu: "EU",
     comboNote: "Beispiele mit typischer Achszahl. Die genaue Grenze wird aus Ihren Fahrzeugen berechnet: zulässige Massen laut Zulassungsbescheinigung, Leergewicht und Abstand zwischen erster und letzter Achse.",
+    comboFiNote: "* Höchstwert (finnisches Straßenverkehrsgesetz 729/2018, Anhang 6). Ein dreiachsiger Lkw oder eine dreiachsige Sattelzugmaschine darf 28 t nur wiegen, wenn zwei Achsen Zwillingsbereifung haben oder eine Hinterachse gelenkt ist (Reifen ab 385 mm) und die Antriebsachse Zwillingsbereifung und Luftfederung hat – sonst 25–26 t. Über 44 t ist ein ausreichender Abstand zwischen erster und letzter Achse nötig (52 t: 11,8 m), die Last der Achsgruppe hängt von den Achsabständen ab, und 68/76 t setzen voraus, dass mindestens 65 % der Anhängermasse auf Zwillingsreifen ruhen.",
     comboPpv: "PPV · Sattelzugmaschine + Sattelauflieger",
     comboPpvText: "Planen-, Koffer- oder Kühlauflieger: 13,6 m Ladelänge, 33 Europaletten.",
     comboPuolikas: 'Kippsattelzug · Sattelzugmaschine + Kippsattelauflieger',

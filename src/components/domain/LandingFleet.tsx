@@ -74,7 +74,12 @@ export async function LandingFleet({ locale }: { locale: Locale }) {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COMBOS.map((combo) => {
-              const fi = legalMassKg('FI', combo.motor, [combo.trailer]).kg;
+              /*
+               * 24.11.2026: «≤ … *» — только там, где предел зависит от шин,
+               * подвески или расстояний между осями, которых пример не задаёт
+               * (условия — в сноске comboFiNote); точное число — без знака.
+               */
+              const fi = legalMassKg('FI', combo.motor, [combo.trailer]);
               const eu = legalMassKg('DE', combo.motor, [combo.trailer]).kg;
               const name = l[`combo${combo.key}`];
               const [code, ...rest] = name.split(' · ');
@@ -101,7 +106,7 @@ export async function LandingFleet({ locale }: { locale: Locale }) {
                       {[
                         [l.comboAxles, `${combo.motor.axles}+${combo.trailer.axles}`],
                         /* Единица из словаря: по-русски «т», на прочих языках «t». */
-                        [finland, `≤ ${tonnes.format(fi / 1000)} ${t.siteWork.tonnes}`],
+                        [finland, `${fi.basis === 'upper' ? '≤ ' : ''}${tonnes.format(fi.kg / 1000)} ${t.siteWork.tonnes}${fi.basis === 'upper' ? ' *' : ''}`],
                         [l.comboEu, `${tonnes.format(eu / 1000)} ${t.siteWork.tonnes}`],
                       ].map(([k, v]) => (
                         <div key={k} className="border-t border-line pt-2">
@@ -116,6 +121,7 @@ export async function LandingFleet({ locale }: { locale: Locale }) {
             })}
           </div>
           <p className="mt-3 max-w-[80ch] text-[13px] leading-relaxed text-ink-faint">{l.comboNote}</p>
+          <p className="mt-1.5 max-w-[80ch] text-[13px] leading-relaxed text-ink-faint">{l.comboFiNote}</p>
         </div>
 
         {/* ── Инструменты автопарка ── */}

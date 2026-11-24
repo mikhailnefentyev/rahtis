@@ -1440,6 +1440,7 @@ export const en = {
     comboAxles: "Axles",
     comboEu: "EU",
     comboNote: "Examples based on a typical axle configuration. The exact limit is calculated from your own vehicles: plated weights, unladen weights and the distance between the foremost and rearmost axles.",
+    comboFiNote: "* Upper limit (Finnish Road Traffic Act 729/2018, Annex 6). A three-axle truck or tractor may weigh 28 t only if two axles have twin tyres, or one rear axle is steered on tyres of at least 385 mm and the drive axle has twin tyres and air suspension; otherwise 25–26 t. Above 44 t the distance between the first and last axle must be long enough (52 t needs 11.8 m), bogie loads depend on axle spacing, and 68/76 t require at least 65% of the trailer weight on twin tyres.",
     comboPpv: "PPV · tractor unit + semi-trailer",
     comboPpvText: "Curtainsider, box or reefer: 13.6 m, 33 euro pallets.",
     comboPuolikas: "Puolikas · tractor unit + tipper semi-trailer",

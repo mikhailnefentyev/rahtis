@@ -1369,6 +1369,7 @@ export const et = {
     comboAxles: "Teljed",
     comboEu: "EL",
     comboNote: "Näited tavapärase teljearvuga. Täpne piir arvutatakse teie sõidukite andmete põhjal: registrijärgsed massid, tühimass ja äärmiste telgede vahe.",
+    comboFiNote: "* Ülempiir (Soome liiklusseadus 729/2018, lisa 6). Kolmeteljeline veok või sadulveok tohib olla 28 t ainult siis, kui kahel teljel on paarisrattad või üks tagatelg on juhitav vähemalt 385 mm rehvidega ning veotelg paarisrataste ja õhkvedrustusega – muidu 25–26 t. Üle 44 t nõuab piisavat äärmiste telgede vahet (52 t: 11,8 m), telikukoormus sõltub telgede vahedest ning 68/76 t eeldab, et vähemalt 65% haagise massist on paarisratastel.",
     comboPpv: "PPV · sadulveok + poolhaagis",
     comboPpvText: "Tent-, furgoon- või külmhaagis: 13,6 m, 33 europaletti.",
     comboPuolikas: "Kallurautorong · sadulveok + kallurpoolhaagis",

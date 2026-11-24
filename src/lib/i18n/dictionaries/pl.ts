@@ -1369,6 +1369,7 @@ export const pl = {
     comboAxles: "Osie",
     comboEu: "UE",
     comboNote: "Przykłady dla typowej liczby osi. Dokładny limit liczymy dla Twoich pojazdów na podstawie mas z dowodu rejestracyjnego, masy własnej i odległości między skrajnymi osiami.",
+    comboFiNote: "* Wartość maksymalna (fińska ustawa o ruchu drogowym 729/2018, załącznik 6). Trzyosiowa ciężarówka lub ciągnik może mieć 28 t tylko wtedy, gdy dwie osie mają koła bliźniacze albo jedna oś tylna jest skrętna na oponach o szerokości co najmniej 385 mm, a oś napędowa ma koła bliźniacze i zawieszenie pneumatyczne – inaczej 25–26 t. Powyżej 44 t potrzebny jest odpowiedni rozstaw skrajnych osi (52 t: 11,8 m), nacisk zespołu osi zależy od odstępów między osiami, a 68/76 t wymaga, by co najmniej 65% masy przyczepy przypadało na koła bliźniacze.",
     comboPpv: "PPV · ciągnik siodłowy + naczepa",
     comboPpvText: "Plandeka, furgon lub chłodnia: 13,6 m, 33 europalety.",
     comboPuolikas: "Puolikas · ciągnik siodłowy + naczepa wywrotka",
