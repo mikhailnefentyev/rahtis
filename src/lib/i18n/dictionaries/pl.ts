@@ -1043,6 +1043,8 @@ export const pl = {
     unloaded: 'Rozładowano',
     enRoute: 'W drodze',
     handedOver: 'Naczepa zwrócona',
+    containerPicked: 'Kontener odebrany',
+    containerReturned: 'Kontener zwrócony',
     finished: 'Zlecenie zakończone',
   },
 

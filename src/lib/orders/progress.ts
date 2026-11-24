@@ -1,4 +1,5 @@
 import type { StopRole } from '@/types/db';
+import { carriesUnit, type HaulKind } from './haul.ts';
 
 /**
  * Этап рейса выводится из пройденных точек, а не хранится отдельно.
@@ -96,10 +97,12 @@ export function stopPlace(stop: TripStop): string {
 export type TripStageKey =
   | 'accepted'
   | 'trailerPicked'
+  | 'containerPicked'
   | 'loaded'
   | 'unloaded'
   | 'enRoute'
   | 'handedOver'
+  | 'containerReturned'
   | 'finished';
 
 /*
@@ -108,13 +111,24 @@ export type TripStageKey =
  * свой заказ без прицепа, ONE_WAY без возврата кончаются выгрузкой —
  * им нейтральное «Рейс завершён».
  */
-export function tripStageKey(progress: TripProgress): TripStageKey {
-  if (progress.finished) return progress.last?.role === 'TRAILER_RETURN' ? 'handedOver' : 'finished';
+/*
+ * Начало рейса (24.11.2026): «Забрал прицеп» — только когда рейс и правда
+ * возит единицу (carriesUnit: TRAILER, CONTAINER), а у контейнера и слова
+ * свои — «Забрал контейнер» / «Сдал контейнер», как и названия его точек
+ * (stopTitle). Фургон, грузовик, свой полный полуприцеп (SEMI) и самосвал
+ * на точке забора грузятся — им «Загружен». Вид не передан — тоже
+ * нейтрально: про прицеп лучше промолчать, чем сказать неправду.
+ */
+export function tripStageKey(progress: TripProgress, haulKind?: HaulKind | null): TripStageKey {
+  const returned: TripStageKey = haulKind === 'CONTAINER' ? 'containerReturned' : 'handedOver';
+
+  if (progress.finished) return progress.last?.role === 'TRAILER_RETURN' ? returned : 'finished';
   if (!progress.last) return 'accepted';
 
   switch (progress.last.role) {
     case 'PICKUP':
-      return 'trailerPicked';
+      if (!haulKind || !carriesUnit(haulKind)) return 'loaded';
+      return haulKind === 'CONTAINER' ? 'containerPicked' : 'trailerPicked';
     case 'EXTRA_LOAD':
     case 'CONTINUATION':
       return 'loaded';
@@ -122,7 +136,7 @@ export function tripStageKey(progress: TripProgress): TripStageKey {
     case 'DELIVERY':
       return 'unloaded';
     case 'TRAILER_RETURN':
-      return 'handedOver';
+      return returned;
     default:
       return 'enRoute';
   }

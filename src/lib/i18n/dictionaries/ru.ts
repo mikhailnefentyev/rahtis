@@ -1043,6 +1043,8 @@ export const ru = {
     unloaded: 'Разгружен',
     enRoute: 'В пути',
     handedOver: 'Сдал прицеп',
+    containerPicked: 'Забрал контейнер',
+    containerReturned: 'Сдал контейнер',
     finished: 'Рейс завершён',
   },
 

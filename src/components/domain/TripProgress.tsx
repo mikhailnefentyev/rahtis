@@ -8,6 +8,7 @@ import {
   tripStageKey,
   type TripStop,
 } from '@/lib/orders/progress';
+import type { HaulKind } from '@/lib/orders/haul';
 import { useI18n } from '@/lib/i18n/provider';
 import { stopEta } from '@/lib/orders/stopTime';
 
@@ -21,13 +22,22 @@ import { stopEta } from '@/lib/orders/stopTime';
  * Этап всегда с местом: при двух выгрузках в рейсе «Выгрузился» без
  * названия площадки не отвечает на вопрос, где именно.
  */
-export function TripStage({ stops, className }: { stops: TripStop[]; className?: string }) {
+export function TripStage({
+  stops,
+  haulKind,
+  className,
+}: {
+  stops: TripStop[];
+  /* Вид заказа: «Забрал прицеп» только у прицепа и контейнера (24.11.2026). */
+  haulKind: HaulKind;
+  className?: string;
+}) {
   const { t, m, f } = useI18n();
 
   const progress = tripProgress(stops);
   if (progress.total === 0) return null;
 
-  const stage = t.tripStage[tripStageKey(progress)];
+  const stage = t.tripStage[tripStageKey(progress, haulKind)];
 
   return (
     <div className={className}>

@@ -1056,6 +1056,8 @@ export const ro = {
     unloaded: 'Descărcat',
     enRoute: 'Pe drum',
     handedOver: 'A predat remorca',
+    containerPicked: 'A preluat containerul',
+    containerReturned: 'A predat containerul',
     finished: 'Comanda finalizată',
   },
 

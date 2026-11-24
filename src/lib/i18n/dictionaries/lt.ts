@@ -1043,6 +1043,8 @@ export const lt = {
     unloaded: 'Iškrovė',
     enRoute: 'Kelyje',
     handedOver: 'Grąžino priekabą',
+    containerPicked: 'Paėmė konteinerį',
+    containerReturned: 'Grąžino konteinerį',
     finished: 'Pervežimas baigtas',
   },
 

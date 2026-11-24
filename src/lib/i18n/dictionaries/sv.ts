@@ -1043,6 +1043,8 @@ export const sv = {
     unloaded: 'Lossade',
     enRoute: 'På väg',
     handedOver: 'Återlämnade trailern',
+    containerPicked: 'Hämtade containern',
+    containerReturned: 'Återlämnade containern',
     finished: 'Uppdraget slutfört',
   },
 

@@ -1043,6 +1043,8 @@ export const et = {
     unloaded: 'Laadis maha',
     enRoute: 'Teel',
     handedOver: 'Tagastas haagise',
+    containerPicked: 'Võttis konteineri peale',
+    containerReturned: 'Tagastas konteineri',
     finished: 'Vedu lõpetatud',
   },
 

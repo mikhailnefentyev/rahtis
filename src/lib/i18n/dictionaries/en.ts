@@ -1060,6 +1060,8 @@ export const en = {
     unloaded: 'Unloaded',
     enRoute: 'En route',
     handedOver: 'Returned the trailer',
+    containerPicked: 'Picked up the container',
+    containerReturned: 'Returned the container',
     finished: 'Job completed',
   },
 

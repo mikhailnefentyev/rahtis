@@ -1043,6 +1043,8 @@ export const lv = {
     unloaded: 'Izkrāva',
     enRoute: 'Ceļā',
     handedOver: 'Atgrieza piekabi',
+    containerPicked: 'Paņēma konteineru',
+    containerReturned: 'Atgrieza konteineru',
     finished: 'Reiss pabeigts',
   },
 

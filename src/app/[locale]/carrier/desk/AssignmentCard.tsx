@@ -203,7 +203,7 @@ export function AssignmentCard({
 
             {/* Этап рейса — сразу под шапкой: это главное, что здесь ищут. */}
             {order.status === 'IN_PROGRESS' && stops.length > 0 && (
-              <TripStage stops={stops} className="mt-3" />
+              <TripStage stops={stops} haulKind={order.haul_kind} className="mt-3" />
             )}
             {/* Та ли машина приехала: сверка на первой погрузке. */}
             <VehicleCheckMark check={changes?.vehicleCheck} side="CARRIER" className="mt-3" />

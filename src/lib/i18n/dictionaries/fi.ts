@@ -1068,6 +1068,8 @@ export const fi = {
     unloaded: 'Purki',
     enRoute: 'Matkalla',
     handedOver: 'Palautti perävaunun',
+    containerPicked: 'Nouti kontin',
+    containerReturned: 'Palautti kontin',
     finished: 'Kuljetus päättyi',
   },
 
