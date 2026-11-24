@@ -33,8 +33,14 @@ const MINUTE = 60_000;
  */
 export function etaBase(currentIso: string | null | undefined, now: number = Date.now()): number {
   const current = currentIso ? Date.parse(currentIso) : Number.NaN;
-  const base = Number.isFinite(current) && current > now ? current : now;
-  return Math.ceil(base / MINUTE) * MINUTE;
+  /*
+   * Оценка по маршруту приходит с секундами (15:45:40), а на экране она
+   * 15:45 — время показывается без секунд, они отбрасываются. «+15» от
+   * неё должно дать 16:00, а не 16:01: округляется вниз, как видит водитель.
+   * «Сейчас» — вверх, чтобы оценка не оказалась в прошедшей минуте.
+   */
+  if (Number.isFinite(current) && current > now) return Math.floor(current / MINUTE) * MINUTE;
+  return Math.ceil(now / MINUTE) * MINUTE;
 }
 
 /** Быстрая кнопка: база плюс минуты, момент в ISO. */
