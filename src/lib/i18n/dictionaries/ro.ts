@@ -1056,6 +1056,7 @@ export const ro = {
     unloaded: 'Descărcat',
     enRoute: 'Pe drum',
     handedOver: 'A predat remorca',
+    finished: 'Comanda finalizată',
   },
 
   trip: {
@@ -1089,6 +1090,7 @@ export const ro = {
       ROUTE: 'după traseu',
       TRAFFIC: 'cu trafic',
       CARRIER: 'raportată de transportator',
+      DRIVER: 'raportată de șofer',
     },
     failed: 'Operațiunea nu a reușit. Reîmprospătați pagina și încercați din nou.',
     outOfOrder: 'Punctele se marchează în ordine. Marcați-le mai întâi pe cele anterioare.',
@@ -4670,6 +4672,7 @@ export const ro = {
       ROUTE: 'Pe baza traseului planificat',
       TRAFFIC: 'Inclusiv traficul în timp real',
       CARRIER: 'Furnizat de transportator',
+      DRIVER: 'Furnizat de șofer',
     },
     scheduled: 'Ora programată',
     updated: 'Actualizat',

@@ -694,10 +694,15 @@ export type DriverEtaState =
 
 /**
  * «Ilmoita saapumisaika»: водитель называет время прибытия на следующую
- * точку. Идёт той же set_stop_eta, что у перевозчика в кабинете, с
- * источником CARRIER и под сессией водителя: база пускает назначенного
- * водителя сама (assigned_driver_id = current_driver_id()), а слово
- * водителя, как и перевозчика, пробки не перетирают.
+ * точку. Идёт той же set_stop_eta, что у перевозчика в кабинете, под
+ * сессией водителя: база пускает назначенного водителя сама
+ * (assigned_driver_id = current_driver_id()), а слово водителя, как и
+ * перевозчика, пробки не перетирают.
+ *
+ * Источник DRIVER, а не CARRIER (24.11.2026): в кабинете и на странице
+ * отслеживания подпись «kuljettajan ilmoitus», чтобы было видно, кто
+ * назвал время. DRIVER база принимает только от назначенного водителя
+ * (20261205130100_set_stop_eta_driver).
  *
  * Не через очередь телефона, а напрямую (24.11.2026): оценка — слово о
  * «сейчас». Отправленная из очереди через час, она была бы уже неправдой,
@@ -732,7 +737,7 @@ export async function reportStopEtaAction(formData: FormData): Promise<DriverEta
   const { data, error } = await supabase.rpc('set_stop_eta', {
     p_stop_id: stopId,
     p_eta: new Date(eta).toISOString(),
-    p_source: 'CARRIER',
+    p_source: 'DRIVER',
   });
 
   if (error) {

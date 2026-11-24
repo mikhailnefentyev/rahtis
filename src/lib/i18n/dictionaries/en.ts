@@ -1060,6 +1060,7 @@ export const en = {
     unloaded: 'Unloaded',
     enRoute: 'En route',
     handedOver: 'Returned the trailer',
+    finished: 'Job completed',
   },
 
   trip: {
@@ -1093,6 +1094,7 @@ export const en = {
       ROUTE: 'by route',
       TRAFFIC: 'with traffic',
       CARRIER: 'reported by the carrier',
+      DRIVER: 'reported by the driver',
     },
     failed: 'That didn’t go through. Refresh the page and try again.',
     outOfOrder: 'Stops are marked in order. Mark the earlier ones first.',
@@ -4678,6 +4680,7 @@ export const en = {
       ROUTE: 'Based on the planned route',
       TRAFFIC: 'Including live traffic',
       CARRIER: 'Provided by the carrier',
+      DRIVER: 'Provided by the driver',
     },
     scheduled: 'Scheduled time',
     updated: 'Updated',

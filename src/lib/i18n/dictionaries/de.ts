@@ -1043,6 +1043,7 @@ export const de = {
     unloaded: 'Entladen',
     enRoute: 'Unterwegs',
     handedOver: 'Trailer abgestellt',
+    finished: 'Auftrag abgeschlossen',
   },
 
   trip: {
@@ -1076,6 +1077,7 @@ export const de = {
       ROUTE: 'laut Route',
       TRAFFIC: 'mit Verkehrslage',
       CARRIER: 'vom Transportunternehmen gemeldet',
+      DRIVER: 'vom Fahrer gemeldet',
     },
     failed: 'Markieren hat nicht geklappt. Laden Sie die Seite neu und versuchen Sie es noch einmal.',
     outOfOrder: 'Stationen werden der Reihe nach markiert. Markieren Sie erst die vorherigen.',
@@ -4527,6 +4529,7 @@ export const de = {
       ROUTE: 'Nach geplanter Route',
       TRAFFIC: 'Mit aktueller Verkehrslage',
       CARRIER: 'Angabe des Transportunternehmens',
+      DRIVER: 'Angabe des Fahrers',
     },
     scheduled: 'Geplanter Termin',
     updated: 'Aktualisiert',

@@ -1043,6 +1043,7 @@ export const et = {
     unloaded: 'Laadis maha',
     enRoute: 'Teel',
     handedOver: 'Tagastas haagise',
+    finished: 'Vedu lõpetatud',
   },
 
   trip: {
@@ -1076,6 +1077,7 @@ export const et = {
       ROUTE: 'marsruudi järgi',
       TRAFFIC: 'liiklust arvestades',
       CARRIER: 'vedaja teatatud',
+      DRIVER: 'juhi teatatud',
     },
     failed: 'Märkimine ei õnnestunud. Värskenda lehte ja proovi uuesti.',
     outOfOrder: 'Peatused märgitakse järjekorras. Märgi kõigepealt eelmised peatused.',
@@ -4487,6 +4489,7 @@ export const et = {
       ROUTE: 'Planeeritud marsruudi järgi',
       TRAFFIC: 'Liiklusolukorda arvestades',
       CARRIER: 'Vedaja teatatud',
+      DRIVER: 'Juhi teatatud',
     },
     scheduled: 'Planeeritud aeg',
     updated: 'Uuendatud',

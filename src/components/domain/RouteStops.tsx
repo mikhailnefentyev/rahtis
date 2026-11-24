@@ -8,7 +8,7 @@ import { scheduledZone, stopEta, stopTime } from '@/lib/orders/stopTime';
 import { useI18n } from '@/lib/i18n/provider';
 import type { DeskStop, OrderStop, PlaceKind, StopRole } from '@/types/db';
 
-type EtaSource = 'ROUTE' | 'TRAFFIC' | 'CARRIER';
+type EtaSource = 'ROUTE' | 'TRAFFIC' | 'CARRIER' | 'DRIVER';
 
 /**
  * Маршрут заказа.

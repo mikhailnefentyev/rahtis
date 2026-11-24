@@ -1043,6 +1043,7 @@ export const sv = {
     unloaded: 'Lossade',
     enRoute: 'På väg',
     handedOver: 'Återlämnade trailern',
+    finished: 'Uppdraget slutfört',
   },
 
   trip: {
@@ -1076,6 +1077,7 @@ export const sv = {
       ROUTE: 'enligt rutt',
       TRAFFIC: 'med trafik',
       CARRIER: 'angiven av åkeriet',
+      DRIVER: 'angiven av föraren',
     },
     failed: 'Markeringen gick inte igenom. Uppdatera sidan och försök igen.',
     outOfOrder: 'Stoppen markeras i ordning. Markera de tidigare stoppen först.',
@@ -4501,6 +4503,7 @@ export const sv = {
       ROUTE: 'Enligt planerad rutt',
       TRAFFIC: 'Med hänsyn till trafikläget',
       CARRIER: 'Angiven av åkeriet',
+      DRIVER: 'Angiven av föraren',
     },
     scheduled: 'Planerad tid',
     updated: 'Uppdaterad',

@@ -6,6 +6,7 @@ import { routingConfigured, truckProfile } from '@/lib/routing';
 import { tomtom } from '@/lib/routing/tomtom';
 import { syncGpsConnection } from '@/lib/gps/sync';
 import { isFresh, straightLineSeconds, type Point } from './geo';
+import { isManualEta, type EtaSource } from '@/lib/orders/progress';
 
 /**
  * Оценка прибытия для страницы отслеживания.
@@ -15,8 +16,9 @@ import { isFresh, straightLineSeconds, type Point } from './geo';
  *     точке не больше 20 минут) → маршрут TomTom с пробками до следующей
  *     точки. Без ключа роутера или при его сбое — прямая × 1,3 с
  *     пометкой «arvio».
- *  2. Оценка точки из базы (order_stops.eta_at: ROUTE, TRAFFIC, CARRIER).
- *     Ручная оценка перевозчика, поставленная позже точки GPS, важнее.
+ *  2. Оценка точки из базы (order_stops.eta_at: ROUTE, TRAFFIC, CARRIER,
+ *     DRIVER). Ручная оценка перевозчика или водителя, поставленная позже
+ *     точки GPS, важнее.
  *  3. Плановое время — это уже решает страница.
  *
  * Координаты машины наружу не уходят: клиент видит только время. Так
@@ -36,7 +38,7 @@ export type GpsEta = {
 export type StopEta = {
   kind: 'STOP';
   at: string;
-  source: 'ROUTE' | 'TRAFFIC' | 'CARRIER';
+  source: EtaSource;
   updatedAt: string | null;
 };
 
@@ -47,7 +49,7 @@ type NextStop = {
   lon: number | null;
   country: string | null;
   eta_at: string | null;
-  eta_source: 'ROUTE' | 'TRAFFIC' | 'CARRIER' | null;
+  eta_source: EtaSource | null;
   eta_updated_at: string | null;
 };
 
@@ -143,9 +145,9 @@ export async function trackEta(next: NextStop, fix: VehicleFix | null, now: numb
       : null;
 
   if (fix && isFresh(fix.positionAt, now) && next.lat != null && next.lon != null) {
-    const carrierLater =
-      stored?.source === 'CARRIER' && stored.updatedAt && Date.parse(stored.updatedAt) > Date.parse(fix.positionAt);
-    if (!carrierLater) {
+    const manualLater =
+      isManualEta(stored?.source) && stored?.updatedAt && Date.parse(stored.updatedAt) > Date.parse(fix.positionAt);
+    if (!manualLater) {
       const { seconds, rough } = await travelSeconds(fix.position, { lat: next.lat, lon: next.lon }, next.country);
       /* От момента точки, а не от «сейчас»: за минуты с последнего сигнала машина ехала. */
       const at = new Date(Math.max(Date.parse(fix.positionAt) + seconds * 1000, now)).toISOString();

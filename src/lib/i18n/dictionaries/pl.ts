@@ -1043,6 +1043,7 @@ export const pl = {
     unloaded: 'Rozładowano',
     enRoute: 'W drodze',
     handedOver: 'Naczepa zwrócona',
+    finished: 'Zlecenie zakończone',
   },
 
   trip: {
@@ -1076,6 +1077,7 @@ export const pl = {
       ROUTE: 'wg trasy',
       TRAFFIC: 'z uwzględnieniem ruchu',
       CARRIER: 'podany przez przewoźnika',
+      DRIVER: 'podany przez kierowcę',
     },
     failed: 'Nie udało się. Odśwież stronę i spróbuj ponownie.',
     outOfOrder: 'Punkty oznacza się po kolei. Najpierw oznacz wcześniejsze.',
@@ -4526,6 +4528,7 @@ export const pl = {
       ROUTE: 'Według planowanej trasy',
       TRAFFIC: 'Z uwzględnieniem ruchu',
       CARRIER: 'Podany przez przewoźnika',
+      DRIVER: 'Podany przez kierowcę',
     },
     scheduled: 'Planowany termin',
     updated: 'Zaktualizowano',

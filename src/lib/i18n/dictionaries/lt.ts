@@ -1043,6 +1043,7 @@ export const lt = {
     unloaded: 'Iškrovė',
     enRoute: 'Kelyje',
     handedOver: 'Grąžino priekabą',
+    finished: 'Pervežimas baigtas',
   },
 
   trip: {
@@ -1076,6 +1077,7 @@ export const lt = {
       ROUTE: 'pagal maršrutą',
       TRAFFIC: 'pagal eismą',
       CARRIER: 'vežėjo nurodytas',
+      DRIVER: 'vairuotojo nurodytas',
     },
     failed: 'Pažymėti nepavyko. Atnaujinkite puslapį ir bandykite dar kartą.',
     outOfOrder: 'Taškai žymimi iš eilės. Pirma pažymėkite ankstesnius.',
@@ -4529,6 +4531,7 @@ export const lt = {
       ROUTE: 'Pagal planuojamą maršrutą',
       TRAFFIC: 'Atsižvelgiant į eismą',
       CARRIER: 'Nurodė vežėjas',
+      DRIVER: 'Nurodė vairuotojas',
     },
     scheduled: 'Planuojamas laikas',
     updated: 'Atnaujinta',

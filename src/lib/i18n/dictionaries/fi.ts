@@ -1068,6 +1068,7 @@ export const fi = {
     unloaded: 'Purki',
     enRoute: 'Matkalla',
     handedOver: 'Palautti perävaunun',
+    finished: 'Kuljetus päättyi',
   },
 
   trip: {
@@ -1111,6 +1112,7 @@ export const fi = {
       ROUTE: 'reitin mukaan',
       TRAFFIC: 'liikenne huomioiden',
       CARRIER: 'kuljetusliikkeen ilmoitus',
+      DRIVER: 'kuljettajan ilmoitus',
     },
     failed: 'Merkintä ei onnistunut. Päivitä sivu ja yritä uudelleen.',
     outOfOrder: 'Pisteet merkitään järjestyksessä. Merkitse ensin edelliset pisteet.',
@@ -4788,6 +4790,7 @@ export const fi = {
       ROUTE: 'Reittisuunnitelman mukaan',
       TRAFFIC: 'Liikennetilanne huomioiden',
       CARRIER: 'Kuljetusliikkeen ilmoittama',
+      DRIVER: 'Kuljettajan ilmoittama',
     },
     scheduled: 'Suunnitelman mukainen aika',
     updated: 'Päivitetty',

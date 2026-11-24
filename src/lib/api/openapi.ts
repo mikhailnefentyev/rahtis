@@ -699,7 +699,7 @@ export function openApi(serverUrl: string) {
                   type: 'object',
                   properties: {
                     at: { type: 'string', format: 'date-time' },
-                    source: { enum: ['ROUTE', 'TRAFFIC', 'CARRIER'] },
+                    source: { enum: ['ROUTE', 'TRAFFIC', 'CARRIER', 'DRIVER'] },
                     updated_at: { type: 'string', format: 'date-time' },
                   },
                 },
@@ -872,7 +872,7 @@ export function openApi(serverUrl: string) {
                     waiting_started_at: { type: 'string', format: 'date-time', description: 'order.waiting: arrival, but not before the agreed time.' },
                     free_until: { type: 'string', format: 'date-time', description: 'order.waiting: end of the free hour; sent once per stop when it has passed.' },
                     surcharge_from: nullable('string', { format: 'date-time', description: 'order.waiting: when the waiting surcharge starts, if it applies to this order.' }),
-                    source: { enum: ['ROUTE', 'TRAFFIC', 'CARRIER'] },
+                    source: { enum: ['ROUTE', 'TRAFFIC', 'CARRIER', 'DRIVER'] },
                   },
                 },
                 document: {

@@ -1043,6 +1043,7 @@ export const lv = {
     unloaded: 'Izkrāva',
     enRoute: 'Ceļā',
     handedOver: 'Atgrieza piekabi',
+    finished: 'Reiss pabeigts',
   },
 
   trip: {
@@ -1076,6 +1077,7 @@ export const lv = {
       ROUTE: 'pēc maršruta',
       TRAFFIC: 'ar satiksmi',
       CARRIER: 'pārvadātāja ziņa',
+      DRIVER: 'vadītāja ziņa',
     },
     failed: 'Atzīme neizdevās. Atsvaidziniet lapu un mēģiniet vēlreiz.',
     outOfOrder: 'Punktus atzīmē pēc kārtas. Vispirms atzīmējiet iepriekšējos.',
@@ -4527,6 +4529,7 @@ export const lv = {
       ROUTE: 'Pēc plānotā maršruta',
       TRAFFIC: 'Ņemot vērā satiksmi',
       CARRIER: 'Norādījis pārvadātājs',
+      DRIVER: 'Norādījis vadītājs',
     },
     scheduled: 'Plānotais laiks',
     updated: 'Atjaunināts',

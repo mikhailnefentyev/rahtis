@@ -11885,7 +11885,7 @@ export type Database = {
         | "TACHO_CARD"
       driver_status: "ACTIVE" | "ARCHIVED"
       email_status: "PENDING" | "SENT" | "FAILED" | "SKIPPED"
-      eta_source: "ROUTE" | "TRAFFIC" | "CARRIER"
+      eta_source: "ROUTE" | "TRAFFIC" | "CARRIER" | "DRIVER"
       euro_class: "EURO_4" | "EURO_5" | "EURO_6"
       haul_branch: "UNIT" | "EXPRESS" | "TIPPER"
       haul_kind: "TRAILER" | "CONTAINER" | "VAN" | "TRUCK" | "SEMI" | "TIPPER"
@@ -12153,7 +12153,7 @@ export const Constants = {
       ],
       driver_status: ["ACTIVE", "ARCHIVED"],
       email_status: ["PENDING", "SENT", "FAILED", "SKIPPED"],
-      eta_source: ["ROUTE", "TRAFFIC", "CARRIER"],
+      eta_source: ["ROUTE", "TRAFFIC", "CARRIER", "DRIVER"],
       euro_class: ["EURO_4", "EURO_5", "EURO_6"],
       haul_branch: ["UNIT", "EXPRESS", "TIPPER"],
       haul_kind: ["TRAILER", "CONTAINER", "VAN", "TRUCK", "SEMI", "TIPPER"],

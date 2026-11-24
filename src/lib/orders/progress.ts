@@ -18,6 +18,17 @@ import type { StopRole } from '@/types/db';
  * этап по одним и тем же точкам (ТЗ §7, «единый статус»).
  */
 
+/*
+ * Откуда оценка прибытия. DRIVER — водитель сам назвал время в приложении
+ * (24.11.2026); по весу это то же ручное слово, что CARRIER.
+ */
+export type EtaSource = 'ROUTE' | 'TRAFFIC' | 'CARRIER' | 'DRIVER';
+
+/** Ручная оценка — перевозчика или водителя: пробки и GPS её не перетирают. */
+export function isManualEta(source: EtaSource | null | undefined): boolean {
+  return source === 'CARRIER' || source === 'DRIVER';
+}
+
 export type TripStop = {
   sequence: number;
   role: StopRole;
@@ -32,7 +43,7 @@ export type TripStop = {
   arrived_at?: string | null;
   /* Оценка прибытия: ставится, когда пройдена предыдущая точка. */
   eta_at?: string | null;
-  eta_source?: 'ROUTE' | 'TRAFFIC' | 'CARRIER' | null;
+  eta_source?: EtaSource | null;
   /* Страна точки — пояс её времени (src/lib/orders/stopTime). */
   country?: string | null;
 };
@@ -88,10 +99,17 @@ export type TripStageKey =
   | 'loaded'
   | 'unloaded'
   | 'enRoute'
-  | 'handedOver';
+  | 'handedOver'
+  | 'finished';
 
+/*
+ * Конец рейса (24.11.2026): «Сдал прицеп» — только когда последняя точка
+ * и есть сдача прицепа или контейнера (TRAILER_RETURN). Фургон, грузовик,
+ * свой заказ без прицепа, ONE_WAY без возврата кончаются выгрузкой —
+ * им нейтральное «Рейс завершён».
+ */
 export function tripStageKey(progress: TripProgress): TripStageKey {
-  if (progress.finished) return 'handedOver';
+  if (progress.finished) return progress.last?.role === 'TRAILER_RETURN' ? 'handedOver' : 'finished';
   if (!progress.last) return 'accepted';
 
   switch (progress.last.role) {
