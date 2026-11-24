@@ -3,108 +3,191 @@
 paint.py <src_dir> <out_dir> <kind> [names...]
 kind: dark  — кабина тёмная (тягачи графит): красим средне-тёмные серые
       light — кабина уже светлая (самосвалы, грузовики, фургоны)
-Выход: <out>/<name>.webp (перламутр), <out>/<name>-mask.png (альфа-маска окраски),
+Группа (tippers/rigids/vans/trucks) = имя папки src_dir, настройки снимка — CFG[группа][имя].
+Выход: <out>/<name>.webp (перламутр), <out>/<name>-mask.png (серая маска окраски, белое = краска),
        <out>/<name>-preview.png (маска красным поверх снимка — для проверки).
-"""
-import sys, os, io
-import numpy as np
-from PIL import Image, ImageFilter
-from rembg import remove, new_session
+Силуэт rembg кешируется в <out>/.rembg/<name>.png (удалить файл, чтобы пересчитать).
 
-src, out, kind = sys.argv[1], sys.argv[2], sys.argv[3]
-names = sys.argv[4:] or sorted(f[:-5] for f in os.listdir(src) if f.endswith('.webp'))
-# Где начинается кабина (x в кадре 960) — кузов левее не красим; области-исключения (x0, y0, x1, y1).
+Настройки снимка (все необязательны, координаты в кадре 960x600):
+  x     — всё левее x не красим (кузов/самосвальная часть);
+  lum   — минимальная светлота краски (по умолчанию 150 для light);
+  sat   — максимальная насыщенность краски (по умолчанию 30);
+  minf  — минимальная площадь связной области краски, доля кадра (0.006);
+  alpha — порог rembg для силуэта (0.6);
+  poly  — контур кабины вручную вместо силуэта rembg;
+  incl  — многоугольники, добавляемые к силуэту (части, которые rembg отрезал);
+  fill  — многоугольники, которые красятся целиком, без порогов (крыша, обтекатели);
+  hole  — закрыть дыры внутри краски площадью до hole px (по умолчанию 400);
+  close — радиус морфологического закрытия краски внутри силуэта (по умолчанию 1);
+  ex    — прямоугольники-исключения (x0, y0, x1, y1);
+  exp   — многоугольники-исключения (стёкла, решётки, фары).
+Исключения (x, ex, exp) применяются в самом конце — заливка дыр и fill их не перекрывают.
+"""
+import sys, os
+import numpy as np
+from PIL import Image, ImageFilter, ImageDraw
+from scipy import ndimage
+
 CFG = {
-  'tippers': {'daf': {'x': 460}, 'iveco': {'x': 440, 'lum': 140, 'minf': 0.003, 'box': (447, 152, 763, 452), 'ex': [(540, 175, 755, 262), (447, 152, 474, 178)]}, 'man': {'x': 480}, 'mercedes': {'x': 482}, 'renault': {'x': 452, 'ex': [(560, 200, 745, 300)]}, 'scania': {'x': 500}, 'volvo': {'x': 500}},
-  'rigids': {'daf': {'x': 456}, 'iveco': {'x': 476}, 'man': {'x': 556}, 'mercedes': {'x': 482}, 'renault': {'x': 476}, 'scania': {'x': 520}, 'volvo': {'x': 482}},
-  'vans': {'fiat': {'ex': [(510, 211, 690, 300)]}, 'mercedes': {'ex': [(470, 213, 710, 300)]}},
+  'tippers': {
+    'daf': {'x': 460, 'exp': [[(521,231),(575,229),(575,316),(555,316),(534,308),(521,300)], [(735,430),(737,420),(746,408),(752,401),(755,404),(753,433),(738,438)], [(738,453),(742,442),(756,437),(756,453)], [(576,414),(590,414),(604,420),(614,430),(621,440),(622,447),(592,446),(582,437),(577,425)], [(578,455),(600,453),(626,457),(627,466),(588,466)], [(531,453),(566,453),(566,465),(532,465)]]},
+    'iveco': {'lum': 140, 'minf': 0.003, 'hole': 0, 'close': 0, 'poly': [(420,180),(440,172),(470,163),(500,157),(525,151),(742,151),(750,170),(758,200),(761,260),(762,375),(767,382),(767,441),(530,443),(447,443),(447,345),(420,340)], 'exp': [[(538,165),(748,168),(758,200),(758,262),(600,262),(565,254),(545,245),(538,235)]]},
+    'man': {'x': 480, 'fill': [[(502,284),(502,277),(505,270),(510,266),(520,263),(600,262),(602,263),(602,266),(588,266),(550,271),(503,279)], [(535,277),(557,273),(559,276),(548,280),(535,281)], [(598,281),(604,278),(605,300),(600,300)]]},
+    'mercedes': {'x': 482, 'fill': [[(491,217),(491,207),(494,203),(499,201),(597,199),(597,209),(585,211),(550,214),(500,216)]], 'exp': [[(543,199),(548,199),(550,203),(566,204),(571,206),(571,211),(565,211),(563,208),(547,208),(543,204)], [(640,351),(759,351),(758,386),(768,392),(762,400),(740,404),(700,409),(660,405),(645,397),(641,388)]]},
+    'renault': {'x': 452, 'ex': [(560, 200, 745, 300)], 'fill': [[(468,214),(468,208),(471,201),(476,199),(500,194),(550,187),(568,184),(570,199),(550,201),(520,207),(500,211),(470,214)], [(467,206),(471,206),(471,300),(464,300),(464,290),(466,260),(467,240)], [(564,413),(616,418),(617,436),(565,435)], [(733,418),(750,412),(751,430),(748,436),(735,437),(733,430)]], 'exp': [[(537,187),(546,186),(546,191),(540,194),(537,192)], [(564,372),(622,372),(620,416),(580,412),(567,410)]]},
+    'scania': {'x': 489, 'exp': [[(470,215),(506,222),(503,236),(497,246),(470,246)]], 'fill': [[(656,428),(675,430),(700,431),(730,429),(750,426),(751,431),(730,435),(700,437),(675,436),(657,434)]]},
+    'volvo': {'x': 500, 'exp': [[(604,240),(640,240),(700,244),(748,250),(756,262),(770,262),(770,340),(765,358),(652,357),(628,350),(604,318)]]},
+  },
+  'rigids': {
+    'daf': {'x': 450, 'exp': [[(564,421),(580,421),(595,430),(605,442),(608,452),(576,449),(568,437)], [(572,460),(600,462),(609,466),(608,473),(585,472),(574,467)], [(716,448),(722,432),(731,423),(734,425),(733,451)], [(719,466),(726,460),(734,455),(734,468),(722,469)]]},
+    'iveco': {'x': 476, 'exp': [[(470,186),(633,207),(633,217),(600,214),(560,208),(520,203),(470,198)], [(556,256),(575,251),(600,254),(640,258),(690,262),(708,266),(714,290),(600,285),(575,280),(556,278)]]},
+    'man': {'x': 556, 'exp': [[(540,195),(680,214),(680,223),(650,219),(600,213),(586,214),(579,222),(575,250),(540,250)]], 'fill': [[(755,273),(778,276),(782,282),(760,281)]]},
+    'mercedes': {'x': 482, 'exp': [[(470,185),(505,190),(505,201),(470,201)], [(612,414),(640,416),(666,420),(662,450),(658,462),(640,462),(613,460),(610,440)], [(565,400),(609,400),(609,483),(565,483)], [(757,418),(775,414),(776,447),(771,460),(760,460),(757,440)]], 'minf': 0.002, 'fill': [[(605,320),(614,326),(636,325),(642,330),(645,340),(651,398),(605,398)], [(609,461),(640,463),(658,463),(656,474),(609,474)], [(609,402),(614,402),(613,461),(609,461)], [(610,474),(700,474),(772,469),(776,474),(771,482),(700,483),(610,484)]]},
+    'renault': {'x': 476, 'fill': [[(491,344),(531,344),(533,378),(537,398),(510,401),(485,401),(487,370)], [(596,437),(636,441),(638,458),(597,458)], [(733,441),(746,436),(748,452),(735,456)]], 'exp': [[(608,444),(626,444),(626,458),(608,458)], [(534,377),(541,374),(547,379),(548,397),(535,398)]]},
+    'scania': {'x': 530, 'exp': [[(528,195),(546,198),(535,222),(533,240),(528,240)], [(500,417),(539,417),(537,500),(500,500)], [(722,472),(754,472),(754,483),(722,483)], [(780,431),(797,431),(797,451),(780,451)]], 'fill': [[(690,471),(705,472),(766,472),(778,466),(786,462),(787,475),(783,484),(700,484),(690,484)]]},
+    'volvo': {'x': 497, 'minf': 0.002, 'fill': [[(745,372),(765,370),(766,400),(752,400),(752,385),(745,385)]], 'exp': [[(490,188),(500,188),(500,224),(490,224)], [(590,262),(760,262),(768,345),(752,350),(605,350),(596,330)], [(598,404),(633,404),(641,440),(641,470),(605,470),(600,440)]]},
+  },
+  'vans': {
+    'ford': {'exp': [[(233,356),(312,354),(313,365),(234,366)]]},
+    'citroen': {'close': 2, 'fill': [[(252,397),(430,430),(445,432),(447,443),(430,442),(252,410)], [(300,330),(490,343),(490,350),(300,338)]], 'exp': [[(366,305),(377,305),(377,339),(366,339)], [(393,305),(404,305),(404,339),(393,339)]]},
+    'vw': {'close': 2, 'fill': [[(450,151),(480,150),(522,151),(522,162),(450,160)], [(520,152),(570,153),(600,158),(618,164),(632,174),(643,187),(650,200),(520,201)], [(560,303),(740,303),(752,315),(763,333),(767,351),(600,351),(560,345)], [(532,393),(612,392),(700,400),(785,398),(786,412),(700,414),(600,414),(545,413)]], 'exp': [[(538,159),(551,163),(552,171),(541,170)], [(540,353),(600,353),(608,360),(612,380),(614,390),(600,388),(560,383),(545,380),(542,368)]]},
+    'fiat': {'close': 3, 'fill': [[(169,318),(210,318),(210,356),(169,356)]], 'exp': [[(488,193),(582,198),(698,212),(760,262),(806,316),(720,305),(560,302),(553,293)], [(547,316),(560,317),(600,325),(630,333),(648,343),(668,357),(668,361),(640,358),(590,352),(568,347),(556,335)], [(588,388),(625,388),(645,400),(650,415),(625,412),(595,405)], [(596,449),(616,449),(616,463),(596,463)]]},
+    'mercedes': {'hole': 0, 'close': 0, 'exp': [[(482,209),(622,211),(708,303),(519,301)]], 'incl': [[(252,400),(470,410),(468,457),(380,452),(262,444),(252,430)],[(177,262),(186,262),(186,382),(177,382)]]},
+  },
 }
-group = os.path.basename(os.path.normpath(src))
-os.makedirs(out, exist_ok=True)
-session = new_session('isnet-general-use')
 
 # Перламутр: тёплый белый с лёгким холодным отливом в тенях.
 PEARL_HI = np.array([252, 250, 245], dtype=np.float32)
 PEARL_LO = np.array([196, 200, 206], dtype=np.float32)
 
+
+def polys(size, pgs):
+    m = Image.new('L', size, 0)
+    for pg in pgs:
+        ImageDraw.Draw(m).polygon([tuple(p) for p in pg], fill=255)
+    return np.asarray(m) > 127
+
+
 def components(mask, min_area):
-    """Связные области маски (4-соседство); оставить только крупные."""
-    h, w = mask.shape
-    lab = np.zeros((h, w), dtype=np.int32)
-    keep = np.zeros((h, w), dtype=bool)
-    cur = 0
-    ys, xs = np.nonzero(mask)
-    for y0, x0 in zip(ys, xs):
-        if lab[y0, x0]:
-            continue
-        cur += 1
-        stack = [(y0, x0)]
-        lab[y0, x0] = cur
-        pts = []
-        while stack:
-            y, x = stack.pop()
-            pts.append((y, x))
-            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                ny, nx = y + dy, x + dx
-                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not lab[ny, nx]:
-                    lab[ny, nx] = cur
-                    stack.append((ny, nx))
-        if len(pts) >= min_area:
-            py, px = zip(*pts)
-            keep[list(py), list(px)] = True
-    return keep
+    """Оставить только связные области (4-соседство) площадью >= min_area."""
+    lab, n = ndimage.label(mask)
+    if n == 0:
+        return mask
+    sizes = ndimage.sum(mask, lab, index=np.arange(1, n + 1))
+    keep = np.zeros(n + 1, dtype=bool)
+    keep[1:] = sizes >= min_area
+    return keep[lab]
 
-for name in names:
-    im = Image.open(os.path.join(src, name + '.webp')).convert('RGB')
-    rgb = np.asarray(im).astype(np.float32)
-    cut = remove(im, session=session)
-    alpha = np.asarray(cut)[:, :, 3].astype(np.float32) / 255.0
-    body = alpha > CFG.get(group, {}).get(name, {}).get('alpha', 0.6)
-    # Сжать силуэт на 3 px: край фона не красим.
-    body_img = Image.fromarray((body * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(7))
-    body = np.asarray(body_img) > 127
-    box = CFG.get(group, {}).get(name, {}).get('box')
-    if box:
-        # Белая кабина на белом фоне: нейросеть её не видит — кабина задана рамкой.
-        body = np.zeros_like(body); x0, y0, x1, y1 = box; body[y0:y1, x0:x1] = True
 
-    mx, mn = rgb.max(axis=2), rgb.min(axis=2)
-    sat = mx - mn
-    lum = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
-    if kind == 'dark':
-        paint = body & (sat < 26) & (lum > 52) & (lum < 205)
+def fill_holes(mask, max_area):
+    """Закрыть дыры (области не-краски, не касающиеся края кадра) площадью <= max_area."""
+    if max_area <= 0:
+        return mask
+    inv = ~mask
+    lab, n = ndimage.label(inv)
+    if n == 0:
+        return mask
+    sizes = ndimage.sum(inv, lab, index=np.arange(1, n + 1))
+    small = np.zeros(n + 1, dtype=bool)
+    small[1:] = sizes <= max_area
+    small[np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))] = False
+    small[0] = False
+    return mask | small[lab]
+
+
+def disk(r):
+    y, x = np.ogrid[-r:r + 1, -r:r + 1]
+    return x * x + y * y <= r * r
+
+
+_session = None
+
+
+def silhouette(im, cache, thr):
+    """Альфа rembg (кешируется в PNG рядом с результатом) -> маска силуэта по порогу thr."""
+    global _session
+    if os.path.exists(cache):
+        a = np.asarray(Image.open(cache).convert('L'))
     else:
-        cfg0 = CFG.get(group, {}).get(name, {})
-        paint = body & (sat < 30) & (lum > cfg0.get('lum', 150))
-    cfg = CFG.get(group, {}).get(name, {})
-    if 'x' in cfg:
-        paint[:, :cfg['x']] = False
-    for (x0, y0, x1, y1) in cfg.get('ex', []):
-        paint[y0:y1, x0:x1] = False
+        from rembg import remove, new_session
+        if _session is None:
+            _session = new_session('isnet-general-use')
+        a = np.asarray(remove(im, session=_session))[:, :, 3]
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        Image.fromarray(a, 'L').save(cache)
+    return a.astype(np.float32) / 255.0 > thr
 
-    h, w = paint.shape
-    paint = components(paint, min_area=int(cfg.get('minf', 0.006) * h * w))
-    # Закрыть мелкие дыры и сгладить край.
-    m = Image.fromarray((paint * 255).astype(np.uint8))
-    m = m.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
-    mask = np.asarray(m).astype(np.float32) / 255.0
 
-    # Перламутр: нормализуем светлоту окрашенных пикселей и кладём на шкалу перламутра.
-    sel = mask > 0.5
-    if not sel.any():
-        print(name, 'EMPTY mask'); continue
-    L = lum[sel]
-    lo, hi = np.percentile(L, 2), np.percentile(L, 98)
-    t = np.clip((lum - lo) / max(hi - lo, 1.0), 0, 1)
-    t = 0.30 + 0.70 * t  # тени не уходят в серое
-    if kind == 'light':
-        t = 0.45 + 0.55 * t
-    pearl = PEARL_LO[None, None, :] * (1 - t[..., None]) + PEARL_HI[None, None, :] * t[..., None]
-    a = mask[..., None]
-    res = rgb * (1 - a) + pearl * a
-    Image.fromarray(np.clip(res, 0, 255).astype(np.uint8)).save(os.path.join(out, name + '.webp'), quality=90, method=6)
-    Image.fromarray((mask * 255).astype(np.uint8), 'L').save(os.path.join(out, name + '-mask.png'), optimize=True)
-    prev = rgb.copy()
-    prev[sel] = prev[sel] * 0.4 + np.array([230, 40, 40]) * 0.6
-    Image.fromarray(prev.astype(np.uint8)).save(os.path.join(out, name + '-preview.png'))
-    print(name, 'paint px', int(sel.sum()))
+def main():
+    src, out, kind = sys.argv[1], sys.argv[2], sys.argv[3]
+    names = sys.argv[4:] or sorted(f[:-5] for f in os.listdir(src) if f.endswith('.webp'))
+    group = os.path.basename(os.path.normpath(src))
+    os.makedirs(out, exist_ok=True)
+    for name in names:
+        cfg = CFG.get(group, {}).get(name, {})
+        im = Image.open(os.path.join(src, name + '.webp')).convert('RGB')
+        rgb = np.asarray(im).astype(np.float32)
+        h, w = rgb.shape[:2]
+        body = silhouette(im, os.path.join(out, '.rembg', name + '.png'), cfg.get('alpha', 0.6))
+        # Сжать силуэт на 3 px: край фона не красим.
+        body = ndimage.binary_erosion(body, structure=np.ones((7, 7)))
+        if cfg.get('poly'):
+            body = polys(im.size, [cfg['poly']])  # кабина задана контуром вручную (белое на белом)
+        if cfg.get('incl'):
+            body = body | polys(im.size, cfg['incl'])
+
+        mx, mn = rgb.max(axis=2), rgb.min(axis=2)
+        sat = mx - mn
+        lum = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+        if kind == 'dark':
+            paint = body & (sat < 26) & (lum > 52) & (lum < 205)
+        else:
+            paint = body & (sat < cfg.get('sat', 30)) & (lum > cfg.get('lum', 150))
+
+        excl = np.zeros((h, w), dtype=bool)
+        if 'x' in cfg:
+            excl[:, :cfg['x']] = True
+        for (x0, y0, x1, y1) in cfg.get('ex', []):
+            excl[y0:y1, x0:x1] = True
+        if cfg.get('exp'):
+            excl |= polys(im.size, cfg['exp'])
+
+        fill = polys(im.size, cfg['fill']) if cfg.get('fill') else np.zeros((h, w), dtype=bool)
+        paint = components(paint & ~excl, int(cfg.get('minf', 0.006) * h * w))
+        paint = (paint | fill) & ~excl  # fill не проходит фильтр площади
+        # Мелкие дыры (крапины, тёмные стыки) внутри окраски закрыть; затем закрытие радиусом r.
+        paint = fill_holes(paint, cfg.get('hole', 400))
+        r = cfg.get('close', 1)
+        if r > 0:
+            pad = r + 1
+            p = ndimage.binary_closing(np.pad(paint, pad), structure=disk(r))[pad:-pad, pad:-pad]
+            paint = paint | (p & (body | fill))
+        paint &= ~excl
+        # Сгладить край.
+        m = Image.fromarray((paint * 255).astype(np.uint8))
+        m = m.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+        mask = np.asarray(m).astype(np.float32) / 255.0
+
+        # Перламутр: нормализуем светлоту окрашенных пикселей и кладём на шкалу перламутра.
+        sel = mask > 0.5
+        if not sel.any():
+            print(name, 'EMPTY mask'); continue
+        L = lum[sel]
+        lo, hi = np.percentile(L, 2), np.percentile(L, 98)
+        t = np.clip((lum - lo) / max(hi - lo, 1.0), 0, 1)
+        t = 0.30 + 0.70 * t  # тени не уходят в серое
+        if kind == 'light':
+            t = 0.45 + 0.55 * t
+        pearl = PEARL_LO[None, None, :] * (1 - t[..., None]) + PEARL_HI[None, None, :] * t[..., None]
+        a = mask[..., None]
+        res = rgb * (1 - a) + pearl * a
+        Image.fromarray(np.clip(res, 0, 255).astype(np.uint8)).save(os.path.join(out, name + '.webp'), quality=90, method=6)
+        Image.fromarray((mask * 255).astype(np.uint8), 'L').save(os.path.join(out, name + '-mask.png'), optimize=True)
+        prev = rgb.copy()
+        prev[sel] = prev[sel] * 0.4 + np.array([230, 40, 40]) * 0.6
+        Image.fromarray(prev.astype(np.uint8)).save(os.path.join(out, name + '-preview.png'))
+        print(name, 'paint px', int(sel.sum()))
+
+
+if __name__ == '__main__':
+    main()
