@@ -7136,6 +7136,7 @@ export type Database = {
           base_lon: number | null
           body_type: Database["public"]["Enums"]["body_type"] | null
           body_volume_m3: number | null
+          cab_color: string | null
           company_id: string
           company_kind: Database["public"]["Enums"]["party_role"]
           container_feet: number[]
@@ -7179,6 +7180,7 @@ export type Database = {
           base_lon?: number | null
           body_type?: Database["public"]["Enums"]["body_type"] | null
           body_volume_m3?: number | null
+          cab_color?: string | null
           company_id: string
           company_kind?: Database["public"]["Enums"]["party_role"]
           container_feet?: number[]
@@ -7222,6 +7224,7 @@ export type Database = {
           base_lon?: number | null
           body_type?: Database["public"]["Enums"]["body_type"] | null
           body_volume_m3?: number | null
+          cab_color?: string | null
           company_id?: string
           company_kind?: Database["public"]["Enums"]["party_role"]
           container_feet?: number[]
@@ -9274,6 +9277,7 @@ export type Database = {
           base_lon: number | null
           body_type: Database["public"]["Enums"]["body_type"] | null
           body_volume_m3: number | null
+          cab_color: string | null
           company_id: string
           company_kind: Database["public"]["Enums"]["party_role"]
           container_feet: number[]
@@ -11311,6 +11315,7 @@ export type Database = {
           base_lon: number | null
           body_type: Database["public"]["Enums"]["body_type"] | null
           body_volume_m3: number | null
+          cab_color: string | null
           company_id: string
           company_kind: Database["public"]["Enums"]["party_role"]
           container_feet: number[]

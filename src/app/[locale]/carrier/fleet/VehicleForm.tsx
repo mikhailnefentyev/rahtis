@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import { useActionState, useEffect, useState } from 'react';
 import { AddressInput } from '@/components/domain/AddressInput';
+import { CabColorPicker } from '@/components/domain/CabColorPicker';
+import { isCabColor, PEARL, type CabColor } from '@/lib/fleet/cabColors';
+import { hasCabPaint } from '@/lib/fleet/truckPhoto';
 import { Button, Card, CardBody, Field, Input, InputMono, Select } from '@/components/ui';
 import { saveVehicleAction, type VehicleState } from '@/lib/fleet/actions';
 import { useCompanyCountry, useI18n } from '@/lib/i18n/provider';
@@ -48,7 +51,8 @@ export function VehicleForm({
 }) {
   const { t, m, locale } = useI18n();
   /* Примеры в полях — страны перевозчика: «GD 12345» и «Gdynia» польскому, а не «HKO-441» и «Helsinki». */
-  const sample = countryPack(useCompanyCountry()).sample;
+  const companyCountry = useCompanyCountry();
+  const sample = countryPack(companyCountry).sample;
   const [state, formAction, pending] = useActionState(saveVehicleAction, initial);
   const keepFormAction = useKeepOnError(state);
 
@@ -65,6 +69,15 @@ export function VehicleForm({
   );
   /* Экспресс — фургон и грузовик для грузоперевозок: у них погрузочные метры. У тягача и самосвала груз считается по осям. */
   const express = vehicleClass === 'VAN' || vehicleClass === 'TRUCK';
+
+  /*
+   * Цвет кабины (24.11.2026) — только у классов, у снимков которых есть
+   * маска краски (hasCabPaint). Марка и номер нужны живому превью: фото
+   * той же марки с этим номером и выбранным цветом.
+   */
+  const [cabColor, setCabColor] = useState<CabColor>(isCabColor(vehicle?.cab_color) ? vehicle.cab_color : PEARL);
+  const [make, setMake] = useState(vehicle?.make ?? '');
+  const [plate, setPlate] = useState(vehicle?.plate ?? '');
 
   /* Дату техосмотра спрашиваем только там, где заявлен холодильник. */
   const [reefer, setReefer] = useState(vehicle?.reefer ?? false);
@@ -109,6 +122,7 @@ export function VehicleForm({
                 name="plate"
                 required
                 defaultValue={vehicle?.plate ?? ''}
+                onChange={(e) => setPlate(e.target.value)}
                 placeholder={sample.plate}
                 className="uppercase"
               />
@@ -117,9 +131,24 @@ export function VehicleForm({
 
           <Field label={t.vehicle.make} required>
             {(p) => (
-              <Input {...p} name="make" required defaultValue={vehicle?.make ?? ''} placeholder="Volvo FH" />
+              <Input {...p} name="make" required defaultValue={vehicle?.make ?? ''} onChange={(e) => setMake(e.target.value)} placeholder="Volvo FH" />
             )}
           </Field>
+
+          {hasCabPaint(vehicleClass) && (
+            <CabColorPicker
+              value={cabColor}
+              onChange={setCabColor}
+              label={t.vehicle.cabColor}
+              hint={t.vehicle.cabColorHint}
+              names={t.vehicle.cabColors}
+              make={make}
+              vehicleClass={vehicleClass}
+              plate={plate.trim().toUpperCase()}
+              country={companyCountry}
+              className="sm:col-span-2"
+            />
+          )}
 
           {/*
             * Водитель выбирается из водителей компании, а не вписывается:

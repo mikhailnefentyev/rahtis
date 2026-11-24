@@ -84,7 +84,7 @@ export function FleetView({
                   aria-label={`${t.action.details}: ${vehicle.plate}`}
                   className="block cursor-pointer text-left sm:w-[220px] sm:shrink-0"
                 >
-                  <TruckPhoto make={vehicle.make} vehicleClass={vehicle.vehicle_class} plate={vehicle.plate} country={country} />
+                  <TruckPhoto make={vehicle.make} vehicleClass={vehicle.vehicle_class} plate={vehicle.plate} country={country} color={vehicle.cab_color} />
                 </button>
                 <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0">

@@ -3004,6 +3004,21 @@ export const fi = {
     capacity: 'Kantavuus',
     capacityHint: 'Kaksiakselinen vetoauto ottaa 25 t, kolmiakselinen 32 t.',
     tipperAxlesHint: 'Massa akseleista: 3 akselia 28 t, 4 – 35 t, 5 – 42 t. Kasettiauto perävaunun kanssa saa enemmän – lisää perävaunu kohdassa Perävaunut.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Ohjaamon väri',
+    cabColorHint: 'Näkyy auton kuvassa.',
+    cabColors: {
+      PEARL: 'Helmiäisvalkoinen',
+      SILVER: 'Hopea',
+      GRAPHITE: 'Grafiitti',
+      BLACK: 'Musta',
+      RED: 'Punainen',
+      DARK_BLUE: 'Tummansininen',
+      BLUE: 'Sininen',
+      GREEN: 'Vihreä',
+      YELLOW: 'Keltainen',
+      ORANGE: 'Oranssi',
+    },
     containerFeet: 'Konttialusta',
     containerFeetHint:
       'Mitkä konttipituudet tämä yhdistelmä ottaa. Tyhjä tarkoittaa, ettei ajoneuvo vedä kontteja.',

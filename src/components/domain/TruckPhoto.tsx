@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
+import { cabColorOverlay } from '@/lib/fleet/cabColors';
 import { plateCountryCode, truckPhoto } from '@/lib/fleet/truckPhoto';
 
 /**
@@ -12,6 +13,11 @@ import { plateCountryCode, truckPhoto } from '@/lib/fleet/truckPhoto';
  * масштабируется вместе с кадром. Для остальных машин — та же плитка со
  * знаком по центру, чтобы карточки парка выглядели одинаково.
  *
+ * Цвет кабины (24.11.2026): у самосвала, грузовика и фургона кабина на
+ * снимке — белый перламутр, и выбранный цвет ложится слоем поверх снимка
+ * внутри маски краски (mix-blend-mode: multiply). Слой — обычный блок с
+ * CSS-маской, без скриптов; номер на бампере лежит выше слоя.
+ *
  * Без хуков: подходит и серверным страницам (приложение водителя), и
  * клиентским (парк).
  */
@@ -23,6 +29,7 @@ export function TruckPhoto({
   sizes = '(min-width: 640px) 300px, 100vw',
   priority,
   zoom = 1.3,
+  color,
   className,
 }: {
   make: string | null | undefined;
@@ -34,10 +41,13 @@ export function TruckPhoto({
   priority?: boolean;
   /** Увеличение кадра: у снимков запас поля, в маленькой плитке машину приближаем. */
   zoom?: number;
+  /** Цвет кабины (vehicles.cab_color); пусто — перламутр, как на снимке. */
+  color?: string | null;
   className?: string;
 }) {
   const photo = truckPhoto(make, vehicleClass);
   const code = plateCountryCode(country);
+  const paint = photo?.mask ? cabColorOverlay(color) : null;
 
   return (
     <div
@@ -56,6 +66,7 @@ export function TruckPhoto({
             priority={priority}
             className="object-cover"
           />
+          {paint && photo?.mask && <CabPaint color={paint} mask={photo.mask} />}
           {plate && (
             <BumperPlate
               text={plate}
@@ -83,6 +94,35 @@ export function TruckPhoto({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Краска кабины поверх снимка. Маска — PNG, где прозрачность = краска
+ * (альфа-маска: одинаково читается Chrome, Safari и Firefox, в отличие от
+ * mask-mode: luminance). Размер и положение маски — cover по центру, как
+ * object-cover у снимка: при любой пропорции плитки слой совпадает с кадром.
+ * Пока маска не загрузилась, слой прозрачен — вспышки сплошного цвета нет.
+ */
+function CabPaint({ color, mask }: { color: string; mask: string }) {
+  const url = `url(${mask})`;
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0"
+      style={{
+        backgroundColor: color,
+        mixBlendMode: 'multiply',
+        maskImage: url,
+        WebkitMaskImage: url,
+        maskSize: 'cover',
+        WebkitMaskSize: 'cover',
+        maskPosition: 'center',
+        WebkitMaskPosition: 'center',
+        maskRepeat: 'no-repeat',
+        WebkitMaskRepeat: 'no-repeat',
+      }}
+    />
   );
 }
 

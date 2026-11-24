@@ -28,6 +28,8 @@ export type DriverMe = {
   /** Марка и класс машины — для фото на главном экране (с 21.11.2026; до миграции — нет). */
   vehicle_make?: string | null;
   vehicle_class?: string | null;
+  /** Цвет кабины для фото (vehicles.cab_color, с 24.11.2026; NULL — перламутр, до миграции — нет). */
+  vehicle_color?: string | null;
   shift: {
     id: string;
     started_at: string;

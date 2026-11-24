@@ -91,9 +91,10 @@ export async function InstallmentsScreen({
   /* Машина объявления — из парка или из машин на продажу: у объявления ровно одна из двух ссылок. */
   const vehicleIds = (listings ?? []).map((l) => l.vehicle_id).filter((v): v is string => Boolean(v));
   const { data: vehicles } = vehicleIds.length
-    ? await supabase.from('vehicles').select('id, make, plate, vehicle_class').in('id', vehicleIds)
-    : { data: [] as { id: string; make: string; plate: string; vehicle_class: string }[] };
-  const vehicleById = new Map<string, { make: string; plate: string; vehicle_class: string }>([
+    ? await supabase.from('vehicles').select('id, make, plate, vehicle_class, cab_color').in('id', vehicleIds)
+    : { data: [] as { id: string; make: string; plate: string; vehicle_class: string; cab_color: string | null }[] };
+  /* Цвет кабины — только у машины своего парка; у машины на продажу его нет, фото перламутровое (24.11.2026). */
+  const vehicleById = new Map<string, { make: string; plate: string; vehicle_class: string; cab_color?: string | null }>([
     ...(vehicles ?? []).map((v) => [v.id, v] as const),
     ...(saleVehicles ?? []).map((v) => [v.id, v] as const),
   ]);
@@ -272,7 +273,7 @@ export async function InstallmentsScreen({
               return (
                 <Card key={l.id}>
                   <CardBody className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                    <TruckPhoto make={v?.make} vehicleClass={v?.vehicle_class} plate={v?.plate} country={company.country} className="sm:w-[200px] sm:shrink-0" />
+                    <TruckPhoto make={v?.make} vehicleClass={v?.vehicle_class} plate={v?.plate} country={company.country} color={v?.cab_color} className="sm:w-[200px] sm:shrink-0" />
                     <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">

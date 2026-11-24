@@ -2740,6 +2740,21 @@ export const lt = {
     capacity: 'Keliamoji galia',
     capacityHint: 'Dviašis vilkikas tempia 25 t, triašis – 32 t.',
     tipperAxlesHint: 'Masė pagal ašis (Suomija): 3 ašys 28 t, 4 – 35 t, 5 – 42 t. Kasetinis su priekaba veža daugiau – pridėkite priekabą skiltyje Priekabos.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Kabinos spalva',
+    cabColorHint: 'Rodoma transporto priemonės nuotraukoje.',
+    cabColors: {
+      PEARL: 'Perlamutrinė balta',
+      SILVER: 'Sidabrinė',
+      GRAPHITE: 'Grafito pilka',
+      BLACK: 'Juoda',
+      RED: 'Raudona',
+      DARK_BLUE: 'Tamsiai mėlyna',
+      BLUE: 'Mėlyna',
+      GREEN: 'Žalia',
+      YELLOW: 'Geltona',
+      ORANGE: 'Oranžinė',
+    },
     containerFeet: 'Konteinerių važiuoklė',
     containerFeetHint:
       'Kokio ilgio konteinerius gali vežti šis junginys. Tuščia – ši mašina konteinerių neveža.',

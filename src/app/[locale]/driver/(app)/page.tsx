@@ -74,6 +74,7 @@ export default async function DriverHome({
           make={driver.vehicle_make}
           vehicleClass={driver.vehicle_class}
           plate={driver.plate}
+          color={driver.vehicle_color}
           country={driver.company_country}
           sizes="(min-width: 640px) 560px, 100vw"
           priority

@@ -2740,6 +2740,21 @@ export const de = {
     capacity: 'Nutzlast',
     capacityHint: 'Eine 2-achsige Zugmaschine nimmt 25 t, eine 3-achsige 32 t.',
     tipperAxlesHint: 'Zulässige Gesamtmasse nach Achszahl (Finnland): 3 Achsen 28 t, 4 Achsen 35 t, 5 Achsen 42 t. Ein Kassettenfahrzeug mit Anhänger lädt mehr – Anhänger unter Anhänger hinzufügen.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Kabinenfarbe',
+    cabColorHint: 'Wird auf dem Fahrzeugfoto gezeigt.',
+    cabColors: {
+      PEARL: 'Perlweiß',
+      SILVER: 'Silber',
+      GRAPHITE: 'Graphit',
+      BLACK: 'Schwarz',
+      RED: 'Rot',
+      DARK_BLUE: 'Dunkelblau',
+      BLUE: 'Blau',
+      GREEN: 'Grün',
+      YELLOW: 'Gelb',
+      ORANGE: 'Orange',
+    },
     containerFeet: 'Container-Chassis',
     containerFeetHint:
       'Welche Containerlängen diese Kombination aufnimmt. Leer heißt: Das Fahrzeug fährt keine Container.',

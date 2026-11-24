@@ -8,6 +8,8 @@ import { getViewer } from '@/lib/auth/viewer';
 import { getDictionary, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
 import { createClient } from '@/lib/supabase/server';
 import { flashFailure } from '@/lib/forms/flash';
+import { cabColorFromForm } from '@/lib/fleet/cabColors';
+import { hasCabPaint } from '@/lib/fleet/truckPhoto';
 import type { BodyType, DocumentKind, EuroClass, TrailerKind, VehicleClass } from '@/types/db';
 
 const BUCKET = 'company-docs';
@@ -245,6 +247,12 @@ function readVehicleForm(formData: FormData) {
     adr: formData.get('adr') === '1',
     vehicle_class: vehicleClass,
     /*
+     * Цвет кабины для фото (24.11.2026) — только у классов, где на снимке
+     * есть маска краски; тягачу и при смене класса на тягач — NULL.
+     * Перламутр тоже NULL. Значение не из палитры — undefined, ниже отказ.
+     */
+    cab_color: hasCabPaint(vehicleClass) ? cabColorFromForm(formData.get('cab_color')) : null,
+    /*
      * Лишнее обнуляется здесь, а не оставляется формой: ограничение
      * vehicles_express_capacity не пропустит тягача с метрами кузова, и
      * человек увидел бы отказ прав на карточке, заполненной правильно.
@@ -315,6 +323,11 @@ export async function saveVehicleAction(
 
   if (values.reefer && !values.reefer_inspection_until) {
     return { error: t.validation.required, done: false };
+  }
+
+  /* Цвет не из палитры присылает только подделанная форма; ограничение базы отказало бы так же. */
+  if (values.cab_color === undefined) {
+    return { error: t.error.generic, done: false };
   }
 
   const supabase = await createClient();

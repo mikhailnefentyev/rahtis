@@ -2740,6 +2740,21 @@ export const sv = {
     capacity: 'Lastförmåga',
     capacityHint: 'En tvåaxlig dragbil tar 25 t, en treaxlig 32 t.',
     tipperAxlesHint: 'Vikt efter axlar (Finland): 3 axlar 28 t, 4 – 35 t, 5 – 42 t. En kassettbil med släp tar mer – lägg till släpet under Släp.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Hyttens färg',
+    cabColorHint: 'Visas på bilden av fordonet.',
+    cabColors: {
+      PEARL: 'Pärlvit',
+      SILVER: 'Silver',
+      GRAPHITE: 'Grafit',
+      BLACK: 'Svart',
+      RED: 'Röd',
+      DARK_BLUE: 'Mörkblå',
+      BLUE: 'Blå',
+      GREEN: 'Grön',
+      YELLOW: 'Gul',
+      ORANGE: 'Orange',
+    },
     containerFeet: 'Containerchassi',
     containerFeetHint:
       'Vilka containerlängder ekipaget kan ta. Tomt betyder att det inte kör containrar.',

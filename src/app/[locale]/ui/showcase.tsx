@@ -39,6 +39,9 @@ import {
   orderStatusTone,
   vehicleAccessTone,
 } from '@/components/ui';
+import { CabColorPicker } from '@/components/domain/CabColorPicker';
+import { TruckPhoto } from '@/components/domain/TruckPhoto';
+import type { CabColor } from '@/lib/fleet/cabColors';
 import { useI18n } from '@/lib/i18n/provider';
 
 /*
@@ -90,6 +93,10 @@ export function UiKitShowcase({ deadlines }: { deadlines: DemoDeadlines }) {
       </header>
 
       <div className="flex flex-col gap-12">
+        <Section title="Цвет кабины">
+          <CabColorsDemo />
+        </Section>
+
         <Section title="Палитра">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Swatch name="ground" className="bg-ground" note="фон" />
@@ -579,6 +586,56 @@ export function UiKitShowcase({ deadlines }: { deadlines: DemoDeadlines }) {
 }
 
 /* ── Вспомогательное для самой витрины ──────────────────────────────── */
+
+/*
+ * Цвет кабины на фото (24.11.2026): самосвал, грузовик и фургон в цвете
+ * из выбора и неподвижный ряд разных цветов — видно, что краска ложится
+ * только на кабину, совпадает со снимком и номер остаётся сверху.
+ */
+const PAINT_SAMPLES: { make: string; vehicleClass: string; plate: string; color: CabColor }[] = [
+  { make: 'Volvo FMX', vehicleClass: 'TIPPER', plate: 'NUP-101', color: 'RED' },
+  { make: 'Scania R450', vehicleClass: 'TRUCK', plate: 'KAS-202', color: 'DARK_BLUE' },
+  { make: 'Ford Transit', vehicleClass: 'VAN', plate: 'FUR-303', color: 'YELLOW' },
+  { make: 'MAN TGS', vehicleClass: 'TIPPER', plate: 'NUP-404', color: 'GREEN' },
+  { make: 'Mercedes-Benz Atego', vehicleClass: 'TRUCK', plate: 'KAS-505', color: 'BLACK' },
+  { make: 'Mercedes-Benz Sprinter', vehicleClass: 'VAN', plate: 'FUR-606', color: 'ORANGE' },
+];
+
+export function CabColorsDemo() {
+  const { t } = useI18n();
+  const [color, setColor] = useState<CabColor>('RED');
+
+  return (
+    <div className="flex flex-col gap-6">
+      <CabColorPicker
+        value={color}
+        onChange={setColor}
+        label={t.vehicle.cabColor}
+        hint={t.vehicle.cabColorHint}
+        names={t.vehicle.cabColors}
+        make="DAF CF"
+        vehicleClass="TIPPER"
+        plate="ABC-123"
+        country="FI"
+      />
+      <div className="grid gap-3 sm:grid-cols-3">
+        {(['TIPPER', 'TRUCK', 'VAN'] as const).map((cls) => (
+          <TruckPhoto key={cls} make={cls === 'VAN' ? 'Citroën Jumper' : 'Iveco S-Way'} vehicleClass={cls} plate="TST-777" country="FI" color={color} />
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {PAINT_SAMPLES.map((s) => (
+          <figure key={s.plate} className="flex flex-col gap-1.5">
+            <TruckPhoto make={s.make} vehicleClass={s.vehicleClass} plate={s.plate} country="FI" color={s.color} />
+            <figcaption className="text-[12px] text-ink-faint">
+              {s.make} · {t.vehicle.cabColors[s.color]}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

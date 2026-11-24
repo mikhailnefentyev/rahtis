@@ -2882,6 +2882,21 @@ export const ro = {
     capacity: 'Sarcină utilă',
     capacityHint: 'Un cap tractor cu două axe duce 25 t, unul cu trei axe 32 t.',
     tipperAxlesHint: 'Limita de greutate după numărul de axe (Finlanda): 3 axe 28 t, 4 axe 35 t, 5 axe 42 t. Un camion kasetti cu remorca sa are voie la mai mult – adăugați remorca la Remorci.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Culoarea cabinei',
+    cabColorHint: 'Apare în fotografia vehiculului.',
+    cabColors: {
+      PEARL: 'Alb perlat',
+      SILVER: 'Argintiu',
+      GRAPHITE: 'Grafit',
+      BLACK: 'Negru',
+      RED: 'Roșu',
+      DARK_BLUE: 'Albastru închis',
+      BLUE: 'Albastru',
+      GREEN: 'Verde',
+      YELLOW: 'Galben',
+      ORANGE: 'Portocaliu',
+    },
     containerFeet: 'Șasiu port-container',
     containerFeetHint:
       'Ce lungimi de container poate transporta acest ansamblu. Lăsați gol dacă nu transportă containere.',

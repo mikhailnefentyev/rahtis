@@ -16,12 +16,43 @@
  * заблуждение.
  *
  * plate — где на снимке номерной знак: центр, ширина (доли кадра) и наклон.
+ *
+ * mask — маска краски кабины (24.11.2026): у самосвалов, грузовиков и
+ * фургонов кабины на снимках белый перламутр, и цвет кабины машины
+ * кладётся поверх снимка внутри маски (src/lib/fleet/cabColors.ts). Маска —
+ * PNG той же величины, прозрачность = краска. Тягачи остаются графитовыми
+ * по решению владельца, маски у них нет и цвет не выбирается.
  * Без зависимостей: модуль читают компонент и тесты.
  */
 
 export type TruckBrand = 'volvo' | 'scania' | 'man' | 'mercedes' | 'daf' | 'iveco' | 'renault';
 
 export const TRUCK_PHOTO_SIZE = { width: 960, height: 600 } as const;
+
+/*
+ * Папка снимков по классу машины и есть ли у снимков маска краски кабины.
+ * Отсюда же форма решает, показывать ли выбор цвета, — список классов
+ * не повторяется в другом месте.
+ */
+const PHOTO_SET: Record<string, { dir: string; paint: boolean }> = {
+  TRACTOR: { dir: 'trucks', paint: false },
+  TIPPER: { dir: 'tippers', paint: true },
+  TRUCK: { dir: 'rigids', paint: true },
+  VAN: { dir: 'vans', paint: true },
+};
+
+/** Можно ли выбрать цвет кабины у машины этого класса. */
+export function hasCabPaint(vehicleClass: string | null | undefined): boolean {
+  return Boolean(vehicleClass && PHOTO_SET[vehicleClass]?.paint);
+}
+
+function photoFiles(vehicleClass: string, brand: string) {
+  const set = PHOTO_SET[vehicleClass];
+  return {
+    src: `/media/${set.dir}/${brand}.webp`,
+    mask: set.paint ? `/media/${set.dir}/${brand}-paint.png` : null,
+  };
+}
 
 /*
  * Площадка номера на каждом снимке (в пикселях кадра 960 × 600): центр,
@@ -110,7 +141,7 @@ export function truckPhoto(make: string | null | undefined, vehicleClass: string
     const v = VAN_PLATE[van];
     return {
       brand: van,
-      src: `/media/vans/${van}.webp`,
+      ...photoFiles('VAN', van),
       plate: { x: v.x / TRUCK_PHOTO_SIZE.width, y: v.y / TRUCK_PHOTO_SIZE.height, w: v.w / TRUCK_PHOTO_SIZE.width, skew: v.skew },
     };
   }
@@ -121,7 +152,7 @@ export function truckPhoto(make: string | null | undefined, vehicleClass: string
     if (!brand || !t) return null;
     return {
       brand,
-      src: `/media/${tipper ? 'tippers' : 'rigids'}/${brand}.webp`,
+      ...photoFiles(vehicleClass, brand),
       plate: { x: t.x / TRUCK_PHOTO_SIZE.width, y: t.y / TRUCK_PHOTO_SIZE.height, w: t.w / TRUCK_PHOTO_SIZE.width, skew: t.skew },
     };
   }
@@ -131,7 +162,7 @@ export function truckPhoto(make: string | null | undefined, vehicleClass: string
   const p = PLATE[brand];
   return {
     brand,
-    src: `/media/trucks/${brand}.webp`,
+    ...photoFiles('TRACTOR', brand),
     plate: { x: p.x / TRUCK_PHOTO_SIZE.width, y: p.y / TRUCK_PHOTO_SIZE.height, w: p.w / TRUCK_PHOTO_SIZE.width, skew: p.skew },
   };
 }

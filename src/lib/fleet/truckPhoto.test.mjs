@@ -3,7 +3,9 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { plateCountryCode, truckBrand, truckPhoto } from './truckPhoto.ts';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { hasCabPaint, plateCountryCode, truckBrand, truckPhoto } from './truckPhoto.ts';
 
 test('марка из свободного текста', () => {
   assert.equal(truckBrand('Volvo FH 500'), 'volvo');
@@ -53,4 +55,33 @@ test('самосвал: снимок 8×4 по марке', () => {
   assert.equal(truckPhoto('Volvo FMX', 'TIPPER').src, '/media/tippers/volvo.webp');
   assert.equal(truckPhoto('DAF CF', 'TIPPER').src, '/media/tippers/daf.webp');
   assert.equal(truckPhoto('Sisu Polar', 'TIPPER'), null);
+});
+
+/* Цвет кабины (24.11.2026): маска есть у самосвалов, грузовиков и фургонов, у тягачей нет. */
+test('маска краски только у классов с перламутровой кабиной', () => {
+  assert.equal(hasCabPaint('TIPPER'), true);
+  assert.equal(hasCabPaint('TRUCK'), true);
+  assert.equal(hasCabPaint('VAN'), true);
+  assert.equal(hasCabPaint('TRACTOR'), false);
+  assert.equal(hasCabPaint('TRAILER'), false);
+  assert.equal(hasCabPaint(null), false);
+
+  assert.equal(truckPhoto('Volvo FH 500', 'TRACTOR').mask, null);
+  assert.equal(truckPhoto('Scania R560', 'TIPPER').mask, '/media/tippers/scania-paint.png');
+  assert.equal(truckPhoto('MAN TGL', 'TRUCK').mask, '/media/rigids/man-paint.png');
+  assert.equal(truckPhoto('Ford Transit', 'VAN').mask, '/media/vans/ford-paint.png');
+});
+
+test('у каждого снимка с маской файл маски лежит рядом', () => {
+  const pub = fileURLToPath(new URL('../../../public', import.meta.url));
+  const makes = ['Volvo', 'Scania', 'MAN', 'Mercedes-Benz', 'DAF', 'Iveco', 'Renault', 'Ford', 'Citroën', 'Fiat', 'VW'];
+  for (const cls of ['TRACTOR', 'TIPPER', 'TRUCK', 'VAN']) {
+    for (const make of makes) {
+      const photo = truckPhoto(make, cls);
+      if (!photo) continue;
+      assert.ok(existsSync(pub + photo.src), photo.src);
+      assert.equal(Boolean(photo.mask), hasCabPaint(cls), `${cls} ${make}`);
+      if (photo.mask) assert.ok(existsSync(pub + photo.mask), photo.mask);
+    }
+  }
 });

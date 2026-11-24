@@ -2889,6 +2889,21 @@ export const en = {
     capacity: 'Payload',
     capacityHint: 'A two-axle tractor takes 25 t, a three-axle one 32 t.',
     tipperAxlesHint: 'Weight limit by axles (Finland): 3 axles 28 t, 4 axles 35 t, 5 axles 42 t. A kasetti truck with its trailer is allowed more – add the trailer under Trailers.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Cab colour',
+    cabColorHint: 'Shown on the vehicle photo.',
+    cabColors: {
+      PEARL: 'Pearl white',
+      SILVER: 'Silver',
+      GRAPHITE: 'Graphite',
+      BLACK: 'Black',
+      RED: 'Red',
+      DARK_BLUE: 'Dark blue',
+      BLUE: 'Blue',
+      GREEN: 'Green',
+      YELLOW: 'Yellow',
+      ORANGE: 'Orange',
+    },
     containerFeet: 'Container chassis',
     containerFeetHint:
       'Which container lengths this rig can take. Leave empty if it doesn’t haul containers.',

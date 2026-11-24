@@ -2739,6 +2739,21 @@ export const pl = {
     capacity: 'Ładowność',
     capacityHint: 'Ciągnik dwuosiowy bierze 25 t, trzyosiowy 32 t.',
     tipperAxlesHint: 'Masa według osi (Finlandia): 3 osie 28 t, 4 – 35 t, 5 – 42 t. Pojazd kasetowy z przyczepą zabierze więcej – dodaj przyczepę w sekcji Przyczepy.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Kolor kabiny',
+    cabColorHint: 'Widoczny na zdjęciu pojazdu.',
+    cabColors: {
+      PEARL: 'Biały perłowy',
+      SILVER: 'Srebrny',
+      GRAPHITE: 'Grafitowy',
+      BLACK: 'Czarny',
+      RED: 'Czerwony',
+      DARK_BLUE: 'Granatowy',
+      BLUE: 'Niebieski',
+      GREEN: 'Zielony',
+      YELLOW: 'Żółty',
+      ORANGE: 'Pomarańczowy',
+    },
     containerFeet: 'Podwozie kontenerowe',
     containerFeetHint:
       'Jakie długości kontenerów przyjmie ten zestaw. Puste pole: pojazd nie wozi kontenerów.',

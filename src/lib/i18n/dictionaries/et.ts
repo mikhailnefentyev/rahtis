@@ -2740,6 +2740,21 @@ export const et = {
     capacity: 'Kandevõime',
     capacityHint: 'Kaheteljeline sadulveok võtab 25 t, kolmeteljeline 32 t.',
     tipperAxlesHint: 'Mass telgede järgi (Soome): 3 telge 28 t, 4 – 35 t, 5 – 42 t. Kassettauto haagisega võtab rohkem – lisa haagis jaotises Haagised.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Kabiini värv',
+    cabColorHint: 'Näidatakse sõiduki pildil.',
+    cabColors: {
+      PEARL: 'Pärlvalge',
+      SILVER: 'Hõbedane',
+      GRAPHITE: 'Grafiithall',
+      BLACK: 'Must',
+      RED: 'Punane',
+      DARK_BLUE: 'Tumesinine',
+      BLUE: 'Sinine',
+      GREEN: 'Roheline',
+      YELLOW: 'Kollane',
+      ORANGE: 'Oranž',
+    },
     containerFeet: 'Konteinerišassii',
     containerFeetHint:
       'Milliseid konteineripikkusi see autorong võtab. Tühi tähendab, et auto konteinereid ei vea.',

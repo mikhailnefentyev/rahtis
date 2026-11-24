@@ -2740,6 +2740,21 @@ export const lv = {
     capacity: 'Kravnesība',
     capacityHint: 'Divasu vilcējs velk 25 t, trīsasu — 32 t.',
     tipperAxlesHint: 'Masa pēc asīm (Somija): 3 asis 28 t, 4 – 35 t, 5 – 42 t. Kasešu auto ar piekabi var vairāk – pievienojiet piekabi sadaļā Piekabes.',
+    /* Цвет кабины на фото машины (24.11.2026, src/lib/fleet/cabColors.ts). */
+    cabColor: 'Kabīnes krāsa',
+    cabColorHint: 'Redzama transportlīdzekļa attēlā.',
+    cabColors: {
+      PEARL: 'Pērļbalta',
+      SILVER: 'Sudraba',
+      GRAPHITE: 'Grafīta pelēka',
+      BLACK: 'Melna',
+      RED: 'Sarkana',
+      DARK_BLUE: 'Tumši zila',
+      BLUE: 'Zila',
+      GREEN: 'Zaļa',
+      YELLOW: 'Dzeltena',
+      ORANGE: 'Oranža',
+    },
     containerFeet: 'Konteineru šasija',
     containerFeetHint:
       'Kāda garuma konteinerus šis sastāvs var paņemt. Tukšs nozīmē, ka auto konteinerus nevelk.',
