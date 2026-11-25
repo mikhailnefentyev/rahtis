@@ -10,7 +10,7 @@
 -- Налоговая справка — по-прежнему 90 дней.
 --
 -- Условия: фраза «проверка выписки действует 12 месяцев» убрана в
--- черновиках TERMS и SHIPPER_AGREEMENT (fi, en); активация — решение
+-- черновике TERMS (fi, en; в SHIPPER_AGREEMENT этой фразы нет); активация — решение
 -- пользователя в /admin/legal.
 -- ═══════════════════════════════════════════════════════════════════
 
@@ -69,7 +69,7 @@ declare
   v_doc uuid;
   v_n integer;
 begin
-  foreach v_kind in array array['TERMS', 'SHIPPER_AGREEMENT']::public.legal_kind[] loop
+  foreach v_kind in array array['TERMS']::public.legal_kind[] loop
     v_doc := pg_temp.draft_of(v_kind);
     update public.legal_clauses
     set body = replace(replace(body,
