@@ -12,15 +12,39 @@
  *   NO — обычный: документа закон не требует, печатаем накладную по
  *        желанию; опасный — только Avfallsdeklarering;
  *   PL, LT, LV — любой вывезенный грунт только в госсистеме (BDO, GPAIS,
- *        APUS); EE — опасный сейчас, с 01.01.2027 любой — PISTRIK.
+ *        APUS); EE — опасный сейчас, с 01.01.2027 любой — PISTRIK;
+ *   NL — begeleidingsbrief (Wm 10.39, 10.44), печатаем сами, с номером
+ *        VIHB перевозчика (Wm 10.55) — 25.11.2026;
+ *   BE — по регионам: Фландрия Grondbank, Валлония Walterre, Брюссель
+ *        Bruxelles Environnement (Brudalex) — 25.11.2026.
  *
  * Где нужна госсистема, RAHTIS пока туда не подаёт: страница показывает
  * это прямо и даёт данные рейса для ввода — не выдаёт свою бумагу за
  * законный документ.
  */
 
-export type SiteCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO';
-export const SITE_COUNTRIES: readonly SiteCountry[] = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO'];
+export type SiteCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL';
+export const SITE_COUNTRIES: readonly SiteCountry[] = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL'];
+
+/**
+ * Регион Бельгии по индексу объекта (25.11.2026). Регион в объекте не
+ * хранится, а документ на грунт у каждого региона свой. Правило по
+ * индексу: 1000–1299 Брюссель, 1300–1499 и 4000–7999 Валлония, остальное
+ * Фландрия. У границ регионов бывают исключения — поэтому регион только
+ * выбирает подсказку, а без индекса показываем все три системы.
+ */
+export type BeRegion = 'VL' | 'WAL' | 'BXL';
+
+export function beRegionOf(address: string | null | undefined): BeRegion | null {
+  if (!address) return null;
+  /* Последнее совпадение: номер дома из 4 цифр стоит раньше индекса. */
+  const all = address.match(/\b[1-9]\d{3}\b/g);
+  if (!all) return null;
+  const code = Number(all[all.length - 1]);
+  if (code < 1300) return 'BXL';
+  if (code < 1500 || (code >= 4000 && code < 8000)) return 'WAL';
+  return 'VL';
+}
 
 export function isSiteCountry(value: unknown): value is SiteCountry {
   return typeof value === 'string' && (SITE_COUNTRIES as readonly string[]).includes(value);
@@ -130,6 +154,22 @@ const LABELS: Record<SiteCountry, Labels> = {
     ticket: 'Bon de cântar', pending: 'Așteaptă confirmarea șefului de șantier',
     soil: 'Starea pământului', contaminated: 'Pământ contaminat', clean: 'Pământ necontaminat',
   },
+  /* NL — подписи begeleidingsbrief (Wm 10.38–10.39), 25.11.2026; носителем не вычитано. */
+  NL: {
+    holder: 'Ontdoener', carrier: 'Vervoerder', receiver: 'Ontvanger / verwerker', time: 'Datum en tijd van het transport',
+    from: 'Laadplaats (herkomst)', to: 'Losplaats (bestemming)', waste: 'Euralcode en omschrijving', quantity: 'Hoeveelheid',
+    holderOk: 'Bevestiging ontdoener', carrierOk: 'Bevestiging vervoerder', receiverOk: 'Bevestiging ontvanger',
+    ticket: 'Weegbon', pending: 'Wacht op bevestiging uitvoerder',
+    soil: 'Kwaliteit grond', contaminated: 'Verontreinigde grond', clean: 'Schone grond',
+  },
+  /* BE — Фландрия и регион не определён: по-нидерландски; Валлония и Брюссель — LABELS_BE_FR. */
+  BE: {
+    holder: 'Opdrachtgever / ontdoener', carrier: 'Vervoerder', receiver: 'Bestemming (ontvanger)', time: 'Datum en tijd van het transport',
+    from: 'Herkomst (werf)', to: 'Bestemming', waste: 'Euralcode en omschrijving', quantity: 'Hoeveelheid',
+    holderOk: 'Bevestiging opdrachtgever', carrierOk: 'Bevestiging vervoerder', receiverOk: 'Ontvangstverklaring',
+    ticket: 'Weegbon', pending: 'Wacht op bevestiging werfleider',
+    soil: 'Kwaliteit bodem', contaminated: 'Verontreinigde grond', clean: 'Niet-verontreinigde grond',
+  },
   DE: {
     holder: 'Abfallerzeuger / Besitzer', carrier: 'Beförderer', receiver: 'Annahmestelle', time: 'Datum und Uhrzeit der Fuhre',
     from: 'Anfallstelle (Baustelle)', to: 'Verbleib (Annahmestelle)', waste: 'Abfallschlüssel und Bezeichnung', quantity: 'Menge',
@@ -139,8 +179,27 @@ const LABELS: Record<SiteCountry, Labels> = {
   },
 };
 
+/* Валлония и Брюссель — по-французски (25.11.2026; носителем не вычитано). */
+const LABELS_BE_FR: Labels = {
+  holder: 'Maître d’ouvrage / producteur', carrier: 'Transporteur', receiver: 'Destinataire', time: 'Date et heure du transport',
+  from: 'Lieu de chargement (chantier)', to: 'Lieu de destination', waste: 'Code et dénomination du déchet', quantity: 'Quantité',
+  holderOk: 'Confirmation du producteur', carrierOk: 'Confirmation du transporteur', receiverOk: 'Confirmation du destinataire',
+  ticket: 'Ticket de pesée', pending: 'En attente de la confirmation du chef de chantier',
+  soil: 'Qualité des terres', contaminated: 'Terres polluées', clean: 'Terres non polluées',
+};
+
 /** Госсистема, без которой рейс по закону не оформить. */
-type StateSystem = { name: string; url: string; local: string; en: string };
+type StateSystem = {
+  name: string;
+  url: string;
+  local: string;
+  en: string;
+  /** Ещё системы — когда регион не определён (BE без индекса), 25.11.2026. */
+  more?: readonly { name: string; url: string }[];
+};
+
+/** Пустая строка документа — вписывается от руки (номер разрешения, afvalstroomnummer), 25.11.2026. */
+export type BlankField = { local: string; en: string; hint?: { local: string; en: string } };
 
 export type WasteDoc = {
   country: SiteCountry;
@@ -153,6 +212,12 @@ export type WasteDoc = {
   /** Замечание под таблицей: на языке страны и по-английски. */
   note: { local: string; en: string } | null;
   state: StateSystem | null;
+  /** Строки для номеров, которых у нас нет (25.11.2026). */
+  blanks: readonly BlankField[];
+  /** Язык подписей и названий груза: у BE 'nl' или 'fr' по региону, иначе код страны строчными. */
+  lang: string;
+  /** Регион Бельгии, по которому выбран документ; null — не определён или не BE. */
+  region: BeRegion | null;
 };
 
 const SYSTEMS = {
@@ -162,7 +227,18 @@ const SYSTEMS = {
   EE: { name: 'PISTRIK (KOTKAS)', url: 'https://kotkas.envir.ee' },
   DE: { name: 'eANV (ZKS-Abfall)', url: 'https://www.gadsys.de' },
   NO: { name: 'Avfallsdeklarering', url: 'https://avfallsdeklarering.miljodirektoratet.no' },
+  BE_VL: { name: 'Grondbank', url: 'https://www.grondbank.be' },
+  BE_WAL: { name: 'Walterre', url: 'https://www.walterre.be' },
+  BE_BXL: { name: 'Bruxelles Environnement', url: 'https://environnement.brussels' },
 } as const;
+
+/** Уточнения к документу: груз и адрес объекта (25.11.2026). */
+export type WasteDocOptions = {
+  /** Груз — грунт: в NL afvalstroomnummer для грунта к месту применения не нужен. */
+  soil?: boolean;
+  /** Адрес объекта: по индексу выбирается регион Бельгии. */
+  address?: string | null;
+};
 
 /** EE: с этого дня saatekiri в PISTRIK нужен на любой отход, не только опасный. */
 const EE_ALL_WASTE_FROM = '2027-01-01';
@@ -176,13 +252,19 @@ const EE_ALL_WASTE_FROM = '2027-01-01';
  * в work.ts). Чистый грунт вне обязанности (SYKE 30.10.2026): вместо документа —
  * простая запись о рейсе. В остальных странах правило своё и от отметки не зависит.
  */
-export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: string, fiRequired = true): WasteDoc {
-  const labels = LABELS[country];
-  const print = (title: string, titleEn: string, law: string, note: WasteDoc['note'] = null): WasteDoc => ({
-    country, mode: 'PRINT', title, titleEn, law, labels, note, state: null,
+export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: string, fiRequired = true, options: WasteDocOptions = {}): WasteDoc {
+  const region = country === 'BE' ? beRegionOf(options.address) : null;
+  const french = region === 'WAL' || region === 'BXL';
+  const labels = french ? LABELS_BE_FR : LABELS[country];
+  const lang = country === 'BE' ? (french ? 'fr' : 'nl') : country.toLowerCase();
+  const base = { country, labels, lang, region };
+  const print = (title: string, titleEn: string, law: string, note: WasteDoc['note'] = null, blanks: readonly BlankField[] = []): WasteDoc => ({
+    ...base, mode: 'PRINT', title, titleEn, law, note, state: null, blanks,
   });
-  const state = (title: string, titleEn: string, law: string, sys: { name: string; url: string }, local: string, en: string): WasteDoc => ({
-    country, mode: 'STATE', title, titleEn, law, labels, note: null, state: { ...sys, local, en },
+  const state = (
+    title: string, titleEn: string, law: string, sys: { name: string; url: string }, local: string, en: string, blanks: readonly BlankField[] = [],
+  ): WasteDoc => ({
+    ...base, mode: 'STATE', title, titleEn, law, note: null, state: { ...sys, local, en }, blanks,
   });
 
   switch (country) {
@@ -238,6 +320,64 @@ export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: strin
         local: 'Fișa înregistrează încărcătura, greutatea și destinatarul. Formularul de transport al deșeurilor (de exemplu formularul de încărcare-descărcare prevăzut de HG 1061/2008) se întocmește conform cerințelor în vigoare – verificați la agenția pentru protecția mediului (APM). Această fișă nu îl înlocuiește.',
         en: 'This record shows the load, weight and receiver. The waste transport form required in Romania (e.g. the loading-unloading form under HG 1061/2008) is completed under the rules in force – check with the environmental protection agency (APM). This record does not replace it.',
       });
+    /*
+     * Нидерланды (25.11.2026, docs/countries/nl.md § 7). Begeleidingsbrief
+     * даёт ontdoener, перевозчик возит его с грузом и передаёт приёмщику
+     * (Wm 10.39, 10.44). Чужие отходы за плату — только с записью в
+     * VIHB-lijst NIWO (Wm 10.55); номер печатается из регистраций компании.
+     * Afvalstroomnummer выдаёт приёмщик; для грунта к месту применения
+     * (toepassing) он не нужен — iplo.nl «Transport van grond of baggerspecie».
+     */
+    case 'NL': {
+      const vihb = 'Zonder vermelding op de VIHB-lijst mag u afvalstoffen van anderen niet tegen vergoeding vervoeren (Wm 10.55); het VIHB-certificaat «KOPIE» moet in het voertuig liggen.';
+      const vihbEn = 'Without a VIHB listing you may not transport other parties’ waste for payment (Wm 10.55); the VIHB “KOPIE” certificate must be in the vehicle.';
+      return print('Begeleidingsbrief (afvalstoffen)', 'Waste consignment note', 'Wet milieubeheer art. 10.39, 10.44; art. 10.55 (VIHB)', options.soil && !hazardous
+        ? {
+            local: `Grond naar een toepassingslocatie of tijdelijke opslag: transportbegeleidingsformulier verplicht, afvalstroomnummer niet nodig. ${vihb}`,
+            en: `Soil to an application site or temporary storage: a transport document is required, a waste stream number is not. ${vihbEn}`,
+          }
+        : {
+            local: `Het afvalstroomnummer wordt verstrekt door de ontvanger (verwerker). ${vihb}`,
+            en: `The waste stream number is issued by the receiver (processor). ${vihbEn}`,
+          }, [
+        {
+          local: 'Afvalstroomnummer',
+          en: 'Waste stream number',
+          hint: { local: 'niet nodig voor grond naar een toepassingslocatie', en: 'not needed for soil to an application site' },
+        },
+      ]);
+    }
+    /*
+     * Бельгия (25.11.2026, docs/countries/be.md § 7): документ на грунт
+     * региональный. Фландрия — vrachtbon на каждый рейс с номером
+     * grondverzettoelating / grondtransportmelding (Grondbank, VLAREBO);
+     * Валлония — Document de Transport Walterre от 20 м³ (AGW 5.07.2018);
+     * Брюссель — Brudalex 3.0, документ на рейс не подтверждён. Наша бумага —
+     * запись о рейсе с весом; номер разрешения вписывается от руки.
+     */
+    case 'BE': {
+      if (region === 'VL') {
+        return state('Vrachtbon grondverzet (rittenregistratie)', 'Soil transport note (trip record)', 'VLAREBO (grondverzetregeling); VLAREMA hfst. 6', SYSTEMS.BE_VL,
+          'Elke rit vraagt een transportdocument met het nummer van de grondverzettoelating of grondtransportmelding van Grondbank; de vervoerder moet aangesloten zijn bij Grondbank. Andere afvalstoffen: identificatieformulier (VLAREMA). Deze afdruk vervangt die documenten niet.',
+          'Each trip needs a transport document with the Grondbank soil transfer permit or notification number; the carrier must be affiliated with Grondbank. Other waste: identification form (VLAREMA). This printout does not replace those documents.',
+          [{ local: 'Nr. grondverzettoelating / grondtransportmelding', en: 'Soil transfer permit / notification no.' }]);
+      }
+      if (region === 'WAL') {
+        return state('Fiche de trajet (terres)', 'Soil trip record', 'AGW du 5 juillet 2018 relatif à la gestion et à la traçabilité des terres', SYSTEMS.BE_WAL,
+          'Au-delà de 20 m³ (ou pour un terrain suspect), un Document de Transport Walterre est requis avant le transport, en au moins deux exemplaires à bord ; le transporteur est enregistré auprès de Walterre. Cette fiche ne le remplace pas.',
+          'Above 20 m³ (or for a suspect site) a Walterre Transport Document is required before transport, with at least two copies on board; the carrier is registered with Walterre. This record does not replace it.',
+          [{ local: 'N° Document de Transport (Walterre)', en: 'Walterre Transport Document no.' }]);
+      }
+      if (region === 'BXL') {
+        return state('Fiche de trajet (terres)', 'Soil trip record', 'Brudalex 3.0 (Région de Bruxelles-Capitale)', SYSTEMS.BE_BXL,
+          'Région de Bruxelles-Capitale : la traçabilité des terres et des déchets suit Brudalex 3.0 — vérifiez auprès de Bruxelles Environnement quel document accompagne chaque trajet. Cette fiche ne le remplace pas.',
+          'Brussels-Capital Region: soil and waste traceability follows Brudalex 3.0 — check with Brussels Environment which document must accompany each trip. This record does not replace it.');
+      }
+      const doc = state('Vrachtbon / fiche de trajet', 'Soil trip record', 'Gewestelijke regels / règles régionales', SYSTEMS.BE_VL,
+        'Het document voor grondverzet hangt af van het gewest: Vlaanderen — Grondbank, Wallonië — Walterre, Brussel — Bruxelles Environnement (Brudalex). Vul de postcode van de werf in om het juiste document te tonen.',
+        'The soil transport document depends on the region: Flanders — Grondbank, Wallonia — Walterre, Brussels — Brussels Environment (Brudalex). Add the site postcode to show the right one.');
+      return { ...doc, state: doc.state && { ...doc.state, more: [SYSTEMS.BE_WAL, SYSTEMS.BE_BXL] } };
+    }
     case 'PL':
       return state('Karta przekazania odpadów (KPO)', 'Waste transfer card (KPO)', 'Ustawa o odpadach, art. 67 i 69', SYSTEMS.PL,
         'KPO tworzy się wyłącznie w BDO przed rozpoczęciem transportu; wydruk z RAHTIS nie zastępuje karty. RAHTIS nie łączy się jeszcze z BDO – wpisz dane poniżej w BDO.',

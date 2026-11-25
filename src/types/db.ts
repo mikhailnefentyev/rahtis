@@ -158,6 +158,10 @@ export type ShipperOffer = Omit<
   on_time_pct?: number | null;
   /* Значок «Tarkastettu» (verification_badges_for_offers) — только да/нет, без имени. */
   verified?: boolean;
+  /* Запрос цены (offer_quotes, 25.11.2026): цена перевозчика без НДС, заметка, когда поменял. */
+  price_cents?: number | null;
+  quote_note?: string | null;
+  price_updated_at?: string | null;
 };
 
 /**

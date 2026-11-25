@@ -2,6 +2,7 @@
  * Счёт перевозчика клиенту за работу на объекте: строки, ALV, номер для
  * платежа (viitenumero). Чистые функции — без базы, их проверяют тесты.
  */
+import { belgianStructuredReference } from '../invoices/peppol/ubl.ts';
 import type { Pricing } from './work';
 
 /**
@@ -34,9 +35,17 @@ export function rfReference(base: string): string {
   return `RF${String(98 - rest).padStart(2, '0')}${ref}`;
 }
 
-/** Ссылка платежа по стране продавца: финскому — viitenumero, остальным — RF. */
+/**
+ * Ссылка платежа по стране продавца: финскому — viitenumero, бельгийскому —
+ * структурированная OGM/VCS «+++123/4567/89012+++» (25.11.2026: её ждут
+ * бельгийские банки и бухгалтерии, она же уходит в выгрузку Peppol),
+ * остальным — RF.
+ */
 export function paymentReference(base: string, sellerCountry: string | null | undefined): string {
-  return (sellerCountry ?? 'FI').toUpperCase() === 'FI' ? finnishReference(base) : rfReference(base);
+  const country = (sellerCountry ?? 'FI').toUpperCase();
+  if (country === 'FI') return finnishReference(base);
+  if (country === 'BE') return belgianStructuredReference(base);
+  return rfReference(base);
 }
 
 export type InvoiceDay = {

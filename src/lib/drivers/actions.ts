@@ -475,6 +475,10 @@ export async function saveTesAction(_previous: FormState, formData: FormData): P
 
   const holiday = bps(formData, 'holiday_pct') ?? 0;
   if (holiday > 30000) return { error: t.validation.positiveNumber, done: false };
+  /* Недельная норма и готовность (BE, NL — 25.11.2026); пределы проверит и база. */
+  const availability = bps(formData, 'availability_pct') ?? 10_000;
+  if (availability > 30000) return { error: t.validation.positiveNumber, done: false };
+  const basis = str(formData, 'overtime_basis');
 
   const country = str(formData, 'country').toUpperCase();
 
@@ -500,7 +504,11 @@ export async function saveTesAction(_previous: FormState, formData: FormData): P
     sunday_bps: bps(formData, 'sunday_pct') ?? 0,
     evening_bps: bps(formData, 'evening_pct') ?? 0,
     night_bps: bps(formData, 'night_pct') ?? 0,
-    overtime_basis: str(formData, 'overtime_basis') === 'PERIOD' ? 'PERIOD' : 'DAY',
+    overtime_basis: basis === 'PERIOD' || basis === 'WEEK' ? basis : 'DAY',
+    weekly_regular_minutes: hours('weekly_regular_hours') ?? 2400,
+    week_daily_limit_minutes: hours('week_daily_limit_hours') || null,
+    week_weekdays_only: formData.get('week_weekdays_only') === 'on',
+    availability_bps: availability,
     period_regular_minutes: hours('period_regular_hours') ?? 4800,
     /* Отсчёт периодов — понедельник; база это проверит. */
     period_anchor: /^\d{4}-\d{2}-\d{2}$/.test(str(formData, 'period_anchor'))
@@ -575,7 +583,16 @@ export async function copyTesTemplateAction(formData: FormData): Promise<void> {
 
 /* ── Суточные ───────────────────────────────────────────────────── */
 
-const ALLOWANCE_RULES = ['PL_DOMESTIC', 'PL_INTERNATIONAL', 'EE_ABROAD', 'LV_TRIP', 'LT_ABROAD', 'GENERIC'] as const;
+const ALLOWANCE_RULES = [
+  'PL_DOMESTIC',
+  'PL_INTERNATIONAL',
+  'EE_ABROAD',
+  'LV_TRIP',
+  'LT_ABROAD',
+  'GENERIC',
+  'BE_SEJOUR',
+  'NL_CAO_HOURLY',
+] as const;
 type AllowanceRuleCode = (typeof ALLOWANCE_RULES)[number];
 
 /** Параметры правила из формы; пустое поле — ключ не пишется, движок возьмёт значение по умолчанию. */
@@ -612,6 +629,12 @@ function allowanceParams(rule: AllowanceRuleCode, form: FormData): Record<string
       put('half_bps', bps(form, 'half_pct'));
       break;
     }
+    case 'BE_SEJOUR':
+      put('over24Cents', cents(form, 'over24'));
+      put('under24Cents', cents(form, 'under24'));
+      break;
+    /* NL: суммы CAO ст. 40 — из шаблона, формой не правятся (параметры сохраняются при правке набора). */
+    case 'NL_CAO_HOURLY':
     case 'GENERIC':
       break;
   }

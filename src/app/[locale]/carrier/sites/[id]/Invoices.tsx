@@ -21,6 +21,8 @@ export type InvoiceRow = {
   paid_at?: string | null;
   reminder_1_at?: string | null;
   reminder_2_at?: string | null;
+  /* Продавец и покупатель — бельгийские плательщики НДС: законный счёт только через Peppol (25.11.2026). */
+  peppolOnly?: boolean;
 };
 
 /** Счета объекта: отправить сейчас и список выставленных с PDF. */
@@ -105,7 +107,12 @@ export function Invoices({ jobId, schedule, invoices }: { jobId: string; schedul
                   <Button size="sm" onClick={() => openPdf(inv.id)}>
                     {s.pdf}
                   </Button>
+                  {/* Peppol BIS 3.0 (UBL) — перевозчик отправляет сам, своей программой или через Hermes (25.11.2026). */}
+                  <a href={`/${locale}/carrier/invoices/${inv.id}/ubl`} download title={t.shipperInvoices.ublHint} className="text-xs text-accent hover:underline">
+                    {t.shipperInvoices.ubl}
+                  </a>
                 </span>
+                {inv.peppolOnly && <p className="w-full text-xs font-medium text-warn">{t.shipperInvoices.peppolCopySeller}</p>}
               </CardBody>
             </Card>
           ))}

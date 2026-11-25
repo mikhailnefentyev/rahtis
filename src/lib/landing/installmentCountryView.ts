@@ -4,6 +4,7 @@ import {
   installmentCountryEntry,
   installmentInterestOffered,
   installmentMaxRateBps,
+  installmentRepossessionVatAuto,
   installmentSellerInvoices,
   MAX_RATE_BPS,
   openInstallmentCountries,
@@ -54,7 +55,11 @@ export type InstallmentCalcCountry = {
   scenarioText: string;
   /** Не Финляндия: вместо блока налога продавца одна фраза. */
   taxNote?: string;
-  /** Польша и Румыния: счета выставляет продавец в KSeF / RO e-Factura. */
+  /**
+   * Польша и Румыния: счета выставляет продавец в KSeF / RO e-Factura.
+   * Бельгия и Нидерланды (25.11.2026): Peppol / реестр RDW и что НДС при
+   * возврате машины платформа не считает.
+   */
   note?: string;
 };
 
@@ -149,7 +154,8 @@ export function installmentCountryView(base: InstallmentCopy, locale: string, co
       thresholdsText: text.thresholdsText,
       scenarioText: lc.scenarioText,
       taxNote: lc.taxNote,
-      note: sic ? text.listingNote : undefined,
+      /* Бельгия и Нидерланды (25.11.2026): НДС при возврате не считается — оговорка страны об этом и о рисках. */
+      note: sic || !installmentRepossessionVatAuto(code) ? text.listingNote : undefined,
     },
     lede: lc.lede,
     how: [

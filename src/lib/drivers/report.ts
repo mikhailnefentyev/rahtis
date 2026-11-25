@@ -146,8 +146,14 @@ export function tesRules(
       validFrom: r.valid_from,
       hourlyCents: r.hourly_cents,
     })),
-    overtimeBasis: set.overtime_basis === 'PERIOD' ? 'PERIOD' : 'DAY',
+    overtimeBasis: set.overtime_basis === 'PERIOD' || set.overtime_basis === 'WEEK' ? set.overtime_basis : 'DAY',
     periodRegularMinutes: set.period_regular_minutes,
+    /* Недельная норма, готовность и минимум часа — с 25.11.2026 (BE, NL). */
+    weeklyRegularMinutes: set.weekly_regular_minutes ?? 2400,
+    weekDailyLimitMinutes: set.week_daily_limit_minutes ?? null,
+    weekWeekdaysOnly: set.week_weekdays_only ?? false,
+    availabilityBps: set.availability_bps ?? 10_000,
+    minHourlyFloor: hourlyFloor(set.min_hourly_floor),
     periodAnchor: set.period_anchor,
     eveningBps: set.evening_bps,
     nightBps: set.night_bps,
@@ -174,6 +180,20 @@ export function tesRules(
   };
 }
 
+/** Минимум ставки часа по датам из jsonb [{ "from": "2026-07-01", "cents": 1499 }]. */
+function hourlyFloor(value: unknown): Array<{ validFrom: string; hourlyCents: number }> {
+  if (!Array.isArray(value)) return [];
+  const out: Array<{ validFrom: string; hourlyCents: number }> = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') continue;
+    const { from, cents } = item as { from?: unknown; cents?: unknown };
+    if (typeof from === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(from) && typeof cents === 'number' && cents > 0) {
+      out.push({ validFrom: from, hourlyCents: Math.round(cents) });
+    }
+  }
+  return out;
+}
+
 /** Сдвиг даты YYYY-MM-DD на n дней. */
 function shiftDate(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);
@@ -181,7 +201,16 @@ function shiftDate(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-const RULES = new Set(['PL_DOMESTIC', 'PL_INTERNATIONAL', 'EE_ABROAD', 'LV_TRIP', 'LT_ABROAD', 'GENERIC']);
+const RULES = new Set([
+  'PL_DOMESTIC',
+  'PL_INTERNATIONAL',
+  'EE_ABROAD',
+  'LV_TRIP',
+  'LT_ABROAD',
+  'GENERIC',
+  'BE_SEJOUR',
+  'NL_CAO_HOURLY',
+]);
 
 const emptyAllowanceTotals = (currency: string): AllowanceSummary['totals'] => ({
   currency,
@@ -347,6 +376,17 @@ export async function buildDriverReport(input: {
   );
   const now = Date.now();
   const months = fullMonths(input.from, input.to);
+  /* Местная минута начала смены — время выезда для суточных BE и NL. */
+  const minuteFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: companyTimeZone,
+    hourCycle: 'h23',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  const minuteOf = (iso: string) => {
+    const [h, m] = minuteFormat.format(new Date(iso)).split(':').map(Number);
+    return h * 60 + m;
+  };
 
   const entries: DriverReportEntry[] = [];
 
@@ -488,6 +528,7 @@ export async function buildDriverReport(input: {
       dates: days.map((d) => d.date),
       shifts: own.map((s) => ({ start: s.started_at, end: s.ended_at })),
       dayOf: (iso) => dateInZone(new Date(iso), companyTimeZone),
+      minuteOf,
       facts: ownFacts,
       auto,
       now,

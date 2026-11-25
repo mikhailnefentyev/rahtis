@@ -21,7 +21,7 @@ import { ApiError, type ApiContext } from './handler';
  */
 
 const ORDER_COLUMNS =
-  'id,ref,shipper_ref,order_type,haul_kind,container_feet,ldm,trailer,trailer_plate,distance_km,rate_cents,currency,comment,status,dispatch_mode,contract_party,desk_contract,created_at,published_at,deadline_at,closed_at,updated_at,waiting_cents,waiting';
+  'id,ref,shipper_ref,order_type,haul_kind,container_feet,ldm,trailer,trailer_plate,distance_km,rate_cents,currency,pricing_mode,comment,status,dispatch_mode,contract_party,desk_contract,created_at,published_at,deadline_at,closed_at,updated_at,waiting_cents,waiting';
 
 const STOP_COLUMNS =
   'order_id,sequence,role,place_name,company_name,address,city,country,lat,lon,scheduled_date,scheduled_time,eta_at,arrived_at,completed_at,trailer_loaded,cargo_weight_kg,consignee,contact_name,contact_phone,external_ref,seal_required,note,damage_note,arrived_lat,arrived_lon,completed_lat,completed_lon,completed_accuracy_m,eta_source,eta_updated_at';
@@ -37,7 +37,9 @@ type OrderRow = {
   trailer: string | null;
   trailer_plate: string | null;
   distance_km: number;
-  rate_cents: number;
+  /* Пусто у запроса цены (QUOTE) до выбора предложения (25.11.2026). */
+  rate_cents: number | null;
+  pricing_mode: string;
   /* Валюта ставки (PLN, SEK, RON у прямых заказов в своей валюте) — аудит 21.11.2026, 2.16. */
   currency: string | null;
   comment: string | null;
@@ -157,7 +159,9 @@ function orderOut(o: OrderRow) {
     trailer: o.trailer,
     trailer_plate: o.trailer_plate,
     distance_km: o.distance_km,
-    rate: money(o.rate_cents, o.currency),
+    /* QUOTE: цены нет, пока заказчик не выбрал предложение; после — цена выбранного (25.11.2026). */
+    pricing_mode: o.pricing_mode === 'QUOTE' ? 'QUOTE' : o.pricing_mode === 'PER_KM' ? 'PER_KM' : 'FIXED',
+    rate: o.rate_cents === null ? null : money(o.rate_cents, o.currency),
     comment: o.comment,
     dispatch: o.dispatch_mode,
     /* DIRECT — договор напрямую с перевозчиком (все новые с 6.11.2026), RAHTIS — старые заказы с Aivomaa как стороной. */
@@ -442,6 +446,18 @@ export async function orderOffers(ctx: ApiContext, ref: string) {
   const admin = createAdminClient();
   const { data, error } = await admin.rpc('api_order_offers', { p_key_id: ctx.keyId, p_order_ids: [order.id] });
   if (error) throw error;
+  /*
+   * Цена предложения на запрос цены (QUOTE, 25.11.2026). Служебным ключом:
+   * заказ уже проверен как заказ компании ключа (findOrder), а связь с
+   * машиной — только id отклика, без перевозчика.
+   */
+  const { data: priced } = await admin
+    .from('order_offers')
+    .select('id, price_cents, note, price_updated_at')
+    .eq('order_id', order.id)
+    .not('price_cents', 'is', null);
+  const priceOf = new Map((priced ?? []).map((p) => [p.id, p]));
+  const currency = order.currency ?? 'EUR';
 
   return {
     ref: order.ref,
@@ -453,6 +469,9 @@ export async function orderOffers(ctx: ApiContext, ref: string) {
         chosen: o.is_chosen,
         assigned: o.is_assigned,
         created_at: o.created_at,
+        price: priceOf.has(o.offer_id) ? money(priceOf.get(o.offer_id)!.price_cents as number, currency) : null,
+        note: priceOf.get(o.offer_id)?.note ?? null,
+        price_updated_at: priceOf.get(o.offer_id)?.price_updated_at ?? null,
         vehicle: {
           plate: o.plate,
           make: o.make,

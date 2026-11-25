@@ -499,5 +499,6 @@ test('Польша и Румыния не меняют пороги других
   assert.equal(INSTALLMENT_RULES.FI_OSKL.remedyAllowed, remedyAllowed);
   assert.equal(INSTALLMENT_RULES.FI_OSKL.thresholds, thresholds);
   assert.equal(installmentRules('NO'), null);
-  assert.deepEqual(Object.keys(INSTALLMENT_RULES).sort(), ['DE_BGB449', 'DK_KAL', 'EE_VOS', 'FI_OSKL', 'LT_CK6414', 'LV_CL2070', 'PL_KC589', 'RO_CC1755', 'SE_AVBL']);
+  /* + Бельгия и Нидерланды (25.11.2026). */
+  assert.deepEqual(Object.keys(INSTALLMENT_RULES).sort(), ['BE_PANDWET69', 'DE_BGB449', 'DK_KAL', 'EE_VOS', 'FI_OSKL', 'LT_CK6414', 'LV_CL2070', 'NL_BW7_90', 'PL_KC589', 'RO_CC1755', 'SE_AVBL']);
 });

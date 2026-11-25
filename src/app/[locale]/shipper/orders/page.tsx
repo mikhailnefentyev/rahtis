@@ -145,7 +145,9 @@ export default async function OrdersPage({
    * и значок «Tarkastettu» (только да/нет). Значки знакомых машин — с
    * перевозчиком там, где он заказчику и так известен.
    */
-  const [{ data: scores }, { data: badges }, { data: knownBadges }] = await Promise.all([
+  /* Запрос цены (25.11.2026): цены предложений — отдельной функцией, связь по offer_id. */
+  const quoteOrderIds = (orders ?? []).filter((o) => o.pricing_mode === 'QUOTE' && withCarrierIds.includes(o.id)).map((o) => o.id);
+  const [{ data: scores }, { data: badges }, { data: knownBadges }, { data: quoteRows }] = await Promise.all([
     (offers ?? []).length
       ? supabase.rpc('offer_scorecards', { p_order_ids: withCarrierIds })
       : Promise.resolve({ data: [] }),
@@ -155,7 +157,11 @@ export default async function OrdersPage({
     (known ?? []).length
       ? supabase.rpc('verification_badges_for_known')
       : Promise.resolve({ data: [] as { vehicle_id: string; verified: boolean; carrier_id: string | null }[] }),
+    quoteOrderIds.length
+      ? supabase.rpc('offer_quotes', { p_order_ids: quoteOrderIds })
+      : Promise.resolve({ data: [] as { offer_id: string; price_cents: number; note: string; price_updated_at: string }[] }),
   ]);
+  const quoteByOffer = new Map((quoteRows ?? []).map((q) => [q.offer_id, q]));
   const scoreByOffer = new Map((scores ?? []).map((s) => [s.offer_id, s]));
   const verifiedOffers = new Set((badges ?? []).filter((b) => b.verified).map((b) => b.offer_id));
   const badgeByVehicle = new Map((knownBadges ?? []).map((b) => [b.vehicle_id, b]));
@@ -197,8 +203,14 @@ export default async function OrdersPage({
   for (const offer of (offers ?? []) as ShipperOffer[]) {
     const score = scoreByOffer.get(offer.offer_id);
     const verified = verifiedOffers.has(offer.offer_id);
+    const priced = quoteByOffer.get(offer.offer_id);
+    const quote = priced
+      ? { price_cents: priced.price_cents, quote_note: priced.note, price_updated_at: priced.price_updated_at }
+      : {};
     (offersByOrder[offer.order_id] ??= []).push(
-      score ? { ...offer, verified, trips: score.trips, on_time_pct: score.on_time_pct } : { ...offer, verified },
+      score
+        ? { ...offer, ...quote, verified, trips: score.trips, on_time_pct: score.on_time_pct }
+        : { ...offer, ...quote, verified },
     );
   }
 

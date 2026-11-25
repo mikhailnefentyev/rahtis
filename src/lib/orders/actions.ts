@@ -282,6 +282,8 @@ function explainPublish(t: Dictionary, code: string | undefined, message: string
   if (code === '55003' && isDowntimeConflict({ message })) return t.maintenance.downtime.orderConflict;
   if (code === '55001' || code === '55002' || code === '55003') return t.direct.notFit;
   if (code === '55000') return t.orderForm.needActive;
+  /* Запрос цены с прямым заказом или группой (app.create_order_for, 25.11.2026). */
+  if (code === '22023' && message?.includes('Запрос цены')) return t.boardQuotes.onlyDesk;
   if (code === '22023' && message?.includes('групп')) return t.direct.groupPickTwo;
   /* Проверка валюты в базе (orders_zz_currency_guard): не евро — только напрямую. */
   if (code === '22023' && message?.includes('другой валюте')) return t.orderForm.currencyErrorDirect;
@@ -305,7 +307,7 @@ function readCurrency(formData: FormData): { currency: Currency | null } | { err
   return isCurrency(raw) ? { currency: raw } : { error: true };
 }
 
-type OrderPricingInput = { mode: 'FIXED' | 'PER_KM'; perKmCents: number | null };
+type OrderPricingInput = { mode: 'FIXED' | 'PER_KM' | 'QUOTE'; perKmCents: number | null };
 
 
 function readOrderForm(
@@ -319,15 +321,22 @@ function readOrderForm(
    * фиксированная: там цена своя (ставка × ориентир).
    */
   const perKmMode = str(formData, 'pricing_mode') === 'PER_KM' && haulKind(str(formData, 'haul_kind')) !== 'TIPPER';
+  /* Запрос цены (25.11.2026): цены нет — её предложат перевозчики; режим база ставит при создании. */
+  const quoteMode = str(formData, 'pricing_mode') === 'QUOTE' && haulKind(str(formData, 'haul_kind')) !== 'TIPPER';
   const perKmCents = perKmMode ? toCents(str(formData, 'rate_per_km')) : null;
   if (perKmMode && (!perKmCents || perKmCents > 100000)) return { error: t.validation.positiveNumber };
-  const rateCents =
-    perKmMode && perKmCents && Number.isFinite(distance) && distance > 0
+  const rateCents = quoteMode
+    ? null
+    : perKmMode && perKmCents && Number.isFinite(distance) && distance > 0
       ? perKmTotal(perKmCents, distance)
       : toCents(str(formData, 'rate'));
-  const pricing: OrderPricingInput = perKmMode && perKmCents ? { mode: 'PER_KM', perKmCents } : { mode: 'FIXED', perKmCents: null };
+  const pricing: OrderPricingInput = quoteMode
+    ? { mode: 'QUOTE', perKmCents: null }
+    : perKmMode && perKmCents
+      ? { mode: 'PER_KM', perKmCents }
+      : { mode: 'FIXED', perKmCents: null };
 
-  if (!rateCents || !Number.isFinite(distance) || distance <= 0) {
+  if ((!quoteMode && !rateCents) || !Number.isFinite(distance) || distance <= 0) {
     return { error: t.validation.positiveNumber };
   }
 
@@ -429,7 +438,7 @@ function readOrderForm(
        */
       trailer_plate: str(formData, 'trailer_plate').toUpperCase().replace(/\s+/g, ''),
       distance_km: String(distance),
-      rate_cents: String(rateCents),
+      rate_cents: rateCents === null ? '' : String(rateCents),
       comment: str(formData, 'comment'),
       /*
        * Источник пробега и кэш маршрута. distance_km остаётся тем, что
@@ -471,6 +480,11 @@ export async function publishOrderAction(
   const hold = /^[0-9a-f-]{36}$/i.test(spaceOffer);
   if (hold && !['VAN', 'TRUCK', 'SEMI'].includes(str(formData, 'haul_kind'))) {
     return { error: t.capacity.holdOnlyExpress, ref: null };
+  }
+  /* Запрос цены — только общий стол: свободному месту, прямому заказу и группе нужна цена. */
+  const quoting = form.pricing.mode === 'QUOTE';
+  if (quoting && (hold || ['DIRECT', 'GROUP'].includes(str(formData, 'dispatch')))) {
+    return { error: t.boardQuotes.onlyDesk, ref: null };
   }
 
   /*
@@ -599,6 +613,8 @@ export async function ownOrderAction(_previous: PublishState, formData: FormData
 
   const form = readOrderForm(formData, t);
   if ('error' in form) return { error: form.error, ref: null };
+  /* Свой рейс — со своей ценой: запроса цены у него нет. */
+  if (form.pricing.mode === 'QUOTE') return { error: t.boardQuotes.onlyDesk, ref: null };
 
   const vehicle = str(formData, 'own_vehicle_id');
   if (!vehicle) return { error: t.direct.chooseVehicle, ref: null };

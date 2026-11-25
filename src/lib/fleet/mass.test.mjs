@@ -200,3 +200,46 @@ test('DK: одиночный грузовик с 1.1.2026 — 20 и 28 т; DE: �
   assert.equal(legalMassKg('DK', truck(3), [], { on: '2026-01-01' }).kg, 28_000);
   assert.deepEqual(legalMassKg('DE', truck(3), []), { kg: 26_000, basis: 'upper' });
 });
+
+/* 25.11.2026: Бельгия (AR 15.03.1968 art. 32bis) и Нидерланды (Regeling voertuigen 5.18.17a–e). */
+const truck2 = { kind: 'TRUCK', axles: 2 };
+const truck3 = { kind: 'TRUCK', axles: 3 };
+const semi2 = { kind: 'SEMI', axles: 2, twinWheels: false };
+const full3 = { kind: 'FULL', axles: 3, twinWheels: false };
+const center2 = { kind: 'CENTER_AXLE', axles: 2, twinWheels: false };
+
+test('BE: одиночный 2 оси — 19 т, 3 оси — 26 т; общий потолок сцепки 44 т', () => {
+  assert.equal(legalMassKg('BE', truck2, []).kg, 19_000);
+  assert.equal(legalMassKg('BE', truck3, []).kg, 26_000);
+  assert.deepEqual(legalMassKg('BE', tractor3, [semi3]), { kg: 44_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('BE', tractor2, [semi3]), { kg: 44_000, basis: 'upper' });
+  assert.equal(legalMassKg('BE', tractor2, [semi2]).kg, 39_000);
+  assert.equal(legalMassKg('BE', truck2, [center2]).kg, 36_000);
+  assert.equal(legalMassKg('BE', truck3, [full3]).kg, 44_000);
+});
+
+test('BE: классы дорог — Валлония 50 т, Фландрия 48 т только 3+3 тягач, LZV 60 т до 30.6.2027', () => {
+  assert.deepEqual(legalMassKg('BE', tractor3, [semi3], { roadClass: 'BE_WAL50' }), { kg: 50_000, basis: 'upper' });
+  assert.equal(legalMassKg('BE', truck3, [full3], { roadClass: 'BE_WAL50' }).kg, 50_000);
+  assert.equal(legalMassKg('BE', tractor3, [semi3], { roadClass: 'BE_VL48' }).kg, 48_000);
+  assert.equal(legalMassKg('BE', truck3, [full3], { roadClass: 'BE_VL48' }).kg, 44_000);
+  assert.equal(legalMassKg('BE', tractor2, [semi3], { roadClass: 'BE_WAL50' }).kg, 44_000);
+  assert.equal(legalMassKg('BE', tractor3, [semi3], { roadClass: 'LZV', on: '2027-06-30' }).kg, 60_000);
+  assert.equal(legalMassKg('BE', tractor3, [semi3], { roadClass: 'LZV', on: '2027-07-01' }).kg, 44_000);
+});
+
+test('NL: до 50 т и для машин не из NL; 2+3 — 48,5 т «до»; одиночный 2 оси — 21,5 т', () => {
+  assert.deepEqual(legalMassKg('NL', tractor3, [semi3]), { kg: 50_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('NL', tractor2, [semi3]), { kg: 48_500, basis: 'upper' });
+  assert.equal(legalMassKg('NL', nuppi5, [cassette4]).kg, 50_000);
+  assert.deepEqual(legalMassKg('NL', truck2, []), { kg: 21_500, basis: 'exact' });
+  assert.equal(legalMassKg('NL', nuppi4, []).kg, 37_000);
+  assert.equal(legalMassKg('NL', tractor3, [semi3], { roadClass: 'LZV' }).kg, 60_000);
+});
+
+test('NL: техпаспорт режет закон — тягач FI с GCW 44 т', () => {
+  const m = combinationMass('NL', { ...tractor3, tareKg: 9_000 }, [{ ...semi3, grossMaxKg: 35_000, tareKg: 7_000 }]);
+  assert.equal(m.legalKg, 50_000);
+  assert.equal(m.limitKg, 44_000);
+  assert.equal(m.payloadKg, 28_000);
+});

@@ -18,12 +18,14 @@ import { LT_TEXTS } from './lt.ts';
 import { DE_TEXTS } from './de.ts';
 import { PL_TEXTS } from './pl.ts';
 import { RO_TEXTS } from './ro.ts';
+import { BE_TEXTS } from './be.ts';
+import { NL_TEXTS } from './nl.ts';
 import { SELLER_INVOICE_SYSTEMS, SELLER_INVOICE_TEXTS, type SellerInvoiceCountry } from './sellerInvoices.ts';
 import type { InstallmentCommonCopy, InstallmentLawCopy } from './types.ts';
 
 export type { InstallmentCommonCopy, InstallmentLawCopy } from './types.ts';
 
-export type LawCountry = 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO';
+export type LawCountry = 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO' | 'BE' | 'NL';
 
 export const LAW_TEXTS: Record<LawCountry, Record<Locale, InstallmentLawCopy>> = {
   EE: EE_TEXTS,
@@ -34,6 +36,9 @@ export const LAW_TEXTS: Record<LawCountry, Record<Locale, InstallmentLawCopy>> =
   DE: DE_TEXTS,
   PL: PL_TEXTS,
   RO: RO_TEXTS,
+  /* Бельгия и Нидерланды (25.11.2026): be.ts и nl.ts. */
+  BE: BE_TEXTS,
+  NL: NL_TEXTS,
 };
 
 /*
@@ -182,6 +187,13 @@ export type InstallmentCountryExtras = {
    * передачи» вместо «первый счёт» и кнопки справки о передаче.
    */
   sellerInvoices?: { system: string; listingNote: string; firstPaymentLabel: string; handoverDoc: string };
+  /**
+   * Короткая оговорка страны о документах и рисках без «счетов только у
+   * продавца» (25.11.2026): Бельгия — Peppol, оговорка до передачи, реестр
+   * залогов; Нидерланды — реестр RDW показывает только покупателя (BW 3:86).
+   * Показывается там же, где оговорка Польши и Румынии.
+   */
+  listingNote?: string;
 };
 
 /* Поля основного набора (copy.ts), которые заменяет страна. Тип — по форме, без импорта copy.ts. */
@@ -339,6 +351,7 @@ export function withCountryTexts<T extends BaseCopy>(base: T, locale: string, co
       invoiceNote: law.invoiceNote,
       /* Германия (23.11.2026): к общей оговорке — что шаблон является AGB (§ 307 BGB). */
       legalNotice: law.legalNoticeExtra ? `${LEGAL_NOTICE[l]} ${law.legalNoticeExtra}` : LEGAL_NOTICE[l],
+      ...(!si && law.listingNote ? { listingNote: law.listingNote } : {}),
       ...(si && sic
         ? {
             sellerInvoices: {

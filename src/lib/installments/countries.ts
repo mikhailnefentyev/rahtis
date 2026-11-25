@@ -72,6 +72,28 @@
  *     старшим 30 дней, rules.ts RO_CC1755), затем срок 15 дней; оговорку о
  *     собственности надо записать в RNPM до передачи.
  *
+ * Бельгия и Нидерланды открыты так же, по be.md и nl.md (25.11.2026, «с
+ * изменениями»; постоянное указание владельца — открывать новые страны, как
+ * Польшу и Румынию). Отличия:
+ *   · Бельгия: счёт между бельгийскими плательщиками НДС с 01.01.2026 —
+ *     только структурированный электронный через Peppol, PDF — копия
+ *     (peppolInvoices). Платформа готовит счета, как в Германии, а законный
+ *     счёт продавец отправляет выгрузкой Peppol UBL через свою программу или
+ *     бесплатный портал Hermes. Оговорка о собственности должна быть
+ *     письменной и подписанной до передачи (Pandwet ст. 69); запись в
+ *     Nationaal Pandregister — право продавца, не условие (ст. 29 § 2).
+ *     Пороги договорные: два взноса и 10 % (5 % при сроке больше трёх лет)
+ *     цены с НДС, затем ingebrekestelling на 15 дней (rules.ts BE_PANDWET69);
+ *   · Нидерланды: huurkoop (BW 7:84–7:100); PDF законен с согласия покупателя
+ *     (Wet OB art. 35b, согласие — п. 4.2 договора). Реестр RDW показывает
+ *     только покупателя (houder), и добросовестный приобретатель у него
+ *     получает машину (BW 3:86) — это прямо сказано продавцу. Порог — взнос
+ *     просрочен два месяца, затем ingebrekestelling на 14 дней (NL_BW7_90);
+ *   · в обеих: НДС при возврате машины платформа не считает
+ *     (repossessionVatAuto: false) — порядок кредит-ноты и корректировки
+ *     НДС подтверждает местный бухгалтер; проценты за просрочку — законная
+ *     ставка с датой (STATUTORY_LATE_INTEREST).
+ *
  * СПИСОК ОТКРЫТЫХ СТРАН ПОВТОРЁН В БАЗЕ: функция app.installment_country_open
  * (последняя миграция, где она определена). Меняешь open здесь — меняй и там;
  * расхождение ловит тест countries.test.mjs.
@@ -100,7 +122,14 @@ import { COUNTRY_PACKS, type CountryCode } from '../country/index.ts';
  * (договор п. 9.1, KC 491 § 1);
  * RO_CC1755 — Румыния: закон (Codul civil 1756, 1/8 цены) диспозитивен,
  * договорные — 30 дней и 1/8 цены с НДС, или два взноса со старшим 30 дней,
- * или весь остаток, затем срок 15 дней (договор п. 9.2–9.3).
+ * или весь остаток, затем срок 15 дней (договор п. 9.2–9.3);
+ * BE_PANDWET69 — Бельгия: законных порогов нет (Pandwet ст. 69, BW 5.90–5.93),
+ * договорные — два взноса и 10 % (5 %) цены с НДС либо последний взнос или
+ * весь остаток, затем ingebrekestelling на 15 дней (договор п. 9.1, 25.11.2026);
+ * NL_BW7_90 — Нидерланды: для B2B порогов нет (BW 7:97), договорные по
+ * образцу 7:77 — взнос просрочен не меньше двух месяцев либо просрочен
+ * последний взнос или весь остаток, затем ingebrekestelling на 14 дней
+ * (договор п. 9.1, 25.11.2026).
  */
 export type InstallmentRulesId =
   | 'FI_OSKL'
@@ -111,13 +140,17 @@ export type InstallmentRulesId =
   | 'LT_CK6414'
   | 'DE_BGB449'
   | 'PL_KC589'
-  | 'RO_CC1755';
+  | 'RO_CC1755'
+  | 'BE_PANDWET69'
+  | 'NL_BW7_90';
 
 /**
  * Шаблон договора. FI_OSAMAKSU — ContractPdf.tsx, договор по финскому праву;
  * EE_JARELMAKS, LV_NOMAKSA, SE_AVBETALNING и DK_KREDITKOEB — тексты
  * contractText/ee.ts, lv.ts, se.ts и dk.ts, печатает CountryContractPdf.tsx;
- * LT_ISSIMOKETINAI, DE_RATENKAUF, PL_RATY и RO_RATE — lt.ts, de.ts, pl.ts и ro.ts.
+ * LT_ISSIMOKETINAI, DE_RATENKAUF, PL_RATY и RO_RATE — lt.ts, de.ts, pl.ts и ro.ts;
+ * BE_AFBETALING — be.ts (нидерландский и французский текст, 25.11.2026),
+ * NL_HUURKOOP — nl.ts (25.11.2026).
  */
 export type InstallmentContractId =
   | 'FI_OSAMAKSU'
@@ -128,7 +161,9 @@ export type InstallmentContractId =
   | 'LT_ISSIMOKETINAI'
   | 'DE_RATENKAUF'
   | 'PL_RATY'
-  | 'RO_RATE';
+  | 'RO_RATE'
+  | 'BE_AFBETALING'
+  | 'NL_HUURKOOP';
 
 export type InstallmentCountryEntry = {
   /** Раздел открыт компаниям этой страны. */
@@ -166,6 +201,20 @@ export type InstallmentCountryEntry = {
    * отрицательна. Поля нет — общий предел калькулятора (50 %).
    */
   maxRateBps?: number;
+  /**
+   * true — законный счёт между компаниями страны — только структурированный
+   * электронный через Peppol (Бельгия с 01.01.2026, 25.11.2026). Платформа
+   * готовит счёт и даёт выгрузку Peppol BIS 3.0 (UBL); отправляет продавец
+   * своей программой или через портал Hermes, PDF — только копия.
+   */
+  peppolInvoices?: true;
+  /**
+   * false — НДС при возврате машины платформа не считает и не показывает
+   * расчёт «стоимость × (1 + ставка)»: порядок (кредит-нота продавца,
+   * корректировка вычета покупателя) подтверждает местный бухгалтер
+   * (Бельгия, Нидерланды, 25.11.2026). Поля нет — как было.
+   */
+  repossessionVatAuto?: false;
 };
 
 const CLOSED: InstallmentCountryEntry = { open: false, rules: null, contract: null, contractLanguage: null, vatOnFirstInvoice: null };
@@ -233,10 +282,50 @@ export const INSTALLMENT_COUNTRIES: Record<CountryCode, InstallmentCountryEntry>
    * НДС (art. 292). Все счета — только в RO e-Factura и только продавцом.
    */
   RO: { open: true, rules: 'RO_CC1755', contract: 'RO_RATE', contractLanguage: 'ro', vatOnFirstInvoice: false, sellerInvoices: true },
-  /* Бельгия и Нидерланды (25.11.2026): страны платформы, рассрочка пока закрыта — право стран не изучено. */
-  BE: CLOSED,
-  NL: CLOSED,
+  /*
+   * Бельгия (25.11.2026): koop op afbetaling met eigendomsvoorbehoud (Pandwet
+   * ст. 69–72). Весь НДС со всей цены при передаче, предоплата — при
+   * получении (Директива 2006/112 ст. 14(2)(b); бельгийские ст. 10, 17 WBTW
+   * не прочитаны): первый счёт как в Финляндии, но законный счёт — Peppol.
+   * Договор — нидерландский или французский по региону сторон (be.ts).
+   */
+  BE: {
+    open: true,
+    rules: 'BE_PANDWET69',
+    contract: 'BE_AFBETALING',
+    contractLanguage: 'nl',
+    vatOnFirstInvoice: true,
+    peppolInvoices: true,
+    repossessionVatAuto: false,
+  },
+  /*
+   * Нидерланды (25.11.2026): huurkoop (BW 7:84 lid 3 b). Afgifte по huurkoop —
+   * поставка товара (Wet OB art. 3 lid 1 b), НДС со всей суммы в начале
+   * (Stcrt. 2023, 17200, п. 3.4.1): первый счёт как в Финляндии.
+   */
+  NL: { open: true, rules: 'NL_BW7_90', contract: 'NL_HUURKOOP', contractLanguage: 'nl', vatOnFirstInvoice: true, repossessionVatAuto: false },
 };
+
+/**
+ * Законная ставка процентов за просрочку в торговых сделках, б. п., с датами
+ * (25.11.2026). Меняется 1 января и 1 июля (ставка ЕЦБ + 8 п. п.), поэтому
+ * каждая запись — со сроком; за пределами известных сроков — null, и тексты
+ * говорят «законная ставка» без числа.
+ *   · BE — закон 02.08.2002 ст. 5, 10,50 % на 01.07–31.12.2026 (Your Europe,
+ *     таблица Еврокомиссии; публикацию FOD Financiën не открывали);
+ *   · NL — BW 6:119a, 6:120 lid 2, 10,4 % с 01.07.2026 (rijksoverheid.nl);
+ *     до 31.12.2026 — следующее полугодие ещё не объявлено.
+ */
+export const STATUTORY_LATE_INTEREST: Partial<Record<CountryCode, { from: string; to: string; bps: number; source: string }[]>> = {
+  BE: [{ from: '2026-07-01', to: '2026-12-31', bps: 1050, source: 'Wet 02.08.2002 art. 5' }],
+  NL: [{ from: '2026-07-01', to: '2026-12-31', bps: 1040, source: 'BW 6:119a, 6:120 lid 2' }],
+};
+
+/** Законная ставка за просрочку на день (ГГГГ-ММ-ДД); null — неизвестна. */
+export function statutoryLateInterestBps(country: string | null | undefined, day: string): number | null {
+  const list = STATUTORY_LATE_INTEREST[(country ?? '').toUpperCase() as CountryCode] ?? [];
+  return list.find((r) => r.from <= day && day <= r.to)?.bps ?? null;
+}
 
 export type InstallmentCountry = {
   code: CountryCode;
@@ -336,6 +425,22 @@ export function installmentSellerInvoices(country: string | null | undefined): b
 export function vatRateText(vatBps: number, locale: string): string {
   const percent = (vatBps / 100).toLocaleString(locale === 'en' ? 'en-GB' : locale, { maximumFractionDigits: 2 });
   return `${percent} %`;
+}
+
+/**
+ * Законный ли счёт — только Peppol (Бельгия, 25.11.2026): тогда у счёта
+ * рядом с PDF — выгрузка UBL и пометка «PDF — копия».
+ */
+export function installmentPeppolInvoices(country: string | null | undefined): boolean {
+  return installmentCountryEntry(country)?.peppolInvoices === true;
+}
+
+/**
+ * Считает ли платформа НДС при возврате машины (25.11.2026): в Бельгии и
+ * Нидерландах — нет, только «спросите местного бухгалтера».
+ */
+export function installmentRepossessionVatAuto(country: string | null | undefined): boolean {
+  return installmentCountryEntry(country)?.repossessionVatAuto !== false;
 }
 
 /** Коды открытых стран — для фильтров открытой страницы и сверки с базой. */

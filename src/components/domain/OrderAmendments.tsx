@@ -54,6 +54,14 @@ function useFieldLabels(): Record<string, string> {
     rate_cents: t.orderForm.rate,
     vehicle: t.trustWins.fieldVehicle,
     driver: t.vehicle.driver,
+
+    /* Поля заказа, которые заказчик правит до выбора перевозчика (ORDER_EDITED, 25.11.2026). */
+    shipper_ref: t.orderForm.shipperRef,
+    comment: t.order.comment,
+    trailer: t.orderForm.trailer,
+    trailer_plate: t.orderForm.trailerPlate,
+    ldm: t.orderForm.ldm,
+    rate_per_km_cents: t.trustWins.ratePerKm,
   };
 }
 
@@ -135,6 +143,8 @@ export function OrderAmendments({
       return t.role[code] ?? String(value);
     }
     if (field === 'rate_cents' && typeof value === 'number') return f.money(value, currency);
+    if (field === 'rate_per_km_cents' && typeof value === 'number') return `${f.money(value, currency)}/${t.unit.km}`;
+    if (field === 'ldm') return new Intl.NumberFormat(t.meta.intl).format(Number(value));
     if (field === 'distance_km' && typeof value === 'number') {
       return m('order.distance', { km: value });
     }
@@ -187,7 +197,9 @@ export function OrderAmendments({
               ? tw.kindASSIGNMENT_CHANGED
               : amendment.kind === 'PRICE_PROPOSED'
                 ? tw.kindPRICE_PROPOSED
-                : t.amendKind[amendment.kind];
+                : amendment.kind === 'ORDER_EDITED'
+                  ? t.orderEdit.kind
+                  : t.amendKind[amendment.kind];
           /* Предложение цены ждёт ответа другой стороны. */
           const proposal = amendment.kind === 'PRICE_PROPOSED' ? amendment.proposal_status : null;
           const canRespond = proposal === 'PROPOSED' && side !== undefined && amendment.actor_side !== side && amendment.actor_side !== 'OPERATOR';
@@ -228,7 +240,8 @@ export function OrderAmendments({
 
               <ul className="mt-1.5 flex flex-col gap-0.5">
                 {Object.entries(changes).map(([field, change]) => {
-                  const label = field === 'rate_cents' ? f.label(labels[field] ?? '', currency) : labels[field];
+                  const label =
+                    field === 'rate_cents' || field === 'rate_per_km_cents' ? f.label(labels[field] ?? '', currency) : labels[field];
                   if (!label) return null;
 
                   const from = show(field, change.from);

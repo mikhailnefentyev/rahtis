@@ -20,7 +20,7 @@ const CLAIM_KINDS = ['CARGO_DAMAGE', 'SHORTAGE', 'DOWNTIME', 'DEVIATION', 'OTHER
 
 /* Пояснения к перечислениям — то же, что таблицы на странице документации. */
 const STATUS_DOC =
-  'OPEN — on the offer table, waiting for offers (at most three). REQUESTED — offers have arrived; choose one before deadline_at (15 min). AWAIT_DRIVER — a vehicle is chosen or assigned and waits for the carrier or driver to confirm (15 min after choosing an offer; no deadline after a direct assignment). IN_PROGRESS — confirmed, the trip is under way. DONE — the trip has ended; fees and the waiting surcharge are fixed. CANCELLED — withdrawn. DRAFT — a cabinet draft; API orders are published at once. When a deadline passes, the order returns to OPEN.';
+  'OPEN — on the offer table, waiting for offers (at most three; at most ten when pricing_mode is QUOTE). REQUESTED — offers have arrived; choose one, there is no deadline (the offers stand until you choose; on a QUOTE order a carrier may withdraw its own). AWAIT_DRIVER — a vehicle is chosen or assigned and waits for the carrier or driver to confirm (15 min after choosing an offer; no deadline after a direct assignment). IN_PROGRESS — confirmed, the trip is under way. DONE — the trip has ended; fees and the waiting surcharge are fixed. CANCELLED — withdrawn. DRAFT — a cabinet draft; API orders are published at once. If the chosen carrier does not confirm in time or declines, only its offer is removed: the order returns to REQUESTED when other offers remain, otherwise to OPEN.';
 const ORDER_TYPE_DOC =
   'TRAILER_SWAP (TRAILER, CONTAINER): PICKUP → at least one DELIVERY / EXTRA_LOAD / EXTRA_UNLOAD → TRAILER_RETURN; or a transfer run, PICKUP → TRAILER_RETURN with nothing in between (the unit is only moved; closed with a handover photo instead of a waybill). ONE_WAY: PICKUP → at least one DELIVERY / EXTRA_LOAD / EXTRA_UNLOAD; for VAN and TRUCK always ONE_WAY with PICKUP → DELIVERY. ROUND_TRIP: like ONE_WAY, the unit comes back — end with TRAILER_RETURN.';
 const HAUL_DOC =
@@ -581,7 +581,12 @@ export function openApi(serverUrl: string) {
             trailer: nullable('string'),
             trailer_plate: nullable('string'),
             distance_km: { type: 'integer' },
-            rate: ref('Money'),
+            pricing_mode: {
+              enum: ['FIXED', 'PER_KM', 'QUOTE'],
+              description:
+                'FIXED — the rate you set. PER_KM — a rate per kilometre; the total follows the route. QUOTE — a quote request: carriers state their price in their offer, and rate is null until you choose an offer; the chosen offer\x27s price then becomes the rate.',
+            },
+            rate: { oneOf: [ref('Money'), { type: 'null' }], description: 'Null on a QUOTE order until an offer is chosen.' },
             comment: nullable('string'),
             dispatch: nullable('string', { description: 'How the order reached the vehicle: DESK — the offer table, DIRECT — a direct assignment.' }),
             contract: { enum: ['RAHTIS', 'DIRECT'], description: CONTRACT_DOC },
@@ -776,13 +781,20 @@ export function openApi(serverUrl: string) {
         },
         OrderInput: {
           type: 'object',
-          required: ['order_type', 'rate', 'stops'],
+          required: ['order_type', 'stops'],
           properties: {
             order_type: { enum: ['TRAILER_SWAP', 'ROUND_TRIP', 'ONE_WAY'], description: ORDER_TYPE_DOC },
+            pricing_mode: {
+              enum: ['FIXED', 'QUOTE'],
+              default: 'FIXED',
+              description:
+                'FIXED — rate is required. QUOTE — request a quote: omit rate; carriers state their price (total in the order currency, VAT excluded) when they offer, up to ten offers are taken, and you choose one with POST /orders/{ref}/offers/{id}/choose. Not available for TIPPER.',
+            },
             haul_kind: { enum: ['TRAILER', 'CONTAINER', 'VAN', 'TRUCK', 'SEMI', 'TIPPER'], default: 'TRAILER', description: HAUL_DOC },
             rate: {
               type: 'object',
               required: ['amount'],
+              description: 'Required unless pricing_mode is QUOTE.',
               properties: { amount: { type: 'number', exclusiveMinimum: 0, description: 'Euros, VAT excluded.' }, currency: { const: 'EUR' } },
             },
             shipper_ref: { type: 'string', maxLength: 100 },
@@ -883,7 +895,13 @@ export function openApi(serverUrl: string) {
                 offer: {
                   type: 'object',
                   description: 'offer.received — see GET /orders/{ref}/offers',
-                  properties: { id: { type: 'string', format: 'uuid' }, origin: { enum: ['DESK', 'DIRECT'] }, created_at: { type: 'string', format: 'date-time' } },
+                  properties: {
+                    id: { type: 'string', format: 'uuid' },
+                    origin: { enum: ['DESK', 'DIRECT'] },
+                    created_at: { type: 'string', format: 'date-time' },
+                    price: { ...ref('Money'), description: 'Only on a QUOTE order: the carrier\x27s price.' },
+                    note: nullable('string', { description: 'Only on a QUOTE order: the carrier\x27s note.' }),
+                  },
                 },
                 amendment: {
                   type: 'object',
@@ -911,6 +929,12 @@ export function openApi(serverUrl: string) {
             chosen: { type: 'boolean' },
             assigned: { type: 'boolean' },
             created_at: { type: 'string', format: 'date-time' },
+            price: {
+              oneOf: [ref('Money'), { type: 'null' }],
+              description: 'QUOTE orders: the carrier\x27s price (total in the order currency, VAT excluded); it may change until you choose. Null on FIXED and PER_KM orders.',
+            },
+            note: nullable('string', { description: 'QUOTE orders: the carrier\x27s note to its price.' }),
+            price_updated_at: nullable('string', { format: 'date-time', description: 'When the carrier last set its price.' }),
             vehicle: {
               type: 'object',
               properties: {

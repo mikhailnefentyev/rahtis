@@ -4,7 +4,7 @@
  * Без импортов: проверяется node --test.
  */
 
-export const REGISTRATION_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE'] as const;
+export const REGISTRATION_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'NL'] as const;
 export type RegistrationCountry = (typeof REGISTRATION_COUNTRIES)[number];
 
 /** Название регистрации на языке страны — так его ищут в своих бумагах. */
@@ -18,6 +18,8 @@ export const REGISTRATION_LABEL: Record<RegistrationCountry, string> = {
   LT: 'ATVR (Atliekų tvarkytojų valstybės registras)',
   PL: 'Numer rejestrowy BDO',
   DE: 'Anzeige § 53 KrWG / Beförderernummer',
+  /* NL — запись в VIHB-lijst NIWO (Wm 10.55), 25.11.2026. */
+  NL: 'VIHB-nummer (NIWO)',
 };
 
 export type WasteRegistrations = Partial<Record<RegistrationCountry, string>>;
@@ -38,4 +40,25 @@ export function registrationLine(regs: WasteRegistrations, country: string): str
   const c = country as RegistrationCountry;
   const number = regs[c];
   return number ? `${REGISTRATION_LABEL[c]}: ${number}` : null;
+}
+
+/*
+ * Номер VIHB (25.11.2026): по примерам NIWO — цифры и четыре знака видов
+ * деятельности V/I/H/B, «x» на месте вида, которого нет: 512345VIxx,
+ * 512345VxHB. Число цифр по первоисточнику не подтверждено (в примерах 6),
+ * поэтому проверка мягкая: 5–7 цифр, только предупреждение.
+ */
+const VIHB = /^\d{5,7}[VX][IX][HX][BX]$/;
+
+export type RegistrationWarning = 'MISSING' | 'FORMAT';
+
+/**
+ * Предупреждение о номере регистрации для документа рейса. Пока только NL:
+ * без записи в VIHB-lijst возить чужие отходы за плату нельзя (Wm 10.55).
+ */
+export function registrationWarning(regs: WasteRegistrations, country: string): RegistrationWarning | null {
+  if (country !== 'NL') return null;
+  const number = regs.NL?.replace(/[\s.-]/g, '').toUpperCase();
+  if (!number) return 'MISSING';
+  return VIHB.test(number) ? null : 'FORMAT';
 }

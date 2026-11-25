@@ -9,9 +9,16 @@ import { RouteStops } from '@/components/domain/RouteStops';
 import { routeLabel } from '@/lib/orders/route';
 import { formatWaitMinutes, type SiteWaiting } from '@/lib/orders/waiting';
 import { HaulBadge } from '@/components/domain/HaulBadge';
-import { Badge, Button, Card, CardBody, CardDivider, EmptyState, Mono, Plate, Select } from '@/components/ui';
-import { MATCHING } from '@/lib/config';
-import { groupTakeAction, takeOrderAction, type MatchingState } from '@/lib/orders/matching';
+import { Badge, Button, Card, CardBody, CardDivider, EmptyState, Input, InputMono, Mono, Plate, Select } from '@/components/ui';
+import {
+  groupTakeAction,
+  quoteOfferAction,
+  takeOrderAction,
+  updateQuoteAction,
+  withdrawQuoteAction,
+  type MatchingState,
+} from '@/lib/orders/matching';
+import { MAX_QUOTE_NOTE, offerLimit, pickupPassed } from '@/lib/orders/quote';
 import { useI18n } from '@/lib/i18n/provider';
 import { vehicleClassFits } from '@/lib/orders/haul';
 import { isTransfer } from '@/lib/orders/transfer';
@@ -149,6 +156,185 @@ function TakeButton({
         </p>
       )}
     </form>
+  );
+}
+
+/** Своё предложение на запрос цены: сумма в центах валюты заказа и заметка. */
+export type DeskQuote = { priceCents: number; note: string | null };
+
+type QuoteChoice = { value: string; label: string; vehicleId: string };
+
+/** Цена и заметка — общие поля отклика и смены цены. */
+function QuoteFields({ currency, price = '', note = '' }: { currency: string; price?: string; note?: string }) {
+  const { t, f } = useI18n();
+  const q = t.boardQuotes;
+  return (
+    <>
+      <label className="flex w-full flex-col gap-1">
+        <span className="label-micro">{f.label(q.yourPrice, currency)}</span>
+        <InputMono name="price" required inputMode="decimal" defaultValue={price} placeholder="480" />
+        <span className="text-[11px] text-ink-dim">{q.priceHint}</span>
+      </label>
+      <label className="flex w-full flex-col gap-1">
+        <span className="label-micro">{q.noteLabel}</span>
+        <Input name="note" maxLength={MAX_QUOTE_NOTE} defaultValue={note} />
+        <span className="text-[11px] text-ink-dim">{q.noteHint}</span>
+      </label>
+    </>
+  );
+}
+
+/**
+ * Отклик на запрос цены (25.11.2026): машина (или сцепка), цена — итог в
+ * валюте заказа без НДС — и заметка. Проверки машины те же, что у «Беру»:
+ * отклик идёт через take_order / take_order_combo (quote_offer).
+ */
+function QuoteTake({
+  orderId,
+  choices,
+  currency,
+  pickupDate,
+  busy,
+  line,
+}: {
+  orderId: string;
+  choices: QuoteChoice[];
+  currency: string;
+  pickupDate: string | null;
+  busy: DeskBusy[];
+  line?: ReactNode;
+}) {
+  const { t, m, f, locale } = useI18n();
+  const q = t.boardQuotes;
+  const [state, formAction, pending] = useActionState(quoteOfferAction, initialTake);
+  const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState(choices[0]?.value ?? '');
+  const picked = choices.find((c) => c.value === choice) ?? choices[0];
+
+  if (!picked) {
+    return <p className="max-w-52 text-right text-xs text-ink-muted">{t.matching.wrongClass}</p>;
+  }
+
+  const clash = pickupDate ? busy.find((b) => b.vehicleId === picked.vehicleId && b.date === pickupDate) : undefined;
+
+  if (!open) {
+    return (
+      <div className="flex flex-col items-end gap-2">
+        {line}
+        <Button variant="primary" size="sm" onClick={() => setOpen(true)}>
+          {q.send}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form action={formAction} className="flex w-72 flex-col gap-2 rounded-control border border-line bg-sunken p-3 text-xs">
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="order_id" value={orderId} />
+      {choices.length === 1 ? (
+        <>
+          <input type="hidden" name="vehicle_id" value={picked.value} />
+          <p className="text-ink">
+            <span className="text-ink-dim">{m('deskMatch.vehicle')}</span> <span className="font-mono">{picked.label}</span>
+          </p>
+        </>
+      ) : (
+        <label className="flex flex-col gap-1">
+          <span className="label-micro">{t.matching.chooseVehicle}</span>
+          <Select name="vehicle_id" value={choice} onChange={(e) => setChoice(e.target.value)}>
+            {choices.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
+          </Select>
+        </label>
+      )}
+      <QuoteFields currency={currency} />
+      {clash && (
+        <p className="text-warn">
+          {m('matching.vehicleBusy', {
+            plate: picked.label,
+            ref: clash.ref,
+            when: clash.time ? `${f.date(`${clash.date}T12:00:00Z`)} ${clash.time.slice(0, 5)}` : f.date(`${clash.date}T12:00:00Z`),
+          })}
+        </p>
+      )}
+      <div className="flex justify-end gap-2">
+        <Button type="button" size="sm" onClick={() => setOpen(false)} disabled={pending}>
+          {q.cancel}
+        </Button>
+        <Button type="submit" variant="primary" size="sm" disabled={pending}>
+          {pending ? q.sending : q.send}
+        </Button>
+      </div>
+      {state.error && (
+        <p role="alert" className="text-danger">
+          {state.error}
+        </p>
+      )}
+    </form>
+  );
+}
+
+/** Своё предложение на запрос цены: сумма, смена цены и отзыв — пока заказчик не выбрал. */
+function MyQuote({ orderId, quote, currency }: { orderId: string; quote: DeskQuote; currency: string }) {
+  const { t, f, locale } = useI18n();
+  const q = t.boardQuotes;
+  const [editing, setEditing] = useState(false);
+  /* Сохранилось — форма закрывается, новая сумма приходит с перерисовкой стола. */
+  const [editState, editAction, saving] = useActionState(async (previous: MatchingState, formData: FormData) => {
+    const result = await updateQuoteAction(previous, formData);
+    if (!result.error) setEditing(false);
+    return result;
+  }, initialTake);
+  const [withdrawState, withdrawAction, withdrawing] = useActionState(withdrawQuoteAction, initialTake);
+  const price = (quote.priceCents / 100).toFixed(2).replace(/\.00$/, '').replace('.', ',');
+
+  return (
+    <div className="flex max-w-72 flex-col items-end gap-2 text-xs">
+      <Badge tone="warn">{t.matching.taken}</Badge>
+      <p className="text-right text-ink">
+        <span className="font-semibold">{q.yourQuote.replace('{price}', f.money(quote.priceCents, currency))}</span>{' '}
+        <span className="text-ink-dim">{t.money.addVat}</span>
+      </p>
+      {quote.note && <p className="text-right text-ink-muted">{quote.note}</p>}
+      <span className="text-ink-faint">{t.matching.waitingChoice}</span>
+      {editing ? (
+        <form action={editAction} className="flex w-72 flex-col gap-2 rounded-control border border-line bg-sunken p-3">
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="order_id" value={orderId} />
+          <QuoteFields currency={currency} price={price} note={quote.note ?? ''} />
+          <div className="flex justify-end gap-2">
+            <Button type="button" size="sm" onClick={() => setEditing(false)} disabled={saving}>
+              {q.cancel}
+            </Button>
+            <Button type="submit" variant="primary" size="sm" disabled={saving}>
+              {q.save}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button size="sm" onClick={() => setEditing(true)}>
+            {q.edit}
+          </Button>
+          <form action={withdrawAction}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="order_id" value={orderId} />
+            <Button type="submit" size="sm" variant="danger" disabled={withdrawing}>
+              {q.withdraw}
+            </Button>
+          </form>
+        </div>
+      )}
+      {(editState.error || withdrawState.error) && (
+        <p role="alert" className="text-right text-danger">
+          {editState.error ?? withdrawState.error}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -342,10 +528,16 @@ export function DeskList({
   policyByOrder = {},
   trustByOrder = {},
   perKmByOrder = {},
+  quoteIds = [],
+  myQuotes = {},
   matches,
   today = '',
 }: {
   orders: DeskOrder[];
+  /** Заказы с запросом цены (QUOTE): цену предлагает перевозчик (25.11.2026). */
+  quoteIds?: string[];
+  /** Свои предложения на запрос цены по id заказа. */
+  myQuotes?: Record<string, DeskQuote>;
   /** Подобранные свои машины по id заказа; нет — стол без подбора (старый выбор машины). */
   matches?: Record<string, OrderMatch>;
   /** Сегодня по Хельсинки: «свободна с 14:00» без даты, если сегодня. */
@@ -377,6 +569,11 @@ export function DeskList({
       {orders.map((order) => {
         const stops = (order.stops ?? []) as unknown as DeskStop[];
         const currency = currencyByOrder[order.id] ?? 'EUR';
+        /* Запрос цены: суммы нет, её предлагает перевозчик; мест — до 10 (25.11.2026). */
+        const quote = quoteIds.includes(order.id);
+        const maxOffers = offerLimit(quote ? 'QUOTE' : 'FIXED');
+        /* Дата забора прошла — заказ остаётся на столе, но с пометкой (25.11.2026). */
+        const pickupPast = pickupPassed(order.pickup_date, today);
         /* Справка в валюте перевозчика: «≈ 5 400 kr» рядом с ценой в евро. */
         const approx = order.rate_cents ? f.approx(order.rate_cents, currency) : '';
 
@@ -414,6 +611,8 @@ export function DeskList({
                     {order.trailer_plate && <Plate>{order.trailer_plate}</Plate>}
                     {/* С 6.11.2026 всё напрямую; помечается только заказ, опубликованный раньше с Aivomaa как стороной. */}
                     {order.desk_contract === 'RAHTIS' && <Badge tone="neutral">{t.direct.contractRahtis}</Badge>}
+                    {quote && <Badge tone="info">{t.boardQuotes.badge}</Badge>}
+                    {pickupPast && <Badge tone="warn">{t.boardQuotes.pickupPastBadge}</Badge>}
                   </div>
                   {order.desk_contract === 'CARRIER' && <ForwarderPolicyNote info={policyByOrder[order.id]} className="mt-1.5" />}
                   {order.desk_contract === 'CARRIER' && <ShipperTrustBadge trust={trustByOrder[order.id]} className="mt-1.5" />}
@@ -434,14 +633,18 @@ export function DeskList({
                       */}
                     {cargoKg ? `${cargoKg} kg · ` : ''}
                     {m('order.distance', { km: order.distance_km ?? 0 })} ·{' '}
-                    <span className="font-semibold text-ink">{f.money(order.rate_cents ?? 0, currency)}</span>{' '}
+                    {quote && order.rate_cents === null ? (
+                      <span className="font-semibold text-ink">{t.boardQuotes.deskLine}</span>
+                    ) : (
+                      <span className="font-semibold text-ink">{f.money(order.rate_cents ?? 0, currency)}</span>
+                    )}{' '}
                     {approx && <span className="text-ink-dim">({approx}) </span>}
                     {perKmByOrder[order.id] && (
                       <Badge tone="info">
                         {t.trustWins.perKmBadge.replace('{rate}', f.money(perKmByOrder[order.id], currency))}
                       </Badge>
                     )}{' '}
-                    <span className="text-ink-dim">{t.money.addVat}</span>{' '}
+                    {!(quote && order.rate_cents === null) && <span className="text-ink-dim">{t.money.addVat}</span>}{' '}
                     {order.distance_km && order.rate_cents ? (
                       <span className="text-ink-dim">
                         · {m('order.ratePerKm', {
@@ -496,19 +699,46 @@ export function DeskList({
                         />
                       )}
                     </>
+                  ) : order.taken_by_me && quote && myQuotes[order.id] ? (
+                    <MyQuote orderId={order.id} quote={myQuotes[order.id]!} currency={currency} />
                   ) : order.taken_by_me ? (
                     <>
                       <Badge tone="warn">{t.matching.taken}</Badge>
                       <span className="text-xs text-ink-faint">{t.matching.waitingChoice}</span>
                     </>
-                  ) : order.offers_count >= MATCHING.maxOffersPerOrder ? (
+                  ) : order.offers_count >= maxOffers ? (
                     <Badge tone="neutral">
                       {t.matching.noSlots}{' '}
                       {m('matching.slotsTaken', {
                         count: order.offers_count,
-                        max: MATCHING.maxOffersPerOrder,
+                        max: maxOffers,
                       })}
                     </Badge>
+                  ) : quote ? (
+                    matches?.[order.id] && !matches[order.id]!.choices.length ? (
+                      <MatchReason match={matches[order.id]!} requirements={order.requirements} cargoKg={cargoKg} />
+                    ) : (
+                      <QuoteTake
+                        orderId={order.id}
+                        currency={currency}
+                        pickupDate={order.pickup_date}
+                        busy={busy.filter((b) => b.ref !== order.ref)}
+                        /* С подбором — подходящие машины по порядку; без него — нужного класса и сцепки, как у «Беру». */
+                        choices={
+                          matches?.[order.id]
+                            ? matches[order.id]!.choices.map((c) => ({ value: c.value, label: c.comboName ?? c.plate, vehicleId: c.vehicleId }))
+                            : [
+                                ...combos
+                                  .filter((c) => COMBO_KINDS_FOR[order.haul_kind]?.includes(c.kind))
+                                  .map((c) => ({ value: `c:${c.id}`, label: c.name, vehicleId: c.vehicle_id })),
+                                ...vehicles
+                                  .filter((v) => vehicleClassFits(order.haul_kind, v.vehicle_class))
+                                  .map((v) => ({ value: v.id, label: v.plate, vehicleId: v.id })),
+                              ]
+                        }
+                        line={matches?.[order.id]?.choices[0] && <FitLine choice={matches[order.id]!.choices[0]!} today={today} />}
+                      />
+                    )
                   ) : matches?.[order.id] ? (
                     <OneTapTake
                       orderId={order.id}
@@ -547,7 +777,7 @@ export function DeskList({
                       {t.matching.slots}{' '}
                       {m('matching.slotsTaken', {
                         count: order.offers_count,
-                        max: MATCHING.maxOffersPerOrder,
+                        max: maxOffers,
                       })}
                     </span>
                   )}

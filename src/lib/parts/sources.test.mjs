@@ -100,3 +100,18 @@ test('Дания: объявления по номеру и запрос на д
   assert.equal(find(dk, 'dba').url, 'https://www.dba.dk/recommerce/forsale/search?q=21620181');
   assert.match(quoteRequestText({ query: '21620181', make: null, plate: null, company: 'Oy', note: '', country: 'DK' }), /^Tilbudsforespørgsel: 21620181/);
 });
+
+test('Бельгия и Нидерланды (25.11.2026): свой каталог, Marktplaats по номеру, Hankook по договору, запрос по-нидерландски', () => {
+  assert.equal(partsCountry('be'), 'BE');
+  assert.equal(partsCountry('NL'), 'NL');
+  const nl = partsSources({ query: '21620181', make: null, plate: null, country: 'NL' });
+  assert.equal(find(nl, 'marktplaats').url, 'https://www.marktplaats.nl/q/21620181/');
+  const be = partsSources({ query: '21620181', make: null, plate: null, country: 'BE' });
+  /* Шаблоны поиска Бельгии не проверены — только сайты, поиск по адресу не обещается. */
+  for (const s of be.filter((x) => x.kind !== 'WEB')) assert.equal(s.direct, false, s.id);
+  assert.match(decodeURIComponent(find(be, 'web').url), /vrachtwagen onderdeel/);
+  for (const c of ['BE', 'NL']) {
+    assert.ok(BREAKDOWN[c].every((b) => b.contractOnly), c);
+    assert.match(quoteRequestText({ query: '21620181', make: null, plate: null, company: 'BV', note: '', country: c }), /^Prijsaanvraag: 21620181/);
+  }
+});

@@ -42,7 +42,7 @@ const fi: LandingCopy = {
     },
     {
       title: "Valinta tarjouksista",
-      text: "Tarjouksen voi tehdä enintään kolme kuljetusliikettä. Näet arviot, Tarkastettu-merkin, ajot, täsmällisyyden, kaluston ja kuljettajan kielet. Ei huutokauppaa: hinta on se, jonka itse asetit.",
+      text: "Kiinteällä hinnalla tarjouksen voi tehdä enintään kolme kuljetusliikettä, hintapyyntöön enintään kymmenen. Näet arviot, Tarkastettu-merkin, ajot, täsmällisyyden, kaluston ja kuljettajan kielet. Ei huutokauppaa: kuljetusliikkeet eivät näe toistensa hintoja.",
     },
     {
       title: "Seuranta vaihe vaiheelta",
@@ -103,7 +103,7 @@ const fi: LandingCopy = {
     },
     {
       q: "Entä jos kukaan ei tarjoa tai auto peruu?",
-      a: "Jos valittu kuljetusliike ei vahvista keikkaa 15 minuutissa tai peruu sen, keikka palaa pöydälle ja menee seuraaville sopiville autoille. Jos tarjouksia ei tule, saat ilmoituksen ja voit nostaa hintaa tai lähettää keikan suoraan tutulle autolle.",
+      a: "Jos valittu kuljetusliike ei vahvista keikkaa 15 minuutissa tai peruu sen, voit valita seuraavan tarjouksen; jos muita tarjouksia ei ole, keikka palaa pöydälle ja menee seuraaville sopiville autoille. Jos tarjouksia ei tule, saat ilmoituksen ja voit nostaa hintaa tai lähettää keikan suoraan tutulle autolle.",
     },
     {
       q: "Saako RAHTIKSEN kytkettyä omaan järjestelmään?",
@@ -123,7 +123,7 @@ const fi: LandingCopy = {
   features_ld: [
     "Perävaunujen vaihdot, konttikuljetukset (20–45 ft) ja pikakuljetukset",
     "Julkaisu tarjouspöydälle, suoraan vakioautolle tai ensin omille autoille",
-    "Enintään kolme tarjousta, valinta arvioiden ja kaluston perusteella",
+    "Kiinteä hinta ja enintään kolme tarjousta tai hintapyyntö ja enintään kymmenen tarjousta",
     "Tilausluonnos sähköpostista, PDF:stä tai kuvasta",
     "Seuranta vaihe vaiheelta, rahtikirja ja kuvat",
     "Automaattisesti käännetty viestintä kuljetusliikkeen ja kuljettajan kanssa",
@@ -153,7 +153,7 @@ const en: LandingCopy = {
     },
     {
       title: "Choose an offer",
-      text: "Up to three carriers can offer. You see ratings, the Verified badge, trips, on-time rate, the vehicle and the driver’s languages. No auction: the price is the one you set.",
+      text: "At a fixed price up to three carriers can offer; on a quote request up to ten state their price. You see ratings, the Verified badge, trips, on-time rate, the vehicle and the driver’s languages. No auction: carriers do not see each other’s prices.",
     },
     {
       title: "Follow every step",
@@ -214,7 +214,7 @@ const en: LandingCopy = {
     },
     {
       q: "What if no one offers or a truck cancels?",
-      a: "If the chosen carrier does not confirm within 15 minutes or cancels, the job returns to the board and goes to the next suitable vehicles. If no offers come in, you get a notice and can raise the price or send the job straight to a truck you know.",
+      a: "If the chosen carrier does not confirm within 15 minutes or cancels, you can choose the next offer; if there are no other offers, the job returns to the board and goes to the next suitable vehicles. If no offers come in, you get a notice and can raise the price or send the job straight to a truck you know.",
     },
     {
       q: "Can I connect RAHTIS to our own system?",
@@ -234,7 +234,7 @@ const en: LandingCopy = {
   features_ld: [
     "Trailer swaps, container haulage (20–45 ft) and express transport",
     "Publish to the load board, straight to a regular vehicle or to your own vehicles first",
-    "Up to three offers, chosen by ratings and equipment",
+    "Fixed price with up to three offers, or a quote request with up to ten",
     "Order draft from e-mail, PDF or photo",
     "Step-by-step tracking, consignment note (CMR) and photos",
     "Automatically translated messages with the carrier and the driver",
@@ -264,7 +264,7 @@ const sv: LandingCopy = {
     },
     {
       title: "Välj bland anbuden",
-      text: "Högst tre åkerier kan lämna anbud. Du ser betyg, märket Kontrollerad, körda uppdrag, punktlighet, fordonet och förarens språk. Ingen auktion: priset är det som du själv har satt.",
+      text: "Till fast pris kan högst tre åkerier lämna anbud, vid en prisförfrågan högst tio. Du ser betyg, märket Kontrollerad, körda uppdrag, punktlighet, fordonet och förarens språk. Ingen auktion: åkerierna ser inte varandras priser.",
     },
     {
       title: "Följ varje steg",
@@ -325,7 +325,7 @@ const sv: LandingCopy = {
     },
     {
       q: "Och om ingen lämnar anbud eller bilen avbokar?",
-      a: "Om det valda åkeriet inte bekräftar uppdraget inom 15 minuter eller avbokar det, går uppdraget tillbaka till börsen och vidare till nästa lämpliga fordon. Om inga anbud kommer får du ett meddelande och kan höja priset eller skicka uppdraget direkt till ett fordon du känner.",
+      a: "Om det valda åkeriet inte bekräftar uppdraget inom 15 minuter eller avbokar det kan du välja nästa anbud; finns inga andra anbud går uppdraget tillbaka till börsen och vidare till nästa lämpliga fordon. Om inga anbud kommer får du ett meddelande och kan höja priset eller skicka uppdraget direkt till ett fordon du känner.",
     },
     {
       q: "Kan RAHTIS kopplas till vårt eget system?",
@@ -345,7 +345,7 @@ const sv: LandingCopy = {
   features_ld: [
     "Trailerbyten, containertransporter (20–45 fot) och expresstransporter",
     "Publicering till lastbörsen, direkt till ett fast fordon eller först till egna fordon",
-    "Högst tre anbud, val utifrån betyg och fordon",
+    "Fast pris med högst tre anbud eller prisförfrågan med högst tio",
     "Orderutkast från e-post, PDF eller bild",
     "Uppföljning steg för steg, fraktsedel (CMR) och foton",
     "Automatiskt översatta meddelanden med åkeriet och föraren",
@@ -375,7 +375,7 @@ const et: LandingCopy = {
     },
     {
       title: "Valik pakkumiste seast",
-      text: "Pakkumise saab teha kuni kolm vedajat. Näed hinnanguid, märki „Kontrollitud“, vedusid, täpsust, tehnikat ja juhi keeli. Oksjonit pole: hind on see, mille sa ise määrasid.",
+      text: "Kindla hinnaga saab pakkumise teha kuni kolm vedajat, hinnapäringule kuni kümme. Näed hinnanguid, märki „Kontrollitud“, vedusid, täpsust, tehnikat ja juhi keeli. Oksjonit pole: vedajad ei näe üksteise hindu.",
     },
     {
       title: "Jälgimine samm-sammult",
@@ -436,7 +436,7 @@ const et: LandingCopy = {
     },
     {
       q: "Mis siis, kui keegi ei paku või auto loobub?",
-      a: "Kui valitud vedaja ei kinnita vedu 15 minuti jooksul või loobub sellest, läheb vedu tagasi veobörsile ja järgmistele sobivatele autodele. Kui pakkumisi ei tule, saad teate ning võid hinda tõsta või saata veo otse tuttavale autole.",
+      a: "Kui valitud vedaja ei kinnita vedu 15 minuti jooksul või loobub sellest, saad valida järgmise pakkumise; kui teisi pakkumisi pole, läheb vedu tagasi veobörsile ja järgmistele sobivatele autodele. Kui pakkumisi ei tule, saad teate ning võid hinda tõsta või saata veo otse tuttavale autole.",
     },
     {
       q: "Kas RAHTIS platvormi saab ühendada oma süsteemiga?",
@@ -456,7 +456,7 @@ const et: LandingCopy = {
   features_ld: [
     "Haagisevahetused, konteinerveod (20–45 ft) ja ekspressveod",
     "Avaldamine veobörsile, otse püsiautole või kõigepealt oma autodele",
-    "Kuni kolm pakkumist, valik hinnangute ja tehnika järgi",
+    "Kindel hind ja kuni kolm pakkumist või hinnapäring ja kuni kümme pakkumist",
     "Tellimuse mustand e-kirjast, PDF-ist või fotolt",
     "Jälgimine samm-sammult, veoseleht (CMR) ja fotod",
     "Automaatselt tõlgitud suhtlus vedaja ja juhiga",
@@ -486,7 +486,7 @@ const lv: LandingCopy = {
     },
     {
       title: "Izvēle no piedāvājumiem",
-      text: "Piedāvājumu var iesniegt ne vairāk kā trīs pārvadātāji. Redzat vērtējumus, zīmi „Pārbaudīts”, reisus, punktualitāti, tehniku un vadītāja valodas. Nekādas izsoles: cena ir tā, ko noteicāt paši.",
+      text: "Ar fiksētu cenu piedāvājumu var iesniegt ne vairāk kā trīs pārvadātāji, cenas pieprasījumam — ne vairāk kā desmit. Redzat vērtējumus, zīmi „Pārbaudīts”, reisus, punktualitāti, tehniku un vadītāja valodas. Nekādas izsoles: pārvadātāji neredz cits cita cenas.",
     },
     {
       title: "Sekošana soli pa solim",
@@ -547,7 +547,7 @@ const lv: LandingCopy = {
     },
     {
       q: "Ko darīt, ja neviens nepiedāvā vai auto atsakās?",
-      a: "Ja izvēlētais pārvadātājs 15 minūšu laikā reisu neapstiprina vai atsakās, reiss atgriežas biržā un aiziet nākamajiem piemērotajiem auto. Ja piedāvājumu nav, saņemat paziņojumu un varat paaugstināt cenu vai nosūtīt reisu tieši pazīstamam auto.",
+      a: "Ja izvēlētais pārvadātājs 15 minūšu laikā reisu neapstiprina vai atsakās, varat izvēlēties nākamo piedāvājumu; ja citu piedāvājumu nav, reiss atgriežas biržā un aiziet nākamajiem piemērotajiem auto. Ja piedāvājumu nav, saņemat paziņojumu un varat paaugstināt cenu vai nosūtīt reisu tieši pazīstamam auto.",
     },
     {
       q: "Vai RAHTIS var pievienot mūsu sistēmai?",
@@ -567,7 +567,7 @@ const lv: LandingCopy = {
   features_ld: [
     "Piekabju maiņa, konteineru pārvadājumi (20–45 ft) un ekspresa pārvadājumi",
     "Publicēšana kravu biržā, tieši pastāvīgajam auto vai vispirms saviem auto",
-    "Līdz trim piedāvājumiem, izvēle pēc vērtējumiem un tehnikas",
+    "Fiksēta cena un līdz trim piedāvājumiem vai cenas pieprasījums un līdz desmit",
     "Pasūtījuma melnraksts no e-pasta, PDF vai foto",
     "Sekošana soli pa solim, CMR pavadzīme un foto",
     "Automātiski tulkota saziņa ar pārvadātāju un vadītāju",
@@ -597,7 +597,7 @@ const lt: LandingCopy = {
     },
     {
       title: "Pasirinkimas iš pasiūlymų",
-      text: "Pasiūlymą gali pateikti ne daugiau kaip trys vežėjai. Matote įvertinimus, ženklą „Patikrintas“, reisus, punktualumą, transportą ir vairuotojo kalbas. Jokio aukciono: kaina ta, kurią nustatėte patys.",
+      text: "Su fiksuota kaina pasiūlymą gali pateikti ne daugiau kaip trys vežėjai, kainos užklausai – ne daugiau kaip dešimt. Matote įvertinimus, ženklą „Patikrintas“, reisus, punktualumą, transportą ir vairuotojo kalbas. Jokio aukciono: vežėjai nemato vieni kitų kainų.",
     },
     {
       title: "Sekimas etapais",
@@ -658,7 +658,7 @@ const lt: LandingCopy = {
     },
     {
       q: "O jei niekas nepasiūlo arba mašina atsisako?",
-      a: "Jei pasirinktas vežėjas per 15 minučių reiso nepatvirtina arba jo atsisako, reisas grįžta į biržą ir keliauja kitoms tinkamoms mašinoms. Jei pasiūlymų negaunate, gausite pranešimą ir galėsite pakelti kainą arba siųsti reisą tiesiai pažįstamai mašinai.",
+      a: "Jei pasirinktas vežėjas per 15 minučių reiso nepatvirtina arba jo atsisako, galite pasirinkti kitą pasiūlymą; jei kitų pasiūlymų nėra, reisas grįžta į biržą ir keliauja kitoms tinkamoms mašinoms. Jei pasiūlymų negaunate, gausite pranešimą ir galėsite pakelti kainą arba siųsti reisą tiesiai pažįstamai mašinai.",
     },
     {
       q: "Ar RAHTIS galima prijungti prie mūsų sistemos?",
@@ -678,7 +678,7 @@ const lt: LandingCopy = {
   features_ld: [
     "Priekabų keitimas, konteinerių pervežimai (20–45 ft) ir skubūs pervežimai",
     "Paskelbimas krovinių biržoje, tiesiai nuolatinei mašinai arba pirma savoms mašinoms",
-    "Iki trijų pasiūlymų, pasirinkimas pagal įvertinimus ir transportą",
+    "Fiksuota kaina ir iki trijų pasiūlymų arba kainos užklausa ir iki dešimties",
     "Užsakymo juodraštis iš el. laiško, PDF ar nuotraukos",
     "Sekimas etapais, CMR važtaraštis ir nuotraukos",
     "Automatiškai verčiamas bendravimas su vežėju ir vairuotoju",
@@ -708,7 +708,7 @@ const pl: LandingCopy = {
     },
     {
       title: "Wybór oferty",
-      text: "Ofertę może złożyć najwyżej trzech przewoźników. Widzisz oceny, odznakę „Zweryfikowany”, liczbę przewozów, punktualność, pojazd i języki kierowcy. Bez licytacji: obowiązuje cena, którą ustalasz Ty.",
+      text: "Przy stałej cenie ofertę może złożyć najwyżej trzech przewoźników, przy zapytaniu o cenę — najwyżej dziesięciu. Widzisz oceny, odznakę „Zweryfikowany”, liczbę przewozów, punktualność, pojazd i języki kierowcy. Bez licytacji: przewoźnicy nie widzą nawzajem swoich cen.",
     },
     {
       title: "Śledzenie krok po kroku",
@@ -769,7 +769,7 @@ const pl: LandingCopy = {
     },
     {
       q: "A jeśli nikt nie złoży oferty albo pojazd zrezygnuje?",
-      a: "Jeśli wybrany przewoźnik nie potwierdzi przewozu w ciągu 15 minut albo go anuluje, przewóz wraca na giełdę i trafia do kolejnych pasujących pojazdów. Jeśli nie ma ofert, dostajesz powiadomienie i możesz podnieść cenę albo wysłać przewóz bezpośrednio do znanego Ci pojazdu.",
+      a: "Jeśli wybrany przewoźnik nie potwierdzi przewozu w ciągu 15 minut albo go anuluje, możesz wybrać kolejną ofertę; jeśli innych ofert nie ma, przewóz wraca na giełdę i trafia do kolejnych pasujących pojazdów. Jeśli nie ma ofert, dostajesz powiadomienie i możesz podnieść cenę albo wysłać przewóz bezpośrednio do znanego Ci pojazdu.",
     },
     {
       q: "Czy można podłączyć RAHTIS do własnego systemu?",
@@ -789,7 +789,7 @@ const pl: LandingCopy = {
   features_ld: [
     "Wymiany naczep, przewozy kontenerów (20–45 ft) i przewozy ekspresowe",
     "Publikacja na giełdzie ładunków, bezpośrednio do stałego pojazdu lub najpierw do własnych pojazdów",
-    "Najwyżej trzy oferty, wybór według ocen i pojazdu",
+    "Stała cena i najwyżej trzy oferty albo zapytanie o cenę i najwyżej dziesięć",
     "Szkic zlecenia z e-maila, PDF lub zdjęcia",
     "Śledzenie krok po kroku, list przewozowy CMR i zdjęcia",
     "Automatycznie tłumaczone wiadomości z przewoźnikiem i kierowcą",
@@ -819,7 +819,7 @@ const de: LandingCopy = {
     },
     {
       title: "Angebot wählen",
-      text: "Bis zu drei Transportunternehmen können ein Angebot abgeben. Sie sehen Bewertungen, das Siegel „Geprüft“, gefahrene Aufträge, Pünktlichkeit, das Fahrzeug und die Sprachen des Fahrers. Keine Auktion: Es gilt der Preis, den Sie selbst festgelegt haben.",
+      text: "Zum Festpreis können bis zu drei Transportunternehmen ein Angebot abgeben, bei einer Preisanfrage bis zu zehn. Sie sehen Bewertungen, das Siegel „Geprüft“, gefahrene Aufträge, Pünktlichkeit, das Fahrzeug und die Sprachen des Fahrers. Keine Auktion: Die Transportunternehmen sehen die Preise der anderen nicht.",
     },
     {
       title: "Schritt für Schritt verfolgen",
@@ -880,7 +880,7 @@ const de: LandingCopy = {
     },
     {
       q: "Und wenn niemand ein Angebot abgibt oder ein Fahrzeug absagt?",
-      a: "Bestätigt das gewählte Transportunternehmen den Auftrag nicht innerhalb von 15 Minuten oder sagt es ab, geht der Auftrag zurück in die Börse und an die nächsten passenden Fahrzeuge. Kommen keine Angebote, werden Sie benachrichtigt und können den Preis erhöhen oder den Auftrag direkt an ein bekanntes Fahrzeug schicken.",
+      a: "Bestätigt das gewählte Transportunternehmen den Auftrag nicht innerhalb von 15 Minuten oder sagt es ab, können Sie das nächste Angebot wählen; gibt es keine weiteren Angebote, geht der Auftrag zurück in die Börse und an die nächsten passenden Fahrzeuge. Kommen keine Angebote, werden Sie benachrichtigt und können den Preis erhöhen oder den Auftrag direkt an ein bekanntes Fahrzeug schicken.",
     },
     {
       q: "Lässt sich RAHTIS an unser eigenes System anbinden?",
@@ -900,7 +900,7 @@ const de: LandingCopy = {
   features_ld: [
     "Trailertausch, Containertransporte (20–45 Fuß) und Expressfahrten",
     "Veröffentlichung in der Frachtenbörse, direkt an ein Stammfahrzeug oder zuerst an eigene Fahrzeuge",
-    "Bis zu drei Angebote, Auswahl nach Bewertungen und Fahrzeug",
+    "Festpreis mit bis zu drei Angeboten oder Preisanfrage mit bis zu zehn",
     "Auftragsentwurf aus E-Mail, PDF oder Foto",
     "Tracking Schritt für Schritt, Frachtbrief (CMR) und Fotos",
     "Automatisch übersetzte Nachrichten mit Transportunternehmen und Fahrer",
@@ -930,7 +930,7 @@ const ru: LandingCopy = {
     },
     {
       title: "Выбор предложения",
-      text: "Предложение могут сделать не более трёх перевозчиков. Вы видите оценки, значок «Проверен», число рейсов, пунктуальность, машину и языки водителя. Никаких торгов: цена — та, которую вы назначили сами.",
+      text: "По фиксированной цене предложение могут сделать не более трёх перевозчиков, на запрос цены — не более десяти. Вы видите оценки, значок «Проверен», число рейсов, пунктуальность, машину и языки водителя. Никаких торгов: перевозчики не видят цены друг друга.",
     },
     {
       title: "Контроль по этапам",
@@ -991,7 +991,7 @@ const ru: LandingCopy = {
     },
     {
       q: "А если предложений нет или машина отказалась?",
-      a: "Если выбранный перевозчик не подтвердит рейс в течение 15 минут или отменит его, рейс возвращается на биржу и уходит следующим подходящим машинам. Если предложений нет, вы получаете уведомление и можете поднять цену или отправить рейс напрямую знакомой машине.",
+      a: "Если выбранный перевозчик не подтвердит рейс в течение 15 минут или отменит его, вы можете выбрать следующее предложение; если других предложений нет, рейс возвращается на биржу и уходит следующим подходящим машинам. Если предложений нет, вы получаете уведомление и можете поднять цену или отправить рейс напрямую знакомой машине.",
     },
     {
       q: "Можно ли подключить RAHTIS к своей системе?",
@@ -1011,7 +1011,7 @@ const ru: LandingCopy = {
   features_ld: [
     "Перецепка полуприцепов, контейнерные перевозки (20–45 футов) и срочные перевозки",
     "Публикация на биржу, напрямую постоянной машине или сначала своим машинам",
-    "Не более трёх предложений, выбор по оценкам и машине",
+    "Фиксированная цена и до трёх предложений или запрос цены и до десяти",
     "Черновик заказа из письма, PDF или фото",
     "Контроль по этапам, накладная CMR и фото",
     "Автоматический перевод сообщений с перевозчиком и водителем",
@@ -1042,7 +1042,7 @@ const ro: LandingCopy = {
     },
     {
       title: "Alegeți o ofertă",
-      text: "Până la trei transportatori pot trimite oferte. Vedeți evaluările, insigna Verificat, numărul de curse, rata de punctualitate, vehiculul și limbile vorbite de șofer. Fără licitație: prețul este cel stabilit de dumneavoastră.",
+      text: "La preț fix pot trimite oferte până la trei transportatori, la o cerere de preț până la zece. Vedeți evaluările, insigna Verificat, numărul de curse, rata de punctualitate, vehiculul și limbile vorbite de șofer. Fără licitație: transportatorii nu văd prețurile celorlalți.",
     },
     {
       title: "Urmăriți fiecare etapă",
@@ -1103,7 +1103,7 @@ const ro: LandingCopy = {
     },
     {
       q: "Ce se întâmplă dacă nu vine nicio ofertă sau un camion anulează?",
-      a: "Dacă transportatorul ales nu confirmă în 15 minute sau anulează, comanda revine pe bursă și ajunge la următoarele vehicule potrivite. Dacă nu vin oferte, primiți o notificare și puteți mări prețul sau trimite comanda direct unui camion cunoscut.",
+      a: "Dacă transportatorul ales nu confirmă în 15 minute sau anulează, puteți alege următoarea ofertă; dacă nu există alte oferte, comanda revine pe bursă și ajunge la următoarele vehicule potrivite. Dacă nu vin oferte, primiți o notificare și puteți mări prețul sau trimite comanda direct unui camion cunoscut.",
     },
     {
       q: "Putem conecta RAHTIS la propriul nostru sistem?",
@@ -1123,7 +1123,7 @@ const ro: LandingCopy = {
   features_ld: [
     "Schimb de semiremorci, transport de containere (20–45 ft) și transport expres",
     "Publicare pe bursa de transport, direct către un vehicul de încredere sau mai întâi către vehiculele proprii",
-    "Până la trei oferte, alese după evaluări și echipament",
+    "Preț fix cu până la trei oferte sau cerere de preț cu până la zece",
     "Ciornă de comandă din e-mail, PDF sau fotografie",
     "Urmărire pas cu pas, scrisoare de trăsură CMR și fotografii",
     "Mesaje traduse automat cu transportatorul și șoferul",
@@ -1154,7 +1154,7 @@ const nl: LandingCopy = {
     },
     {
       title: "Kies een aanbieding",
-      text: "Maximaal drie vervoerders kunnen een aanbieding doen. Je ziet beoordelingen, het Geverifieerd-label, het aantal ritten, de stiptheid, het voertuig en de talen van de chauffeur. Geen veiling: de prijs is de prijs die jij hebt bepaald.",
+      text: "Bij een vaste prijs kunnen maximaal drie vervoerders een aanbieding doen, bij een prijsaanvraag maximaal tien. Je ziet beoordelingen, het Geverifieerd-label, het aantal ritten, de stiptheid, het voertuig en de talen van de chauffeur. Geen veiling: vervoerders zien elkaars prijzen niet.",
     },
     {
       title: "Volg elke stap",
@@ -1215,7 +1215,7 @@ const nl: LandingCopy = {
     },
     {
       q: "En als niemand een aanbieding doet of een vrachtwagen annuleert?",
-      a: "Bevestigt de gekozen vervoerder niet binnen 15 minuten of annuleert hij, dan gaat de rit terug naar de beurs en naar de volgende geschikte voertuigen. Komen er geen aanbiedingen, dan krijg je een melding en kun je de prijs verhogen of de rit rechtstreeks naar een bekende vrachtwagen sturen.",
+      a: "Bevestigt de gekozen vervoerder niet binnen 15 minuten of annuleert hij, dan kun je de volgende aanbieding kiezen; zijn er geen andere aanbiedingen, dan gaat de rit terug naar de beurs en naar de volgende geschikte voertuigen. Komen er geen aanbiedingen, dan krijg je een melding en kun je de prijs verhogen of de rit rechtstreeks naar een bekende vrachtwagen sturen.",
     },
     {
       q: "Kan ik RAHTIS koppelen aan ons eigen systeem?",
@@ -1235,7 +1235,7 @@ const nl: LandingCopy = {
   features_ld: [
     "Trailerwissels, containervervoer (20–45 ft) en spoedvervoer",
     "Plaatsen op de vrachtbeurs, rechtstreeks naar een vast voertuig of eerst naar je eigen voertuigen",
-    "Maximaal drie aanbiedingen, gekozen op beoordelingen en materieel",
+    "Vaste prijs met maximaal drie aanbiedingen of prijsaanvraag met maximaal tien offertes",
     "Orderconcept uit e-mail, pdf of foto",
     "Stap-voor-stap tracking, vrachtbrief (CMR) en foto’s",
     "Automatisch vertaalde berichten met de vervoerder en de chauffeur",
@@ -1266,7 +1266,7 @@ const fr: LandingCopy = {
     },
     {
       title: "Choisissez une offre",
-      text: "Jusqu’à trois transporteurs peuvent faire une offre. Vous voyez les évaluations, le badge Vérifié, le nombre de courses, la ponctualité, le véhicule et les langues du chauffeur. Pas d’enchères : le prix est celui que vous avez fixé.",
+      text: "À prix fixe, jusqu’à trois transporteurs peuvent faire une offre ; sur une demande de prix, jusqu’à dix. Vous voyez les évaluations, le badge Vérifié, le nombre de courses, la ponctualité, le véhicule et les langues du chauffeur. Pas d’enchères : les transporteurs ne voient pas les prix des autres.",
     },
     {
       title: "Suivez chaque étape",
@@ -1327,7 +1327,7 @@ const fr: LandingCopy = {
     },
     {
       q: "Et si personne ne fait d’offre ou qu’un camion annule ?",
-      a: "Si le transporteur choisi ne confirme pas dans les 15 minutes ou annule, la course retourne sur la bourse et passe aux véhicules adaptés suivants. Si aucune offre n’arrive, vous recevez une notification et pouvez augmenter le prix ou envoyer la course directement à un camion que vous connaissez.",
+      a: "Si le transporteur choisi ne confirme pas dans les 15 minutes ou annule, vous pouvez choisir l’offre suivante ; s’il n’y a pas d’autre offre, la course retourne sur la bourse et passe aux véhicules adaptés suivants. Si aucune offre n’arrive, vous recevez une notification et pouvez augmenter le prix ou envoyer la course directement à un camion que vous connaissez.",
     },
     {
       q: "Peut-on connecter RAHTIS à notre propre système ?",
@@ -1347,7 +1347,7 @@ const fr: LandingCopy = {
   features_ld: [
     "Échanges de remorque, transport de conteneurs (20–45 ft) et transport express",
     "Publication sur la bourse de fret, directement à un véhicule habituel ou d’abord à vos propres véhicules",
-    "Jusqu’à trois offres, choisies selon les évaluations et l’équipement",
+    "Prix fixe avec jusqu’à trois offres, ou demande de prix avec jusqu’à dix",
     "Brouillon de commande à partir d’un e-mail, d’un PDF ou d’une photo",
     "Suivi étape par étape, lettre de voiture (CMR) et photos",
     "Messages traduits automatiquement avec le transporteur et le chauffeur",

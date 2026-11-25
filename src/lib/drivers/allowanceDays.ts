@@ -46,15 +46,26 @@ export function allowanceDayInputs(input: {
   /** Последняя страна дня по точкам рейсов. */
   auto: Map<string, string | null>;
   now: number;
+  /**
+   * Местная минута суток момента (0–1439) — для startMinute: время
+   * выезда нужно суточным BE и NL (25.11.2026). Нет — startMinute не
+   * заполняется.
+   */
+  minuteOf?: (iso: string) => number;
 }): Array<AllowanceDayInput & { source: DayCountrySource }> {
-  const span = new Map<string, { start: number; end: number }>();
+  const span = new Map<string, { start: number; end: number; startIso: string }>();
   for (const s of input.shifts) {
     const date = input.dayOf(s.start);
     const start = Date.parse(s.start);
     const end = s.end ? Date.parse(s.end) : input.now;
     if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) continue;
     const cur = span.get(date);
-    span.set(date, cur ? { start: Math.min(cur.start, start), end: Math.max(cur.end, end) } : { start, end });
+    span.set(
+      date,
+      cur
+        ? { start: Math.min(cur.start, start), end: Math.max(cur.end, end), startIso: start < cur.start ? s.start : cur.startIso }
+        : { start, end, startIso: s.start },
+    );
   }
 
   return [...new Set(input.dates)].sort().map((date) => {
@@ -67,6 +78,7 @@ export function allowanceDayInputs(input: {
       country: manual ?? (auto ? auto.toUpperCase() : null),
       source: manual ? 'manual' : auto ? 'auto' : null,
       spanMinutes: s ? Math.round((s.end - s.start) / 60_000) : 0,
+      startMinute: s && input.minuteOf ? input.minuteOf(s.startIso) : null,
       night: asNight(fact?.night),
       meals: normalizeMeals(fact?.meals),
     };

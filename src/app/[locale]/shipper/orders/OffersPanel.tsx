@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useActionState } from 'react';
 import { Badge, Button, Countdown, Kv, Plate, Stars } from '@/components/ui';
-import { APP, MATCHING } from '@/lib/config';
+import { APP } from '@/lib/config';
+import { offerLimit, sortByQuote } from '@/lib/orders/quote';
 import { businessIdLabelByShape } from '@/lib/country';
 import { EURO_LABEL } from '@/lib/fleet/labels';
 import { cancelOrderAction, chooseOfferAction } from '@/lib/orders/matching';
@@ -67,8 +68,17 @@ function VehicleLine({ offer, badge }: { offer: ShipperOffer; badge?: React.Reac
  * кандидат должен стоять первым, а не первым нажавшим. Пока оценок нет
  * (Этап 7), порядок остаётся тем, в каком отклики пришли.
  */
-export function OffersPanel({ order, offers }: { order: ShipperOrder; offers: ShipperOffer[] }) {
-  const { t, m, locale } = useI18n();
+export function OffersPanel({ order, offers: rawOffers }: { order: ShipperOrder; offers: ShipperOffer[] }) {
+  const { t, m, f, locale } = useI18n();
+  /*
+   * Запрос цены (25.11.2026): предложения по цене, дешёвые первыми; номер
+   * варианта прежний (по времени отклика), поэтому «Вариант 2» остаётся
+   * той же машиной при любой сортировке.
+   */
+  const quote = order.pricing_mode === 'QUOTE';
+  const offers = quote
+    ? sortByQuote(rawOffers, rawOffers.map((o) => ({ offer_id: o.offer_id, price_cents: o.price_cents ?? null })))
+    : rawOffers;
   const [chooseState, chooseAction, choosing] = useActionState(chooseOfferAction, { error: null });
   /* Выбор отклика — назначение: у экспедитора без принятых документов закрыт (11.11.2026). */
   const docsBlocked = useDocsBlocked();
@@ -81,10 +91,14 @@ export function OffersPanel({ order, offers }: { order: ShipperOrder; offers: Sh
         <p className="label-micro">
           {awaiting
             ? t.matching.awaitDriver
-            : m('matching.offersCount', {
-                count: offers.length,
-                max: MATCHING.maxOffersPerOrder,
-              })}
+            : quote
+              ? t.boardQuotes.offersCount
+                  .replace('{count}', String(offers.length))
+                  .replace('{max}', String(offerLimit('QUOTE')))
+              : m('matching.offersCount', {
+                  count: offers.length,
+                  max: offerLimit(order.pricing_mode),
+                })}
         </p>
 
         <div className="flex items-center gap-3">
@@ -101,6 +115,12 @@ export function OffersPanel({ order, offers }: { order: ShipperOrder; offers: Sh
 
       {!awaiting && offers.length > 0 && (
         <p className="mb-2.5 text-[13px] text-ink-muted">{t.matching.chooseCarrier}</p>
+      )}
+      {/* Запрос цены: срока на выбор нет, цены могут меняться до выбора. */}
+      {quote && !awaiting && (
+        <p className="mb-2.5 text-[13px] text-ink-muted">
+          {t.boardQuotes.noDeadline} {t.boardQuotes.sorted}
+        </p>
       )}
       {docsBlocked && !awaiting && <p className="mb-2.5 text-[13px] text-warn">{t.docsGate.blockedShort}</p>}
       {chooseState.error && (
@@ -120,10 +140,30 @@ export function OffersPanel({ order, offers }: { order: ShipperOrder; offers: Sh
               badge={offer.is_chosen && <Badge tone="live">{t.matching.awaitDriver}</Badge>}
             />
 
+            {/* Цена перевозчика — по ней и выбирают; заметка и время последней правки цены. */}
+            {quote && offer.price_cents != null && (
+              <div className="ml-auto flex min-w-0 flex-col items-end text-right">
+                <span className="font-mono text-[15px] font-semibold text-ink">
+                  {f.money(offer.price_cents, order.currency)}{' '}
+                  <span className="text-xs font-normal text-ink-dim">{t.money.addVat}</span>
+                </span>
+                {offer.quote_note && <span className="max-w-64 text-xs text-ink-muted">{offer.quote_note}</span>}
+                {offer.price_updated_at && offer.price_updated_at !== offer.created_at && (
+                  <span className="text-[11px] text-ink-dim">
+                    {t.boardQuotes.updatedAt.replace('{time}', f.dateTime(offer.price_updated_at))}
+                  </span>
+                )}
+              </div>
+            )}
+
             {!awaiting && (
               <form action={chooseAction}>
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="offer_id" value={offer.offer_id} />
+                {/* Запрос цены: база сверит цену с этой и не выберет, если перевозчик её уже поменял. */}
+                {quote && offer.price_cents != null && (
+                  <input type="hidden" name="price_cents" value={offer.price_cents} />
+                )}
                 <Button
                   type="submit"
                   variant="primary"

@@ -38,6 +38,13 @@ export type Interval = { start: string; end: string | null };
 export type ShiftInput = Interval & {
   id: string;
   breaks: Interval[];
+  /**
+   * Время готовности (BE: temps de disponibilité — ожидание погрузки,
+   * паром): оплачивается долей ставки (availabilityBps), в рабочее время
+   * для сверхурочных не входит. 25.11.2026: в приложении водителя такой
+   * отметки пока нет — поле для расчёта, когда она появится.
+   */
+  availability?: Interval[];
   odometerStart: number | null;
   odometerEnd: number | null;
 };
@@ -67,8 +74,30 @@ export type TesRules = {
   nightCents: number;
   saturdayBps: number;
   sundayBps: number;
-  /** DAY — сверх дневной нормы; PERIOD — сверх нормы 2-недельного периода (TES § 14.2). */
-  overtimeBasis?: 'DAY' | 'PERIOD';
+  /**
+   * DAY — сверх дневной нормы; PERIOD — сверх нормы 2-недельного периода
+   * (TES § 14.2); WEEK — сверх недельной нормы календарной недели пн–вс
+   * (NL CAO BGV ст. 27: сверх 40 ч пн–пт; BE: 40 ч в неделю и 9 ч в день).
+   */
+  overtimeBasis?: 'DAY' | 'PERIOD' | 'WEEK';
+  /** WEEK: норма недели в минутах (по умолчанию 2400 = 40 ч). */
+  weeklyRegularMinutes?: number;
+  /**
+   * WEEK: дневной предел — минуты дня сверх него тоже сверхурочные, а в
+   * недельную сумму не идут (не считать дважды, SIRS BE 3.2.1.1). NULL —
+   * только недельная норма (NL).
+   */
+  weekDailyLimitMinutes?: number | null;
+  /** WEEK: в недельную норму идут только дни пн–пт (NL: суббота — своя надбавка +50 %). */
+  weekWeekdaysOnly?: boolean;
+  /** Оплата времени готовности, б.п. ставки (BE PC 140.03: 99 %). Нет — 100 %. */
+  availabilityBps?: number;
+  /**
+   * Нижний предел ставки часа по датам — минимальная зарплата страны
+   * (NL WML: 14,99 € с 1.7.2026, 15,29 € с 1.1.2027). Ставка дня —
+   * не ниже последнего предела с validFrom ≤ дня.
+   */
+  minHourlyFloor?: Array<{ validFrom: string; hourlyCents: number }>;
   periodRegularMinutes?: number;
   /** Понедельник, от которого отсчитываются 2-недельные периоды. */
   periodAnchor?: string;
@@ -128,6 +157,8 @@ export type WorkDay = {
   /** Оплачиваемые минуты: рабочие, поднятые до минимума короткого дня. */
   paidMinutes: number;
   breakMinutes: number;
+  /** Время готовности (BE disponibilité): оплачивается долей ставки, не рабочее время. */
+  availabilityMinutes?: number;
   eveningMinutes: number;
   nightMinutes: number;
   saturdayMinutes: number;
@@ -364,6 +395,12 @@ const countryHolidayCache = new Map<string, Set<string>>();
  *   RO: Codul muncii (Legea 53/2003) art. 139 alin. (1), с Legea 52/2023
  *       (6 и 7 января); Пасха и Троица (Rusalii) — православные. Дни
  *       нехристианских культов (последний пункт) — личные, не учтены.
+ *   BE: 10 jours fériés légaux (loi 4.01.1974, AR 18.04.1974) — 25.11.2026
+ *       по исследованию docs/countries/be.md, первоисточник не открылся.
+ *       Замена праздника, выпавшего на воскресенье, не учтена.
+ *   NL: CAO Beroepsgoederenvervoer 2026 ст. 32 (docs/countries/nl.md):
+ *       Koningsdag 27.4 (26.4, если 27-е — воскресенье), 5 мая — раз в
+ *       5 лет (2025, 2030). Первые дни Пасхи и Троицы — воскресенья.
  * Воскресные праздники (Пасха, Троица) в списке — для надбавки за праздник.
  * Прочие страны — пусто.
  */
@@ -418,6 +455,16 @@ export function countryHolidays(country: string | null | undefined, year: number
         `${y}-11-30`, `${y}-12-01`, `${y}-12-25`, `${y}-12-26`];
       break;
     }
+    case 'BE':
+      days = [`${y}-01-01`, addDays(e, 1), `${y}-05-01`, addDays(e, 39), addDays(e, 50), `${y}-07-21`, `${y}-08-15`,
+        `${y}-11-01`, `${y}-11-11`, `${y}-12-25`];
+      break;
+    case 'NL': {
+      const kingsDay = new Date(Date.UTC(year, 3, 27)).getUTCDay() === 0 ? `${y}-04-26` : `${y}-04-27`;
+      days = [`${y}-01-01`, addDays(e, 1), kingsDay, ...(year % 5 === 0 ? [`${y}-05-05`] : []), addDays(e, 39),
+        addDays(e, 50), `${y}-12-25`, `${y}-12-26`];
+      break;
+    }
     default:
       days = [];
   }
@@ -451,6 +498,7 @@ type ShiftSlice = {
   date: string;
   workMinutes: number;
   breakMinutes: number;
+  availabilityMinutes: number;
   eveningMinutes: number;
   nightMinutes: number;
   saturdayMinutes: number;
@@ -490,11 +538,14 @@ export function splitShift(
     b.end ? Date.parse(b.end) : now,
   ]);
   const onBreak = (ms: number) => breaks.some(([a, b]) => ms >= a && ms < b);
+  const ready = (shift.availability ?? []).map((b) => [Date.parse(b.start), b.end ? Date.parse(b.end) : now]);
+  const onReady = (ms: number) => ready.some(([a, b]) => ms >= a && ms < b);
 
   const slice: ShiftSlice = {
     date: clock(start).date,
     workMinutes: 0,
     breakMinutes: 0,
+    availabilityMinutes: 0,
     eveningMinutes: 0,
     nightMinutes: 0,
     saturdayMinutes: 0,
@@ -505,6 +556,11 @@ export function splitShift(
   for (let ms = start; ms + MINUTE <= end; ms += MINUTE) {
     if (onBreak(ms)) {
       slice.breakMinutes += 1;
+      continue;
+    }
+    /* Готовность — не рабочее время: свой счётчик, без вечера, ночи и выходных. */
+    if (onReady(ms)) {
+      slice.availabilityMinutes += 1;
       continue;
     }
 
@@ -580,25 +636,54 @@ function fullYears(since: string, date: string): number {
  * Строка таблицы ставок на дату.
  *
  * Если у категории есть ступени стажа (TRUCK_0, TRUCK_4…), а у водителя
- * указано начало стажа, ступень считается на каждый день: меньше 4 лет,
- * 4–8, 8–12, 12 и больше (TES § 8). Ставка поднимается сама в день
- * перехода. Явно заданная ступень (TRUCK_4) берётся как есть.
+ * указано начало стажа, ступень считается на каждый день: самая старшая
+ * ступень GRADE_N, у которой N ≤ полных лет стажа. Финский TES § 8 —
+ * 0/4/8/12 лет; 25.11.2026 ступени стали любыми: NL CAO ст. 19–21 —
+ * ступень на каждый год (C_0…C_5), BE PC 140.03 — надбавка за стаж
+ * 1/3/5/8/10/15/20 лет. Ставка поднимается сама в день перехода. Явно
+ * заданная ступень (TRUCK_4) берётся как есть.
  */
 export function tesGradeOn(profile: PayProfileInput, date: string): string | null {
   const grade = profile.tesGrade ?? null;
   const since = profile.tesExperienceSince;
-  if (!grade || !since || /_(0|4|8|12)$/.test(grade)) return grade;
-  if (!(profile.tes?.rates ?? []).some((r) => r.grade === `${grade}_0`)) return grade;
+  if (!grade || !since) return grade;
+  const rates = profile.tes?.rates ?? [];
+  if (rates.some((r) => r.grade === grade)) return grade;
+
+  const prefix = `${grade}_`;
+  const steps = [
+    ...new Set(
+      rates
+        .filter((r) => r.grade.startsWith(prefix) && /^\d+$/.test(r.grade.slice(prefix.length)))
+        .map((r) => Number(r.grade.slice(prefix.length))),
+    ),
+  ].sort((a, b) => a - b);
+  if (!steps.includes(0)) return grade;
 
   const years = Math.max(0, fullYears(since, date));
-  const step = years >= 12 ? 12 : years >= 8 ? 8 : years >= 4 ? 4 : 0;
+  let step = 0;
+  for (const s of steps) if (s <= years) step = s;
   return `${grade}_${step}`;
+}
+
+/** Нижний предел ставки часа на дату (минимальная зарплата страны); нет — 0. */
+export function hourlyFloorOn(rules: Pick<TesRules, 'minHourlyFloor'> | null | undefined, date: string): number {
+  let best: { validFrom: string; hourlyCents: number } | null = null;
+  for (const f of rules?.minHourlyFloor ?? []) {
+    if (f.validFrom <= date && (!best || f.validFrom > best.validFrom)) best = f;
+  }
+  return best?.hourlyCents ?? 0;
 }
 
 /** Ставка часа на дату: по категории и стажу из таблицы набора, иначе базовая. */
 export function tesBaseOn(profile: PayProfileInput, date: string): number {
   const rules = profile.tes;
   if (!rules) return 0;
+  /* Не ниже минимальной зарплаты на дату (NL CAO ст. 25: ниже WML — платить WML). */
+  return Math.max(tesTableBaseOn(profile, rules, date), hourlyFloorOn(rules, date));
+}
+
+function tesTableBaseOn(profile: PayProfileInput, rules: TesRules, date: string): number {
   const grade = tesGradeOn(profile, date);
   let best: TesRate | null = null;
   for (const rate of rules.rates ?? []) {
@@ -662,7 +747,9 @@ function payDay(day: WorkDay, profile: PayProfileInput | null, money: Money = {}
       if (!r) return { ...day, model: profile.model, amountCents: null, currency, parts };
 
       const base = tesBaseOn(profile, day.date);
-      parts.baseCents = perHour(day.paidMinutes, base);
+      /* Готовность (BE disponibilité 99 %) — в базовой части, долей ставки. */
+      parts.baseCents =
+        perHour(day.paidMinutes, base) + bonus(day.availabilityMinutes ?? 0, base, r.availabilityBps ?? 10_000);
       parts.overtimeCents =
         bonus(day.overtime1Minutes, base, r.overtime1Bps) + bonus(day.overtime2Minutes, base, r.overtime2Bps);
       parts.eveningCents =
@@ -741,6 +828,7 @@ export function summarizeDriver(input: {
         workMinutes: 0,
         paidMinutes: 0,
         breakMinutes: 0,
+        availabilityMinutes: 0,
         eveningMinutes: 0,
         nightMinutes: 0,
         saturdayMinutes: 0,
@@ -771,6 +859,7 @@ export function summarizeDriver(input: {
 
     day.workMinutes += slice.workMinutes;
     day.breakMinutes += slice.breakMinutes;
+    day.availabilityMinutes = (day.availabilityMinutes ?? 0) + slice.availabilityMinutes;
     day.eveningMinutes += slice.eveningMinutes;
     day.nightMinutes += slice.nightMinutes;
     day.saturdayMinutes += slice.saturdayMinutes;
@@ -802,6 +891,8 @@ export function summarizeDriver(input: {
    * числом в его последний день.
    */
   const periods = new Map<string, { worked: number; step1: number }>();
+  /* Нарастающие итоги календарных недель (WEEK) — так же, как у периодов. */
+  const weeks = new Map<string, { worked: number; step1: number }>();
   const payoutCurrency = input.payoutCurrency === undefined ? (input.currency ?? null) : input.payoutCurrency;
 
   for (const day of [...days.values()].sort((a, b) => a.date.localeCompare(b.date))) {
@@ -830,6 +921,26 @@ export function summarizeDriver(input: {
         day.overtime2Minutes = over - day.overtime1Minutes;
         period.step1 += day.overtime1Minutes;
         periods.set(key, period);
+      } else if (tes.overtimeBasis === 'WEEK') {
+        const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
+        const key = addDays(day.date, -((weekday + 6) % 7));
+        const week = weeks.get(key) ?? { worked: 0, step1: 0 };
+        const limit = tes.weeklyRegularMinutes ?? 2400;
+
+        /* Сверх дневного предела — сверхурочные сразу и в недельную сумму не идут. */
+        const dailyLimit = tes.weekDailyLimitMinutes ?? null;
+        const dailyOver = dailyLimit != null ? Math.max(0, day.paidMinutes - dailyLimit) : 0;
+        const weekend = weekday === 0 || weekday === 6;
+        const countable = tes.weekWeekdaysOnly && weekend ? 0 : day.paidMinutes - dailyOver;
+
+        const before = week.worked;
+        week.worked += countable;
+        const over = dailyOver + Math.max(0, week.worked - Math.max(before, limit));
+
+        day.overtime1Minutes = Math.min(over, Math.max(0, tes.overtime1Minutes - week.step1));
+        day.overtime2Minutes = over - day.overtime1Minutes;
+        week.step1 += day.overtime1Minutes;
+        weeks.set(key, week);
       } else {
         const over = Math.max(0, day.paidMinutes - tes.dailyRegularMinutes);
         day.overtime1Minutes = Math.min(over, tes.overtime1Minutes);
@@ -859,6 +970,7 @@ export function totalsOf(
     workMinutes: 0,
     paidMinutes: 0,
     breakMinutes: 0,
+    availabilityMinutes: 0,
     eveningMinutes: 0,
     nightMinutes: 0,
     saturdayMinutes: 0,
@@ -881,6 +993,7 @@ export function totalsOf(
     totals.workMinutes += day.workMinutes;
     totals.paidMinutes += day.paidMinutes;
     totals.breakMinutes += day.breakMinutes;
+    totals.availabilityMinutes = (totals.availabilityMinutes ?? 0) + (day.availabilityMinutes ?? 0);
     totals.eveningMinutes += day.eveningMinutes;
     totals.nightMinutes += day.nightMinutes;
     totals.saturdayMinutes += day.saturdayMinutes;

@@ -325,7 +325,8 @@ export default async function AdminPage({
                 </span>
                 <span className="text-ink-dim">
                   {o.shipper_name} · {t.haulKind[o.haul_kind]} · {m('order.distance', { km: o.distance_km ?? 0 })} ·{' '}
-                  {f.eur(o.rate_cents ?? 0)} · {m('noOffers.open', { minutes: o.minutes_open })}
+                  {/* Запрос цены — суммы до выбора нет (25.11.2026). */}
+                  {o.rate_cents === null ? t.boardQuotes.badge : f.eur(o.rate_cents)} · {m('noOffers.open', { minutes: o.minutes_open })}
                 </span>
               </li>
             ))}

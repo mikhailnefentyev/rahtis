@@ -68,18 +68,34 @@
  *        Одиночный грузовик с 1.1.2026: 2 оси 20 т, 3 оси 28 т
  *        (dimensionsbekendtgørelsen, BEK 2025/1447; обзор DI 4.12.2025).
  *   DE и прочие ЕС — директива 96/53/EC: 18/26/32 т одиночные, 36 т 4 оси, 40 т 5+ осей (ITF).
+ *   BE — Arrêté royal 15.03.1968, art. 32bis (Wallex, версия 30.10.2023):
+ *        п. 1.6 оси (ведущая 12 т), 3.2.1 одиночные 19/26/32 т, 3.2.2–3.2.4
+ *        сцепки (общий потолок 44 т); 3.2.5 — Валлония 50 т (AGW 29.03.2018,
+ *        с 1.5.2018); Фландрия 48 т (CNG/LNG 49, без выхлопа 50) с 6.12.2021
+ *        (vlaanderen.be «tonnageverhoging voor vrachtverkeer»); LZV 60 т —
+ *        пилот Фландрии до 30.6.2027 (решение Vlaamse Regering 24.04.2026).
+ *   NL — Regeling voertuigen (BWBR0025798, текст на 1.7.2026) 5.18.17a–e:
+ *        потолок 50 т и для машин, зарегистрированных не в NL; меньшее из
+ *        50 т, техмассы и 5 × нагрузки на ведущие оси; оси 5.18.17d/e;
+ *        LZV 60 т / 25,25 м — только с годовым разрешением RDW.
+ *   BE и NL сверены по исследованию docs/countries/be.md и nl.md 25.11.2026.
  *   PL, LT, LV, EE — пока по директиве; национальные исключения не проверены.
  */
 
-export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO';
-export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO'];
+export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL';
+export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL'];
 
-/** Класс дороги там, где он меняет предел: SE BK1/BK4, NO сеть 50/60 т, DK обычная/модульная. */
-export type RoadClass = 'BK1' | 'BK4' | 'NET50' | 'NET60' | 'STANDARD' | 'EMS';
+/**
+ * Класс дороги там, где он меняет предел: SE BK1/BK4, NO сеть 50/60 т, DK обычная/модульная;
+ * 25.11.2026: BE — Валлония 50 т, Фландрия 48 т, LZV 60 т; NL — LZV 60 т по разрешению RDW.
+ */
+export type RoadClass = 'BK1' | 'BK4' | 'NET50' | 'NET60' | 'STANDARD' | 'EMS' | 'BE_WAL50' | 'BE_VL48' | 'LZV';
 export const ROAD_CLASSES: Partial<Record<MassCountry, readonly RoadClass[]>> = {
   SE: ['BK1', 'BK4'],
   NO: ['NET50', 'NET60'],
   DK: ['STANDARD', 'EMS'],
+  BE: ['STANDARD', 'BE_WAL50', 'BE_VL48', 'LZV'],
+  NL: ['STANDARD', 'LZV'],
 };
 
 export type MotorUnit = {
@@ -215,6 +231,70 @@ function finnishCombination(totalAxles: number, twin: boolean, centerAxleOnly: b
   return FI_COMBINATION[totalAxles];
 }
 
+/* ── Бельгия ── */
+
+/* AR 15.03.1968 art. 32bis 3.2.1: двухосный 19 т (не 18, как в 96/53), трёхосный 26 т, четырёхосный 32 т. */
+const BE_RIGID: Record<number, number> = { 2: 19_000, 3: 26_000, 4: 32_000 };
+const BE_CAP = 44_000;
+
+/**
+ * Общий предел сцепки в Бельгии по art. 32bis 3.2.3 (тягач + полуприцеп) и
+ * 3.2.4 (грузовик + прицеп). 25.11.2026: где пункт даёт «43 т при
+ * механической подвеске, 44 т при пневмо» (2+3, грузовик 3 + тандем/тридем
+ * с центральной осью), подвески мы не знаем — граница «до».
+ */
+function belgianCombination(motor: MotorUnit, trailer: TrailerUnit): { kg: number; basis: 'exact' | 'upper' } {
+  const m = motor.axles;
+  const t = trailer.axles;
+  /* Машины от четырёх осей таблица 32bis не называет — только общий потолок 44 т. */
+  if (m >= 4) return { kg: BE_CAP, basis: 'upper' };
+  if (trailer.kind === 'SEMI') {
+    if (m <= 2) {
+      if (t <= 1) return { kg: 29_000, basis: 'exact' };
+      if (t === 2) return { kg: 39_000, basis: 'exact' };
+      return { kg: BE_CAP, basis: 'upper' }; // 3.2.3 c: 43 т мех. / 44 т пневмо
+    }
+    return { kg: BE_CAP, basis: 'exact' }; // 3.2.3 d, e
+  }
+  if (trailer.kind === 'CENTER_AXLE') {
+    if (m <= 2) return { kg: t <= 1 ? 29_000 : t === 2 ? 36_000 : 40_000, basis: 'exact' }; // 3.2.4 a–c
+    return t <= 1 ? { kg: 36_000, basis: 'exact' } : { kg: BE_CAP, basis: 'upper' }; // 3.2.4 f, g
+  }
+  if (m <= 2) return { kg: t <= 1 ? 29_000 : t === 2 ? 39_000 : BE_CAP, basis: 'exact' }; // 3.2.4 a, d, e
+  return { kg: t <= 1 ? 36_000 : BE_CAP, basis: 'exact' }; // 3.2.4 f, h, i
+}
+
+/* ── Нидерланды ── */
+
+/*
+ * Regeling voertuigen 5.18.17d: одиночная не ведущая ось 10 т, ведущая 11,5 т,
+ * тележка из двух осей 18 т (19 т — ведущая на сдвоенных и пневмо), из трёх
+ * 24 т (27 т с пневмо). Таблицы по числу осей у NL нет — масса машины
+ * складывается из осей (25.11.2026, вывод из 5.18.17d; практику RDW не
+ * проверяли). kg — с пневмоподвеской и сдвоенными, sure — без них.
+ */
+const NL_CAP = 50_000;
+const NL_MOTOR: Record<number, Limit> = {
+  2: { kg: 21_500, sure: 21_500 }, // 10 + 11,5
+  3: { kg: 29_000, sure: 28_000 }, // 10 + 19 (иначе 18)
+  4: { kg: 37_000, sure: 36_000 }, // две передние 18 + ведущая тележка 19 (иначе 18)
+  5: { kg: 46_000, sure: 42_000 }, // 18 + тележка из трёх 27 (иначе 24); на практике режет техмасса
+};
+
+/* 5.18.17e: тележка прицепа при расстоянии между осями 1,30–1,80 м; от трёх осей 9 т на ось только с пневмоподвеской, иначе 8 т. */
+function dutchBogie(axles: number): Limit {
+  if (axles <= 1) return { kg: 10_000, sure: 10_000 };
+  if (axles === 2) return { kg: 18_000, sure: 18_000 };
+  return { kg: axles * 9_000, sure: axles * 8_000 };
+}
+
+/* Полуприцеп и прицеп с центральной осью — одна тележка; прицеп с поворотной осью — передняя ось 10 т плюс задняя тележка. */
+function dutchTrailer(trailer: TrailerUnit): Limit {
+  if (trailer.kind !== 'FULL' || trailer.axles <= 1) return dutchBogie(trailer.axles);
+  const rear = dutchBogie(trailer.axles - 1);
+  return { kg: 10_000 + rear.kg, sure: 10_000 + rear.sure };
+}
+
 export function combinationProblem(motor: MotorUnit, trailers: readonly TrailerUnit[]): CombinationProblem | null {
   if (trailers.length > 2) return 'TOO_MANY_TRAILERS';
   const first = trailers[0];
@@ -285,6 +365,39 @@ export function legalMassKg(
       if (options.roadClass === 'EMS') return { kg: 60_000, basis: 'upper' };
       if (totalAxles >= 7) return { kg: on >= '2027-01-01' ? 58_000 : 56_000, basis: 'upper' };
       return { kg: euCombination(totalAxles), basis: 'upper' };
+    }
+    case 'BE': {
+      if (solo) return { kg: rigid(BE_RIGID, motor.axles), basis: motor.axles <= 4 ? 'exact' : 'upper' };
+      const first = trailers[0];
+      const threePlusThree = motor.axles >= 3 && first.axles >= 3;
+      /*
+       * 25.11.2026: 50 т и 60 т — только по выбранному классу дороги и всегда
+       * «до»: условия (пневмо, датчики массы, Euro VI, возраст тягача) мы не знаем.
+       * Валлония 50 т — тягач 3 + полуприцеп 3 или грузовик от 3 осей + прицеп от 3 осей (32bis 3.2.5).
+       * Фландрия 48 т — только тягач 3 + полуприцеп 3 (CNG/LNG 49 т, без выхлопа 50 т — вида топлива у нас нет).
+       * LZV 60 т — пилот Фландрии до 30.6.2027; после — обычный предел.
+       */
+      if (options.roadClass === 'LZV' && on <= '2027-06-30') return { kg: 60_000, basis: 'upper' };
+      if (options.roadClass === 'BE_WAL50' && threePlusThree && trailers.length === 1) return { kg: 50_000, basis: 'upper' };
+      if (options.roadClass === 'BE_VL48' && threePlusThree && motor.kind === 'TRACTOR' && first.kind === 'SEMI') return { kg: 48_000, basis: 'upper' };
+      if (trailers.length > 1) return { kg: BE_CAP, basis: 'upper' };
+      return belgianCombination(motor, first);
+    }
+    case 'NL': {
+      /*
+       * 25.11.2026: 5.18.17a–b — для машин, зарегистрированных не в NL, то же,
+       * что для нидерландских без вписанной массы: меньшее из 50 т, техмассы
+       * (её режет combinationMass), 5 × нагрузки на ведущие оси (5 × 11,5 т =
+       * 57,5 т — больше 50 т, поэтому не решает) и мощности двигателя (её не знаем).
+       * LZV 60 т / 25,25 м — только с годовым разрешением RDW (jaarontheffing LZV).
+       */
+      const own = NL_MOTOR[Math.min(Math.max(motor.axles, 2), 5)];
+      if (solo) return { kg: own.kg, basis: own.sure >= own.kg ? 'exact' : 'upper' };
+      if (options.roadClass === 'LZV') return { kg: 60_000, basis: 'upper' };
+      const parts = [own, ...trailers.map(dutchTrailer)];
+      const kg = Math.min(NL_CAP, parts.reduce((s, p) => s + p.kg, 0));
+      const sure = Math.min(NL_CAP, parts.reduce((s, p) => s + p.sure, 0));
+      return { kg, basis: sure >= kg ? 'exact' : 'upper' };
     }
     case 'DE':
       /* 24.11.2026: трёхосный по 96/53 — 25 т, 26 т только при сдвоенных колёсах и пневмоподвеске ведущей оси, поэтому «до». */

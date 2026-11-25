@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 import { Button, Card, CardBody, Field, InputMono } from '@/components/ui';
 import { useI18n } from '@/lib/i18n/provider';
 import { saveWasteRegistrationsAction, type RegistrationsState } from '@/lib/waste/actions';
-import { REGISTRATION_COUNTRIES, REGISTRATION_LABEL, type WasteRegistrations } from '@/lib/waste/registrations';
+import { REGISTRATION_COUNTRIES, REGISTRATION_LABEL, registrationWarning, type WasteRegistrations } from '@/lib/waste/registrations';
 
 const initial: RegistrationsState = { error: null, saved: false };
 
@@ -23,7 +23,12 @@ export function WasteRegistrationsForm({ registrations }: { registrations: Waste
         <form action={action} className="grid gap-3 sm:grid-cols-2">
           <input type="hidden" name="locale" value={locale} />
           {REGISTRATION_COUNTRIES.map((c) => (
-            <Field key={c} label={`${region.of(c) ?? c} · ${REGISTRATION_LABEL[c]}`}>
+            <Field
+              key={c}
+              label={`${region.of(c) ?? c} · ${REGISTRATION_LABEL[c]}`}
+              /* NL: мягкая проверка формата VIHB по сохранённому номеру (25.11.2026). */
+              hint={c === 'NL' && registrations.NL && registrationWarning(registrations, 'NL') === 'FORMAT' ? t.sites.vihbFormat : undefined}
+            >
               {(p) => <InputMono {...p} name={`reg_${c}`} defaultValue={registrations[c] ?? ''} maxLength={80} />}
             </Field>
           ))}

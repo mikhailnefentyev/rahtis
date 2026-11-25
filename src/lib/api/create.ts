@@ -86,9 +86,19 @@ async function prepare(body: unknown): Promise<Prepared> {
   const haulKind = oneOf(body.haul_kind ?? 'TRAILER', HAUL_KINDS);
   if (!haulKind) issues.push({ field: 'haul_kind', issue: `one of ${HAUL_KINDS.join(', ')}` });
 
+  /*
+   * Режим цены (25.11.2026): FIXED — цена в rate; QUOTE — запрос цены,
+   * rate не передаётся, цену предложат перевозчики. У стройки — только FIXED.
+   */
+  const pricingMode = body.pricing_mode === undefined ? 'FIXED' : oneOf(body.pricing_mode, ['FIXED', 'QUOTE'] as const);
+  if (!pricingMode) issues.push({ field: 'pricing_mode', issue: 'FIXED or QUOTE' });
+  const quote = pricingMode === 'QUOTE';
+  if (quote && body.haul_kind === 'TIPPER') issues.push({ field: 'pricing_mode', issue: 'QUOTE is not available for TIPPER' });
+  if (quote && body.rate !== undefined && body.rate !== null) issues.push({ field: 'rate', issue: 'omit rate when pricing_mode is QUOTE' });
+
   const rateRaw = isObj(body.rate) ? body.rate.amount : undefined;
   const rateEur = typeof rateRaw === 'number' ? rateRaw : Number(String(rateRaw ?? '').replace(',', '.'));
-  if (!Number.isFinite(rateEur) || rateEur <= 0) issues.push({ field: 'rate.amount', issue: 'positive number of euros, VAT excluded' });
+  if (!quote && (!Number.isFinite(rateEur) || rateEur <= 0)) issues.push({ field: 'rate.amount', issue: 'positive number of euros, VAT excluded' });
   if (isObj(body.rate) && body.rate.currency !== undefined && body.rate.currency !== 'EUR') {
     issues.push({ field: 'rate.currency', issue: 'only EUR is supported' });
   }
@@ -245,7 +255,8 @@ async function prepare(body: unknown): Promise<Prepared> {
       trailer: text(body.trailer, 120) ?? '',
       trailer_plate: trailerPlate ?? '',
       distance_km: String(km),
-      rate_cents: String(Math.round(rateEur * 100)),
+      rate_cents: quote ? '' : String(Math.round(rateEur * 100)),
+      ...(quote ? { pricing_mode: 'QUOTE' } : {}),
       comment: text(body.comment, 2000) ?? '',
       distance_source: 'AUTO',
       distance_auto_km: String(km),

@@ -78,6 +78,22 @@
  *     не раньше договорного (ошибка — только в пользу покупателя). Затем
  *     письменное уведомление со сроком 15 дней (п. 9.3); забрать машину —
  *     только executor judecătoresc или суд (осторожный вариант исследования).
+ *   · BE_PANDWET69 — Бельгия (be.md, 25.11.2026): законных порогов нет
+ *     (Pandwet ст. 69, BW 5.90–5.93), договор п. 9.1: не уплачены (целиком
+ *     или частично) НЕ МЕНЬШЕ ДВУХ взносов — подряд не требуется — и
+ *     просрочено не меньше 10 % цены с НДС (5 % при сроке больше трёх лет),
+ *     либо не уплачен последний взнос или весь остаток. Доля и срок — как у
+ *     Германии (deThresholdCents). Затем ingebrekestelling со сроком не
+ *     меньше 15 дней (п. 9.1 п. 2) и только потом — требование остатка или
+ *     ontbinding (BW 5.92) и terugvordering (Pandwet ст. 69). Забрать машину
+ *     самому нельзя: добровольно или суд и gerechtsdeurwaarder.
+ *   · NL_BW7_90 — Нидерланды (nl.md, 25.11.2026): для компаний порогов нет
+ *     (BW 7:97), договор п. 9.1 по образцу потребительского 7:77: взнос
+ *     просрочен НЕ МЕНЬШЕ ДВУХ МЕСЯЦЕВ (календарных: срок + 2 месяца не
+ *     позже сегодня), либо просрочен последний взнос или весь остаток (со
+ *     дня после срока — 6:83 a). Доли цены нет. Затем ingebrekestelling со
+ *     сроком не меньше 14 дней, и только потом — требование остатка или
+ *     ontbinding и afgifte (7:90). Без согласия покупателя — суд (7:91, Rv 491).
  *
  * База порога (23.11.2026). До Швеции и Дании доля считалась только от цены
  * с НДС, и вызывающий передавал её сам. Теперь базу даёт набор (base): у
@@ -376,6 +392,53 @@ function deThresholdReached(overdue: Overdue[], todayIso: string, shareCents: nu
   return consecutive && sum >= shareCents;
 }
 
+/* ── Бельгия: два взноса и доля цены с НДС ──────────────────────────────── */
+
+/** Бельгия, договор п. 9.1 п. 2: срок после ingebrekestelling — не меньше 15 дней. */
+export const BE_GRACE_DAYS = 15;
+
+/**
+ * Бельгия, договор п. 9.1 п. 1: не меньше двух неуплаченных взносов (подряд не
+ * нужно) и просрочка не меньше доли (base — 10 % / 5 % цены с НДС, как у
+ * Германии), либо не уплачен весь остаток (сюда же последний взнос).
+ */
+function beThresholdReached(overdue: Overdue[], todayIso: string, shareCents: number, remainingCents: number): boolean {
+  const late = overdue.filter((o) => o.unpaidCents > 0 && daysBetween(o.dueDate, todayIso) >= 1);
+  if (late.length === 0) return false;
+  const sum = late.reduce((s, o) => s + o.unpaidCents, 0);
+  if (sum >= remainingCents) return true;
+  return late.length >= 2 && sum >= shareCents;
+}
+
+/* ── Нидерланды: взнос просрочен два месяца ────────────────────────────── */
+
+/** Нидерланды, договор п. 9.1 п. 1: просрочка взноса — не меньше двух календарных месяцев. */
+export const NL_MONTHS_LATE = 2;
+/** Нидерланды, договор п. 9.1 п. 2: срок после ingebrekestelling — не меньше 14 дней. */
+export const NL_GRACE_DAYS = 14;
+
+/** День через n календарных месяцев; 31.01 + 1 месяц — последний день февраля. */
+export function addMonthsIso(iso: string, n: number): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const target = new Date(Date.UTC(y, m - 1 + n, 1));
+  const last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(d, last));
+  return target.toISOString().slice(0, 10);
+}
+
+/* Доли цены нет: суммы 1/10 и 1/20 — нули; для порога хватает одного взноса. */
+function nlThresholds(schedule: Schedule): Thresholds {
+  return { tenthCents: 0, twentiethCents: 0, installmentsNeeded: Math.min(1, schedule.installments.length) };
+}
+
+function nlThresholdReached(overdue: Overdue[], todayIso: string, _base: number, remainingCents: number): boolean {
+  const late = overdue.filter((o) => o.unpaidCents > 0 && daysBetween(o.dueDate, todayIso) >= 1);
+  if (late.length === 0) return false;
+  /* Просрочен последний взнос или весь остаток — со дня после срока. */
+  if (late.reduce((s, o) => s + o.unpaidCents, 0) >= remainingCents) return true;
+  return late.some((o) => addMonthsIso(o.dueDate, NL_MONTHS_LATE) <= todayIso);
+}
+
 export const INSTALLMENT_RULES: Record<InstallmentRulesId, InstallmentRules> = {
   FI_OSKL: { id: 'FI_OSKL', source: 'LAW', graceDays: 0, thresholds, base: priceGross, remedyAllowed },
   EE_VOS: { id: 'EE_VOS', source: 'CONTRACT', graceDays: GRACE_DAYS, thresholds: eeThresholds, base: priceGross, remedyAllowed: eeThresholdReached },
@@ -430,6 +493,24 @@ export const INSTALLMENT_RULES: Record<InstallmentRulesId, InstallmentRules> = {
     thresholds: roThresholds,
     base: priceGross,
     remedyAllowed: roThresholdReached,
+  },
+  /* Бельгия: доля — как у Германии (10 % / 5 % цены с НДС), но два взноса не обязательно подряд. */
+  BE_PANDWET69: {
+    id: 'BE_PANDWET69',
+    source: 'CONTRACT',
+    graceDays: BE_GRACE_DAYS,
+    thresholds: deThresholds,
+    base: deThresholdCents,
+    remedyAllowed: beThresholdReached,
+  },
+  /* Нидерланды: доли цены нет, base не используется (цена с НДС — как у Латвии и Польши). */
+  NL_BW7_90: {
+    id: 'NL_BW7_90',
+    source: 'CONTRACT',
+    graceDays: NL_GRACE_DAYS,
+    thresholds: nlThresholds,
+    base: priceGross,
+    remedyAllowed: nlThresholdReached,
   },
 };
 

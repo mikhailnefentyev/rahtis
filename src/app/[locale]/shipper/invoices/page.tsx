@@ -7,6 +7,7 @@ import { todayInHelsinki } from '@/lib/dates';
 import { isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
 import { loadShipperInvoices } from '@/lib/invoices/load';
+import { belgianPeppolRequired } from '@/lib/invoices/peppol/carrierInvoice';
 import { createClient } from '@/lib/supabase/server';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -40,7 +41,7 @@ export default async function ShipperInvoicesPage({ params }: { params: Promise<
   /* RLS отдаёт только счета, где получатель — своя компания. */
   const { data } = await supabase
     .from('carrier_invoices')
-    .select('id, number, reference, issued_on, due_on, period_from, period_to, total_cents, currency, seller, paid_at, sent_at, file_path, kind')
+    .select('id, number, reference, issued_on, due_on, period_from, period_to, total_cents, currency, seller, customer, paid_at, sent_at, file_path, kind')
     .eq('customer_company_id', viewer.company?.id ?? '00000000-0000-0000-0000-000000000000')
     .not('number', 'like', 'DRAFT-%')
     .order('issued_on', { ascending: false })
@@ -104,16 +105,26 @@ export default async function ShipperInvoicesPage({ params }: { params: Promise<
                       {si.payTo} <Mono>{seller.iban}</Mono> · {si.reference} <Mono>{inv.reference}</Mono>
                     </p>
                   )}
-                  {inv.file_path && (
-                    <a
-                      href={`/${locale}/shipper/invoices/${inv.id}/pdf`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1.5 inline-block text-xs text-accent hover:underline"
-                    >
-                      {si.pdf}
-                    </a>
-                  )}
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    {inv.file_path && (
+                      <a
+                        href={`/${locale}/shipper/invoices/${inv.id}/pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-accent hover:underline"
+                      >
+                        {si.pdf}
+                      </a>
+                    )}
+                    {/* Peppol BIS 3.0 (UBL) для своей бухгалтерии (25.11.2026); счёт рассрочки — своими документами. */}
+                    {(inv.kind === 'FREIGHT' || inv.kind === 'SITE') && (
+                      <a href={`/${locale}/shipper/invoices/${inv.id}/ubl`} download title={si.ublHint} className="text-xs text-accent hover:underline">
+                        {si.ubl}
+                      </a>
+                    )}
+                  </div>
+                  {/* Бельгия с 1.1.2026: между бельгийскими плательщиками НДС законный счёт — только через Peppol. */}
+                  {belgianPeppolRequired(inv.seller, inv.customer) && <p className="mt-1.5 text-xs text-ink-muted">{si.peppolCopyBuyer}</p>}
                 </li>
               );
             })}

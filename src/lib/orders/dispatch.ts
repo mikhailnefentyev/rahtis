@@ -8,6 +8,7 @@ import { emailLocaleOf } from '@/lib/email/text';
 import { createFormat } from '@/lib/format';
 import { getDictionary, type Locale } from '@/lib/i18n';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { sendNewOrderDigests } from './newOrderMail';
 
 /**
  * Рассылка о новом заказе.
@@ -80,71 +81,69 @@ export async function dispatchPublishedOrder(orderId: string): Promise<void> {
   try {
     const admin = createAdminClient();
 
-    const [{ data: card }, { data: recipients }, { data: money }] = await Promise.all([
-      admin.rpc('order_dispatch_card', { p_order_id: orderId }),
-      admin.rpc('order_dispatch_recipients', { p_order_id: orderId }),
-      /* Валюта цены: стол RAHTIS — евро, «напрямую с перевозчиком» — выбранная заказчиком. */
-      admin.from('orders').select('currency').eq('id', orderId).maybeSingle(),
-    ]);
-    const currency = money?.currency ?? 'EUR';
-
-    const order = card as Card | null;
-    const list = (recipients ?? []) as Recipient[];
-
-    /* Заказ уже не на столе — рассылать нечего. */
-    if (!order) return;
-
-    const from = order.pickup_city ?? '—';
-    const to = order.delivery_city ?? from;
-    const operator = operatorInbox();
-    const site = siteUrl();
-
     /*
-     * Последовательно, а не Promise.all. Провайдеры почты считают запросы
-     * в секунду, и веер из полусотни писем одним залпом получает отказ по
-     * скорости — то есть ровно те письма, ради которых всё и затевалось.
-     */
-    /*
-     * Kuormavahti: совпавшие подписки с флажком письма. Отметку «письмо
-     * ушло» ставит сама функция, повторный вызов ничего не вернёт. Кто
-     * уже в общей рассылке, второе письмо о том же заказе не получает.
+     * Kuormavahti: совпавшие подписки с флажком письма получают своё
+     * письмо об этом заказе сразу, как раньше. Отметку «письмо ушло»
+     * ставит сама функция, повторный вызов ничего не вернёт. В сводку
+     * (ниже) такой заказ этой компании не попадёт — new_order_digest_take
+     * его пропускает: одно письмо об одном заказе (25.11.2026).
      */
     const { data: watchers } = await admin.rpc('lane_watch_take_recipients', { p_order_id: orderId });
-    const inList = new Set(list.map((c) => c.company_id));
-    const laneOf = new Map<string, string>();
+    const laneOf = new Map<string, Recipient & { lane: string }>();
     for (const w of (watchers ?? []) as (Recipient & { lane: string })[]) {
-      if (inList.has(w.company_id) || laneOf.has(w.company_id)) continue;
-      laneOf.set(w.company_id, w.lane);
-      list.push(w);
+      if (!laneOf.has(w.company_id)) laneOf.set(w.company_id, w);
     }
 
-    for (const carrier of list) {
-      const locale = emailLocaleOf(carrier.language) as Locale;
-      const t = await getDictionary(locale);
-      const f = createFormat(t.meta.intl);
+    if (laneOf.size > 0) {
+      const [{ data: card }, { data: money }] = await Promise.all([
+        admin.rpc('order_dispatch_card', { p_order_id: orderId }),
+        /* Валюта цены: стол RAHTIS — евро, «напрямую с перевозчиком» — выбранная заказчиком. */
+        admin.from('orders').select('currency, pricing_mode').eq('id', orderId).maybeSingle(),
+      ]);
+      const currency = money?.currency ?? 'EUR';
+      const order = card as Card | null;
 
-      const pickupAt = order.pickup_date
-        ? [f.date(order.pickup_date), order.pickup_time?.slice(0, 5)].filter(Boolean).join(' · ')
-        : null;
+      if (order) {
+        const from = order.pickup_city ?? '—';
+        const to = order.delivery_city ?? from;
+        const operator = operatorInbox();
+        const site = siteUrl();
 
-      await sendEmail(
-        orderPublishedEmail({
-          to: carrier.contact_email,
-          companyName: carrier.company_name,
-          companyId: carrier.company_id,
-          ref: order.ref,
-          from,
-          to_: to,
-          pickup: [order.pickup_place, pickupAt].filter(Boolean).join(' · ') || null,
-          unit: unitLabel(order, t),
-          distance: order.distance_km ? `${f.number(order.distance_km)} km` : null,
-          rate: order.rate_cents ? f.money(order.rate_cents, currency) : null,
-          link: `${site}/${locale}/carrier/desk`,
-          operatorEmail: operator,
-          locale: emailLocaleOf(carrier.language),
-          lane: laneOf.get(carrier.company_id) ?? null,
-        }),
-      );
+        /* Последовательно: провайдер почты считает запросы в секунду. */
+        for (const carrier of laneOf.values()) {
+          const locale = emailLocaleOf(carrier.language) as Locale;
+          const t = await getDictionary(locale);
+          const f = createFormat(t.meta.intl);
+
+          const pickupAt = order.pickup_date
+            ? [f.date(order.pickup_date), order.pickup_time?.slice(0, 5)].filter(Boolean).join(' · ')
+            : null;
+
+          await sendEmail(
+            orderPublishedEmail({
+              to: carrier.contact_email,
+              companyName: carrier.company_name,
+              companyId: carrier.company_id,
+              ref: order.ref,
+              from,
+              to_: to,
+              pickup: [order.pickup_place, pickupAt].filter(Boolean).join(' · ') || null,
+              unit: unitLabel(order, t),
+              distance: order.distance_km ? `${f.number(order.distance_km)} km` : null,
+              /* Запрос цены (25.11.2026): вместо суммы — «Hintapyyntö». */
+              rate: order.rate_cents
+                ? f.money(order.rate_cents, currency)
+                : money?.pricing_mode === 'QUOTE'
+                  ? t.boardQuotes.badge
+                  : null,
+              link: `${site}/${locale}/carrier/desk#desk-${orderId}`,
+              operatorEmail: operator,
+              locale: emailLocaleOf(carrier.language),
+              lane: carrier.lane,
+            }),
+          );
+        }
+      }
     }
   } catch (cause) {
     /*
@@ -154,6 +153,13 @@ export async function dispatchPublishedOrder(orderId: string): Promise<void> {
      */
     console.error('рассылка о заказе не ушла:', cause instanceof Error ? cause.message : cause);
   }
+
+  /*
+   * Остальным, кто видит заказ на столе, — письмо-сводка (25.11.2026):
+   * не чаще раза в час на компанию. Кому час уже прошёл, получает её
+   * сейчас; остальным её соберёт задание раз в 5 минут.
+   */
+  await sendNewOrderDigests(orderId);
 }
 
 /**

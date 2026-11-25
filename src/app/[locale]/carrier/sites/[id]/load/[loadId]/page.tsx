@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { requireRole } from '@/lib/auth/guard';
 import { getDictionary, isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
 import { isSiteCountry, LABELS_EN, wasteDocFor } from '@/lib/sites/wasteDocs';
-import { parseRegistrations, registrationLine } from '@/lib/waste/registrations';
+import { parseRegistrations, registrationLine, registrationWarning } from '@/lib/waste/registrations';
 import { finnishTransferRequired, isContaminated, material, wasteCodeLabel } from '@/lib/sites/work';
 import { createClient } from '@/lib/supabase/server';
 import { PrintButton } from './PrintButton';
@@ -47,8 +48,13 @@ export default async function TransferDocumentPage({ params }: { params: Promise
   if (!job || !day) notFound();
 
   const country = isSiteCountry(job.country) ? job.country : 'FI';
-  /* Название груза — на языке страны объекта, где есть словарь; иначе по-английски. */
-  const docLocale = isLocale(country.toLowerCase()) ? country.toLowerCase() : 'en';
+  const kind = material(load.material_code);
+  const contaminated = isContaminated(load.material_code, job.contaminated);
+  const fiRequired = finnishTransferRequired(load.material_code, job.contaminated);
+  /* BE: регион по индексу адреса объекта; NL: грунт без afvalstroomnummer (25.11.2026). */
+  const doc = wasteDocFor(country, kind?.hazardous ?? false, day.day, fiRequired, { soil: kind?.soil ?? false, address: job.address });
+  /* Название груза — на языке документа, где есть словарь; иначе по-английски. */
+  const docLocale = isLocale(doc.lang) ? doc.lang : 'en';
   const [docDict, enDict] = await Promise.all([getDictionary(docLocale as Parameters<typeof getDictionary>[0]), getDictionary('en')]);
 
   const [{ data: driver }, { data: vehicle }, { data: trailer }, { data: receiver }] = await Promise.all([
@@ -58,10 +64,6 @@ export default async function TransferDocumentPage({ params }: { params: Promise
     load.scale_site_id ? supabase.from('scale_sites').select('name, address, city').eq('id', load.scale_site_id).maybeSingle() : Promise.resolve({ data: null }),
   ]);
 
-  const kind = material(load.material_code);
-  const contaminated = isContaminated(load.material_code, job.contaminated);
-  const fiRequired = finnishTransferRequired(load.material_code, job.contaminated);
-  const doc = wasteDocFor(country, kind?.hazardous ?? false, day.day, fiRequired);
   /*
    * Реестр SIIRTO — только финский объект и только когда документ обязателен.
    * Уже отправленный документ остаётся на виду и после того, как рейс перестал
@@ -70,6 +72,9 @@ export default async function TransferDocumentPage({ params }: { params: Promise
   const siirto = (country === 'FI' && fiRequired) || load.siirto_document_id ? await loadSiirto(load.id, company) : null;
   const siirtoCfg = siirtoConfig();
   const L = doc.labels;
+  const registrations = parseRegistrations(company.waste_registrations);
+  /* NL: без VIHB чужие отходы за плату не возят (Wm 10.55) — предупреждаем, печать не блокируем. */
+  const regWarning = registrationWarning(registrations, country);
   const E = LABELS_EN;
   const code = load.material_code as keyof typeof docDict.siteWork.materials;
   const materialName = docDict.siteWork.materials[code] ?? load.material_code;
@@ -107,6 +112,17 @@ export default async function TransferDocumentPage({ params }: { params: Promise
           {doc.law} · {country} · RAHTIS
         </p>
 
+        {regWarning && (
+          <div className="mb-4 rounded-control border border-danger/40 bg-danger/10 px-3 py-2.5 text-[13px] leading-relaxed text-danger print:hidden">
+            {regWarning === 'MISSING' ? t.sites.vihbMissing : t.sites.vihbFormat}
+            {regWarning === 'MISSING' && (
+              <Link href={`/${locale}/account`} className="ml-1 font-semibold underline">
+                →
+              </Link>
+            )}
+          </div>
+        )}
+
         {doc.state && (
           <div className="mb-4 rounded-control border border-warn/40 bg-warn/10 px-3 py-2.5 text-[13px] leading-relaxed">
             <p className="font-semibold text-warn">{doc.state.local}</p>
@@ -114,6 +130,11 @@ export default async function TransferDocumentPage({ params }: { params: Promise
             <a href={doc.state.url} target="_blank" rel="noreferrer" className="mt-1.5 inline-block font-semibold text-accent hover:underline print:hidden">
               {doc.state.name} →
             </a>
+            {doc.state.more?.map((m) => (
+              <a key={m.url} href={m.url} target="_blank" rel="noreferrer" className="mt-1.5 ml-4 inline-block font-semibold text-accent hover:underline print:hidden">
+                {m.name} →
+              </a>
+            ))}
           </div>
         )}
 
@@ -135,8 +156,8 @@ export default async function TransferDocumentPage({ params }: { params: Promise
                     {company.legal_street}, {company.legal_postal_code} {company.legal_city}
                   </span>
                 )}
-                {registrationLine(parseRegistrations(company.waste_registrations), country) && (
-                  <span className="block font-mono text-[12px]">{registrationLine(parseRegistrations(company.waste_registrations), country)}</span>
+                {registrationLine(registrations, country) && (
+                  <span className="block font-mono text-[12px]">{registrationLine(registrations, country)}</span>
                 )}
                 <span className="block text-ink-muted">
                   {driver?.full_name ?? '—'}
@@ -169,6 +190,22 @@ export default async function TransferDocumentPage({ params }: { params: Promise
                   </span>
                 )}
               </>
+            ))}
+            {/* Номера, которых у нас нет (afvalstroomnummer, Grondbank, Walterre) — вписываются от руки, 25.11.2026. */}
+            {doc.blanks.map((b) => (
+              <Fragment key={b.local}>
+                {row(b.local, b.en, (
+                <>
+                  <span className="inline-block min-w-48 border-b border-dashed border-ink-dim">&nbsp;</span>
+                  {b.hint && (
+                    <span className="block text-[11px] text-ink-dim">
+                      {b.hint.local}
+                      {b.hint.local !== b.hint.en && ` · ${b.hint.en}`}
+                    </span>
+                  )}
+                </>
+                ))}
+              </Fragment>
             ))}
             {row(L.holderOk, E.holderOk, day.approved_at ? `${day.approved_by} · ${f.dateTime(day.approved_at)}` : `${L.pending}`)}
             {row(L.carrierOk, E.carrierOk, `${driver?.full_name ?? '—'} · ${f.dateTime(load.unloaded_at)}`)}

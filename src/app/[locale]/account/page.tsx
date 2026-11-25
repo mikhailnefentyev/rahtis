@@ -16,6 +16,7 @@ import { MembersPanel } from './MembersPanel';
 import { WasteRegistrationsForm } from './WasteRegistrationsForm';
 import { CurrencyForm } from './CurrencyForm';
 import { InvoicingForm } from './InvoicingForm';
+import { NewOrdersEmailForm } from './NewOrdersEmailForm';
 import { InvoiceTermsPanel } from './InvoiceTermsPanel';
 import { ForwarderPanel } from './ForwarderPanel';
 import { ShipperDocumentsPanel } from './ShipperDocumentsPanel';
@@ -234,6 +235,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         {/* Недельный счёт заказчику от имени перевозчика (17.11.2026). */}
         {company && company.status === 'ACTIVE' && company.kind === 'CARRIER' && (
           <InvoicingForm enabled={company.weekly_invoicing} from={company.weekly_invoicing_from} canEdit={isOwner} />
+        )}
+
+        {/* Новые заказы стола письмом-сводкой (25.11.2026); в кабинет они приходят всегда. */}
+        {company && company.status === 'ACTIVE' && company.kind === 'CARRIER' && !company.client_of && (
+          <NewOrdersEmailForm enabled={company.notify_new_orders_email} />
         )}
 
         {invoiceTerms && <InvoiceTermsPanel rows={invoiceTerms} canEdit={isOwner} />}

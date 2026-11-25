@@ -7,11 +7,11 @@ import assert from 'node:assert/strict';
 import { LOCALE_COUNTRY, defaultInstallmentCountry, pickInstallmentCountry } from './installmentCountry.ts';
 import { openInstallmentCountries } from '../installments/countries.ts';
 
-const OPEN = ['FI', 'EE', 'LV', 'SE', 'DK', 'LT', 'DE', 'PL', 'RO'];
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro'];
+const OPEN = ['FI', 'EE', 'LV', 'SE', 'DK', 'LT', 'DE', 'PL', 'RO', 'BE', 'NL'];
+const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro', 'nl', 'fr'];
 
-test('по умолчанию — страна языка страницы, у ru и en — Финляндия', () => {
-  const expected = { fi: 'FI', sv: 'SE', et: 'EE', lv: 'LV', lt: 'LT', pl: 'PL', de: 'DE', ro: 'RO', ru: 'FI', en: 'FI' };
+test('по умолчанию — страна языка страницы, у ru и en — Финляндия; nl — Нидерланды, fr — Бельгия (25.11.2026)', () => {
+  const expected = { fi: 'FI', sv: 'SE', et: 'EE', lv: 'LV', lt: 'LT', pl: 'PL', de: 'DE', ro: 'RO', ru: 'FI', en: 'FI', nl: 'NL', fr: 'BE' };
   for (const l of LOCALES) assert.equal(defaultInstallmentCountry(l, OPEN), expected[l], l);
   assert.deepEqual(Object.keys(LOCALE_COUNTRY).sort(), [...LOCALES].sort());
 });

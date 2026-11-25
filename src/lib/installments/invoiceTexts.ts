@@ -70,13 +70,27 @@
  * Слово «счёт» на языке страны (faktura, factură) в этих документах стоит
  * только в предложениях «это не счёт…» — это проверяют тест и печать.
  *
+ * Бельгия и Нидерланды (25.11.2026, be.md и nl.md) — порядок как в Германии:
+ * первый счёт — вся цена и весь НДС 21 % (взнос и НДС до передачи),
+ * ежемесячно — платёжное требование без НДС (betalingsverzoek /
+ * demande de paiement; termijnnota), отмена до передачи — creditnota.
+ *   · Бельгия: законный счёт между бельгийскими плательщиками НДС с
+ *     01.01.2026 — только структурированный через Peppol; PDF платформы —
+ *     копия, и это написано на нём; рядом с PDF — выгрузка Peppol BIS 3.0
+ *     (UBL), которую продавец отправляет своей программой или через портал
+ *     Hermes. Тексты — по-нидерландски и по-французски (бельгийский продавец
+ *     может быть из любого региона).
+ *   · Нидерланды: PDF — законный счёт с согласия покупателя (Wet OB art. 35b,
+ *     договор п. 4.2); проценты — отдельной строкой «vrijgesteld, art. 11
+ *     lid 1 onderdeel j 1°»; термин-нота без НДС (art. 35a).
+ *
  * Модуль без зависимостей от сервера: его читают счета и тесты.
  */
 import type { VatMode } from './calc.ts';
 import { installmentCountryEntry } from './countries.ts';
 import type { Bilingual, InvoiceLabels } from '../sites/invoiceLabels.ts';
 
-export type InvoiceTextCountry = 'FI' | 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO';
+export type InvoiceTextCountry = 'FI' | 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO' | 'BE' | 'NL';
 
 /**
  * Подстановки примечания первого документа. Поля после vatMode (23.11.2026)
@@ -1705,7 +1719,279 @@ const RO: InstallmentInvoiceTexts = {
   cancel: RO_CANCEL,
 };
 
-const TEXTS: Record<InvoiceTextCountry, InstallmentInvoiceTexts> = { FI, EE, LV, SE, DK, LT, DE, PL, RO };
+/* ── Бельгия ─────────────────────────────────────────────────────────── */
+
+/*
+ * Бельгия (25.11.2026, docs/equipment-sale/countries/be.md, раздел 3.6 и
+ * «Шаг 3»). Тексты — нидерландский / французский. Номер счёта — из серии
+ * продавца; номер требования платежа — от номера договора (BV-<договор>-NN).
+ * Структурированное сообщение OGM/VCS платформа не выдаёт — ссылка RF.
+ */
+const BE_ISSUER =
+  'Opgesteld in naam en voor rekening van de verkoper; RAHTIS (Aivomaa Oy) is geen partij bij de koop en ontvangt geen betalingen. / Établi au nom et pour le compte du vendeur ; RAHTIS (Aivomaa Oy) n’est pas partie à la vente et ne reçoit aucun paiement.';
+const BE_PEPPOL =
+  'Deze PDF is een kopie: de wettelijke factuur tussen Belgische btw-plichtigen is sinds 1 januari 2026 de gestructureerde elektronische factuur via Peppol (Peppol BIS Billing 3.0, UBL), die de verkoper via zijn eigen boekhoudprogramma of het Hermes-portaal verstuurt. / Ce PDF est une copie : depuis le 1er janvier 2026, la facture légale entre assujettis belges est la facture électronique structurée via Peppol (Peppol BIS Billing 3.0, UBL), que le vendeur envoie via son logiciel comptable ou le portail Hermes.';
+
+const BE_LABELS: InvoiceLabels = {
+  docName: 'Factuur-Facture',
+  creditDocName: 'Creditnota-Note de credit',
+  title: 'FACTUUR / FACTURE (KOPIE / COPIE)',
+  vatId: 'Btw / TVA',
+  businessId: 'Ondernemingsnummer / N° d’entreprise',
+  customer: ['Koper', 'Acheteur'],
+  number: ['Factuurnummer', 'N° de facture'],
+  date: ['Factuurdatum', 'Date de facture'],
+  due: ['Vervaldag', 'Échéance'],
+  job: ['Voorwerp van de koop', 'Objet de la vente'],
+  period: ['Periode', 'Période'],
+  colDate: 'Datum / Date',
+  colText: 'Omschrijving / Description',
+  colQty: 'Aantal / Qté',
+  colPrice: 'Eenheidsprijs / Prix unitaire',
+  colAmount: 'Bedrag / Montant',
+  net: 'Totaal excl. btw / Total HTVA',
+  total: 'Totaal / Total',
+  totalDue: 'Te betalen / À payer',
+  iban: ['Rekening (IBAN)', 'Compte'],
+  reference: ['Mededeling', 'Communication'],
+  amountDue: ['Te betalen', 'À payer'],
+  footer: 'Opgesteld in de dienst RAHTIS / Établi dans le service RAHTIS',
+};
+
+const BE_DOC_LABELS: Partial<InvoiceLabels> = { number: ['Documentnummer', 'N° de document'], date: ['Datum', 'Date'] };
+
+const BE: InstallmentInvoiceTexts = {
+  country: 'BE',
+  intl: 'nl-BE',
+  date: paddedDate,
+  unit: 'st. / pc',
+  labels: BE_LABELS,
+  filePrefix: 'Factuur-kopie',
+  vatLabel: (percent) => (percent ? `Btw / TVA ${percent} %` : 'Btw / TVA 0 %'),
+  first: {
+    line: ({ what, contract }) => `${what} – koopprijs, koopovereenkomst op afbetaling nr. ${contract} / prix, contrat de vente à tempérament`,
+    jobLabel: ['Voorwerp van de koop', 'Objet de la vente'],
+    periodLabel: ['Levering (overhandiging)', 'Livraison (remise)'],
+    payNowLabel: ['Te betalen vóór de levering', 'À payer avant la livraison'],
+    note: ({ down, vat, rest, months, contract }) =>
+      lines(
+        `Koop op afbetaling met eigendomsvoorbehoud (art. 69 Boek III, Titel XVII BW): deze factuur omvat de volledige koopprijs met afzonderlijke vermelding van de btw (overeenkomst punt 4.2). Te betalen vóór de levering: voorschot ${down} vermeerderd met de volledige btw ${vat}. Het saldo ${rest} wordt in ${months} termijnen zonder btw betaald volgens overeenkomst nr. ${contract}. De verkoper blijft eigenaar tot de volledige betaling.`,
+        `Vente à tempérament avec réserve de propriété : cette facture porte sur la totalité du prix avec mention distincte de la TVA. À payer avant la livraison : acompte plus la totalité de la TVA. Le solde est payé en ${months} échéances sans TVA selon le contrat ${contract}. Le vendeur reste propriétaire jusqu’au paiement intégral.`,
+        BE_PEPPOL,
+        BE_ISSUER,
+      ),
+    mailSubject: ({ number, seller, contract }) => `Factuur (kopie) ${number} · ${seller} · overeenkomst ${contract}`,
+    mailText: (a) =>
+      [
+        'Goedendag,',
+        '',
+        `In bijlage de kopie van factuur ${a.number} bij koopovereenkomst op afbetaling ${a.contract} (${a.what}) van ${a.seller}. De wettelijke factuur ontvangt u via Peppol.`,
+        `Te betalen vóór de levering: ${a.payNow} (voorschot en de volledige btw van de koop), vervaldag ${a.due}.`,
+        `Rekening (IBAN) ${a.iban}, mededeling ${a.reference}.`,
+        'De betaling gaat rechtstreeks naar de verkoper, niet naar RAHTIS of Aivomaa Oy.',
+        '',
+        `Vragen: antwoord op deze e-mail (${a.sellerEmail}).`,
+        '',
+        '—',
+        `Ci-joint la copie de la facture ${a.number} relative au contrat de vente à tempérament ${a.contract} (${a.what}) de ${a.seller}. La facture légale vous parvient via Peppol. À payer avant la livraison : ${a.payNow} (acompte et totalité de la TVA), échéance ${a.due}, IBAN ${a.iban}, communication ${a.reference}. Le paiement est fait directement au vendeur, ni à RAHTIS ni à Aivomaa Oy.`,
+      ].join('\n'),
+  },
+  payment: {
+    jobLabel: ['Koopovereenkomst op afbetaling', 'Contrat de vente à tempérament'],
+    periodLabel: ['Termijn', 'Échéance'],
+    line: ({ n, months, contract, what }) => `Termijn ${n}/${months}, overeenkomst nr. ${contract} (${what}) / Échéance ${n}/${months}`,
+    interestLine: 'Interest volgens punt 4.4 van de overeenkomst – vrijgesteld van btw, art. 44, § 3, 5°, Btw-Wetboek / Intérêts, exemptés de TVA',
+    note: ({ firstNumber }) =>
+      [
+        `Dit betalingsverzoek is geen factuur en vermeldt geen btw: de volledige btw van de koop werd aangerekend ${firstNumber ? `op factuur nr. ${firstNumber}` : 'op de factuur van de verkoper over de volledige koopprijs'} (overeenkomst punt 4.3). / Cette demande de paiement n’est pas une facture et ne mentionne pas de TVA : la totalité de la TVA a été portée en compte ${firstNumber ? `sur la facture n° ${firstNumber}` : 'sur la facture du vendeur relative à la totalité du prix'}.`,
+        BE_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, n, months, contract }) => `Betalingsverzoek · ${seller} · termijn ${n}/${months}, overeenkomst ${contract}`,
+    mailText: (a) =>
+      [
+        'Goedendag,',
+        '',
+        `In bijlage het betalingsverzoek voor termijn ${a.n}/${a.months} van koopovereenkomst op afbetaling ${a.contract} (${a.what}).`,
+        `Te betalen ${a.total}, vervaldag ${a.due}. Rekening (IBAN) ${a.iban}.`,
+        'De betaling gaat rechtstreeks naar de verkoper, niet naar RAHTIS of Aivomaa Oy.',
+        '',
+        '—',
+        `Ci-joint la demande de paiement de l’échéance ${a.n}/${a.months} du contrat ${a.contract}. Montant ${a.total}, échéance ${a.due}, IBAN ${a.iban}. Paiement directement au vendeur.`,
+      ].join('\n'),
+    mailFooter: ({ number, reference }) => `Document ${number} · mededeling / communication ${reference}`,
+  },
+  credit: {
+    linePrefix: 'Creditnota / Note de crédit: ',
+    job: ({ contract }) => `${contract} · geannuleerd / annulé`,
+    periodLabel: ['Gecrediteerde factuur', 'Facture créditée'],
+    title: 'CREDITNOTA / NOTE DE CRÉDIT (KOPIE / COPIE)',
+    payNowLabel: ['Terugbetaling', 'Remboursement'],
+    amountLabel: ['Terugbetaling', 'Remboursement'],
+    note: ({ original, originalDate, contract, refund }) =>
+      [
+        `CREDITNOTA. Crediteert factuur nr. ${original} van ${originalDate} volledig, omdat koop ${contract} vóór de levering van het voertuig werd geannuleerd; de btw wordt herzien volgens het Btw-Wetboek. ${refund ? `De verkoper betaalt de koper het betaalde bedrag van ${refund} terug.` : 'De factuur was niet betaald; er wordt niets terugbetaald.'} / NOTE DE CRÉDIT. Crédite intégralement la facture n° ${original} parce que la vente ${contract} a été annulée avant la livraison. ${refund ? `Le vendeur rembourse à l’acheteur ${refund}.` : 'La facture n’était pas payée ; rien n’est remboursé.'}`,
+        BE_PEPPOL,
+        BE_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, original }) => `Creditnota (kopie) · ${seller} · factuur ${original}`,
+    mailText: ({ original, contract }) =>
+      [
+        'Goedendag,',
+        '',
+        `In bijlage de kopie van de creditnota bij factuur ${original}: koop ${contract} werd vóór de levering geannuleerd. De wettelijke creditnota ontvangt u via Peppol.`,
+        '',
+        '—',
+        `Ci-joint la copie de la note de crédit relative à la facture ${original} : la vente ${contract} a été annulée avant la livraison. La note de crédit légale vous parvient via Peppol.`,
+      ].join('\n'),
+  },
+  notice: null,
+  paymentDoc: {
+    title: 'BETALINGSVERZOEK / DEMANDE DE PAIEMENT',
+    docName: 'Betalingsverzoek',
+    labels: BE_DOC_LABELS,
+    noVat: true,
+    filePrefix: 'Betalingsverzoek',
+    number: ({ contract, n }) => `BV-${contract}-${String(n ?? 0).padStart(2, '0')}`,
+  },
+};
+
+/* ── Нидерланды ──────────────────────────────────────────────────────── */
+
+/*
+ * Нидерланды (25.11.2026, docs/equipment-sale/countries/nl.md, раздел 3.6 и
+ * «Шаг 3»). Тексты — нидерландский / английский, как у остальных стран.
+ * Счёт от имени продавца выставляет третье лицо (Wet OB art. 34c lid 1);
+ * PDF — с согласия покупателя (art. 35b, договор п. 4.2). Ежемесячно —
+ * termijnnota без НДС (TN-<договор>-NN).
+ */
+const NL_ISSUER =
+  'Opgemaakt in naam en voor rekening van Verkoper (art. 34c, eerste lid, Wet OB 1968); RAHTIS (Aivomaa Oy) is geen partij bij de koop en ontvangt geen betalingen. / Issued in the name and on behalf of the seller; RAHTIS (Aivomaa Oy) is not a party to the sale and does not receive the payment.';
+const NL_PDF =
+  'Koper heeft aanvaard dat facturen elektronisch in pdf-formaat worden uitgereikt (art. 35b, eerste lid, Wet OB 1968; overeenkomst artikel 4.2). / Sent as PDF with the buyer’s consent (contract clause 4.2).';
+
+const NL_LABELS: InvoiceLabels = {
+  docName: 'Factuur',
+  creditDocName: 'Creditnota',
+  title: 'FACTUUR / INVOICE',
+  vatId: 'Btw-id',
+  businessId: 'KVK-nummer',
+  customer: ['Koper', 'Customer'],
+  number: ['Factuurnummer', 'Invoice no.'],
+  date: ['Factuurdatum', 'Invoice date'],
+  due: ['Vervaldatum', 'Due date'],
+  job: ['Voorwerp van de koop', 'Item sold'],
+  period: ['Periode', 'Period'],
+  colDate: 'Datum / Date',
+  colText: 'Omschrijving / Description',
+  colQty: 'Aantal / Qty',
+  colPrice: 'Prijs / Unit',
+  colAmount: 'Bedrag / Total',
+  net: 'Totaal excl. btw / Total excl. VAT',
+  total: 'Totaal / Total',
+  totalDue: 'Te betalen / Total due',
+  iban: ['Rekening (IBAN)', 'Bank account'],
+  reference: ['Betalingskenmerk', 'Reference'],
+  amountDue: ['Te betalen', 'Amount due'],
+  footer: 'Opgemaakt in de dienst RAHTIS',
+};
+
+const NL_DOC_LABELS: Partial<InvoiceLabels> = { number: ['Documentnummer', 'Document no.'], date: ['Datum', 'Date'] };
+
+const NL: InstallmentInvoiceTexts = {
+  country: 'NL',
+  intl: 'nl-NL',
+  date: paddedDate,
+  unit: 'st.',
+  labels: NL_LABELS,
+  filePrefix: 'Factuur',
+  vatLabel: (percent) => (percent ? `Btw / VAT ${percent}%` : 'Btw / VAT 0%'),
+  first: {
+    line: ({ what, contract }) => `${what} – koopprijs, huurkoopovereenkomst nr. ${contract} / purchase price, hire-purchase contract`,
+    jobLabel: ['Voorwerp van de koop', 'Item sold'],
+    periodLabel: ['Levering (aflevering)', 'Delivery (handover)'],
+    payNowLabel: ['Te betalen vóór aflevering', 'Due now'],
+    note: ({ down, vat, rest, months, contract }) =>
+      lines(
+        `Huurkoop (art. 7:84 lid 3 onder b BW): deze factuur omvat de volledige koopprijs met afzonderlijke vermelding van de omzetbelasting; de afgifte van het voertuig is een levering in de zin van art. 3, eerste lid, onderdeel b, Wet OB 1968 (overeenkomst artikel 4.2). Te betalen vóór aflevering: aanbetaling ${down} vermeerderd met de volledige omzetbelasting ${vat}. De kredietsom ${rest} wordt in ${months} termijnen zonder omzetbelasting voldaan volgens overeenkomst nr. ${contract}. Verkoper blijft eigenaar tot de volledige betaling.`,
+        `Hire purchase: this invoice covers the whole price with VAT shown separately. Due before handover: down payment plus the whole VAT. The remainder is paid in ${months} instalments under contract ${contract}, without VAT. The seller retains ownership until the price is paid in full.`,
+        NL_PDF,
+        NL_ISSUER,
+      ),
+    mailSubject: ({ number, seller, contract }) => `Factuur ${number} · ${seller} · huurkoopovereenkomst ${contract}`,
+    mailText: (a) =>
+      [
+        'Goedendag,',
+        '',
+        `Bijgaand factuur ${a.number} bij huurkoopovereenkomst ${a.contract} (${a.what}) van ${a.seller}.`,
+        `Te betalen vóór aflevering: ${a.payNow} (aanbetaling en de volledige omzetbelasting van de koop), uiterlijk ${a.due}.`,
+        `Rekening (IBAN) ${a.iban}, betalingskenmerk ${a.reference}.`,
+        'De betaling gaat rechtstreeks naar Verkoper, niet naar RAHTIS of Aivomaa Oy.',
+        '',
+        `Vragen: beantwoord deze e-mail (${a.sellerEmail}).`,
+        '',
+        '—',
+        `Attached is invoice ${a.number} for hire-purchase contract ${a.contract} (${a.what}) from ${a.seller}. Due before handover ${a.payNow} (down payment and the whole VAT), due date ${a.due}, IBAN ${a.iban}, reference ${a.reference}. Pay the seller directly, not RAHTIS or Aivomaa Oy.`,
+      ].join('\n'),
+  },
+  payment: {
+    jobLabel: ['Huurkoopovereenkomst', 'Hire-purchase contract'],
+    periodLabel: ['Termijn', 'Instalment'],
+    line: ({ n, months, contract, what }) => `Termijn ${n}/${months}, huurkoopovereenkomst nr. ${contract} (${what}) / Instalment ${n}/${months}`,
+    interestLine: 'Rente volgens artikel 4.4 – vrijgesteld van btw, art. 11 lid 1 onderdeel j 1° Wet OB 1968 / Interest, VAT-exempt credit',
+    note: ({ firstNumber }) =>
+      [
+        `Deze termijnnota is geen factuur in de zin van art. 35a Wet OB 1968 en vermeldt geen omzetbelasting: de volledige omzetbelasting van de koop is in rekening gebracht ${firstNumber ? `op factuur nr. ${firstNumber}` : 'op de factuur van Verkoper over de volledige koopprijs'} (overeenkomst artikel 4.3). / This instalment note is not an invoice and shows no VAT: the whole VAT was charged ${firstNumber ? `on invoice ${firstNumber}` : 'on the seller’s invoice for the whole price'}.`,
+        NL_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, n, months, contract }) => `Termijnnota · ${seller} · termijn ${n}/${months}, overeenkomst ${contract}`,
+    mailText: (a) =>
+      [
+        'Goedendag,',
+        '',
+        `Bijgaand de termijnnota voor termijn ${a.n}/${a.months} van huurkoopovereenkomst ${a.contract} (${a.what}).`,
+        `Te betalen ${a.total}, uiterlijk ${a.due}. Rekening (IBAN) ${a.iban}.`,
+        'De betaling gaat rechtstreeks naar Verkoper, niet naar RAHTIS of Aivomaa Oy.',
+        '',
+        '—',
+        `Attached is the instalment note ${a.n}/${a.months} of hire-purchase contract ${a.contract}. Amount ${a.total}, due ${a.due}, IBAN ${a.iban}. Pay the seller directly.`,
+      ].join('\n'),
+    mailFooter: ({ number, reference }) => `Document ${number} · betalingskenmerk / reference ${reference}`,
+  },
+  credit: {
+    linePrefix: 'Creditnota / Credit: ',
+    job: ({ contract }) => `${contract} · geannuleerd / cancelled`,
+    periodLabel: ['Gecrediteerde factuur', 'Credited invoice'],
+    title: 'CREDITNOTA / CREDIT NOTE',
+    payNowLabel: ['Terugbetaling', 'Refund'],
+    amountLabel: ['Terugbetaling', 'Refund'],
+    note: ({ original, originalDate, contract, refund }) =>
+      [
+        `CREDITNOTA. Crediteert factuur nr. ${original} van ${originalDate} volledig, omdat koop ${contract} vóór de aflevering van het voertuig is geannuleerd; de maatstaf van heffing wordt verlaagd (art. 29 Wet OB 1968). ${refund ? `Verkoper betaalt Koper het betaalde bedrag van ${refund} terug.` : 'De factuur was niet betaald; er wordt niets terugbetaald.'} / CREDIT NOTE. Cancels invoice ${original} in full because sale ${contract} was cancelled before handover. ${refund ? `The seller refunds the ${refund} paid to the buyer.` : 'The invoice was not paid, so nothing is refunded.'}`,
+        NL_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, original }) => `Creditnota · ${seller} · factuur ${original}`,
+    mailText: ({ original, contract }) =>
+      [
+        'Goedendag,',
+        '',
+        `Bijgaand de creditnota bij factuur ${original}: koop ${contract} is vóór de aflevering geannuleerd.`,
+        '',
+        '—',
+        `Attached is a credit note cancelling invoice ${original}: sale ${contract} was cancelled before handover.`,
+      ].join('\n'),
+  },
+  notice: null,
+  paymentDoc: {
+    title: 'TERMIJNNOTA',
+    docName: 'Termijnnota',
+    labels: NL_DOC_LABELS,
+    noVat: true,
+    filePrefix: 'Termijnnota',
+    number: ({ contract, n }) => `TN-${contract}-${String(n ?? 0).padStart(2, '0')}`,
+  },
+};
+
+const TEXTS: Record<InvoiceTextCountry, InstallmentInvoiceTexts> = { FI, EE, LV, SE, DK, LT, DE, PL, RO, BE, NL };
 
 /** Есть ли у страны свои тексты счетов — для проверки, что открытую страну можно обслуживать. */
 export function invoiceTextsExist(country: string | null | undefined): boolean {

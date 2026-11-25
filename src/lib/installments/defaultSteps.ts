@@ -23,6 +23,12 @@
  *     KC 491 § 1), затем отказ от договора (odstąpienie, п. 9.3);
  *   · Румыния — уведомление со сроком 15 дней (п. 9.3), затем расторжение
  *     (rezoluțiune, п. 9.3 п. 2);
+ *   · Бельгия (25.11.2026) — ingebrekestelling со сроком не меньше 15 дней
+ *     (п. 9.1 п. 2, BW 5.231), затем ontbinding без суда письменным
+ *     уведомлением (п. 9.2 п. 2, BW 5.92) и terugvordering (Pandwet ст. 69);
+ *   · Нидерланды (25.11.2026) — ingebrekestelling со сроком не меньше 14 дней
+ *     (п. 9.1 п. 2, BW 6:82), затем ontbinding и требование afgifte (п. 9.2
+ *     п. 2, BW 6:265, 6:267, 7:90);
  *   · Финляндия, Швеция, Дания — дополнительного срока закон не требует
  *     (graceDays 0 в rules.ts): после порога один шаг — письменное
  *     уведомление о том, что продавец требует остаток или машину назад
@@ -126,6 +132,15 @@ const PLANS: Record<InstallmentRulesId, PlanShape> = {
   RO_CC1755: {
     grace: { kind: 'PERIOD', clause: '9.3', term: 'notificare cu termen de plată', law: 'art. 1.522 Cod civil' },
     final: { kind: 'TERMINATION', clause: '9.3', term: 'rezoluțiune', law: 'art. 1.552 Cod civil', returnClause: '9.5', returnDays: 5 },
+  },
+  /* Бельгия и Нидерланды (25.11.2026): срок возврата машины в договоре — «onverwijld», без числа дней. */
+  BE_PANDWET69: {
+    grace: { kind: 'PERIOD', clause: '9.1', term: 'ingebrekestelling', law: 'art. 5.231 BW' },
+    final: { kind: 'TERMINATION', clause: '9.2', term: 'ontbinding', law: 'art. 5.92 BW; art. 69 Boek III, Titel XVII BW', returnClause: '9.4', returnDays: null },
+  },
+  NL_BW7_90: {
+    grace: { kind: 'PERIOD', clause: '9.1', term: 'ingebrekestelling', law: 'art. 6:82 BW' },
+    final: { kind: 'TERMINATION', clause: '9.2', term: 'ontbinding', law: 'art. 6:265, 6:267 en 7:90 BW', returnClause: '9.4', returnDays: null },
   },
 };
 

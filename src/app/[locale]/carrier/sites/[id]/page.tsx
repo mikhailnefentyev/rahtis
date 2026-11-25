@@ -12,6 +12,7 @@ import { dayEnd, dayMinutes, finnishTransferRequired, hoursLabel, material, site
 import { isSiteCountry, wasteDocFor } from '@/lib/sites/wasteDocs';
 import { createClient } from '@/lib/supabase/server';
 import { carrierApproveDayAction } from '@/lib/sites/actions';
+import { belgianPeppolRequired } from '@/lib/invoices/peppol/carrierInvoice';
 import { JobControls } from './JobControls';
 import { Invoices } from './Invoices';
 import { LoadTicket } from './LoadTicket';
@@ -49,7 +50,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ locale
     supabase.from('drivers').select('id, full_name').eq('company_id', company.id),
     supabase.from('vehicles').select('id, plate, vehicle_class, axles, gross_max_kg, tare_kg, coupling_distance_m').eq('company_id', company.id),
     supabase.from('trailers').select('id, plate, kind, axles, twin_wheels, gross_max_kg, tare_kg, coupling_distance_m').eq('company_id', company.id),
-    supabase.from('carrier_invoices').select('id, number, issued_on, due_on, total_cents, currency, sent_at, sent_to, paid_at, reminder_1_at, reminder_2_at').eq('job_id', id).order('issued_on', { ascending: false }),
+    supabase.from('carrier_invoices').select('id, number, issued_on, due_on, total_cents, currency, sent_at, sent_to, paid_at, reminder_1_at, reminder_2_at, seller, customer').eq('job_id', id).order('issued_on', { ascending: false }),
     /* Фото весовых талонов рейсов: последнее у рейса — ссылка в таблице. */
     supabase.from('weigh_tickets').select('id, load_id').eq('job_id', id).not('load_id', 'is', null).order('created_at', { ascending: true }),
   ]);
@@ -155,7 +156,12 @@ export default async function SiteJobPage({ params }: { params: Promise<{ locale
         <Invoices
           jobId={job.id}
           schedule={job.invoice_schedule}
-          invoices={(invoices ?? []).map((inv) => ({ ...inv, total: f.money(inv.total_cents, inv.currency) }))}
+          invoices={(invoices ?? []).map(({ seller, customer, ...inv }) => ({
+            ...inv,
+            total: f.money(inv.total_cents, inv.currency),
+            /* Бельгия → Бельгия: законный счёт — через Peppol, PDF — копия (25.11.2026). */
+            peppolOnly: belgianPeppolRequired(seller, customer),
+          }))}
         />
       )}
 
@@ -294,6 +300,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ locale
                                       material(l.material_code)?.hazardous ?? false,
                                       l.unloaded_at.slice(0, 10),
                                       finnishTransferRequired(l.material_code, job.contaminated),
+                                      { soil: material(l.material_code)?.soil ?? false, address: job.address },
                                     ).title}
                                   </Link>
                                 )}

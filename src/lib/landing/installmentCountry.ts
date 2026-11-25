@@ -22,6 +22,9 @@ export const LOCALE_COUNTRY: Record<string, string> = {
   pl: 'PL',
   de: 'DE',
   ro: 'RO',
+  /* 25.11.2026: нидерландский — Нидерланды, французский — Бельгия (вторая страна платформы с французским). */
+  nl: 'NL',
+  fr: 'BE',
   ru: 'FI',
   en: 'FI',
 };

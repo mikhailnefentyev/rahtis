@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SITE_COUNTRIES, wasteDocFor } from './wasteDocs.ts';
+import { SITE_COUNTRIES, beRegionOf, wasteDocFor } from './wasteDocs.ts';
 
 test('Финляндия, Дания — печатаем сами', () => {
   assert.equal(wasteDocFor('FI', false, '2026-10-26').mode, 'PRINT');
@@ -44,4 +44,43 @@ test('у каждой страны есть подписи всех строк',
     const { labels } = wasteDocFor(c, false, '2026-10-26');
     for (const [k, v] of Object.entries(labels)) assert.ok(v && v.length > 1, `${c}.${k}`);
   }
+});
+
+test('Нидерланды: begeleidingsbrief печатаем сами, afvalstroomnummer — строкой (25.11.2026)', () => {
+  const doc = wasteDocFor('NL', false, '2026-11-25');
+  assert.equal(doc.mode, 'PRINT');
+  assert.equal(doc.title, 'Begeleidingsbrief (afvalstoffen)');
+  assert.match(doc.law, /10.55/);
+  assert.equal(doc.lang, 'nl');
+  assert.equal(doc.blanks[0].local, 'Afvalstroomnummer');
+  assert.match(doc.note.local, /VIHB/);
+  assert.match(wasteDocFor('NL', false, '2026-11-25', true, { soil: true }).note.local, /afvalstroomnummer niet nodig/);
+  assert.doesNotMatch(wasteDocFor('NL', true, '2026-11-25', true, { soil: true }).note.local, /niet nodig/);
+});
+
+test('Бельгия: регион по индексу объекта', () => {
+  assert.equal(beRegionOf('Rue de la Loi 16, 1000 Bruxelles'), 'BXL');
+  assert.equal(beRegionOf('Haven 1227, Scheldelaan 450, 2040 Antwerpen'), 'VL');
+  assert.equal(beRegionOf('Place Saint-Lambert 1, 4000 Liège'), 'WAL');
+  assert.equal(beRegionOf('1348 Louvain-la-Neuve'), 'WAL');
+  assert.equal(beRegionOf('Kortrijksesteenweg 1, 9000 Gent'), 'VL');
+  assert.equal(beRegionOf('Werf zonder postcode'), null);
+  assert.equal(beRegionOf(null), null);
+});
+
+test('Бельгия: документ региона, без индекса — все три системы', () => {
+  const vl = wasteDocFor('BE', false, '2026-11-25', true, { address: '2040 Antwerpen' });
+  assert.equal(vl.state.name, 'Grondbank');
+  assert.equal(vl.lang, 'nl');
+  assert.equal(vl.blanks.length, 1);
+  const wal = wasteDocFor('BE', false, '2026-11-25', true, { address: '5000 Namur' });
+  assert.equal(wal.state.name, 'Walterre');
+  assert.equal(wal.lang, 'fr');
+  assert.equal(wal.labels.carrier, 'Transporteur');
+  assert.match(wal.state.local, /20 m³/);
+  assert.equal(wasteDocFor('BE', false, '2026-11-25', true, { address: '1050 Ixelles' }).state.name, 'Bruxelles Environnement');
+  const none = wasteDocFor('BE', false, '2026-11-25');
+  assert.equal(none.mode, 'STATE');
+  assert.deepEqual(none.state.more.map((m) => m.name), ['Walterre', 'Bruxelles Environnement']);
+  assert.equal(none.region, null);
 });

@@ -16,7 +16,13 @@
  * компонент страницы.
  */
 
-export const PARTS_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE'] as const;
+/*
+ * Бельгия и Нидерланды (25.11.2026): каталог по docs/countries/be.md и nl.md,
+ * раздел 8. Шаблоны поиска этих стран в браузере НЕ проверены (кроме
+ * Marktplaats — ответ 200 по адресу /q/<запрос>/), поэтому почти везде —
+ * ссылка на сайт (direct: false); проверить так же, как 29.10.2026.
+ */
+export const PARTS_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'BE', 'NL'] as const;
 /*
  * 'EU' — «общеевропейские источники» для страны без своего каталога
  * (Румыния и любая неизвестная; аудит 21.11.2026, 2.9): раньше такая
@@ -232,6 +238,21 @@ const PARTS: Record<PartsCountry, Entry[]> = {
     { id: 'dba', name: 'DBA.dk', kind: 'USED', pricesPublic: true, direct: true, url: (c) => `https://www.dba.dk/recommerce/forsale/search?q=${enc(c.number ?? c.text)}` },
     { id: 'mascus-dk', name: 'Mascus', kind: 'USED', pricesPublic: true, direct: true, url: (c) => `https://www.mascus.dk/+/${enc(c.number ?? c.text)},1,relevance,search.html` },
   ],
+  /* Бельгия (25.11.2026): Beneparts-Remco — заказ только клиентам (Connects); остальное — сайты, шаблоны не проверены. */
+  BE: [
+    { id: 'beneparts-remco', name: 'Beneparts-Remco', kind: 'NEW', pricesPublic: false, direct: false, url: site('https://www.benepartsremco.be') },
+    { id: 'europart-be', name: 'Europart', kind: 'NEW', pricesPublic: false, direct: false, url: site('https://www.europart.net') },
+    { id: '2dehands', name: '2dehands / 2ememain', kind: 'USED', pricesPublic: true, direct: false, url: site('https://www.2dehands.be') },
+    { id: 'mascus-be', name: 'Mascus', kind: 'USED', pricesPublic: true, direct: false, url: site('https://www.mascus.be') },
+    { id: 'partslink24-be', name: 'partslink24 (OEM)', kind: 'NEW', pricesPublic: false, direct: false, url: site('https://www.partslink24.com') },
+  ],
+  /* Нидерланды (25.11.2026): Marktplaats — поиск по адресу проверен (nl.md, раздел 8); Winkler в NL филиалов не держит — не включён. */
+  NL: [
+    { id: 'marktplaats', name: 'Marktplaats', kind: 'USED', pricesPublic: true, direct: true, url: (c) => `https://www.marktplaats.nl/q/${enc(c.number ?? c.text)}/` },
+    { id: 'autoline-nl', name: 'Autoline', kind: 'USED', pricesPublic: true, direct: false, url: site('https://www.autoline.nl') },
+    { id: 'autodoc-nl', name: 'AUTODOC', kind: 'NEW', pricesPublic: true, direct: false, url: site('https://www.autodoc.nl') },
+    { id: 'europart-nl', name: 'Europart', kind: 'NEW', pricesPublic: false, direct: false, url: site('https://www.europart.net/nl/') },
+  ],
   /*
    * Общеевропейские: без национальных телефонов и без поиска по адресу
    * (страницы поиска Mascus закрыты от ботов — не проверить), только сайты.
@@ -311,6 +332,12 @@ const TYRES: Record<PartsCountry, Entry[]> = {
     { id: 'sds', name: 'Super Dæk Service', kind: 'TYRES', pricesPublic: false, direct: false, mobile24: true, url: site('https://sds.dk/erhverv/'), phone: '76 15 30 00' },
     { id: 'dba-t', name: 'DBA.dk', kind: 'USED', pricesPublic: true, direct: true, url: (c) => `https://www.dba.dk/recommerce/forsale/search?q=${enc(c.size)}` },
   ],
+  /* Бельгия и Нидерланды (25.11.2026): страницы Euromaster не проверены (BE не открылась), круглосуточный номер не найден. */
+  BE: [{ id: 'euromaster-be', name: 'Euromaster', kind: 'TYRES', pricesPublic: false, direct: false, url: site('https://www.euromaster.be') }],
+  NL: [
+    { id: 'euromaster-nl', name: 'Euromaster', kind: 'TYRES', pricesPublic: false, direct: false, url: site('https://www.euromaster.nl') },
+    { id: 'marktplaats-t', name: 'Marktplaats', kind: 'USED', pricesPublic: true, direct: true, url: (c) => `https://www.marktplaats.nl/q/${enc(c.size)}/` },
+  ],
   /* Шинных сетей на всю Европу с открытым поиском нет — Google и круглосуточные номера ниже. */
   EU: [],
 };
@@ -326,6 +353,8 @@ const WEB_WORD: Record<PartsCountry, { parts: string; tyres: string }> = {
   SE: { parts: 'reservdel', tyres: 'lastbilsdäck' },
   NO: { parts: 'reservedel', tyres: 'lastebildekk' },
   DK: { parts: 'reservedel', tyres: 'lastbildæk' },
+  BE: { parts: 'vrachtwagen onderdeel', tyres: 'vrachtwagenband' },
+  NL: { parts: 'onderdeel', tyres: 'vrachtwagenband' },
   EU: { parts: 'truck spare part', tyres: 'truck tyre' },
 };
 
@@ -353,6 +382,14 @@ export const BREAKDOWN: Record<PartsCountry, Breakdown[]> = {
     { name: 'BestDrive 24-timers veihjelp', phone: '920 70 111', url: 'https://www.bestdrive.no/bedrift/veihjelp.html', contractOnly: true },
   ],
   DK: [{ name: 'Road Mobility Services', phone: '+45 75 55 45 45', url: 'https://www.roadmobilityservices.com/da', contractOnly: true }],
+  /*
+   * Бельгия и Нидерланды (25.11.2026): Hankook Road Assist — номер подтверждён
+   * (hankooktire.com), нужна бесплатная регистрация у дилера — по договору.
+   * Touring и VAB (BE) — только до 5,5 т, не для тягачей; номера DAF ITS,
+   * Goodyear, Michelin, Conti360 для BE/NL не подтверждены — не включены.
+   */
+  BE: [{ name: 'Hankook Road Assist 24h', phone: '+32 3540 5121', url: 'https://www.hankooktire.com/be/nl/help-support/tbr-support/road-assist-24h.html', contractOnly: true }],
+  NL: [{ name: 'Hankook Road Assist 24h', phone: '+32 3540 5121', url: 'https://www.hankooktire.com/nl/nl/help-support/tbr-support/road-assist-24h.html', contractOnly: true }],
   /* Только общеевропейские сервисы по договору — без финских номеров. */
   EU: [
     { name: 'Continental Conti360', phone: '+48 22 577 13 15', url: 'https://www.continental-tyres.co.uk/b2b/services-and-solutions/conti-360/breakdown-service', contractOnly: true },
@@ -458,6 +495,21 @@ const QUOTE: Record<PartsCountry, { subject: string; vehicle: string; note: stri
     note: 'Øvrigt',
     ask: 'Vi beder om pris, leveringstid og om delen er original eller tilsvarende.',
     tyresAsk: 'Vi beder om pris, leveringstid, mærke og mønster (styre, træk, trailer) samt pris for montering.',
+  },
+  /* Бельгия и Нидерланды (25.11.2026): по-нидерландски (во Фландрии так же); тексты носителем не вычитаны. */
+  BE: {
+    subject: 'Prijsaanvraag',
+    vehicle: 'Voertuig',
+    note: 'Overige informatie',
+    ask: 'Graag prijs, levertijd en of het onderdeel origineel of gelijkwaardig is.',
+    tyresAsk: 'Graag prijs, levertijd, merk en profiel (stuur-, aandrijf-, traileras) en de montageprijs.',
+  },
+  NL: {
+    subject: 'Prijsaanvraag',
+    vehicle: 'Voertuig',
+    note: 'Overige informatie',
+    ask: 'Graag prijs, levertijd en of het onderdeel origineel of gelijkwaardig is.',
+    tyresAsk: 'Graag prijs, levertijd, merk en profiel (stuur-, aandrijf-, traileras) en de montageprijs.',
   },
   /* Общеевропейский поставщик — по-английски. */
   EU: {

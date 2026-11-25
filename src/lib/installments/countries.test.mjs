@@ -23,9 +23,9 @@ test('у каждой страны платформы есть запись в �
   assert.deepEqual(Object.keys(INSTALLMENT_COUNTRIES).sort(), Object.keys(COUNTRY_PACKS).sort());
 });
 
-test('открыты Финляндия, Эстония, Латвия, Швеция, Дания, Литва, Германия, Польша и Румыния (23.11.2026); Норвегия закрыта, пока нет правил и договора', () => {
-  assert.deepEqual(openInstallmentCountries().sort(), ['DE', 'DK', 'EE', 'FI', 'LT', 'LV', 'PL', 'RO', 'SE']);
-  for (const country of ['FI', 'fi', 'EE', 'ee', 'LV', 'lv', 'SE', 'se', 'DK', 'dk', 'LT', 'lt', 'DE', 'de', 'PL', 'pl', 'RO', 'ro']) assert.equal(installmentCountryOpen(country), true, country);
+test('открыты Финляндия, Эстония, Латвия, Швеция, Дания, Литва, Германия, Польша, Румыния (23.11.2026), Бельгия и Нидерланды (25.11.2026); Норвегия закрыта, пока нет правил и договора', () => {
+  assert.deepEqual(openInstallmentCountries().sort(), ['BE', 'DE', 'DK', 'EE', 'FI', 'LT', 'LV', 'NL', 'PL', 'RO', 'SE']);
+  for (const country of ['FI', 'fi', 'EE', 'ee', 'LV', 'lv', 'SE', 'se', 'DK', 'dk', 'LT', 'lt', 'DE', 'de', 'PL', 'pl', 'RO', 'ro', 'BE', 'be', 'NL', 'nl']) assert.equal(installmentCountryOpen(country), true, country);
   for (const country of ['NO', 'XX', '', null, undefined]) {
     assert.equal(installmentCountryOpen(country), false, String(country));
     assert.equal(installmentCountry(country), null, String(country));

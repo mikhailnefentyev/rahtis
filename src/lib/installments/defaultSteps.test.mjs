@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { locales } from '../i18n/config.ts';
 import { INSTALLMENT_COUNTRIES, openInstallmentCountries } from './countries.ts';
 import { contractPlainText } from './contractText/blocks.ts';
@@ -78,11 +78,33 @@ test('что можно записать: срок до отказа, отказ
   assert.equal(defaultStepState(fi, [], '2026-12-01', false).withdrawWarning, 'NO_THRESHOLD');
 });
 
+/* Последнее определение функции среди миграций (25.11.2026: app.installment_grace_days переопределена для BE и NL). */
+function latestFunction(marker, end) {
+  const dir = new URL('../../../supabase/migrations/', import.meta.url);
+  let found = null;
+  for (const f of readdirSync(dir).filter((name) => name.endsWith('.sql')).sort()) {
+    const sql = readFileSync(new URL(f, dir), 'utf8');
+    const at = sql.lastIndexOf(marker);
+    if (at >= 0) found = sql.slice(at, sql.indexOf(end, at));
+  }
+  return found;
+}
+
+/* Коды стран ветки «… then N»: и «in ('EE', 'LV')», и «= 'RO'». */
+function codesFor(fn, days) {
+  const out = [];
+  for (const m of fn.matchAll(new RegExp(`(?:in \\(([^)]+)\\)|= '([A-Z]{2})') then ${days}\\b`, 'g'))) {
+    if (m[1]) out.push(...[...m[1].matchAll(/'([A-Z]{2})'/g)].map((x) => x[1]));
+    else out.push(m[2]);
+  }
+  return out;
+}
+
 test('база: срок страны в днях тот же, что graceDays набора правил', () => {
   const sql = readFileSync(MIGRATION, 'utf8');
-  const fn = sql.slice(sql.indexOf('create or replace function app.installment_grace_days'), sql.indexOf('revoke all on function app.installment_grace_days'));
-  const days14 = fn.match(/in \(([^)]+)\) then 14/)[1].match(/'([A-Z]{2})'/g).map((x) => x.slice(1, 3));
-  const days15 = [...fn.matchAll(/= '([A-Z]{2})' then 15/g)].map((m) => m[1]);
+  const fn = latestFunction('create or replace function app.installment_grace_days', 'revoke all on function app.installment_grace_days');
+  const days14 = codesFor(fn, 14);
+  const days15 = codesFor(fn, 15);
   for (const code of Object.keys(INSTALLMENT_COUNTRIES)) {
     const rules = INSTALLMENT_COUNTRIES[code].rules;
     const want = rules ? INSTALLMENT_RULES[rules].graceDays : 0;
@@ -110,7 +132,7 @@ test('тексты шагов: все поля на всех двенадцат�
 });
 
 const party = (name) => ({ name, businessId: '123', address: 'Street 1', email: 'a@b.c' });
-const LANG_HINT = { FI_OSKL: 'Ostaja', EE_VOS: 'Ostja', LV_CL2070: 'Pircējs', SE_AVBL: 'Köpare', DK_KAL: 'Køber', LT_CK6414: 'Pirkėjas', DE_BGB449: 'Käufer', PL_KC589: 'Kupujący', RO_CC1755: 'Cumpărător' };
+const LANG_HINT = { FI_OSKL: 'Ostaja', EE_VOS: 'Ostja', LV_CL2070: 'Pircējs', SE_AVBL: 'Köpare', DK_KAL: 'Køber', LT_CK6414: 'Pirkėjas', DE_BGB449: 'Käufer', PL_KC589: 'Kupujący', RO_CC1755: 'Cumpărător', BE_PANDWET69: 'Koper / Acheteur', NL_BW7_90: 'Koper' };
 
 test('письма: у каждой открытой страны — на языке договора, с договором, просрочкой, сроком и последствием', () => {
   for (const code of openInstallmentCountries()) {

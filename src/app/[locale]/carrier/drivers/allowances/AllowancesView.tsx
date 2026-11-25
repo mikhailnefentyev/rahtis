@@ -17,7 +17,16 @@ import { byCountry, CountryLabel, LegalityBadge, SourceNote, useCountryName } fr
 
 const initial: FormState = { error: null, done: false };
 
-const RULES = ['PL_DOMESTIC', 'PL_INTERNATIONAL', 'EE_ABROAD', 'LV_TRIP', 'LT_ABROAD', 'GENERIC'] as const;
+const RULES = [
+  'PL_DOMESTIC',
+  'PL_INTERNATIONAL',
+  'EE_ABROAD',
+  'LV_TRIP',
+  'LT_ABROAD',
+  'GENERIC',
+  'BE_SEJOUR',
+  'NL_CAO_HOURLY',
+] as const;
 type Rule = (typeof RULES)[number];
 const asRule = (value: string): Rule => (RULES as readonly string[]).includes(value) ? (value as Rule) : 'GENERIC';
 
@@ -101,6 +110,24 @@ export function AllowancesView({
           pc('half_bps') && `${a.halfShort} ${pc('half_bps')}`,
         );
         break;
+      case 'BE_SEJOUR':
+        parts.push(
+          m('over24Cents', s.currency) && `24 h ${m('over24Cents', s.currency)}`,
+          m('under24Cents', s.currency) && `< 24 h ${m('under24Cents', s.currency)}`,
+        );
+        break;
+      case 'NL_CAO_HOURLY': {
+        /* Ставки часа и промежуточного дня (CAO ст. 40) — из вложенных параметров шаблона. */
+        const one = (p.one_day ?? {}) as Params;
+        const multi = (p.multi_day ?? {}) as Params;
+        const cents = (v: Params, key: string) => (numOf(v, key) == null ? null : f.money(numOf(v, key)!, s.currency));
+        parts.push(
+          cents(one, 'hour_cents') && `${cents(one, 'hour_cents')} / h`,
+          cents(multi, 'first_hour_cents') && `${cents(multi, 'first_hour_cents')} / h`,
+          cents(multi, 'middle_day_cents') && `${a.dayShort} ${cents(multi, 'middle_day_cents')}`,
+        );
+        break;
+      }
       case 'GENERIC':
         break;
     }
@@ -466,6 +493,21 @@ function AllowanceForm({
                 <InputMono {...fp} name="cap_pct" inputMode="decimal" defaultValue={percent(numOf(p, 'cap_bps') ?? 7000)} />
               )}
             </Field>
+          )}
+
+          {rule === 'BE_SEJOUR' && (
+            <>
+              <Field label={f.label(a.over24, currency)}>
+                {(fp) => (
+                  <InputMono {...fp} name="over24" inputMode="decimal" defaultValue={money(numOf(p, 'over24Cents') ?? 4793)} />
+                )}
+              </Field>
+              <Field label={f.label(a.under24, currency)}>
+                {(fp) => (
+                  <InputMono {...fp} name="under24" inputMode="decimal" defaultValue={money(numOf(p, 'under24Cents') ?? 1943)} />
+                )}
+              </Field>
+            </>
           )}
 
           {rule === 'LT_ABROAD' && (

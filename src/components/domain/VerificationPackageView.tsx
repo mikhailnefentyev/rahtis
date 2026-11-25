@@ -4,6 +4,8 @@ import type { I18n } from '@/lib/i18n';
 import { itemStatusTone } from '@/lib/verification/items';
 import type { PackageView } from '@/lib/verification/package';
 import { VerifiedBadge } from './VerifiedBadge';
+import { ChainChecksCard } from './ChainChecksCard';
+import { chainCountry } from '@/lib/verification/chainChecks';
 import { fill } from '@/lib/verification/fill';
 
 /**
@@ -81,20 +83,24 @@ export function VerificationPackageView({
         </CardBody>
       </Card>
 
-      <Card>
-        <CardBody className="flex flex-col divide-y divide-line">
-          {pkg.items.map((i) => (
-            <div key={i.item} className="flex flex-wrap items-center justify-between gap-2 py-2 first:pt-0 last:pb-0">
-              <span className="text-[13px] font-semibold">{v.items[i.item]}</span>
-              <span className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                {i.valid_until && <span>{fill(v.validUntilDate, { date: date(i.valid_until) })}</span>}
-                {i.source && <span className="text-ink-dim">{i.source === 'PRH' ? v.fromPrh : v.fromDocument}</span>}
-                <Badge tone={itemStatusTone[i.status]}>{v.status[i.status]}</Badge>
-              </span>
-            </div>
-          ))}
-        </CardBody>
-      </Card>
+      {/* BE и NL: местные проверки вместо пунктов финского пакета (25.11.2026). */}
+      <ChainChecksCard country={pkg.company.country} businessId={pkg.company.business_id} t={t} />
+      {!chainCountry(pkg.company.country) && (
+        <Card>
+          <CardBody className="flex flex-col divide-y divide-line">
+            {pkg.items.map((i) => (
+              <div key={i.item} className="flex flex-wrap items-center justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                <span className="text-[13px] font-semibold">{v.items[i.item]}</span>
+                <span className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                  {i.valid_until && <span>{fill(v.validUntilDate, { date: date(i.valid_until) })}</span>}
+                  {i.source && <span className="text-ink-dim">{i.source === 'PRH' ? v.fromPrh : v.fromDocument}</span>}
+                  <Badge tone={itemStatusTone[i.status]}>{v.status[i.status]}</Badge>
+                </span>
+              </div>
+            ))}
+          </CardBody>
+        </Card>
+      )}
 
       {pkg.documents.length > 0 && (
         <Card>

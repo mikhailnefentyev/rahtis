@@ -124,3 +124,20 @@ test('новая техника в рассрочку: цена — в валю�
   assert.ok(out.body.includes(fi.vehicleClass.TRACTOR), out.body);
   assert.ok(out.body.includes('36'), out.body);
 });
+
+/*
+ * Выбранный перевозчик не подтвердил, другие отклики остались — заказчику
+ * offer.lapsed (пишет база: app.on_order_status, миграция 20261206250000).
+ * Все двенадцать словарей: код новый, фраза только заголовком.
+ */
+test('offer.lapsed: заголовок с номером заказа на всех языках', async () => {
+  const { nl } = await import('../i18n/dictionaries/nl.ts');
+  const { fr } = await import('../i18n/dictionaries/fr.ts');
+  for (const [lang, t] of Object.entries({ ...dictionaries, nl, fr })) {
+    const out = notificationText({ code: 'offer.lapsed', params: { ref: 'RS-2026-0042' }, title: 'FALLBACK', body: null }, i18nOf(t));
+    assert.notEqual(out.title, 'FALLBACK', `${lang}: заголовок не собран`);
+    assert.ok(out.title.includes('RS-2026-0042'), `${lang}: ${out.title}`);
+    assert.ok(!/[{}]/.test(out.title), `${lang}: ${out.title}`);
+    assert.equal(out.body, null);
+  }
+});

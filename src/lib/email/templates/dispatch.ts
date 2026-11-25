@@ -146,3 +146,59 @@ export function directOrderEmail(input: {
     companyId: input.companyId,
   };
 }
+
+/**
+ * Сводка о новых заказах стола (решение владельца 25.11.2026).
+ *
+ * Не чаще одного письма компании в час: в нём все заказы, вышедшие на
+ * стол с прошлого письма, — каждый своей таблицей (номер, маршрут со
+ * странами, забор, единица, цена) и ссылкой прямо на карточку на столе.
+ * Строки собирает вызывающий (src/lib/orders/newOrderMail.ts) — уже на
+ * языке письма.
+ */
+export function newOrdersDigestEmail(input: {
+  to: string;
+  companyName: string;
+  companyId: string;
+  orders: Array<{ ref: string; rows: Array<[string, string]>; link: string }>;
+  more: number;
+  deskLink: string;
+  operatorEmail: string;
+  locale: EmailLocale;
+}): EmailMessage {
+  const t = emailText(input.locale);
+  const count = input.orders.length + input.more;
+  const heading = t.newOrders.heading(count);
+
+  const blocks: EmailBlock[] = [{ kind: 'text', value: t.newOrders.lead }];
+  for (const order of input.orders) {
+    blocks.push({ kind: 'facts', rows: order.rows });
+    blocks.push({ kind: 'text', value: `${t.newOrders.open}: ${order.link}` });
+  }
+  if (input.more > 0) blocks.push({ kind: 'text', value: t.newOrders.more(input.more) });
+  blocks.push({ kind: 'button', label: t.newOrders.button, href: input.deskLink });
+  blocks.push({ kind: 'note', value: t.newOrders.note });
+
+  return {
+    template: 'order.digest',
+    to: input.to,
+    toName: input.companyName,
+    subject: t.newOrders.subject(count, input.orders[0]?.ref ?? ''),
+    text: renderText({
+      heading,
+      blocks,
+      operatorEmail: input.operatorEmail,
+      signature: t.signature,
+      neverAsk: t.neverAsk,
+    }),
+    html: renderEmail({
+      heading,
+      preheader: t.newOrders.preheader(count),
+      blocks,
+      operatorEmail: input.operatorEmail,
+      tagline: t.brandTagline,
+      neverAsk: t.neverAsk,
+    }),
+    companyId: input.companyId,
+  };
+}

@@ -72,7 +72,10 @@ export function TesView({
         : `${f.money(s.base_hourly_cents, s.currency)} / h`,
       s.overtime_basis === 'PERIOD'
         ? `${f.decimal(s.period_regular_minutes / 60, 0)} h / 2 vk`
-        : `${f.decimal(s.daily_regular_minutes / 60, 1)} h`,
+        : s.overtime_basis === 'WEEK'
+          ? `${f.decimal((s.weekly_regular_minutes ?? 2400) / 60, 0)} h / ${t.tes.basisWeek.toLowerCase()}` +
+            (s.week_daily_limit_minutes ? `, ${f.decimal(s.week_daily_limit_minutes / 60, 1)} h / 24 h` : '')
+          : `${f.decimal(s.daily_regular_minutes / 60, 1)} h`,
       `${t.workReport.colOvertime} ${pct(s.overtime1_bps)} / ${pct(s.overtime2_bps)}`,
       `${t.workReport.colEvening} ${span(s.evening_start, s.evening_end)} ${extra(s.evening_cents, s.evening_bps, s.currency)}`,
       `${t.workReport.colNight} ${span(s.night_start, s.night_end)} ${extra(s.night_cents, s.night_bps, s.currency)}`,
@@ -80,6 +83,11 @@ export function TesView({
       `${t.workReport.colSunday} ${pct(s.sunday_bps)}`,
       s.holiday_bps > 0 ? `${t.paySetup.holidayShort} ${pct(s.holiday_bps)}` : null,
       s.min_monthly_cents ? `${t.paySetup.minShort} ${f.money(s.min_monthly_cents, s.currency)}` : null,
+      /* Готовность и минимум часа — BE и NL (25.11.2026). */
+      (s.availability_bps ?? 10_000) !== 10_000 ? `${t.tes.availabilityPct.split(',')[0]} ${pct(s.availability_bps)}` : null,
+      floorNow(s.min_hourly_floor)
+        ? `${t.paySetup.minShort} ${f.money(floorNow(s.min_hourly_floor)!, s.currency)} / h`
+        : null,
       s.min_paid_minutes > 0 ? `min ${f.decimal(s.min_paid_minutes / 60, 2)} h` : null,
     ]
       .filter(Boolean)
@@ -248,6 +256,19 @@ function RatesTable({ rates, currency }: { rates: WageRate[]; currency: string }
   );
 }
 
+/** Минимум ставки часа на сегодня из min_hourly_floor ([{ from, cents }]); нет — null. */
+function floorNow(value: unknown): number | null {
+  if (!Array.isArray(value)) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  let best: { from: string; cents: number } | null = null;
+  for (const item of value) {
+    const { from, cents } = (item ?? {}) as { from?: unknown; cents?: unknown };
+    if (typeof from !== 'string' || typeof cents !== 'number' || from > today) continue;
+    if (!best || from > best.from) best = { from, cents };
+  }
+  return best?.cents ?? null;
+}
+
 function DeleteTes({ id }: { id: string }) {
   const { t, locale } = useI18n();
   const [state, action, pending] = useActionState(deleteTesAction, initial);
@@ -332,12 +353,23 @@ function TesForm({ set, home, onClose }: { set: TesRuleSet | null; home: string;
           <Field label={t.paySetup.holidayPct} hint={t.paySetup.holidayHint}>
             {(p) => <InputMono {...p} name="holiday_pct" inputMode="decimal" defaultValue={pct(set?.holiday_bps)} />}
           </Field>
+          <Field label={t.tes.availabilityPct}>
+            {(p) => (
+              <InputMono
+                {...p}
+                name="availability_pct"
+                inputMode="decimal"
+                defaultValue={pct(set?.availability_bps ?? 10_000)}
+              />
+            )}
+          </Field>
 
           <Field label={t.tes.overtimeBasis}>
             {(p) => (
               <Select {...p} name="overtime_basis" defaultValue={set?.overtime_basis ?? 'DAY'}>
                 <option value="DAY">{t.tes.basisDay}</option>
                 <option value="PERIOD">{t.tes.basisPeriod}</option>
+                <option value="WEEK">{t.tes.basisWeek}</option>
               </Select>
             )}
           </Field>
@@ -354,6 +386,30 @@ function TesForm({ set, home, onClose }: { set: TesRuleSet | null; home: string;
           <Field label={t.tes.periodAnchor}>
             {(p) => <Input {...p} type="date" name="period_anchor" defaultValue={set?.period_anchor ?? '2026-01-05'} />}
           </Field>
+          <Field label={t.tes.weekHours}>
+            {(p) => (
+              <InputMono
+                {...p}
+                name="weekly_regular_hours"
+                inputMode="decimal"
+                defaultValue={hrs(set?.weekly_regular_minutes ?? 2400)}
+              />
+            )}
+          </Field>
+          <Field label={t.tes.weekDailyLimit}>
+            {(p) => (
+              <InputMono
+                {...p}
+                name="week_daily_limit_hours"
+                inputMode="decimal"
+                defaultValue={hrs(set?.week_daily_limit_minutes ?? undefined)}
+              />
+            )}
+          </Field>
+          <label className="flex items-center gap-2 text-[13px] sm:col-span-2">
+            <input type="checkbox" name="week_weekdays_only" defaultChecked={set?.week_weekdays_only ?? false} />
+            {t.tes.weekWeekdaysOnly}
+          </label>
           <Field label={t.tes.regular} required>
             {(p) => (
               <InputMono

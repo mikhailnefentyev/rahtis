@@ -16,6 +16,8 @@ import { ltContractText } from './lt.ts';
 import { deContractText } from './de.ts';
 import { plContractText } from './pl.ts';
 import { roContractText } from './ro.ts';
+import { beContractText } from './be.ts';
+import { nlContractText } from './nl.ts';
 
 export type CountryContractId = Exclude<InstallmentContractId, 'FI_OSAMAKSU'>;
 
@@ -46,6 +48,13 @@ export const COUNTRY_CONTRACTS: Record<CountryContractId, CountryContract> = {
   /* Польша и Румыния (23.11.2026): даты «дд.мм.гггг», суммы в злотых и леях. */
   PL_RATY: { build: plContractText, intl: 'pl-PL', filePrefix: 'Umowa-sprzedazy-na-raty' },
   RO_RATE: { build: roContractText, intl: 'ro-RO', filePrefix: 'Contract-vanzare-in-rate' },
+  /*
+   * Бельгия и Нидерланды (25.11.2026): даты «дд.мм.гггг», суммы «12.345,67».
+   * Бельгийский текст — нидерландский, французский или оба по региону
+   * сторон (be.ts); язык чисел — nl-BE для обоих.
+   */
+  BE_AFBETALING: { build: beContractText, intl: 'nl-BE', filePrefix: 'Koopovereenkomst-op-afbetaling' },
+  NL_HUURKOOP: { build: nlContractText, intl: 'nl-NL', filePrefix: 'Huurkoopovereenkomst' },
 };
 
 /**
@@ -64,6 +73,8 @@ export const COUNTRY_CONTRACT_VERSIONS: Record<Exclude<ContractVersionId, `FI_OS
   'DE_RATENKAUF@2026-11-23': COUNTRY_CONTRACTS.DE_RATENKAUF,
   'PL_RATY@2026-11-23': COUNTRY_CONTRACTS.PL_RATY,
   'RO_RATE@2026-11-23': COUNTRY_CONTRACTS.RO_RATE,
+  'BE_AFBETALING@2026-11-25': COUNTRY_CONTRACTS.BE_AFBETALING,
+  'NL_HUURKOOP@2026-11-25': COUNTRY_CONTRACTS.NL_HUURKOOP,
 };
 
 /** Шаблоны, у которых договор есть: финский компонент и тексты стран. Для проверки реестра стран. */

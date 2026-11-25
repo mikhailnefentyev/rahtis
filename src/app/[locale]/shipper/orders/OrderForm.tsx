@@ -42,6 +42,7 @@ import type { DraftStop, OrderDraft } from '@/lib/orders/importDraft';
 import { cn } from '@/lib/cn';
 import { useDocsBlocked } from '@/lib/forwarders/DocsGateProvider';
 import { asCurrency, CURRENCIES, type Currency } from '@/lib/money/currency';
+import { pricingModeOf, type PricingMode } from '@/lib/orders/quote';
 
 const initial: PublishState = { error: null, ref: null };
 
@@ -313,7 +314,13 @@ function OrderFormInner({
     draft ? draft.rate : origin?.rate_cents ? String(origin.rate_cents / 100).replace('.', ',') : '',
   );
   /* Цена: фиксированная или за км (итог = ставка × пробег, при правке маршрута пересчитывается). */
-  const [pricing, setPricing] = useState<'FIXED' | 'PER_KM'>(origin?.pricing_mode === 'PER_KM' ? 'PER_KM' : 'FIXED');
+  /* Запрос цены (25.11.2026): цену предлагают перевозчики — только общий стол, не свой рейс и не свободное место. */
+  const [pricing, setPricing] = useState<PricingMode>(
+    origin?.pricing_mode === 'PER_KM' || (origin?.pricing_mode === 'QUOTE' && !own && !capacityOfferId)
+      ? pricingModeOf(origin.pricing_mode)
+      : 'FIXED',
+  );
+  const quote = pricing === 'QUOTE';
   const [perKmRate, setPerKmRate] = useState(
     origin?.rate_per_km_cents ? String(origin.rate_per_km_cents / 100).replace('.', ',') : '',
   );
@@ -1222,14 +1229,21 @@ function OrderFormInner({
             {!tipper && (
               <Field label={t.trustWins.pricingMode}>
                 {(p) => (
-                  <Select {...p} name="pricing_mode" value={pricing} onChange={(e) => setPricing(e.target.value === 'PER_KM' ? 'PER_KM' : 'FIXED')}>
+                  <Select {...p} name="pricing_mode" value={pricing} onChange={(e) => setPricing(pricingModeOf(e.target.value))}>
                     <option value="FIXED">{t.trustWins.pricingFIXED}</option>
                     <option value="PER_KM">{t.trustWins.pricingPER_KM}</option>
+                    {!own && !capacityOfferId && <option value="QUOTE">{t.boardQuotes.pricingQUOTE}</option>}
                   </Select>
                 )}
               </Field>
             )}
-            {!tipper && pricing === 'PER_KM' ? (
+            {!tipper && quote ? (
+              /* Запрос цены: поля цены нет — её предложат перевозчики (итог, без НДС). */
+              <p className={cn('sm:col-span-2 self-end pb-2 text-xs leading-relaxed text-ink-muted', ai('rate'))} role="note">
+                <Badge tone="info">{t.boardQuotes.badge}</Badge> {t.boardQuotes.formHint}
+                <input type="hidden" name="rate" value="" />
+              </p>
+            ) : !tipper && pricing === 'PER_KM' ? (
               <Field
                 label={f.label(t.trustWins.ratePerKm, orderCurrency)}
                 hint={
@@ -1290,7 +1304,7 @@ function OrderFormInner({
                 </Select>
               )}
             </Field>
-            {shownGuide && (
+            {shownGuide && !quote && (
               <p
                 className={`sm:col-span-2 self-end pb-2 text-xs ${lowRate ? 'text-warn' : 'text-ink-muted'}`}
                 role="status"
@@ -1344,6 +1358,9 @@ function OrderFormInner({
           ) : docsBlocked ? (
             /* Публикация закрыта до документов: куда отправить, выбирать пока нечего. */
             <p className="text-[13px] leading-relaxed text-ink-muted">{t.docsGate.draftNotice}</p>
+          ) : quote && !tipper ? (
+            /* Запрос цены — только общий стол: прямому заказу и группе нужна цена. */
+            <p className="text-[13px] leading-relaxed text-ink-muted">{t.boardQuotes.onlyDesk}</p>
           ) : (
             <DispatchPicker
               vehicles={knownVehicles}
@@ -1392,7 +1409,7 @@ function OrderFormInner({
                 ? t.capacity.holdSubmit
                 : docsBlocked
                 ? t.docsGate.saveDraft
-                : direct
+                : direct && !(quote && !tipper)
                 ? t.orderForm.publishDirect
                 : t.orderForm.publish}
         </Button>

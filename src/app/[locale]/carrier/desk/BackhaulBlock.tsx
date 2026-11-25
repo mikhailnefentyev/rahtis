@@ -22,8 +22,11 @@ export function BackhaulBlock({
   i18n,
   locale,
   currencyByOrder = {},
+  quoteIds = [],
 }: {
   rows: BackhaulRow[];
+  /** Заказы с запросом цены — вместо суммы «Hintapyyntö» (25.11.2026). */
+  quoteIds?: string[];
   /** Валюта цены по id заказа; нет — евро (стол RAHTIS). */
   currencyByOrder?: Record<string, string>;
   radius: Radius;
@@ -120,6 +123,8 @@ export function BackhaulBlock({
                           <span className="font-semibold text-ink">
                             {f.money(item.rate_cents, currencyByOrder[item.order_id] ?? 'EUR')}
                           </span>
+                        ) : item.order_id && quoteIds.includes(item.order_id) ? (
+                          <Badge tone="info">{t.boardQuotes.badge}</Badge>
                         ) : null}
                         {item.toward_home && <Badge tone="ok">{b.towardHome}</Badge>}
                       </li>

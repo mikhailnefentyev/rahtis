@@ -10,6 +10,7 @@ import { flashError } from '@/lib/forms/flash';
 import { after } from 'next/server';
 import { syncCapacity } from '@/lib/capacity/load';
 import { isDocsGateError } from '@/lib/forwarders/docsGate';
+import { quoteCents, quoteNote } from '@/lib/orders/quote';
 
 export type MatchingState = { error: string | null };
 
@@ -98,6 +99,87 @@ export async function takeOrderAction(
 }
 
 /**
+ * Отказы по запросу цены словами (25.11.2026). Места, цена, «уже выбрано»
+ * — свои тексты; остальное (машина, вес, кузов, срок) — как у отклика.
+ */
+async function explainQuote(locale: Locale, code: string | undefined, message: string | undefined) {
+  const t = await getDictionary(locale);
+  if (code === '55000' && message?.includes('Мест нет')) return t.boardQuotes.noSlotsLeft;
+  if (code === '55000' && message?.includes('уже выбрано')) return t.boardQuotes.notEditable;
+  if (code === '22023' && message?.includes('цену')) return t.boardQuotes.priceRequired;
+  if (code === 'P0002') return t.matching.tooLate;
+  return explain(locale, code, message);
+}
+
+/**
+ * Отклик на запрос цены: машина или сцепка («c:<id>»), цена (итог в
+ * валюте заказа, без НДС) и заметка. Цену разбирает quoteCents — пустая
+ * или неверная не уходит в базу.
+ */
+export async function quoteOfferAction(_previous: MatchingState, formData: FormData): Promise<MatchingState> {
+  const locale = toLocale(formData.get('locale'));
+  const t = await getDictionary(locale);
+
+  const viewer = await getViewer();
+  if (viewer.status !== 'ready' || viewer.role !== 'CARRIER') return { error: t.error.forbidden };
+
+  const price = quoteCents(String(formData.get('price') ?? ''));
+  if (price === null) return { error: t.boardQuotes.priceRequired };
+
+  const choice = String(formData.get('vehicle_id') ?? '');
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('quote_offer', {
+    p_order_id: String(formData.get('order_id') ?? ''),
+    p_vehicle_id: choice.startsWith('c:') ? null : choice,
+    p_combo_id: choice.startsWith('c:') ? choice.slice(2) : null,
+    p_price_cents: price,
+    p_note: quoteNote(String(formData.get('note') ?? '')) ?? '',
+  });
+
+  revalidateOrder(locale);
+  return { error: error ? await explainQuote(locale, error.code, error.message) : null };
+}
+
+/** Новая цена своего предложения, пока заказчик не выбрал. */
+export async function updateQuoteAction(_previous: MatchingState, formData: FormData): Promise<MatchingState> {
+  const locale = toLocale(formData.get('locale'));
+  const t = await getDictionary(locale);
+
+  const viewer = await getViewer();
+  if (viewer.status !== 'ready' || viewer.role !== 'CARRIER') return { error: t.error.forbidden };
+
+  const price = quoteCents(String(formData.get('price') ?? ''));
+  if (price === null) return { error: t.boardQuotes.priceRequired };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('update_quote', {
+    p_order_id: String(formData.get('order_id') ?? ''),
+    p_price_cents: price,
+    p_note: quoteNote(String(formData.get('note') ?? '')) ?? '',
+  });
+
+  revalidateOrder(locale);
+  return { error: error ? await explainQuote(locale, error.code, error.message) : null };
+}
+
+/** Перевозчик снимает своё предложение, пока заказчик не выбрал. */
+export async function withdrawQuoteAction(_previous: MatchingState, formData: FormData): Promise<MatchingState> {
+  const locale = toLocale(formData.get('locale'));
+  const t = await getDictionary(locale);
+
+  const viewer = await getViewer();
+  if (viewer.status !== 'ready' || viewer.role !== 'CARRIER') return { error: t.error.forbidden };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('withdraw_quote', {
+    p_order_id: String(formData.get('order_id') ?? ''),
+  });
+
+  revalidateOrder(locale);
+  return { error: error ? await explainQuote(locale, error.code, error.message) : null };
+}
+
+/**
  * Перевозчик берёт заказ, предложенный группе машин заказчика: первый
  * получает, сразу подтверждено (group_take_order).
  */
@@ -153,12 +235,24 @@ export async function chooseOfferAction(
   const locale = toLocale(formData.get('locale'));
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc('choose_offer', {
-    p_offer_id: String(formData.get('offer_id') ?? ''),
-  });
+  const offerId = String(formData.get('offer_id') ?? '');
+  /*
+   * Запрос цены: выбор по той цене, что была на экране (choose_quote).
+   * Перевозчик мог поменять её, пока страница была открыта, — тогда отказ
+   * и свежая цена после обновления, а не заказ по сумме, которую
+   * заказчик не видел (ревью 25.11.2026).
+   */
+  const shownPrice = Number(formData.get('price_cents') ?? '');
+  const quoted = formData.has('price_cents') && Number.isInteger(shownPrice) && shownPrice > 0;
+  const { error } = quoted
+    ? await supabase.rpc('choose_quote', { p_offer_id: offerId, p_price_cents: shownPrice })
+    : await supabase.rpc('choose_offer', { p_offer_id: offerId });
 
   revalidateOrder(locale);
 
+  if (error?.code === '55000' && error.message?.includes('Цена предложения изменилась')) {
+    return { error: (await getDictionary(locale)).boardQuotes.priceChanged };
+  }
   return { error: error ? await explain(locale, error.code, error.message) : null };
 }
 

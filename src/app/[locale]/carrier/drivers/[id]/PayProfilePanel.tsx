@@ -98,12 +98,13 @@ export function PayProfilePanel({
    * «TRUCK · …». Ступень калькулятор выводит сам из даты начала стажа.
    */
   /*
-   * Ступень — окончание _0/_4/_8/_12, и только у категории, где ступени
-   * есть: INTL_8 — это «+8 %», а не восьмая ступень.
+   * Ступень — числовое окончание (_0/_4/_8/_12 у TES; с 25.11.2026 любые:
+   * NL C_0…C_5, BE N1_0…N1_20), и только у категории, где есть ступень
+   * _0: INTL_8 — это «+8 %», а не восьмая ступень.
    */
   const baseCode = (set: string | null, grade: string | null | undefined) => {
     if (!grade) return null;
-    const base = grade.replace(/_(0|4|8|12)$/, '');
+    const base = grade.replace(/_\d+$/, '');
     return base !== grade && grades.some((g) => g.rule_set_id === set && g.grade === `${base}_0`) ? base : grade;
   };
 
@@ -111,7 +112,8 @@ export function PayProfilePanel({
     ...new Map(
       grades.map((g) => {
         const code = baseCode(g.rule_set_id, g.grade)!;
-        const label = code === g.grade ? g.label : g.label.replace(/,\s[^,]*\sv$/, '');
+        /* Подпись категории — без хвоста ступени после последней запятой («…, alle 4 v», «…, trede 1»). */
+        const label = code === g.grade ? g.label : g.label.replace(/,\s[^,]*$/, '');
         return [`${g.rule_set_id}:${code}`, { rule_set_id: g.rule_set_id, code, label }];
       }),
     ).values(),

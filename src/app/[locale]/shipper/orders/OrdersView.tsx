@@ -19,6 +19,9 @@ import type {
 import type { OrderChangesData } from '@/components/domain/OrderChanges';
 import type { EmailDraftInfo } from '@/lib/inbound/load';
 import { OrderCard } from './OrderCard';
+import { PencilIcon } from './EditSection';
+import { orderEditStage } from '@/lib/orders/orderEdit';
+import { onBoard, pickupPassed } from '@/lib/orders/quote';
 import type { DirectCarrier } from './OffersPanel';
 
 /**
@@ -162,6 +165,15 @@ export function OrdersView({
   /* Раскрыт один заказ за раз: иначе список снова превращается в ленту карточек. */
   const [opened, setOpened] = useState<string | null>(null);
   useHashTarget('order', setOpened);
+  /*
+   * «Muokkaa» в строке (25.11.2026): раскрыть карточку и привести к
+   * разделу правки. Счётчик, а не флаг: второе нажатие тоже прокручивает.
+   */
+  const [editRequests, setEditRequests] = useState<Record<string, number>>({});
+  function startEditing(orderId: string) {
+    setOpened(orderId);
+    setEditRequests((prev) => ({ ...prev, [orderId]: (prev[orderId] ?? 0) + 1 }));
+  }
   const [query, setQuery] = useState('');
   const [when, setWhen] = useState<When>('all');
 
@@ -281,6 +293,7 @@ export function OrdersView({
         carrier={carrierByOrder[order.id] ?? null}
         documents={documentsByOrder[order.id] ?? []}
         onRepeat={() => startComposing({ order, stops: stopsByOrder[order.id] ?? [] })}
+        editRequest={editRequests[order.id] ?? 0}
       />
     );
   }
@@ -306,6 +319,14 @@ export function OrdersView({
                 stops={stopsByOrder[order.id] ?? []}
                 open={opened === order.id}
                 onToggle={() => setOpened(opened === order.id ? null : order.id)}
+                editable={
+                  orderEditStage({
+                    status: order.status,
+                    assigned: (offersByOrder[order.id] ?? []).some((o) => o.is_assigned),
+                    pendingStops: (stopsByOrder[order.id] ?? []).filter((s) => s.completed_at === null).length,
+                  }) !== null
+                }
+                onEdit={() => startEditing(order.id)}
               >
                 {card(order)}
               </Row>
@@ -428,12 +449,17 @@ function Row({
   stops,
   open,
   onToggle,
+  editable = false,
+  onEdit,
   children,
 }: {
   order: ShipperOrder;
   stops: OrderStop[];
   open: boolean;
   onToggle: () => void;
+  /** Заказ ещё можно править — в строке кнопка «Muokkaa» (25.11.2026). */
+  editable?: boolean;
+  onEdit?: () => void;
   children: React.ReactNode;
 }) {
   const { t, f } = useI18n();
@@ -443,11 +469,16 @@ function Row({
 
   return (
     <div className="border-b border-line last:border-b-0">
+      {/*
+        * Строка — кнопка раскрытия, а «Muokkaa» — соседняя кнопка, не
+        * вложенная: кнопка в кнопке — неверная разметка и ломает клавиатуру.
+        */}
+      <div className="flex items-center hover:bg-sunken">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left hover:bg-sunken"
+        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1.5 py-3 pl-4 pr-2 text-left"
       >
         <Badge tone={orderStatusTone[order.status]}>{t.orderStatus[order.status]}</Badge>
         <Mono className="text-xs text-ink-dim">{order.ref}</Mono>
@@ -470,14 +501,28 @@ function Row({
             {pickup.scheduled_time ? ` ${pickup.scheduled_time.slice(0, 5)}` : ''}
           </Mono>
         )}
+        {/* Дата забора прошла, а заказ всё ещё на столе — напоминание (25.11.2026). */}
+        {onBoard(order.status) && pickupPassed(pickup?.scheduled_date, todayInHelsinki()) && (
+          <Badge tone="warn">{t.boardQuotes.pickupPastBadge}</Badge>
+        )}
 
         <span className="ml-auto text-[13px] font-semibold text-ink">
-          {f.money(order.rate_cents ?? 0, order.currency)}
+          {/* Запрос цены до выбора — цены ещё нет (25.11.2026). */}
+          {order.pricing_mode === 'QUOTE' && order.rate_cents === null
+            ? t.boardQuotes.badge
+            : f.money(order.rate_cents ?? 0, order.currency)}
         </span>
         <span aria-hidden className="text-ink-dim">
           {open ? '−' : '+'}
         </span>
       </button>
+      {editable && onEdit && (
+        <Button size="sm" onClick={onEdit} className="mr-3 shrink-0" aria-label={`${t.orderEdit.button} ${order.ref}`}>
+          <PencilIcon />
+          {t.orderEdit.button}
+        </Button>
+      )}
+      </div>
 
       {open && <div className="px-4 pb-4">{children}</div>}
     </div>

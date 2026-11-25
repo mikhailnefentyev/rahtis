@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { HaulBadge } from '@/components/domain/HaulBadge';
 import { OrderAmendments } from '@/components/domain/OrderAmendments';
 import { OrderRouteMap } from '@/components/domain/RouteMap';
@@ -21,8 +22,11 @@ import type {
   ShipperOrder,
   TripDocument,
 } from '@/types/db';
-import { AmendPanel } from './AmendPanel';
-import { ChangeRequests, PricingNote, VehicleCheckMark, type OrderChangesData } from '@/components/domain/OrderChanges';
+import { VehicleCheckMark, type OrderChangesData } from '@/components/domain/OrderChanges';
+import { orderEditStage } from '@/lib/orders/orderEdit';
+import { onBoard, pickupPassed } from '@/lib/orders/quote';
+import { todayInHelsinki } from '@/lib/dates';
+import { EditSection, PencilIcon } from './EditSection';
 import { OrderChat } from '@/components/domain/OrderChat';
 import { DirectWaiting, SendDirect } from './DirectPanel';
 import { AssignedCarrier, OffersPanel, type DirectCarrier } from './OffersPanel';
@@ -49,7 +53,13 @@ export function OrderCard({
   carrier = null,
   documents,
   onRepeat,
+  editRequest = 0,
 }: {
+  /**
+   * Растёт при нажатии «Muokkaa» в строке списка: карточка прокручивается
+   * к разделу правки и раскрывает его (25.11.2026).
+   */
+  editRequest?: number;
   /** Перевозчик — сторона договора по этому заказу (прямой договор, 17.11.2026). */
   carrier?: DirectCarrier | null;
   /** Режим цены, пробег по маршруту, сообщения водителя. */
@@ -95,6 +105,26 @@ export function OrderCard({
   const directWaiting = order.status === 'AWAIT_DRIVER' && !order.deadline_at;
   const amendmentsByOrder = { [order.id]: amendments };
 
+  /*
+   * «Muokkaa» (25.11.2026): что можно править сейчас — одно правило со
+   * строкой списка (lib/orders/orderEdit). Кнопка в шапке и кнопка в
+   * строке ведут к одному якорю — разделу «Muokkaa kuljetusta».
+   */
+  const editStage = orderEditStage({
+    status: order.status,
+    assigned: Boolean(assigned),
+    pendingStops: stops.filter((s) => s.completed_at === null).length,
+  });
+  const [ownRequest, setOwnRequest] = useState(0);
+  const request = editRequest + ownRequest;
+  useEffect(() => {
+    if (request === 0) return;
+    const section = document.getElementById(`order-edit-${order.id}`);
+    if (!section) return;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    section.focus({ preventScroll: true });
+  }, [request, order.id]);
+
   return (
           <Card
             key={order.id}
@@ -139,8 +169,15 @@ export function OrderCard({
                   <p className="mt-1.5 text-[13px] text-ink-muted">
                     {order.trailer ? `${order.trailer} · ` : ''}
                     {m('order.distance', { km: order.distance_km ?? 0 })} ·{' '}
-                    <span className="font-semibold text-ink">{f.money(order.rate_cents ?? 0, order.currency)}</span>{' '}
-                    <span className="text-ink-dim">{t.money.addVat}</span>{' '}
+                    {/* Запрос цены до выбора: цены ещё нет — её предложат перевозчики (25.11.2026). */}
+                    {order.pricing_mode === 'QUOTE' && order.rate_cents === null ? (
+                      <Badge tone="info">{t.boardQuotes.badge}</Badge>
+                    ) : (
+                      <>
+                        <span className="font-semibold text-ink">{f.money(order.rate_cents ?? 0, order.currency)}</span>{' '}
+                        <span className="text-ink-dim">{t.money.addVat}</span>
+                      </>
+                    )}{' '}
                     {order.distance_km && order.rate_cents ? (
                       <span className="text-ink-dim">
                         · {m('order.ratePerKm', {
@@ -175,7 +212,29 @@ export function OrderCard({
                     </p>
                   )}
                 </div>
+
+                {editStage && (
+                  <Button size="sm" onClick={() => setOwnRequest((n) => n + 1)} aria-controls={`order-edit-${order.id}`}>
+                    <PencilIcon />
+                    {t.orderEdit.button}
+                  </Button>
+                )}
               </div>
+
+              {/*
+                * Дата забора прошла, а заказ всё ещё на столе: он не снимается
+                * сам (решение владельца 25.11.2026) — заказчику напоминание
+                * поправить дату или удалить заказ.
+                */}
+              {onBoard(order.status) && pickupPassed(pickup?.scheduled_date, todayInHelsinki()) && (
+                <p className="mt-3 rounded-control border border-warn/40 bg-warn/10 px-3 py-2.5 text-[13px] text-ink" role="status">
+                  {t.boardQuotes.pickupPastShipper.replace('{date}', f.date(pickup!.scheduled_date!))}
+                </p>
+              )}
+              {/* Запрос цены на столе без откликов: ждём цены перевозчиков. */}
+              {order.status === 'OPEN' && order.pricing_mode === 'QUOTE' && (
+                <p className="mt-3 text-xs text-ink-muted">{t.boardQuotes.waiting}</p>
+              )}
 
               {/* Отклики требуют решения по таймеру — они выше маршрута. */}
               {directWaiting ? (
@@ -210,7 +269,8 @@ export function OrderCard({
                 </p>
               )}
 
-              {order.status === 'OPEN' && (
+              {/* Запрос цены прямо машине не уходит: прямому заказу нужна цена (25.11.2026). */}
+              {order.status === 'OPEN' && order.pricing_mode !== 'QUOTE' && (
                 <SendDirect orderId={order.id} vehicles={knownVehicles} haulKind={order.haul_kind} />
               )}
 
@@ -265,43 +325,38 @@ export function OrderCard({
                     haulKind={order.haul_kind}
                     className="mt-4"
                   />
-
-                  {/*
-                    * Живая корректировка (ТЗ §8) — под маршрутом, а не
-                    * над ним: сначала человек смотрит, что едет сейчас,
-                    * и только потом решает, что менять.
-                    */}
-                  {/* С 6.11.2026 — на любой стадии до закрытия; каждая правка в журнале. */}
-                  {['OPEN', 'REQUESTED', 'AWAIT_DRIVER', 'IN_PROGRESS'].includes(order.status) && (
-                    <>
-                      <ChangeRequests requests={changes?.requests ?? []} className="mt-4" />
-                      <AmendPanel
-                        orderId={order.id}
-                        stops={stops}
-                        haulKind={order.haul_kind}
-                        pricingMode={order.pricing_mode === 'PER_KM' ? 'PER_KM' : 'FIXED'}
-                        className="mt-4"
-                      />
-                      <PricingNote
-                        orderId={order.id}
-                        pricing={changes?.pricing}
-                        canPropose={order.status === 'AWAIT_DRIVER' || order.status === 'IN_PROGRESS'}
-                        className="mt-3"
-                      />
-                    </>
-                  )}
-
-                  <OrderAmendments
-                    amendments={amendmentsByOrder[order.id] ?? []}
-                    orderId={order.id}
-                    haulKind={order.haul_kind}
-                    currency={order.currency}
-                    side="SHIPPER"
-                    canAcknowledge={order.status === 'AWAIT_DRIVER' || order.status === 'IN_PROGRESS'}
-                    className="mt-4"
-                  />
                 </>
               )}
+
+              {/*
+                * Правка — под маршрутом, а не над ним: сначала человек
+                * смотрит, что едет сейчас, и только потом решает, что
+                * менять. Найти её помогает кнопка «Muokkaa» с якорем.
+                * С 6.11.2026 точки — на любой стадии до закрытия, каждая
+                * правка в журнале; с 25.11.2026 — и поля заказа до выбора
+                * перевозчика, и черновик.
+                */}
+              {editStage && (
+                <EditSection
+                  order={order}
+                  stops={stops}
+                  stage={editStage}
+                  changes={changes}
+                  openSignal={request}
+                  className="mt-4"
+                />
+              )}
+
+              {/* Журнал — после правки: каждая правка, и поля заказа (ORDER_EDITED), видна здесь. */}
+              <OrderAmendments
+                amendments={amendmentsByOrder[order.id] ?? []}
+                orderId={order.id}
+                haulKind={order.haul_kind}
+                currency={order.currency}
+                side="SHIPPER"
+                canAcknowledge={order.status === 'AWAIT_DRIVER' || order.status === 'IN_PROGRESS'}
+                className="mt-4"
+              />
 
               {/*
                 * Снятие и пересчёт — в самом низу карточки и за

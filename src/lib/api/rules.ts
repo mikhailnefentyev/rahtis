@@ -29,6 +29,10 @@ const RULES: Rule[] = [
   { prefix: 'Укажите вес груза', field: 'stops', message: 'cargo_weight_kg must be given on at least one stop; it is used to match the vehicle.' },
   { prefix: 'Груз тяжелее класса машины', field: 'stops', message: 'cargo_weight_kg exceeds the vehicle class: at most 1500 kg for VAN and 15000 kg for TRUCK.' },
   { prefix: 'Укажите пробег и ставку', field: 'rate.amount', message: 'Distance and rate must both be positive.' },
+  /* Запрос цены (25.11.2026). */
+  { prefix: 'Запрос цены — только на общем столе', field: 'pricing_mode', message: 'A QUOTE order is published on the load board only; a direct order or a group needs a fixed rate.' },
+  { prefix: 'Цену стройки считает объект', field: 'pricing_mode', message: 'QUOTE is not available for TIPPER orders.' },
+  { prefix: 'Цена по запросу не согласована', field: 'offer_id', message: 'The quote has no agreed price yet: choose a carrier offer first.' },
 
   /* Действия с заказом в пути и после (этап 2 полного цикла). */
   { prefix: 'Выбор больше недоступен', field: 'status', message: 'Offers can no longer be chosen in the order\'s current status.' },

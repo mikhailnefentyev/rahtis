@@ -75,12 +75,12 @@ const fi: DocsText = {
     title: 'Tilauksen tilat',
     paragraphs: [
       'Tilaus kulkee tilasta toiseen alla olevassa järjestyksessä. Jokaisesta muutoksesta tulee webhook (order.taken, order.started, order.reopened, order.closed, order.cancelled), ja muutoksen näkee myös GET /orders/{ref}/events.',
-      'deadline_at on päätöksen määräaika: tilaajalla on 15 minuuttia valita tarjous ensimmäisestä tarjouksesta, ja valitulla kuljetusliikkeellä 15 minuuttia vahvistaa. Jos määräaika umpeutuu, tilaus palaa tilaan OPEN. Suoralla määräyksellä (POST /orders/{ref}/assign) määräaikaa ei ole: tilaus odottaa auton vahvistusta.',
+      'deadline_at on valitun kuljetusliikkeen vahvistuksen määräaika: 15 minuuttia valinnasta. Tarjouksen valinnalla ei ole määräaikaa (tilassa REQUESTED deadline_at on tyhjä). Jos määräaika umpeutuu tai kuljetusliike kieltäytyy, vain sen tarjous poistuu: tilaus palaa tilaan REQUESTED, jos muita tarjouksia on, muuten tilaan OPEN (webhook order.reopened). Suoralla määräyksellä (POST /orders/{ref}/assign) määräaikaa ei ole: tilaus odottaa auton vahvistusta.',
     ],
   },
   statuses: {
-    OPEN: 'tarjouspöydällä, odottaa tarjouksia (enintään kolme)',
-    REQUESTED: 'tarjouksia on tullut — valitse yksi (POST …/offers/{id}/choose) deadline_at mennessä',
+    OPEN: 'tarjouspöydällä, odottaa tarjouksia (enintään kolme, hintapyynnössä kymmenen)',
+    REQUESTED: 'tarjouksia on tullut — valitse yksi (POST …/offers/{id}/choose); valinnalla ei ole määräaikaa',
     AWAIT_DRIVER: 'auto on valittu tai määrätty, odottaa kuljetusliikkeen tai kuljettajan vahvistusta',
     IN_PROGRESS: 'vahvistettu, ajo käynnissä: reittipisteitä kuitataan',
     DONE: 'ajo päättynyt: maksut ja odotusaikalisä on kirjattu, asiakirjat saatavilla',
@@ -131,6 +131,7 @@ const fi: DocsText = {
     paragraphs: [
       'POST /orders julkaisee tilauksen pöydälle samoin säännöin kuin lomake. Jokaisella reittipisteellä on oltava tarkka sijainti: lähetä location { lat, lon } tai osoite talonumeroineen, jonka paikannus tunnistaa täsmälleen annetussa kaupungissa. Muuten vastaus on 422 ja pyyntö lähettää koordinaatit — emme arvaa naapurikaupunkia.',
       'Matka lasketaan kuorma-auton reittinä. Hinta annetaan euroina ilman arvonlisäveroa.',
+      'Hintapyyntö: lähetä "pricing_mode": "QUOTE" ilman rate-kenttää. Kuljetusliikkeet ilmoittavat tarjouksessaan hintansa (tilauksen valuutassa, alv 0 %), tarjouksia otetaan enintään kymmenen, eikä valinnalla ole määräaikaa. Tilauksen rate on null, kunnes valitset tarjouksen; sen jälkeen rate on valitun tarjouksen hinta. Hintapyyntöä ei voi käyttää maansiirrossa (TIPPER) eikä suoraan määräykseen.',
       'Lähetä otsake Idempotency-Key (esim. oma tilausnumerosi tai UUID). Jos yhteys katkeaa ja toistat pyynnön samalla avaimella, saat ensimmäisen tilauksen etkä luo toista. Avain muistetaan vuorokauden.',
     ],
   },
@@ -149,7 +150,7 @@ const fi: DocsText = {
   offers: {
     title: 'Tarjoukset ja auton määrääminen',
     paragraphs: [
-      'GET /orders/{ref}/offers näyttää kuljetusliikkeiden tarjoamat autot kuljettajineen ja arvioineen. POST /orders/{ref}/offers/{id}/choose valitsee tarjouksen.',
+      'GET /orders/{ref}/offers näyttää kuljetusliikkeiden tarjoamat autot kuljettajineen ja arvioineen. POST /orders/{ref}/offers/{id}/choose valitsee tarjouksen. Hintapyynnössä jokaisella tarjouksella on price (kuljetusliikkeen hinta, alv 0 %), note ja price_updated_at; kuljetusliike voi muuttaa hintaa tai perua tarjouksen, kunnes valitset.',
       'Tuttu auto määrätään suoraan: GET /vehicles antaa autot, jotka ovat ajaneet teille, ja POST /orders/{ref}/assign { "vehicle_id" } määrää sen tilaukselle, jolla ei vielä ole tarjouksia. Kuljetusliike ja kuljettaja saavat ilmoituksen.',
       'POST /orders/{ref}/unassign peruu määräyksen ennen ajon alkua, ja tilaus palaa pöydälle.',
     ],
@@ -252,12 +253,12 @@ const en: DocsText = {
     title: 'Order statuses',
     paragraphs: [
       'An order moves through the statuses below. Every change sends a webhook (order.taken, order.started, order.reopened, order.closed, order.cancelled) and appears in GET /orders/{ref}/events.',
-      'deadline_at is the decision deadline: you have 15 minutes from the first offer to choose one, and the chosen carrier has 15 minutes to confirm. When it passes, the order returns to OPEN. A direct assignment (POST /orders/{ref}/assign) has no deadline: the order waits for the vehicle to confirm.',
+      'deadline_at is the deadline for the chosen carrier to confirm: 15 minutes from your choice. Choosing an offer has no deadline (deadline_at is null in REQUESTED). If the deadline passes or the carrier declines, only its offer is removed: the order returns to REQUESTED if other offers remain, otherwise to OPEN (webhook order.reopened). A direct assignment (POST /orders/{ref}/assign) has no deadline: the order waits for the vehicle to confirm.',
     ],
   },
   statuses: {
-    OPEN: 'on the load board, waiting for offers (at most three)',
-    REQUESTED: 'offers have arrived — choose one (POST …/offers/{id}/choose) before deadline_at',
+    OPEN: 'on the load board, waiting for offers (at most three; ten on a quote request)',
+    REQUESTED: 'offers have arrived — choose one (POST …/offers/{id}/choose); there is no deadline for choosing',
     AWAIT_DRIVER: 'a vehicle is chosen or assigned and waits for the carrier or driver to confirm',
     IN_PROGRESS: 'confirmed, the trip is under way: stops are being confirmed',
     DONE: 'the trip has ended: the price and any waiting charge are final, documents are available',
@@ -308,6 +309,7 @@ const en: DocsText = {
     paragraphs: [
       'POST /orders publishes the order to the load board under the same rules as the order form. Every stop needs a precise location: send location { lat, lon }, or an address with a house number that the geocoder recognises exactly in the given city. Otherwise the answer is 422 asking for coordinates — we do not guess the neighbouring town.',
       'Distance is calculated as a truck route. The rate is in euros, VAT excluded.',
+      'Quote request: send "pricing_mode": "QUOTE" without a rate. Carriers state their price in their offer (in the order currency, VAT excluded), up to ten offers are taken, and there is no deadline for choosing. The order\x27s rate is null until you choose an offer; then it is the chosen offer\x27s price. A quote request is not available for earthworks (TIPPER) or for direct assignment.',
       'Send an Idempotency-Key header (e.g. your own order number or a UUID). If the connection drops and you retry with the same key, you get the first order back instead of creating a second one. The key is remembered for 24 hours.',
     ],
   },
@@ -326,7 +328,7 @@ const en: DocsText = {
   offers: {
     title: 'Offers and assigning a vehicle',
     paragraphs: [
-      'GET /orders/{ref}/offers shows the vehicles offered by carriers, with driver and rating. POST /orders/{ref}/offers/{id}/choose chooses an offer.',
+      'GET /orders/{ref}/offers shows the vehicles offered by carriers, with driver and rating. POST /orders/{ref}/offers/{id}/choose chooses an offer. On a quote request every offer carries price (the carrier\x27s price, VAT excluded), note and price_updated_at; a carrier may change its price or withdraw its offer until you choose.',
       'A known vehicle can be assigned directly: GET /vehicles lists the vehicles that have driven for you, and POST /orders/{ref}/assign { "vehicle_id" } assigns one to an order that has no offers yet. The carrier and the driver are notified.',
       'POST /orders/{ref}/unassign cancels the assignment before the trip starts, and the order returns to the load board.',
     ],

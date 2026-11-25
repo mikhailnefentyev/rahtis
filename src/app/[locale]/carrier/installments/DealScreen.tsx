@@ -23,7 +23,7 @@ import {
 } from '@/lib/installments/calc';
 import { dealTermination, dealVehicle, loadDeal } from '@/lib/installments/contract';
 import { fill, installmentUiCopy } from '@/lib/installments/copy';
-import { installmentCurrency, installmentDay, installmentMoney, installmentSellerInvoices, installmentToday, vatRateText } from '@/lib/installments/countries';
+import { installmentCurrency, installmentDay, installmentMoney, installmentPeppolInvoices, installmentSellerInvoices, installmentToday, vatRateText } from '@/lib/installments/countries';
 import { installmentRules } from '@/lib/installments/rules';
 import { isLocale } from '@/lib/i18n';
 import { createClient } from '@/lib/supabase/server';
@@ -227,6 +227,8 @@ export async function DealScreen({
    * получен, — и без уведомления платформы (миграция 20261202100000).
    */
   const sellerInvoices = installmentSellerInvoices(seller.country);
+  /* Бельгия (25.11.2026): законный счёт — Peppol; рядом с PDF-копией — выгрузка UBL первого счёта и кредит-ноты. */
+  const peppol = installmentPeppolInvoices(seller.country);
 
   /* Почему счёта нет или он не дошёл — те же проверки, что у создания (firstInvoice.ts). */
   const invoiceReady = Boolean(invoice?.file_path);
@@ -329,6 +331,11 @@ export async function DealScreen({
                   {ui.deal.invoice} · {invoice.number}
                 </a>
               )}
+              {peppol && invoice?.file_path && (
+                <a href={`${home}/${deal.id}/ubl`} className={buttonClass({ size: 'sm' })}>
+                  Peppol (UBL) · {invoice.number}
+                </a>
+              )}
             </div>
             <p className="text-ink-muted">{ui.deal.contractHint}</p>
             {/* Счёт в PDF и электронный счёт страны — оговорка только у сделок не из Финляндии. */}
@@ -399,9 +406,16 @@ export async function DealScreen({
               </a>
             )}
             {credit?.file_path ? (
-              <a href={`${home}/${deal.id}/invoice?inv=${credit.id}`} className={buttonClass({ size: 'sm' })}>
-                {ui.stage3.creditNote} · {credit.number}
-              </a>
+              <>
+                <a href={`${home}/${deal.id}/invoice?inv=${credit.id}`} className={buttonClass({ size: 'sm' })}>
+                  {ui.stage3.creditNote} · {credit.number}
+                </a>
+                {peppol && (
+                  <a href={`${home}/${deal.id}/ubl?inv=${credit.id}`} className={buttonClass({ size: 'sm' })}>
+                    Peppol (UBL) · {credit.number}
+                  </a>
+                )}
+              </>
             ) : (
               <>
                 <p className="text-warn">{ui.stage3.creditMissing}</p>
@@ -482,6 +496,11 @@ export async function DealScreen({
                 {invoice?.file_path && (
                   <a href={`${home}/${deal.id}/invoice`} className={buttonClass({ size: 'sm' })}>
                     {ui.deal.invoice} · {invoice.number}
+                  </a>
+                )}
+                {peppol && invoice?.file_path && (
+                  <a href={`${home}/${deal.id}/ubl`} className={buttonClass({ size: 'sm' })}>
+                    Peppol (UBL) · {invoice.number}
                   </a>
                 )}
                 {vatInvoice?.file_path && (

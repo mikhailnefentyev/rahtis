@@ -43,6 +43,9 @@ export const CONTRACT_TEMPLATE_VERSIONS = {
   DE_RATENKAUF: ['2026-11-23'],
   PL_RATY: ['2026-11-23'],
   RO_RATE: ['2026-11-23'],
+  /* Бельгия и Нидерланды (25.11.2026): первая версия — день открытия. */
+  BE_AFBETALING: ['2026-11-25'],
+  NL_HUURKOOP: ['2026-11-25'],
 } as const satisfies Record<InstallmentContractId, readonly [string, ...string[]]>;
 
 type Versions = typeof CONTRACT_TEMPLATE_VERSIONS;

@@ -6,6 +6,7 @@ import { todayInHelsinki } from '@/lib/dates';
 import { isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
 import { markSiteInvoicePaidAction } from '@/lib/invoices/actions';
+import { belgianPeppolRequired } from '@/lib/invoices/peppol/carrierInvoice';
 import { createClient } from '@/lib/supabase/server';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -41,7 +42,7 @@ export default async function CarrierInvoicesPage({ params }: { params: Promise<
   /* RLS отдаёт только счета своей компании; заказчик того же счёта видит его у себя. */
   const { data } = await supabase
     .from('carrier_invoices')
-    .select('id, number, issued_on, due_on, period_from, period_to, total_cents, currency, customer, paid_at, sent_at, sent_to, file_path, reminder_1_at, reminder_2_at')
+    .select('id, number, issued_on, due_on, period_from, period_to, total_cents, currency, seller, customer, paid_at, sent_at, sent_to, file_path, reminder_1_at, reminder_2_at')
     .eq('company_id', viewer.company?.id ?? '00000000-0000-0000-0000-000000000000')
     .eq('kind', 'FREIGHT')
     .not('number', 'like', 'DRAFT-%')
@@ -103,6 +104,8 @@ export default async function CarrierInvoicesPage({ params }: { params: Promise<
                   <Badge tone={inv.sent_at ? 'ok' : 'warn'}>{inv.sent_at ? `${t.siteInvoice.sent} ${inv.sent_to ?? ''}` : t.siteInvoice.notSent}</Badge>
                   {reminders.length > 0 && <span>{tw.siteReminders.replace('{list}', reminders.map((x) => f.date(x)).join(', '))}</span>}
                 </div>
+                {/* Бельгия с 1.1.2026: между бельгийскими плательщиками НДС законный счёт — только через Peppol, PDF — копия. */}
+                {belgianPeppolRequired(inv.seller, inv.customer) && <p className="mt-1.5 text-xs font-medium text-warn">{si.peppolCopySeller}</p>}
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                   {inv.file_path && (
                     <a
@@ -114,6 +117,10 @@ export default async function CarrierInvoicesPage({ params }: { params: Promise<
                       {si.pdf}
                     </a>
                   )}
+                  {/* Peppol BIS 3.0 (UBL): перевозчик отправляет его сам — своей программой или через Hermes (25.11.2026). */}
+                  <a href={`/${locale}/carrier/invoices/${inv.id}/ubl`} download title={si.ublHint} className="text-xs text-accent hover:underline">
+                    {si.ubl}
+                  </a>
                   {/* job_id пуст: действие обновит эту страницу, а не страницу объекта. */}
                   {inv.paid_at ? (
                     <form action={markSiteInvoicePaidAction}>

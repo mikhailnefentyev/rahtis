@@ -6,6 +6,7 @@ import { requireRole } from '@/lib/auth/guard';
 import { deleteVehicleCostAction } from '@/lib/economics/actions';
 import { loadEconomics, monthRange } from '@/lib/economics/load';
 import type { MonthEconomics } from '@/lib/economics/profit';
+import { eurPerKm, tollRate } from '@/lib/economics/tolls';
 import { parseFuelMonth } from '@/lib/fuel/month';
 import { isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
@@ -56,6 +57,25 @@ export default async function VehicleEconomicsPage({
   const list = [...econ.months].reverse();
   const costs = data.costs.filter((c) => c.vehicle_id === vehicleId);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Helsinki' }).format(new Date());
+
+  /*
+   * 25.11.2026: перевозчикам из BE и NL — справка о километровых сборах
+   * (Viapass, vrachtwagenheffing) рядом с журналом; сами суммы — из счёта провайдера.
+   */
+  const tollLine = (() => {
+    if (company.country !== 'BE' && company.country !== 'NL') return null;
+    const heavy = { on: today, massKg: 40_000, euro: 6 as const };
+    const rates = [tollRate({ country: 'NL', ...heavy }), ...(['VL', 'WAL', 'BXL'] as const).map((region) => tollRate({ country: 'BE', region, ...heavy }))];
+    if (rates.some((r) => !r)) return null;
+    const km = new Intl.NumberFormat(t.meta.intl, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const [nl, vl, wal, bxl] = rates.map((r) => km.format(eurPerKm(r!)));
+    return s.tollRef
+      .replace('{date}', f.date(`${today}T12:00:00Z`))
+      .replace('{nl}', nl)
+      .replace('{vl}', vl)
+      .replace('{wal}', wal)
+      .replace('{bxl}', bxl);
+  })();
 
   const fin = data.finance.get(vehicleId);
   /* Износ купленной сразу машины — с расчётом: это доля цены в месяц, а не платёж. */
@@ -145,6 +165,7 @@ export default async function VehicleEconomicsPage({
 
       <div className="mt-6 flex max-w-5xl flex-col gap-4">
         <CostForm vehicleId={vehicleId} today={today} />
+        {tollLine && <p className="max-w-4xl text-[12px] leading-relaxed text-ink-dim">{tollLine}</p>}
         {costs.length === 0 ? (
           <Card>
             <CardBody>

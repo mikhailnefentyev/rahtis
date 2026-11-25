@@ -14,7 +14,18 @@
  * Модуль без импортов: тесты гоняются голым `node --test`.
  */
 
-export type AllowanceRule = 'PL_DOMESTIC' | 'PL_INTERNATIONAL' | 'EE_ABROAD' | 'LV_TRIP' | 'LT_ABROAD' | 'GENERIC';
+export type AllowanceRule =
+  | 'PL_DOMESTIC'
+  | 'PL_INTERNATIONAL'
+  | 'EE_ABROAD'
+  | 'LV_TRIP'
+  | 'LT_ABROAD'
+  | 'GENERIC'
+  | 'BE_SEJOUR'
+  | 'NL_CAO_HOURLY';
+
+/** Правила, которым нужно время выезда и возврата, а не страна дня (BE, NL — 25.11.2026). */
+export const TIME_BASED_RULES: readonly AllowanceRule[] = ['BE_SEJOUR', 'NL_CAO_HOURLY'];
 
 export type AllowanceRate = {
   country: string;
@@ -42,6 +53,12 @@ export type AllowanceDayInput = {
   country: string | null;
   /** Продолжительность смены от начала до конца, с перерывами, — для неполного дня. */
   spanMinutes: number;
+  /**
+   * Местная минута суток начала первой смены дня (0–1439); конец — это
+   * startMinute + spanMinutes. Нужна BE_SEJOUR и NL_CAO_HOURLY: выезд и
+   * возврат. NULL — смен в этот день не было.
+   */
+  startMinute?: number | null;
   night?: NightType | null;
   /** Бесплатное питание: B, L, D. */
   meals?: string | null;
@@ -121,6 +138,182 @@ function mealCut(meals: string | null | undefined): number {
 
 const monthOf = (date: string) => date.slice(0, 7);
 
+const DAY_MINUTES = 1440;
+const dayIndex = (date: string) => Math.round(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+const awayNight = (night: NightType | null | undefined) => night === 'CAB' || night === 'HOTEL' || night === 'FREE';
+/** Пересечение отрезков минут [a1, a2) и [b1, b2). */
+const overlap = (a1: number, a2: number, b1: number, b2: number) => Math.max(0, Math.min(a2, b2) - Math.max(a1, b1));
+const minuteParam = (value: unknown, fallback: number): number => {
+  if (typeof value === 'string' && /^\d{1,2}:\d{2}$/.test(value)) {
+    const [h, m] = value.split(':').map(Number);
+    return h * 60 + m;
+  }
+  return num(value, fallback);
+};
+
+/**
+ * Поездки с ночёвкой вне дома: подряд идущие дни с ночью CAB/HOTEL/FREE и
+ * день возврата (следующий за последней такой ночью, если он есть в
+ * списке). Ночь — из правки перевозчика (driver_day_facts).
+ */
+type Trip = { days: AllowanceDayInput[]; returnDay: AllowanceDayInput | null };
+
+function tripsOf(days: AllowanceDayInput[]): { trips: Trip[]; inTrip: Set<string> } {
+  const trips: Trip[] = [];
+  const inTrip = new Set<string>();
+  let cur: Trip | null = null;
+  for (let i = 0; i < days.length; i += 1) {
+    const d = days[i];
+    const prev = i > 0 ? days[i - 1] : null;
+    const consecutive = prev !== null && dayIndex(d.date) - dayIndex(prev.date) === 1;
+    if (cur && !consecutive) cur = null;
+    if (awayNight(d.night)) {
+      if (!cur) {
+        cur = { days: [], returnDay: null };
+        trips.push(cur);
+      }
+      cur.days.push(d);
+      inTrip.add(d.date);
+    } else if (cur) {
+      cur.returnDay = d;
+      inTrip.add(d.date);
+      cur = null;
+    }
+  }
+  return { trips, inTrip };
+}
+
+/** Минуты поездки от выезда до возврата. Нет дня возврата — до 24:00 последней ночи вне дома. */
+function tripSpan(trip: Trip): { departure: number; minutes: number; returnEnd: number | null } {
+  const first = trip.days[0];
+  const departure = first.startMinute ?? 0;
+  const firstIndex = dayIndex(first.date);
+  if (!trip.returnDay) {
+    const last = trip.days[trip.days.length - 1];
+    return { departure, minutes: (dayIndex(last.date) - firstIndex + 1) * DAY_MINUTES - departure, returnEnd: null };
+  }
+  const r = trip.returnDay;
+  const returnEnd = r.startMinute != null ? r.startMinute + r.spanMinutes : 0;
+  return { departure, minutes: (dayIndex(r.date) - firstIndex) * DAY_MINUTES + returnEnd - departure, returnEnd };
+}
+
+/**
+ * BE · indemnité de séjour / verblijfsvergoeding PC 140.03 (SIRS
+ * Guidelines Transport 2024, 3.4.1): за каждый начатый период 24 ч от
+ * выезда, если водитель по службе отдыхает вне дома. Поездка короче
+ * 24 ч — сумма «−24u», иначе каждый начатый период — «+24u»; сумма
+ * ложится на день начала периода. 25.11.2026: как делятся +24u и −24u —
+ * не подтверждено текстом CCT, это оценка (docs/countries/be.md, разд. 4).
+ */
+function beSejourDays(set: AllowanceSet, days: AllowanceDayInput[]): Map<string, number> {
+  const p = set.params ?? {};
+  const over = num(p.over24Cents, 4793);
+  const under = num(p.under24Cents, 1943);
+  const out = new Map<string, number>();
+  const { trips } = tripsOf(days);
+  for (const trip of trips) {
+    const { departure, minutes } = tripSpan(trip);
+    const all = trip.returnDay ? [...trip.days, trip.returnDay] : trip.days;
+    const firstIndex = dayIndex(trip.days[0].date);
+    const dayAt = (offset: number) => {
+      const index = firstIndex + Math.floor((departure + offset) / DAY_MINUTES);
+      return (all.find((d) => dayIndex(d.date) === index) ?? all[all.length - 1]).date;
+    };
+    if (minutes < DAY_MINUTES) {
+      out.set(dayAt(0), (out.get(dayAt(0)) ?? 0) + under);
+      continue;
+    }
+    const periods = Math.ceil(minutes / DAY_MINUTES);
+    for (let k = 0; k < periods; k += 1) {
+      const date = dayAt(k * DAY_MINUTES);
+      out.set(date, (out.get(date) ?? 0) + over);
+    }
+  }
+  return out;
+}
+
+/**
+ * NL · verblijfkosten CAO Beroepsgoederenvervoer 2026 ст. 40 (суммы нетто
+ * с 1.1.2026, docs/countries/nl.md разд. 4.5):
+ *   однодневный рейс — больше 4 ч отсутствия: 0,83 €/ч; часы 18–24 при
+ *     выезде до 14:00 — 3,77 €/ч; выезд после 14:00 и ≥ 12 ч — +15,73 €;
+ *   многодневный — первый день 1,65 €/ч от выезда, часы 17–24 при выезде
+ *     до 17:00 — 3,77 €/ч; промежуточный день 65,04 €; последний день
+ *     1,65 €/ч до возврата, часы 18–24 — 3,77 €/ч;
+ *   overstaan — выходной вне базы без работы: 15,73 € нетто + 28,20 €
+ *     брутто (облагаемая часть).
+ * Часы — поминутно. 25.11.2026: окна последнего дня в PDF CAO свёрстаны
+ * спутанно — оценка, сверить с текстом ст. 40 п. 3c.
+ */
+function nlCaoDays(set: AllowanceSet, days: AllowanceDayInput[]): Map<string, { free: number; taxable: number }> {
+  const p = set.params ?? {};
+  const one = (p.one_day ?? {}) as Record<string, unknown>;
+  const multi = (p.multi_day ?? {}) as Record<string, unknown>;
+  const stay = (p.overstaan ?? {}) as Record<string, unknown>;
+  const perMinute = (minutes: number, hourCents: number) => (minutes * hourCents) / 60;
+
+  const out = new Map<string, { free: number; taxable: number }>();
+  const add = (date: string, free: number, taxable = 0) => {
+    const cur = out.get(date) ?? { free: 0, taxable: 0 };
+    out.set(date, { free: cur.free + free, taxable: cur.taxable + taxable });
+  };
+
+  const { trips, inTrip } = tripsOf(days);
+
+  /* Однодневные рейсы: день не в поездке с ночёвкой. */
+  const minHours = num(one.min_hours, 4) * 60;
+  const hour = num(one.hour_cents, 83);
+  const eveningFrom = minuteParam(one.evening_from, 18 * 60);
+  const eveningTo = minuteParam(one.evening_to, 24 * 60);
+  const evening = num(one.evening_cents, 377);
+  const eveningBefore = minuteParam(one.evening_if_departure_before, 14 * 60);
+  const late = num(one.late_bonus_cents, 1573);
+  const lateAfter = minuteParam(one.late_bonus_if_departure_after, 14 * 60);
+  const lateMin = num(one.late_bonus_min_hours, 12) * 60;
+  for (const d of days) {
+    if (inTrip.has(d.date) || d.startMinute == null || d.spanMinutes <= minHours) continue;
+    const dep = d.startMinute;
+    const ret = dep + d.spanMinutes;
+    const eveningMinutes = dep < eveningBefore ? overlap(dep, ret, eveningFrom, eveningTo) : 0;
+    let amount = perMinute(d.spanMinutes - eveningMinutes, hour) + perMinute(eveningMinutes, evening);
+    if (dep >= lateAfter && d.spanMinutes >= lateMin) amount += late;
+    add(d.date, Math.round(amount));
+  }
+
+  /* Многодневные рейсы. */
+  const firstHour = num(multi.first_hour_cents, 165);
+  const firstEveningFrom = minuteParam(multi.first_evening_from, 17 * 60);
+  const firstEvening = num(multi.first_evening_cents, 377);
+  const firstEveningBefore = minuteParam(multi.first_evening_if_departure_before, 17 * 60);
+  const middle = num(multi.middle_day_cents, 6504);
+  const lastHour = num(multi.last_hour_cents, 165);
+  const lastEveningFrom = minuteParam(multi.last_evening_from, 18 * 60);
+  const lastEvening = num(multi.last_evening_cents, 377);
+  const stayNet = num(stay.net_cents, 1573);
+  const stayGross = num(stay.gross_cents, 2820);
+
+  for (const trip of trips) {
+    const { departure, returnEnd } = tripSpan(trip);
+    trip.days.forEach((d, i) => {
+      if (i === 0) {
+        const eveningMinutes = departure < firstEveningBefore ? overlap(departure, DAY_MINUTES, firstEveningFrom, DAY_MINUTES) : 0;
+        const amount = perMinute(DAY_MINUTES - departure - eveningMinutes, firstHour) + perMinute(eveningMinutes, firstEvening);
+        add(d.date, Math.round(amount));
+        return;
+      }
+      const weekday = new Date(`${d.date}T00:00:00Z`).getUTCDay();
+      if (d.spanMinutes === 0 && (weekday === 0 || weekday === 6)) add(d.date, stayNet, stayGross);
+      else add(d.date, middle);
+    });
+    if (trip.returnDay && returnEnd != null && returnEnd > 0) {
+      const end = Math.min(returnEnd, DAY_MINUTES);
+      const eveningMinutes = overlap(0, end, lastEveningFrom, DAY_MINUTES);
+      add(trip.returnDay.date, Math.round(perMinute(end - eveningMinutes, lastHour) + perMinute(eveningMinutes, lastEvening)));
+    }
+  }
+  return out;
+}
+
 export function computeAllowances(input: {
   set: AllowanceSet;
   days: AllowanceDayInput[];
@@ -153,7 +346,31 @@ export function computeAllowances(input: {
 
   const sorted = [...input.days].sort((a, b) => a.date.localeCompare(b.date));
 
-  for (const d of sorted) {
+  /* BE и NL: суммы по времени выезда и возврата, страна дня не нужна. */
+  if (TIME_BASED_RULES.includes(set.rule)) {
+    const amounts: Map<string, { free: number; taxable: number }> =
+      set.rule === 'BE_SEJOUR'
+        ? new Map([...beSejourDays(set, sorted)].map(([date, cents]) => [date, { free: cents, taxable: 0 }]))
+        : nlCaoDays(set, sorted);
+    for (const d of sorted) {
+      const country = d.country ? d.country.toUpperCase() : null;
+      const a = amounts.get(d.date);
+      days.push({
+        date: d.date,
+        country,
+        abroad: Boolean(country && country !== home),
+        fraction: a ? 1 : 0,
+        allowanceCents: a ? a.free + a.taxable : 0,
+        lodgingCents: 0,
+        currency: set.currency,
+        kind: 'PER_DIEM',
+        taxFreeCents: a?.free ?? 0,
+        taxableCents: a?.taxable ?? 0,
+      });
+    }
+  }
+
+  for (const d of TIME_BASED_RULES.includes(set.rule) ? [] : sorted) {
     const country = d.country ? d.country.toUpperCase() : null;
     const abroad = Boolean(country && country !== home);
     const base: AllowanceDay = {

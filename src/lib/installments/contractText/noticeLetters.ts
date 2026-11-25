@@ -11,6 +11,9 @@
  * дальше и на каком пункте договора и законе это основано. Письмо от имени
  * продавца: подписывает и отправляет он (п. 11.2 договора), RAHTIS — нет.
  * Пункты и формулировки — из текстов договоров версии 2026-11-23.
+ * Бельгия (25.11.2026): договор бывает на нидерландском или французском
+ * (be.ts), поэтому письмо — на обоих языках: каждый абзац сначала по-
+ * нидерландски, затем по-французски. Нидерланды — по-нидерландски.
  *
  * Без зависимостей от сервера: его проверяют тесты.
  */
@@ -295,6 +298,72 @@ const TEXTS: Record<InstallmentRulesId, LetterTexts> = {
       ],
     },
   },
+  /* Бельгия (25.11.2026): договор be.ts п. 9.1–9.5; письмо на двух языках договора. */
+  BE_PANDWET69: {
+    idLabel: 'Ondernemingsnummer / Numéro d’entreprise',
+    seller: 'Verkoper / Vendeur',
+    buyer: 'Koper / Acheteur',
+    contract: 'Koopovereenkomst op afbetaling / Contrat de vente à tempérament',
+    vehicle: 'Voertuig / Véhicule',
+    head: ['Termijn / Échéance', 'Vervaldag / Date d’échéance', 'Openstaand / Impayé'],
+    total: 'Achterstal in totaal / Arriéré total',
+    pay: (iban) => `Betaling op de rekening van de verkoper ${iban}. / Paiement sur le compte du vendeur ${iban}.`,
+    sign: 'Handtekening en naam van de verkoper / Signature et nom du vendeur',
+    footer: (c) =>
+      `Brief bij overeenkomst ${c} · opgesteld in de dienst RAHTIS namens de verkoper; Aivomaa Oy is geen partij / Lettre relative au contrat ${c} · établie dans le service RAHTIS au nom du vendeur ; Aivomaa Oy n’est pas partie`,
+    grace: {
+      title: 'INGEBREKESTELLING / MISE EN DEMEURE',
+      body: (a) => [
+        `De koper heeft de termijnen uit koopovereenkomst ${a.c} niet betaald. Op ${a.date} staan de volgende termijnen open, in totaal ${a.total}. / L’acheteur n’a pas payé les échéances du contrat ${a.c}. Au ${a.date}, les échéances suivantes sont impayées, pour un total de ${a.total}.`,
+        `De achterstal voldoet aan punt 9.1, 1 van de overeenkomst. De verkoper stelt de koper in gebreke en verzoekt hem het achterstallige bedrag uiterlijk op ${a.deadline} te betalen (punt 9.1, 2; artikel 5.231 van het Burgerlijk Wetboek).`,
+        'Na het verstrijken van die termijn zonder volledige betaling kan de verkoper naar zijn keuze het volledige saldo opeisbaar stellen of de overeenkomst zonder voorafgaande tussenkomst van de rechter ontbinden en het voertuig terugvorderen (punt 9.2). De koper kan dit voorkomen door binnen de termijn het achterstallige bedrag met verwijlinterest en kosten te betalen (punt 9.7).',
+        `L’arriéré remplit les conditions du point 9.1, 1° du contrat. Le vendeur met l’acheteur en demeure de payer le montant arriéré au plus tard le ${a.deadline} (point 9.1, 2° ; article 5.231 du Code civil).`,
+        'À l’expiration de ce délai sans paiement intégral, le vendeur peut, à son choix, rendre exigible la totalité du solde ou résoudre le contrat sans intervention préalable du juge et revendiquer le véhicule (point 9.2). L’acheteur peut l’éviter en payant dans le délai le montant arriéré avec les intérêts de retard et les frais (point 9.7).',
+      ],
+    },
+    graceRef: (a) =>
+      `Bij brief van ${a.graceOn} heeft de verkoper de koper een termijn tot ${a.graceDeadline} gegeven; de achterstal werd niet betaald. / Par lettre du ${a.graceOn}, le vendeur a accordé à l’acheteur un délai jusqu’au ${a.graceDeadline} ; l’arriéré n’a pas été payé.`,
+    final: {
+      title: 'KENNISGEVING VAN ONTBINDING / NOTIFICATION DE LA RÉSOLUTION',
+      body: (a) => [
+        `De koper heeft de termijnen uit koopovereenkomst ${a.c} niet betaald. Op ${a.date} staan de volgende termijnen open, in totaal ${a.total}. / L’acheteur n’a pas payé les échéances du contrat ${a.c}. Au ${a.date}, les échéances suivantes sont impayées, pour un total de ${a.total}.`,
+        `De verkoper ontbindt hierbij koopovereenkomst ${a.c} zonder voorafgaande tussenkomst van de rechter wegens de hierboven vermelde wanbetaling (punt 9.2, 2 van de overeenkomst; artikel 5.92 van het Burgerlijk Wetboek) en vordert het voertuig terug (artikel 69 van Boek III, Titel XVII, van het Burgerlijk Wetboek).`,
+        'De koper geeft het voertuig met toebehoren, sleutels, inschrijvingsbewijs, gelijkvormigheidsattest en onderhoudsdocumenten onverwijld terug en laat de inschrijving op zijn naam schrappen (punt 9.4). De verkoper neemt het voertuig niet zonder of tegen de wil van de koper in bezit; zonder vrijwillige teruggave wordt de teruggave in rechte gevorderd. De afrekening gebeurt volgens punt 9.5.',
+        `Le vendeur résout par la présente le contrat ${a.c} sans intervention préalable du juge en raison du défaut de paiement mentionné ci-dessus (point 9.2, 2° du contrat ; article 5.92 du Code civil) et revendique le véhicule (article 69 du Livre III, Titre XVII, du Code civil).`,
+        'L’acheteur restitue sans délai le véhicule avec ses accessoires, ses clés, le certificat d’immatriculation, le certificat de conformité et les documents d’entretien, et fait radier l’immatriculation à son nom (point 9.4). Le vendeur ne prend pas possession du véhicule sans l’accord ou contre la volonté de l’acheteur ; à défaut de restitution volontaire, la restitution est poursuivie en justice. Le décompte est établi selon le point 9.5.',
+      ],
+    },
+  },
+  /* Нидерланды (25.11.2026): договор nl.ts п. 9.1–9.5. */
+  NL_BW7_90: {
+    idLabel: 'KVK-nummer',
+    seller: 'Verkoper',
+    buyer: 'Koper',
+    contract: 'Huurkoopovereenkomst',
+    vehicle: 'Voertuig',
+    head: ['Termijn', 'Vervaldag', 'Openstaand'],
+    total: 'Achterstand in totaal',
+    pay: (iban) => `Betaling op de rekening van Verkoper ${iban}.`,
+    sign: 'Handtekening en naam van Verkoper',
+    footer: (c) => `Brief bij huurkoopovereenkomst ${c} · opgesteld in de dienst RAHTIS namens Verkoper; Aivomaa Oy is geen partij bij de overeenkomst`,
+    grace: {
+      title: 'INGEBREKESTELLING',
+      body: (a) => [
+        `Koper is in verzuim met de betaling van termijnen uit huurkoopovereenkomst ${a.c}. Op ${a.date} staan de volgende termijnen open, in totaal ${a.total}.`,
+        `De achterstand voldoet aan artikel 9.1 onder 1 van de overeenkomst. Verkoper stelt Koper in gebreke en geeft hem een termijn tot en met ${a.deadline} om het achterstallige bedrag te voldoen (artikel 9.1 onder 2; artikel 6:82 BW).`,
+        'Indien Koper niet binnen deze termijn volledig betaalt, zal Verkoper naar zijn keuze het gehele restant van de kredietsom opeisen of de overeenkomst ontbinden en afgifte van het voertuig vorderen (artikel 9.2; artikel 7:90 BW). Koper kan dit voorkomen door binnen de termijn het achterstallige bedrag met rente en kosten te voldoen (artikel 9.7).',
+      ],
+    },
+    graceRef: (a) => `Bij brief van ${a.graceOn} heeft Verkoper Koper een termijn tot en met ${a.graceDeadline} gegeven; de achterstand is niet voldaan.`,
+    final: {
+      title: 'VERKLARING VAN ONTBINDING',
+      body: (a) => [
+        `Koper is in verzuim met de betaling van termijnen uit huurkoopovereenkomst ${a.c}. Op ${a.date} staan de volgende termijnen open, in totaal ${a.total}.`,
+        `Verkoper ontbindt hierbij huurkoopovereenkomst ${a.c} (artikel 9.2 onder 2 van de overeenkomst; artikelen 6:265 en 6:267 BW) en vordert afgifte van het voertuig (artikel 7:90 BW).`,
+        'Koper geeft het voertuig met toebehoren, sleutels, kentekencard, tenaamstellingscode en onderhoudsdocumenten onverwijld af aan Verkoper (artikel 9.4). Verkoper neemt het voertuig niet zonder of tegen de wil van Koper tot zich; geeft Koper het voertuig niet vrijwillig af, dan vordert Verkoper afgifte in rechte. Na afgifte vindt volledige verrekening plaats (artikel 9.5; artikel 7:92 BW); Koper kan het voertuig binnen veertien dagen na afgifte inlossen (artikel 9.7; artikel 7:95 BW).',
+      ],
+    },
+  },
 };
 
 /** Есть ли письмо такого шага у страны: у Финляндии, Швеции и Дании — только последний шаг. */
@@ -358,4 +427,7 @@ export const LETTER_PRINT: Record<InstallmentRulesId, { intl: string; isoDates?:
   DE_BGB449: { intl: 'de-DE', filePrefix: 'Schreiben' },
   PL_KC589: { intl: 'pl-PL', filePrefix: 'Pismo' },
   RO_CC1755: { intl: 'ro-RO', filePrefix: 'Notificare' },
+  /* Бельгия и Нидерланды (25.11.2026): числа «12.345,67», даты «дд.мм.гггг». */
+  BE_PANDWET69: { intl: 'nl-BE', filePrefix: 'Brief-Lettre' },
+  NL_BW7_90: { intl: 'nl-NL', filePrefix: 'Brief' },
 };

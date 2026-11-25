@@ -33,7 +33,7 @@ export default async function RulesPage({ params }: { params: Promise<{ locale: 
   const sections: { id: string; title: string; body: string[] }[] = [
     { id: 'price', title: r.priceTitle, body: [r.priceShippers, r.priceCarriers, r.priceFormer, r.priceNoCommission] },
     { id: 'party', title: r.partyTitle, body: [r.partyBody, r.partyLegacy] },
-    { id: 'board', title: r.boardTitle, body: [r.boardOrder, r.boardWho, r.boardGroup, r.boardFilter, r.boardOffers] },
+    { id: 'board', title: r.boardTitle, body: [r.boardOrder, r.boardWho, r.boardGroup, r.boardFilter, r.boardOffers, t.boardQuotes.rulesQuote] },
     { id: 'see', title: r.seeTitle, body: [r.seeContract, r.seeCarrier, r.seeShipper, r.seeBank] },
     { id: 'verify', title: r.verifyTitle, body: [r.verifyRegistry, r.verifyDocs, r.verifyInsurance, r.verifyVehicles] },
     { id: 'reports', title: r.reportsTitle, body: [r.reportsBody, r.reportsRemoval, r.reportsReminders] },

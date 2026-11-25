@@ -169,6 +169,21 @@ type Texts = {
     fieldRate: string;
   };
 
+  /**
+   * Сводка о новых заказах стола (25.11.2026): не чаще раза в час, все
+   * новые заказы с прошлого письма списком.
+   */
+  newOrders: {
+    subject: (count: number, first: string) => string;
+    heading: (count: number) => string;
+    preheader: (count: number) => string;
+    lead: string;
+    more: (count: number) => string;
+    open: string;
+    button: string;
+    note: string;
+  };
+
   direct: {
     subject: (ref: string, plate: string) => string;
     heading: (plate: string) => string;
@@ -299,7 +314,7 @@ const fi: Texts = {
       preheader: 'Julkaisette kuljetuksen alueen hyväksytyille kuljetusliikkeille tai suoraan omille kumppaneillenne — tarjoukset, eteneminen, kuvat ja rahtikirja samassa näkymässä.',
       body: 'RAHTIS on kuljetusten hallintajärjestelmä kuljetusliikkeille ja huolitsijoille Pohjoismaissa, Baltiassa, Puolassa, Saksassa, Belgiassa ja Alankomaissa. Huolitsijana julkaisette asiakkaidenne kuljetukset kerran: ne menevät alueen hyväksytyille kuljetusliikkeille tai suoraan omille kuljetuskumppaneillenne. Perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
       points: [
-        'Hinnan asetatte itse, ja enintään kolme kuljetusliikettä tekee tarjouksen — valitsette kaluston, arvioiden ja toteutuneiden keikkojen perusteella. Ei huutokauppaa.',
+        'Asetatte kiinteän hinnan, jolloin tarjouksen tekee enintään kolme kuljetusliikettä, tai pyydätte hintaa, jolloin hintansa ilmoittaa enintään kymmenen — valitsette kaluston, arvioiden ja toteutuneiden keikkojen perusteella. Ei huutokauppaa: kuljetusliikkeet eivät näe toistensa hintoja.',
         'Vakituiset kumppanit: kun kuljetusliike on ajanut teille ja sallii suorat tilaukset, annatte keikat suoraan sen autoille.',
         'Tilaukset myös sähköpostista tai PDF:stä; muutokset, kuvat ja rahtikirja välittyvät kuljetusliikkeelle, kuljettajalle ja teille.',
         'Viestit kuljetusliikkeen ja kuljettajan kanssa kääntyvät automaattisesti: kukin kirjoittaa ja lukee omalla kielellään.',
@@ -408,6 +423,21 @@ const fi: Texts = {
     fieldUnit: 'Yksikkö',
     fieldDistance: 'Matka',
     fieldRate: 'Hinta',
+  },
+
+  newOrders: {
+    subject: (count, first) =>
+      count === 1 ? `RAHTIS · uusi kuljetus ${first}` : `RAHTIS · ${count} uutta kuljetusta tarjouspöydällä`,
+    heading: (count) => (count === 1 ? 'Uusi kuljetus tarjouspöydällä' : `${count} uutta kuljetusta tarjouspöydällä`),
+    preheader: (count) =>
+      count === 1
+        ? 'Tarjouspöydälle tuli kuljetus, jonka yrityksenne voi ottaa.'
+        : `Tarjouspöydälle tuli ${count} kuljetusta, jotka yrityksenne voi ottaa.`,
+    lead: 'Nämä kuljetukset julkaistiin tarjouspöydälle edellisen viestin jälkeen. Kolme ensimmäistä tarjousta pääsee mukaan.',
+    more: (count) => `Lisäksi ${count} muuta kuljetusta – katso tarjouspöydältä.`,
+    open: 'Avaa',
+    button: 'Avaa tarjouspöytä',
+    note: 'Saatte tämän viestin, koska yrityksellänne on palvelussa hyväksytty auto. Viesti tulee enintään kerran tunnissa. Sähköpostit uusista kuljetuksista voi poistaa käytöstä Omat tiedot -sivulla; ilmoitukset palvelussa tulevat edelleen.',
   },
 
   direct: {
@@ -540,7 +570,7 @@ const en: Texts = {
       preheader: 'Post a job to approved carriers in the area or straight to your own partners — offers, progress, photos and consignment note in one view.',
       body: 'RAHTIS is a transport management system for carriers and freight forwarders in the Nordics, the Baltics, Poland, Germany, Belgium and the Netherlands. As a forwarder you post your customers’ transports once: they go to approved carriers in the area or straight to your own transport partners. Trailer swaps, containers, and van and truck loads.',
       points: [
-        'You set the price, and up to three carriers make an offer — you choose on equipment, ratings and track record. No auction.',
+        'Set a fixed price and up to three carriers make an offer, or request a quote and up to ten state their price — you choose on equipment, ratings and track record. No auction: carriers do not see each other’s prices.',
         'Regular partners: once a carrier has driven for you and allows direct orders, you give jobs straight to its trucks.',
         'Orders also from e-mail or PDF; changes, photos and the consignment note reach the carrier, the driver and you.',
         'Messages with the carrier and the driver are translated automatically: everyone writes and reads in their own language.',
@@ -649,6 +679,20 @@ const en: Texts = {
     fieldUnit: 'Unit',
     fieldDistance: 'Distance',
     fieldRate: 'Price',
+  },
+
+  newOrders: {
+    subject: (count, first) => (count === 1 ? `RAHTIS · new job ${first}` : `RAHTIS · ${count} new jobs on the load board`),
+    heading: (count) => (count === 1 ? 'New job on the load board' : `${count} new jobs on the load board`),
+    preheader: (count) =>
+      count === 1
+        ? 'A job your company can take was posted on the load board.'
+        : `${count} jobs your company can take were posted on the load board.`,
+    lead: 'These jobs were posted on the load board since our last email. The first three offers get through.',
+    more: (count) => `Plus ${count} more — see the load board.`,
+    open: 'Open',
+    button: 'Open load board',
+    note: 'You’re getting this email because your company has an approved truck on RAHTIS. It comes at most once an hour. You can turn off new-job emails on the Your details page; notifications in RAHTIS keep coming.',
   },
 
   direct: {

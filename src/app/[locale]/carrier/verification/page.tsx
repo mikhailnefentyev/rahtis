@@ -13,6 +13,8 @@ import { deleteVerificationAction } from '@/lib/verification/actions';
 import { fill } from '@/lib/verification/fill';
 import { itemStatus, itemStatusTone, type VerificationItem } from '@/lib/verification/items';
 import { loadPackage, VERIFICATION_BUCKET } from '@/lib/verification/package';
+import { ChainChecksCard } from '@/components/domain/ChainChecksCard';
+import { chainCountry } from '@/lib/verification/chainChecks';
 import { RefreshRegistry } from './RefreshRegistry';
 import { ShareLinks, type ShareRow } from './ShareLinks';
 import { UploadForm } from './UploadForm';
@@ -155,6 +157,9 @@ export default async function VerificationPage({ params }: { params: Promise<{ l
         <h2 className="mb-4 border-b border-line pb-2 text-[13px] font-semibold tracking-tight text-ink-faint">
           {v.packageTitle}
         </h2>
+        {/* BE и NL: местные проверки вместо пунктов финского пакета (25.11.2026). */}
+        <ChainChecksCard country={company.country} businessId={company.business_id} t={t} />
+        {!chainCountry(company.country) && (
         <div className="grid gap-3 lg:grid-cols-2">
           {(pkg?.items ?? []).map((i) => {
             const tone = itemStatusTone[i.status];
@@ -186,6 +191,7 @@ export default async function VerificationPage({ params }: { params: Promise<{ l
             </CardBody>
           </Card>
         </div>
+        )}
       </section>
 
       <section className="mb-8">

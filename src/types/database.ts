@@ -1219,6 +1219,7 @@ export type Database = {
         Row: {
           weekly_invoicing: boolean
           weekly_invoicing_from: string | null
+          notify_new_orders_email: boolean
           auto_invoice: boolean
           activated_at: string | null
           approved_at: string | null
@@ -1269,6 +1270,7 @@ export type Database = {
         Insert: {
           weekly_invoicing?: boolean
           weekly_invoicing_from?: string | null
+          notify_new_orders_email?: boolean
           auto_invoice?: boolean
           activated_at?: string | null
           approved_at?: string | null
@@ -1319,6 +1321,7 @@ export type Database = {
         Update: {
           weekly_invoicing?: boolean
           weekly_invoicing_from?: string | null
+          notify_new_orders_email?: boolean
           auto_invoice?: boolean
           activated_at?: string | null
           approved_at?: string | null
@@ -4884,7 +4887,10 @@ export type Database = {
           created_by: string | null
           id: string
           order_id: string
+          note: string | null
           origin: Database["public"]["Enums"]["offer_origin"]
+          price_cents: number | null
+          price_updated_at: string | null
           trailer_id: string | null
           vehicle_id: string
         }
@@ -4894,8 +4900,11 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          note?: string | null
           order_id: string
           origin?: Database["public"]["Enums"]["offer_origin"]
+          price_cents?: number | null
+          price_updated_at?: string | null
           trailer_id?: string | null
           vehicle_id: string
         }
@@ -4905,8 +4914,11 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          note?: string | null
           order_id?: string
           origin?: Database["public"]["Enums"]["offer_origin"]
+          price_cents?: number | null
+          price_updated_at?: string | null
           trailer_id?: string | null
           vehicle_id?: string
         }
@@ -6235,6 +6247,7 @@ export type Database = {
       }
       tes_rule_sets: {
         Row: {
+          availability_bps: number
           base_hourly_cents: number
           base_monthly_cents: number | null
           based_on: string | null
@@ -6252,6 +6265,7 @@ export type Database = {
           holidays_as_sunday: boolean
           id: string
           legality: string
+          min_hourly_floor: Json
           min_monthly_cents: number | null
           min_paid_minutes: number
           name: string
@@ -6272,8 +6286,12 @@ export type Database = {
           template_code: string | null
           updated_at: string
           valid_from: string
+          week_daily_limit_minutes: number | null
+          week_weekdays_only: boolean
+          weekly_regular_minutes: number
         }
         Insert: {
+          availability_bps?: number
           base_hourly_cents: number
           base_monthly_cents?: number | null
           based_on?: string | null
@@ -6291,6 +6309,7 @@ export type Database = {
           holidays_as_sunday?: boolean
           id?: string
           legality?: string
+          min_hourly_floor?: Json
           min_monthly_cents?: number | null
           min_paid_minutes?: number
           name: string
@@ -6311,8 +6330,12 @@ export type Database = {
           template_code?: string | null
           updated_at?: string
           valid_from: string
+          week_daily_limit_minutes?: number | null
+          week_weekdays_only?: boolean
+          weekly_regular_minutes?: number
         }
         Update: {
+          availability_bps?: number
           base_hourly_cents?: number
           base_monthly_cents?: number | null
           based_on?: string | null
@@ -6330,6 +6353,7 @@ export type Database = {
           holidays_as_sunday?: boolean
           id?: string
           legality?: string
+          min_hourly_floor?: Json
           min_monthly_cents?: number | null
           min_paid_minutes?: number
           name?: string
@@ -6350,6 +6374,9 @@ export type Database = {
           template_code?: string | null
           updated_at?: string
           valid_from?: string
+          week_daily_limit_minutes?: number | null
+          week_weekdays_only?: boolean
+          weekly_regular_minutes?: number
         }
         Relationships: [
           {
@@ -8960,6 +8987,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      choose_quote: {
+        Args: { p_offer_id: string; p_price_cents: number }
+        Returns: Database["public"]["Tables"]["orders"]["Row"]
+      }
       claim_detail: { Args: { p_claim_id: string }; Returns: Json }
       claim_driver_invite: {
         Args: { p_invite_id: string; p_user_id: string }
@@ -10437,6 +10468,16 @@ export type Database = {
           version: number
         }[]
       }
+      new_order_digest_take: {
+        Args: { p_order_id?: string }
+        Returns: {
+          company_id: string
+          company_name: string
+          contact_email: string
+          language: string
+          orders: Json
+        }[]
+      }
       new_legal_version: {
         Args: { p_kind: Database["public"]["Enums"]["legal_kind"] }
         Returns: {
@@ -10468,6 +10509,16 @@ export type Database = {
           p_title: string
         }
         Returns: number
+      }
+      offer_quotes: {
+        Args: { p_order_ids: string[] }
+        Returns: {
+          note: string
+          offer_id: string
+          order_id: string
+          price_cents: number
+          price_updated_at: string
+        }[]
       }
       offer_scorecards: {
         Args: { p_order_ids: string[] }
@@ -10765,6 +10816,16 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      quote_offer: {
+        Args: {
+          p_combo_id: string | null
+          p_note?: string
+          p_order_id: string
+          p_price_cents: number
+          p_vehicle_id: string | null
+        }
+        Returns: Database["public"]["Tables"]["orders"]["Row"]
       }
       rate_order: {
         Args: { p_comment?: string; p_order_id: string; p_score: number }
@@ -11243,6 +11304,10 @@ export type Database = {
           period_end: string
           period_start: string
         }[]
+      }
+      shipper_edit_order: {
+        Args: { p_order_id: string; p_patch: Json; p_reason?: string }
+        Returns: Database["public"]["Tables"]["orders"]["Row"]
       }
       shipper_freight_invoices: {
         Args: never
@@ -11775,6 +11840,10 @@ export type Database = {
         }
       }
       unread_notifications: { Args: never; Returns: number }
+      update_quote: {
+        Args: { p_note?: string; p_order_id: string; p_price_cents: number }
+        Returns: Database["public"]["Tables"]["order_offers"]["Row"]
+      }
       update_operator_profile: {
         Args: { p: Json }
         Returns: {
@@ -11871,6 +11940,10 @@ export type Database = {
         Returns: Json
       }
       weigh_ticket_context: { Args: { p_job_id: string }; Returns: Json }
+      withdraw_quote: {
+        Args: { p_order_id: string }
+        Returns: Database["public"]["Tables"]["orders"]["Row"]
+      }
       withdraw_exchange_connection: {
         Args: { p_provider: string }
         Returns: undefined
@@ -11958,6 +12031,7 @@ export type Database = {
         | "ORDER_RELEASED"
         | "ASSIGNMENT_CHANGED"
         | "PRICE_PROPOSED"
+        | "ORDER_EDITED"
       api_scope: "READ" | "WRITE"
       billing_status: "PENDING" | "INVOICED" | "PAID" | "SETTLED"
       body_type:
@@ -12221,6 +12295,7 @@ export const Constants = {
         "ORDER_RELEASED",
         "ASSIGNMENT_CHANGED",
         "PRICE_PROPOSED",
+        "ORDER_EDITED",
       ],
       api_scope: ["READ", "WRITE"],
       billing_status: ["PENDING", "INVOICED", "PAID", "SETTLED"],

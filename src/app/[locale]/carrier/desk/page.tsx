@@ -11,7 +11,8 @@ import type { OrderAmendment, TripDocument } from '@/types/db';
 import { Assignments } from './Assignments';
 import { BackhaulBlock } from './BackhaulBlock';
 import { DEFAULT_RADIUS, isRadius } from '@/lib/backhaul/radius';
-import { DeskList, type DeskBusy } from './DeskList';
+import { DeskList, type DeskBusy, type DeskQuote } from './DeskList';
+import { quoteOrderIds } from '@/lib/orders/quoteLoad';
 import { getViewerI18n } from '@/lib/i18n/viewer';
 import { orderCurrencies } from '@/lib/orders/currencies';
 import { forwarderPolicyByOrder } from '@/lib/forwarders/status';
@@ -73,7 +74,12 @@ export default async function DeskPage({
   ] =
     await Promise.all([
       supabase.rpc('company_readiness', { p_company_id: company.id }),
-      supabase.rpc('desk_orders', { p_region: region ?? undefined }),
+      /*
+       * 500 — максимум функции (по умолчанию 100). Заказ висит на столе,
+       * пока заказчик его не снимет (решение владельца 25.11.2026): при
+       * сотне свежих заказов старые не должны пропадать из списка.
+       */
+      supabase.rpc('desk_orders', { p_region: region ?? undefined, p_limit: 500 }),
       supabase.rpc('desk_regions'),
       supabase.rpc('my_assignments'),
       /* Отклик подаётся конкретной машиной — нужен список допущенных. */
@@ -122,8 +128,14 @@ export default async function DeskPage({
 
   const { data: myOffers } = await supabase
     .from('order_offers')
-    .select('order_id, vehicle_id')
+    .select('order_id, vehicle_id, price_cents, note')
     .eq('carrier_company_id', company.id);
+  /* Своё предложение на запрос цены: сумма и заметка — в карточке стола, чтобы поменять или снять. */
+  const myQuotes: Record<string, DeskQuote> = Object.fromEntries(
+    (myOffers ?? [])
+      .filter((o) => o.price_cents !== null)
+      .map((o) => [o.order_id, { priceCents: o.price_cents as number, note: o.note }]),
+  );
   const plateToId = new Map((vehicles ?? []).map((v) => [v.plate, v.id]));
   const busy: DeskBusy[] = [];
   for (const a of assignments ?? []) {
@@ -235,10 +247,15 @@ export default async function DeskPage({
     ...assignedIds.filter((id) => !(id in ownByOrder)),
   ];
   /* И сведения об оплате заказчика: при прямом договоре счёт выставляет перевозчик, Aivomaa не гарантирует (6.11.2026). */
-  const [policyByOrder, trustByOrder, perKm] = await Promise.all([
+  const [policyByOrder, trustByOrder, perKm, quoteIds] = await Promise.all([
     forwarderPolicyByOrder(directIds),
     shipperTrustByOrder(directIds),
     perKmByOrder((orders ?? []).map((o) => o.id)),
+    /* Запрос цены (25.11.2026): цену предлагает перевозчик — и на столе, и в обратном грузе. */
+    quoteOrderIds([
+      ...(orders ?? []).map((o) => o.id),
+      ...(backhaul ?? []).map((b) => b.order_id).filter((id): id is string => Boolean(id)),
+    ]),
   ]);
 
   /*
@@ -389,6 +406,7 @@ export default async function DeskPage({
             i18n={i18n}
             locale={locale}
             currencyByOrder={currencyByOrder}
+            quoteIds={[...quoteIds]}
           />
 
           <nav className="mb-5 flex flex-wrap gap-1.5">
@@ -437,6 +455,8 @@ export default async function DeskPage({
             policyByOrder={policyByOrder}
             trustByOrder={trustByOrder}
             perKmByOrder={perKm}
+            quoteIds={[...quoteIds]}
+            myQuotes={myQuotes}
             matches={matches}
             today={todayInHelsinki()}
           />
