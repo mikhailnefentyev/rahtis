@@ -834,7 +834,7 @@ export const lt = {
       'Savi klientai ir tiesioginiai užsakymai, sekimo nuoroda klientui',
       'Krovinių birža priekaboms, konteineriams ir skubiems pervežimams',
       'Žemės darbai ir savivarčiai: pasverti kroviniai, Suomijos atliekų lydraščiai, valandos ir sąskaitos iš objekto',
-      'Vairuotojo programėlė 12 kalbų, veikia ir be ryšio',
+      'Vairuotojo programėlė 14 kalbų, veikia ir be ryšio',
       'Darbo laikas ir apytikslis darbo užmokestis (ne darbo užmokesčio apskaita): už kilometrą, procentas nuo reiso kainos, valandinis įkainis, Suomijos kolektyvinės sutarties (TES) lentelės arba sutartas grynasis atlyginimas',
       'Elektroninis važtaraštis (CMR), nuotraukos ir parašas',
       'Pervežimo sekimas etapais, vėlavimo ir prastovos įspėjimai',
@@ -853,7 +853,7 @@ export const lt = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'transporto priemonė / mėn., be PVM',
     homeDescription:
-      'RAHTIS – transporto valdymo platforma ir krovinių birža vežėjams. Valdykite transportą, vairuotojus, darbo laiką ir važtaraščius vienoje vietoje, priimkite užsakymus tiesiai iš savo klientų, o laisvus sunkvežimius užpildykite kroviniais iš biržos. Priekabos, konteineriai ir skubūs pervežimai Suomijoje, Šiaurės šalyse, Baltijos šalyse, Lenkijoje ir Vokietijoje – užsakovas vienu skelbimu randa vežėją ir mato pervežimą etapais. Žemės darbams: savivarčių kroviniai, svėrimai, valandos ir sąskaitos iš objekto.',
+      'RAHTIS – transporto valdymo platforma ir krovinių birža vežėjams. Valdykite transportą, vairuotojus, darbo laiką ir važtaraščius vienoje vietoje, priimkite užsakymus tiesiai iš savo klientų, o laisvus sunkvežimius užpildykite kroviniais iš biržos. Priekabos, konteineriai ir skubūs pervežimai Suomijoje, Šiaurės šalyse, Baltijos šalyse, Lenkijoje, Vokietijoje, Belgijoje ir Nyderlanduose – užsakovas vienu skelbimu randa vežėją ir mato pervežimą etapais. Žemės darbams: savivarčių kroviniai, svėrimai, valandos ir sąskaitos iš objekto.',
     termsDescription: 'RAHTIS naudojimo sąlygos: šalių atsakomybė, pervežimo eiga, mėnesinis mokestis, sutarties galiojimas.',
     privacyDescription:
       'Kaip RAHTIS tvarko asmens duomenis: kas renkama, kam naudojama, kiek laiko saugoma ir kokias teises turi duomenų subjektas.',
@@ -1301,7 +1301,7 @@ export const lt = {
       'Po reiso programėlė parodo, kiek už jį uždirbta ir kiek susidarė per mėnesį. Tai apytikslis skaičiavimas pagal vežėjo pasirinktą modelį arba kolektyvinės sutarties lenteles, o ne atlyginimo lapelis.',
     ai9: 'Vairuotojo gimtoji kalba',
     ai9Text:
-      'Programėlė kalba telefono kalba: suomių, anglų, estų, rusų, švedų, latvių, lietuvių, lenkų, norvegų, danų, rumunų ir vokiečių. Kalbą galima pasirinkti ir profilyje.',
+      'Programėlė kalba telefono kalba: suomių, anglų, estų, rusų, švedų, latvių, lietuvių, lenkų, norvegų, danų, rumunų, vokiečių, nyderlandų ir prancūzų. Kalbą galima pasirinkti ir profilyje.',
 
     servicesEyebrow: 'Paslauga auga etapais',
     servicesTitle: "Priekabų keitimas, konteineriai, skubūs pervežimai ir savivarčiai – viskas jau veikia",
@@ -1309,7 +1309,7 @@ export const lt = {
     service1: 'Puspriekabių pervežimai',
     service1Text:
       'Vilkikas paima priekabą uoste ar terminale, atlieka sutartus pakrovimus ir iškrovimus ir nuveža priekabą į kitą sutartą vietą.',
-    service1Text2: 'Dirbame Baltijos ir Šiaurės jūrų uostuose: Suomijoje, Švedijoje, Norvegijoje, Danijoje, Estijoje, Latvijoje, Lietuvoje, Lenkijoje ir Vokietijoje.',
+    service1Text2: 'Dirbame Baltijos ir Šiaurės jūrų uostuose: Suomijoje, Švedijoje, Norvegijoje, Danijoje, Estijoje, Latvijoje, Lietuvoje, Lenkijoje, Vokietijoje, Belgijoje ir Nyderlanduose.',
     service2: 'Konteinerių pervežimas',
     service2Text:
       'Vilkikas paima konteinerį uoste ar terminale – tuščią arba pakrautą – ir nuveža į sutartą vietą. Atgal konteineris grąžinamas į uostą.',
@@ -3066,7 +3066,7 @@ export const lt = {
     saveDraft: 'Išsaugoti juodraštį',
     draftSaved: 'Išsaugota kaip juodraštis',
     required: 'reikalinga užsakymams skelbti',
-    registerHint: 'Tinka registro išrašas arba lygiavertis oficialus šalies, kurioje įregistruota įmonė, išrašas – pavyzdžiui, Vokietijoje Handelsregisterauszug arba Gewerbeanmeldung, Lenkijoje odpis z KRS arba wydruk z CEIDG, Švedijoje registreringsbevis, Norvegijoje firmaattest. Rumunijoje tinka certificat constatator (ONRC).',
+    registerHint: 'Tinka registro išrašas arba lygiavertis oficialus šalies, kurioje įregistruota įmonė, išrašas – pavyzdžiui, Vokietijoje Handelsregisterauszug arba Gewerbeanmeldung, Lenkijoje odpis z KRS arba wydruk z CEIDG, Švedijoje registreringsbevis, Norvegijoje firmaattest. Rumunijoje tinka certificat constatator (ONRC). Belgijoje tinka įmonių registro KBO/BCE išrašas, Nyderlanduose – KVK prekybos registro išrašas (uittreksel Handelsregister).',
     insuranceIntro: 'Reikalinga prieš skelbiant užsakymus. Atsiųskite ekspeditoriaus civilinės atsakomybės draudimo liudijimą patikrinti. Vežėjai mato patikrintą draudimą ir jo galiojimo pabaigą.',
     insuranceIntroOwner: 'Reikalinga prieš skelbiant užsakymus. Atsiųskite įmonės civilinės atsakomybės draudimo liudijimą patikrinti. Vežėjai mato patikrintą draudimą ir jo galiojimo pabaigą.',
     adminTitle: 'Skelbimas ir pervežimų perdavimas',

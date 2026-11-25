@@ -34,6 +34,8 @@ const loaders: Record<Locale, () => Promise<Dictionary>> = {
   lt: () => import('./lt').then((m) => m.lt),
   pl: () => import('./pl').then((m) => m.pl),
   de: () => import('./de').then((m) => m.de),
+  nl: () => import('./nl').then((m) => m.nl),
+  fr: () => import('./fr').then((m) => m.fr),
   ru: () => import('./ru').then((m) => m.ru),
   ro: () => import('./ro').then((m) => m.ro),
 };

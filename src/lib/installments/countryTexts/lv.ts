@@ -293,4 +293,58 @@ export const LV_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS nu calculează și nu efectuează decontarea. Decontarea reciprocă (savstarpējais norēķins) potrivit Civillikums art. 2070 este obligatorie: vânzătorului i se cuvin o despăgubire pentru folosință și daune, toate plățile cumpărătorului se iau în calcul, iar surplusul se restituie cumpărătorului. Părțile o fac între ele; litigiul îl soluționează instanța. Documentele de TVA la restituire se întocmesc cu contabilul. După restituire, vânzătorul depune la CSDD cererea de radiere a deținătorului.',
   },
+  nl: {
+    intro:
+      'Verkoop je eigen vrachtwagen op afbetaling aan een geverifieerde vervoerder, of koop er een op afbetaling. RAHTIS stelt een overeenkomst van koop op afbetaling naar Lets recht op (nomaksas pirkums, Civillikums 2069.–2071. p.), het betalingsschema en de facturen op naam van de verkoper; de koper betaalt rechtstreeks op de rekening van de verkoper.',
+    introSeller:
+      'Verkoop een vrachtwagen op afbetaling aan een geverifieerde vervoerder. Voeg het voertuig toe dat je wilt verkopen; wij controleren de gegevens, en na goedkeuring kun je een advertentie publiceren. RAHTIS stelt een overeenkomst van koop op afbetaling naar Lets recht op (nomaksas pirkums, Civillikums 2069.–2071. p.), het betalingsschema en de facturen op naam van de verkoper; de koper betaalt rechtstreeks op jouw rekening.',
+    notAllowed:
+      'Elk geverifieerd Lets bedrijf dat in RAHTIS is geregistreerd, kan materieel op afbetaling verkopen; de koper is altijd een geverifieerde Letse vervoerder. De verkoop wordt gedaan door de hoofdgebruiker van het bedrijf.',
+    contract: 'Overeenkomst van koop op afbetaling (pdf, in het Lets)',
+    nextSteps:
+      'Vóór de overdracht: overeenkomst ondertekend, eerste factuur betaald, de koper bij CSDD ingeschreven als houder (turētājs) terwijl de verkoper eigenaar (īpašnieks) blijft – de verkoper dient de aanvraag in, en de koper is aanwezig of geeft een schriftelijke volmacht (de wijziging wordt binnen 5 dagen ingeschreven); de verplichte motorrijtuigenverzekering (OCTA) van kracht vanaf de dag van overdracht (artikel 7.1 van de overeenkomst bepaalt wie ze afsluit; is er geen polis, dan blijft de plicht wettelijk bij de eigenaar), en de verkoper vermeld als ontvanger van de schadevergoeding op de KASKO-polis. Vóór beroepsvervoer verkrijgt de koper een kopie van de communautaire vergunning of een vergunningskaart (licences kartīte) voor het voertuig.',
+    invoiceNote:
+      'Facturen worden als pdf verstuurd; dit werkt zolang de koper elektronische facturen aanvaardt. Vanaf 1 januari 2028 moeten facturen tussen Letse bedrijven gestructureerde e-facturen zijn: vanaf die datum stuurt RAHTIS alleen betalingsberichten, en maakt de verkoper de facturen op in zijn eigen boekhoudsysteem.',
+    thresholdsText:
+      'Volgens het Letse recht (Civillikums 2070. p.) mag de verkoper pas vragen de overeenkomst te ontbinden en de vrachtwagen terug te krijgen als twee termijndata zijn gemist en beide termijnen nog onbetaald zijn; de overeenkomst vereist dan een schriftelijke waarschuwing met ten minste 14 dagen om te betalen. Eén gemiste termijn – ook een grote slottermijn – geeft alleen het recht het achterstallige bedrag te innen.',
+    thresholdTitle: 'Twee termijnen achterstallig: {plate}',
+    threshold:
+      'Twee termijndata zijn gemist en beide termijnen zijn onbetaald (Civillikums 2070. p., artikel 9.1 van de overeenkomst). De volgende stap is een schriftelijke waarschuwing die de koper ten minste 14 dagen geeft om te betalen. Pas daarna mag je vragen de overeenkomst te ontbinden en het voertuig terug te krijgen. Je mag het voertuig niet zelf meenemen: het wordt vrijwillig teruggegeven met een overdrachtsprotocol, of via de rechter en een beëdigde gerechtsdeurwaarder (zvērināts tiesu izpildītājs). De startonderbreker wordt niet gebruikt voor het innen van schulden.',
+    checkRegister: 'De koper is bij CSDD ingeschreven als houder (turētājs); de verkoper blijft eigenaar (īpašnieks).',
+    checkInsurance: 'De verplichte motorrijtuigenverzekering (OCTA) is vanaf de dag van overdracht van kracht, en de verkoper staat vermeld als ontvanger van de schadevergoeding op de KASKO-polis.',
+    afterPaid:
+      'De eigendom ging over op de koper op de dag van de laatste betaling. Binnen 5 dagen geeft de verkoper de koper een schriftelijke bevestiging en doet hij wat nodig is zodat CSDD de wijziging van eigenaar kan inschrijven.',
+    terminationHint:
+      'Leg dit vast wanneer de overeenkomst is ontbonden en het voertuig aan je is teruggegeven (vrijwillig of via de rechter en een beëdigde gerechtsdeurwaarder), of wanneer jij en de koper hebben afgesproken de verkoop te beëindigen. Termijnfacturen en herinneringen stoppen. Dit kan niet ongedaan worden gemaakt.',
+    reasonRepossessed: 'De overeenkomst is ontbonden en het voertuig is aan de verkoper teruggegeven',
+    settlement:
+      'RAHTIS berekent de afrekening niet en voert die ook niet uit. De onderlinge afrekening (savstarpējais norēķins) volgens Civillikums 2070. p. is verplicht: de verkoper heeft recht op een vergoeding voor het gebruik en voor schade, alle betalingen van de koper worden meegeteld en een eventueel overschot wordt aan de koper terugbetaald. De partijen maken de afrekening onderling; over een geschil beslist de rechter. De btw-documenten voor de teruggave worden met een boekhouder opgesteld. Na de teruggave vraagt de verkoper CSDD de inschrijving van de houder te schrappen.',
+  },
+  fr: {
+    intro:
+      'Vendez votre propre camion à tempérament à un transporteur vérifié, ou achetez-en un à tempérament. RAHTIS établit un contrat de vente à tempérament de droit letton (nomaksas pirkums, Civillikums 2069.–2071. p.), l’échéancier et les factures au nom du vendeur ; l’acheteur paie directement sur le compte du vendeur.',
+    introSeller:
+      'Vendez un camion à tempérament à un transporteur vérifié. Ajoutez le véhicule que vous souhaitez vendre ; nous vérifions ses données et, une fois qu’il est validé, vous pouvez publier une annonce. RAHTIS établit un contrat de vente à tempérament de droit letton (nomaksas pirkums, Civillikums 2069.–2071. p.), l’échéancier et les factures au nom du vendeur ; l’acheteur paie directement sur votre compte.',
+    notAllowed:
+      'Toute entreprise lettone vérifiée inscrite sur RAHTIS peut vendre du matériel à tempérament ; l’acheteur est toujours un transporteur letton vérifié. La vente est réalisée par l’utilisateur principal de l’entreprise.',
+    contract: 'Contrat de vente à tempérament (PDF, en letton)',
+    nextSteps:
+      'Avant la remise : contrat signé, première facture payée, l’acheteur inscrit auprès de la CSDD comme détenteur (turētājs), le vendeur restant propriétaire (īpašnieks) – le vendeur dépose la demande, et l’acheteur se présente ou donne une procuration écrite (le changement est enregistré dans les 5 jours) ; l’assurance automobile obligatoire (OCTA) en vigueur à compter de la date de remise (l’article 7.1 du contrat précise qui la souscrit ; en l’absence de police, l’obligation reste légalement au propriétaire), et le vendeur désigné comme bénéficiaire de l’indemnité sur la police KASKO. Avant tout transport commercial, l’acheteur obtient une copie de la licence communautaire ou une carte de licence (licences kartīte) pour le véhicule.',
+    invoiceNote:
+      'Les factures sont envoyées en PDF ; cela fonctionne tant que l’acheteur accepte les factures électroniques. À partir du 1er janvier 2028, les factures entre entreprises lettones doivent être des factures électroniques structurées : à partir de cette date, RAHTIS n’envoie que des avis de paiement, et le vendeur émet les factures depuis son propre système comptable.',
+    thresholdsText:
+      'Selon le droit letton (Civillikums 2070. p.), le vendeur ne peut demander la résolution du contrat et la restitution du camion que lorsque deux dates d’échéance ont été manquées et que les deux échéances restent impayées ; le contrat exige alors un avertissement écrit accordant au moins 14 jours pour payer. Une seule échéance manquée – même une dernière échéance importante – ne donne que le droit de recouvrer le montant en retard.',
+    thresholdTitle: 'Deux échéances en retard : {plate}',
+    threshold:
+      'Deux dates d’échéance ont été manquées et les deux échéances sont impayées (Civillikums 2070. p., article 9.1 du contrat). L’étape suivante est un avertissement écrit accordant à l’acheteur au moins 14 jours pour payer. Ce n’est qu’ensuite que vous pouvez demander la résolution du contrat et la restitution du véhicule. Vous ne pouvez pas reprendre le véhicule vous-même : il est restitué volontairement avec un procès-verbal de remise, ou par voie judiciaire et par un huissier de justice assermenté (zvērināts tiesu izpildītājs). L’antidémarrage n’est pas utilisé pour le recouvrement des dettes.',
+    checkRegister: 'L’acheteur est inscrit auprès de la CSDD comme détenteur (turētājs) ; le vendeur reste propriétaire (īpašnieks).',
+    checkInsurance: 'L’assurance automobile obligatoire (OCTA) est en vigueur à compter de la date de remise, et le vendeur est désigné comme bénéficiaire de l’indemnité sur la police KASKO.',
+    afterPaid:
+      'La propriété est passée à l’acheteur le jour du dernier paiement. Dans les 5 jours, le vendeur remet à l’acheteur une confirmation écrite et fait le nécessaire pour que la CSDD enregistre le changement de propriétaire.',
+    terminationHint:
+      'Enregistrez ceci lorsque le contrat a été résolu et que le véhicule vous a été restitué (volontairement ou par voie judiciaire et par un huissier de justice assermenté), ou lorsque l’acheteur et vous avez convenu de mettre fin à la vente. Les factures d’échéances et les relances s’arrêtent. Cette action est irréversible.',
+    reasonRepossessed: 'Le contrat a été résolu et le véhicule restitué au vendeur',
+    settlement:
+      'RAHTIS ne calcule ni n’effectue le décompte. Le décompte réciproque (savstarpējais norēķins) prévu par le Civillikums 2070. p. est obligatoire : le vendeur a droit à une indemnité pour l’usage et pour les dommages, tous les paiements de l’acheteur sont pris en compte et tout excédent est restitué à l’acheteur. Les parties l’établissent entre elles ; un litige est tranché par un tribunal. Les documents de TVA relatifs à la restitution sont préparés avec un comptable. Après la restitution, le vendeur demande à la CSDD de radier l’inscription du détenteur.',
+  },
 };

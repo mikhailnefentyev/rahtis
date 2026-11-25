@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { freightVat as vat, OUTSIDE_EU_NOTE, OUTSIDE_EU_NOTE_EU, REVERSE_CHARGE_NOTE, REVERSE_CHARGE_NOTE_EU } from './freightVat.ts';
+import { EU_COUNTRIES, freightVat as vat, OUTSIDE_EU_NOTE, OUTSIDE_EU_NOTE_EU, REVERSE_CHARGE_NOTE, REVERSE_CHARGE_NOTE_EU } from './freightVat.ts';
 import { standardVatBps } from '../sites/invoice.ts';
 
 const freightVat = (seller, buyer, buyerVat) => vat(seller, buyer, buyerVat, standardVatBps(seller));
@@ -45,4 +45,22 @@ test('reverse charge без номера НДС продавца — отказ 
   assert.deepEqual(vat('EE', 'FI', 'FI34297631', 2400, 'EE100931558'), { ok: true, vatBps: 0, note: REVERSE_CHARGE_NOTE_EU });
   /* Одна страна — номер продавца не нужен для этой проверки. */
   assert.deepEqual(vat('EE', 'EE', null, 2400, null), { ok: true, vatBps: 2400, note: null });
+});
+
+test('Бельгия и Нидерланды (25.11.2026): своя ставка 21 % и reverse charge с финским перевозчиком', () => {
+  assert.deepEqual(freightVat('BE', 'BE', null), { ok: true, vatBps: 2100, note: null });
+  assert.deepEqual(freightVat('NL', 'NL', null), { ok: true, vatBps: 2100, note: null });
+  assert.deepEqual(freightVat('FI', 'BE', 'BE0417497106'), { ok: true, vatBps: 0, note: REVERSE_CHARGE_NOTE });
+  assert.deepEqual(freightVat('FI', 'NL', 'NL815801981B01'), { ok: true, vatBps: 0, note: REVERSE_CHARGE_NOTE });
+  assert.deepEqual(freightVat('NL', 'BE', 'BE0202239951'), { ok: true, vatBps: 0, note: REVERSE_CHARGE_NOTE_EU });
+  assert.deepEqual(freightVat('FI', 'NL', null), { ok: false, reason: 'NO_BUYER_VAT' });
+});
+
+test('все 27 стран ЕС — reverse charge, не «вне ЕС»; Греция — номер EL', () => {
+  assert.equal(EU_COUNTRIES.size, 27);
+  for (const c of ['FR', 'AT', 'IT', 'ES', 'CZ', 'SK', 'HU', 'LU', 'IE', 'PT', 'SI', 'HR', 'BG', 'CY', 'MT']) {
+    assert.deepEqual(freightVat('FI', c, `${c}123456789`), { ok: true, vatBps: 0, note: REVERSE_CHARGE_NOTE }, c);
+  }
+  assert.deepEqual(freightVat('FI', 'GR', 'EL094014201'), { ok: true, vatBps: 0, note: REVERSE_CHARGE_NOTE });
+  assert.deepEqual(freightVat('FI', 'CH', null), { ok: true, vatBps: 0, note: OUTSIDE_EU_NOTE });
 });

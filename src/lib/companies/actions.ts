@@ -18,7 +18,7 @@ import { createClient } from '@/lib/supabase/server';
 import { flashError, flashFailure } from '@/lib/forms/flash';
 import { sendInvite } from './invite';
 import { getViewer } from '@/lib/auth/viewer';
-import { checkBusinessId, countryPack, isCountryCode, registryLink, registryName, vatNumberFor } from '@/lib/country';
+import { checkBusinessId, countryPack, isCountryCode, registryLink, registryName, vatNumberFor, vatNumberValid } from '@/lib/country';
 import { getDictionary, getI18n, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
 import { checkCompanyRegistry, type RegistryCheck } from '@/lib/registry';
 import { lookupCompany } from '@/lib/registry/prh';
@@ -112,7 +112,8 @@ export async function submitApplicationAction(
    * нужен для обратного начисления НДС в счетах и для сверки с VIES.
    */
   const vatNumber = vatNumberFor(country, businessId, String(formData.get('vat_number') ?? ''));
-  if (pack.registry === 'VIES' && (!vatNumber || !/^[A-Z]{2}[A-Z0-9]{2,12}$/.test(vatNumber))) {
+  /* Нидерландский btw-id проверяется по контрольной цифре (vatIsValid в пакете, 25.11.2026). */
+  if (pack.registry === 'VIES' && (!vatNumber || !/^[A-Z]{2}[A-Z0-9]{2,12}$/.test(vatNumber) || !vatNumberValid(country, vatNumber))) {
     return { error: t.validation.vatNumber, done: false };
   }
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: t.validation.email, done: false };

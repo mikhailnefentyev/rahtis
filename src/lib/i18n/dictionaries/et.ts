@@ -834,7 +834,7 @@ export const et = {
       'Omad kliendid ja otsetellimused, jälgimislink kliendile',
       'Veobörs haagisevahetusteks, konteineriteks ja ekspressvedudeks',
       'Pinnasetööd ja kallurid: kaalutud koormad, Soome jäätmeveo saatekirjad, tunnid ja arved objektilt',
-      'Juhi rakendus 12 keeles, töötab ka ilma võrguta',
+      'Juhi rakendus 14 keeles, töötab ka ilma võrguta',
       'Tööaeg ja palgahinnang (mitte palgaarvestus): kilomeetritasu, protsent veo hinnast, tunnitasu, Soome kollektiivlepingu (TES) tabelid või kokkulepitud netopalk',
       'Elektrooniline veoseleht (CMR), fotod ja allkiri',
       'Veo jälgimine samm-sammult, teavitused hilinemisest ja seisakust',
@@ -853,7 +853,7 @@ export const et = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'auto / kuu, km-ta',
     homeDescription:
-      'RAHTIS on veokorralduse platvorm ja veobörs vedajatele. Halda autoparki, juhte, tööaega ja veoselehti ühes kohas, võta tellimusi otse oma klientidelt ja leia vabadele autodele tööd veobörsilt. Haagisevahetused, konteinerid ja ekspressveod Soomes, Põhjamaades, Baltikumis, Poolas ja Saksamaal — tellija leiab vedaja ühe avaldusega ja näeb veo kulgu samm-sammult. Pinnasetöödeks: kallurite koormad, kaalumised, tunnid ja arved objektilt.',
+      'RAHTIS on veokorralduse platvorm ja veobörs vedajatele. Halda autoparki, juhte, tööaega ja veoselehti ühes kohas, võta tellimusi otse oma klientidelt ja leia vabadele autodele tööd veobörsilt. Haagisevahetused, konteinerid ja ekspressveod Soomes, Põhjamaades, Baltikumis, Poolas, Saksamaal, Belgias ja Madalmaades — tellija leiab vedaja ühe avaldusega ja näeb veo kulgu samm-sammult. Pinnasetöödeks: kallurite koormad, kaalumised, tunnid ja arved objektilt.',
     termsDescription: 'RAHTISe kasutustingimused: poolte vastutus, veo kulg, kuutasu ja lepingu kehtivus.',
     privacyDescription:
       'Kuidas RAHTIS töötleb isikuandmeid: mida kogutakse, milleks neid kasutatakse, kui kaua neid säilitatakse ja millised õigused on andmesubjektil.',
@@ -1301,7 +1301,7 @@ export const et = {
       'Pärast vedu näitab rakendus, kui palju sellega teenis ja kui suureks on kuu summa kasvanud. Need on hinnangulised summad vedaja valitud mudeli või kollektiivlepingu tabelite järgi, mitte palgaleht.',
     ai9: 'Juhi oma keel',
     ai9Text:
-      'Rakendus räägib telefoni keelt: soome, inglise, eesti, vene, rootsi, läti, leedu, poola, norra, taani, rumeenia ja saksa. Keele saab valida ka profiilis.',
+      'Rakendus räägib telefoni keelt: soome, inglise, eesti, vene, rootsi, läti, leedu, poola, norra, taani, rumeenia, saksa, hollandi ja prantsuse. Keele saab valida ka profiilis.',
 
     servicesEyebrow: 'Teenus kasvab etappide kaupa',
     servicesTitle: "Haagisevahetused, konteinerid, kiirveod ja kallurid — kõik juba töös",
@@ -1309,7 +1309,7 @@ export const et = {
     service1: 'Haagisevahetused',
     service1Text:
       'Sadulveok võtab haagise sadamast või terminalist, teeb kokkulepitud laadimised ja mahalaadimised ning viib haagise järgmisesse kokkulepitud kohta.',
-    service1Text2: 'Tegutseme Läänemere ja Põhjamere sadamates: Soome, Rootsi, Norra, Taani, Eesti, Läti, Leedu, Poola ja Saksamaa.',
+    service1Text2: 'Tegutseme Läänemere ja Põhjamere sadamates: Soome, Rootsi, Norra, Taani, Eesti, Läti, Leedu, Poola, Saksamaa, Belgia ja Madalmaad.',
     service2: 'Konteinervedu',
     service2Text:
       'Sadulveok võtab konteineri sadamast või terminalist — tühja või laaditud — ja viib selle kokkulepitud kohta. Tagasiteel naaseb konteiner sadamasse.',
@@ -3066,7 +3066,7 @@ export const et = {
     saveDraft: 'Salvesta mustand',
     draftSaved: 'Salvestatud mustandina',
     required: 'vajalik vedude avaldamiseks',
-    registerHint: 'Sobib äriregistri väljavõte või selle riigi samaväärne ametlik väljavõte, kus ettevõte on registreeritud – näiteks Saksamaal Handelsregisterauszug või Gewerbeanmeldung, Poolas odpis z KRS või wydruk z CEIDG, Rootsis registreringsbevis ja Norras firmaattest. Rumeenias sobib certificat constatator (ONRC).',
+    registerHint: 'Sobib äriregistri väljavõte või selle riigi samaväärne ametlik väljavõte, kus ettevõte on registreeritud – näiteks Saksamaal Handelsregisterauszug või Gewerbeanmeldung, Poolas odpis z KRS või wydruk z CEIDG, Rootsis registreringsbevis ja Norras firmaattest. Rumeenias sobib certificat constatator (ONRC). Belgias sobib väljavõte ettevõtete registrist KBO/BCE ja Madalmaades KVK äriregistri väljavõte (uittreksel Handelsregister).',
     insuranceIntro: 'Vajalik enne vedude avaldamist. Saada ekspediitori vastutuskindlustuse kindlustustõend kontrollimiseks. Vedajad näevad kontrollitud kindlustust ja selle kehtivuse lõppu.',
     insuranceIntroOwner: 'Vajalik enne vedude avaldamist. Saada ettevõtte vastutuskindlustuse kindlustustõend kontrollimiseks. Vedajad näevad kontrollitud kindlustust ja selle kehtivuse lõppu.',
     adminTitle: 'Avaldamine ja vedude andmine',

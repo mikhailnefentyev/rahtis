@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, vatNumberFor } from './index.ts';
+import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
 
 const REAL = {
   FI: ['3592993-6', '0112038-9'], // Aivomaa Oy, Nokia Oyj
@@ -20,6 +20,8 @@ const REAL = {
   PL: ['5260250995', '526-025-09-95'], // номер из белого списка Минфина; с дефисами тоже
   DE: ['136695976', 'DE 136 695 976'], // USt-IdNr. из примеров VIES
   RO: ['14399840', 'RO 14399840', '1590082', '160796'], // Dante International (eMAG), OMV Petrom, Automobile Dacia
+  BE: ['0202.239.951', '0417.497.106', 'BE 0417 497 106', '417497106'], // Proximus, AB InBev (с BE, без ведущего 0)
+  NL: ['24395749', '04073282', 'KVK 27207661'], // Bas Kooij Transport, Rhenus Bulk Road, Van Duijn en Zonen
 };
 
 /*
@@ -49,7 +51,7 @@ test('настоящие номера компаний проходят пров
 });
 
 test('номер с ошибкой в одной цифре не проходит', () => {
-  const broken = { FI: '3592993-5', SE: '556012-5791', NO: '923609017', DK: '22756215', EE: '10238428', PL: '5260250994', DE: '136695977', RO: '14399841' };
+  const broken = { FI: '3592993-5', SE: '556012-5791', NO: '923609017', DK: '22756215', EE: '10238428', PL: '5260250994', DE: '136695977', RO: '14399841', BE: '0417497107' };
   for (const [country, id] of Object.entries(broken)) assert.equal(checkBusinessId(country, id).valid, false, `${country} ${id}`);
 });
 
@@ -66,6 +68,9 @@ test('номер приводится к виду хранения', () => {
   assert.equal(checkBusinessId('PL', '526-025-09-95').normalized, '5260250995');
   assert.equal(checkBusinessId('DE', 'DE136695976').normalized, '136695976');
   assert.equal(checkBusinessId('RO', 'RO 14399840').normalized, '14399840');
+  assert.equal(checkBusinessId('BE', 'BE 0417.497.106').normalized, '0417497106');
+  assert.equal(checkBusinessId('BE', '417497106').normalized, '0417497106');
+  assert.equal(checkBusinessId('NL', 'KvK 04073282').normalized, '04073282');
 });
 
 test('номер плательщика НДС: выводится из номера компании или берётся введённый', () => {
@@ -74,6 +79,9 @@ test('номер плательщика НДС: выводится из номе
   assert.equal(vatNumberFor('PL', '5260250995', null), 'PL5260250995');
   assert.equal(vatNumberFor('DE', '136695976', null), 'DE136695976');
   assert.equal(vatNumberFor('RO', '14399840', null), 'RO14399840');
+  assert.equal(vatNumberFor('BE', '0417497106', null), 'BE0417497106');
+  assert.equal(vatNumberFor('NL', '24395749', 'nl 8158.01.981.B01'), 'NL815801981B01');
+  assert.equal(vatNumberFor('NL', '24395749', null), null);
   assert.equal(vatNumberFor('EE', '10238429', 'ee 100 366 327'), 'EE100366327');
   assert.equal(vatNumberFor('EE', '10238429', '100366327'), 'EE100366327');
   assert.equal(vatNumberFor('LT', '110053842', ''), null);
@@ -93,7 +101,7 @@ test('часовой пояс точки: по стране, пустая и н�
 });
 
 test('индекс в адресе распознаётся по стране', () => {
-  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța' };
+  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht' };
   for (const [country, address] of Object.entries(cases)) assert.match(address, COUNTRY_PACKS[country].postcode, country);
 });
 
@@ -152,6 +160,9 @@ test('подпись номера по его виду: финский 1234567-8
 
 test('вход водителя по коду: код страны по языку, национальный «0» убирается', () => {
   assert.equal(phonePrefixForLocale('ro'), '+40');
+  assert.equal(phonePrefixForLocale('nl'), '+31');
+  assert.equal(phonePrefixForLocale('fr'), '+32');
+  assert.equal(normalizeIntlPhone('+32 0470 12 34 56'), '+32470123456');
   assert.equal(phonePrefixForLocale('pl'), '+48');
   assert.equal(phonePrefixForLocale('sv'), '+46');
   assert.equal(phonePrefixForLocale('nb'), '+47');
@@ -163,4 +174,20 @@ test('вход водителя по коду: код страны по язык
   assert.equal(normalizeIntlPhone('+48 (601) 234-567'), '+48601234567');
   /* Код вне пакетов — как введён (у Италии «0» — часть номера). */
   assert.equal(normalizeIntlPhone('+39 06 1234567'), '+39061234567');
+});
+
+test('Бельгия: номер предприятия не из 0/1 (филиал) и неверная контрольная — не проходят', () => {
+  assert.equal(checkBusinessId('BE', '2123456789').valid, false);
+  assert.equal(checkBusinessId('BE', '0202239952').valid, false);
+  assert.equal(checkBusinessId('NL', '2439574').valid, false);
+  assert.equal(countryPack('BE').currency, 'EUR');
+  assert.equal(stopTimeZone('NL'), 'Europe/Amsterdam');
+});
+
+test('Нидерланды: btw-id — elfproef или MOD 97-10', () => {
+  for (const vat of ['NL815801981B01', 'NL009123337B01', 'NL813144747B01', 'NL002455799B11']) assert.ok(validNlVat(vat), vat);
+  for (const vat of ['NL815801982B01', 'NL002455799B12', 'NL815801981', 'BE0417497106']) assert.equal(validNlVat(vat), false, vat);
+  assert.equal(vatNumberValid('NL', 'NL815801981B01'), true);
+  assert.equal(vatNumberValid('NL', 'NL815801982B01'), false);
+  assert.equal(vatNumberValid('EE', 'EE100366327'), true);
 });

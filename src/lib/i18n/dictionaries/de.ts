@@ -834,7 +834,7 @@ export const de = {
       'Eigene Kunden und Direktaufträge, Tracking-Link für den Kunden',
       'Frachtenbörse für Trailertausch, Container und Expressfahrten',
       'Erdbau und Kipper: gewogene Fuhren, finnische Abfall-Transportdokumente, Stunden und Rechnungen von der Baustelle',
-      'Fahrer-App in 12 Sprachen, funktioniert offline',
+      'Fahrer-App in 14 Sprachen, funktioniert offline',
       'Arbeitszeit und Lohnschätzung (keine Lohnabrechnung): pro Kilometer, Prozent vom Auftragspreis, Stundenlohn, Tabellen des finnischen Tarifvertrags (TES) oder vereinbarter Nettolohn',
       'Elektronischer Frachtbrief, Fotos und Unterschrift',
       'Transport Schritt für Schritt verfolgen, Warnungen bei Verspätung und Standzeit',
@@ -853,7 +853,7 @@ export const de = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'Fahrzeug / Monat, zzgl. MwSt.',
     homeDescription:
-      'RAHTIS ist die Arbeitsplattform und Frachtenbörse für Transportunternehmen. Verwalten Sie Fuhrpark, Fahrer, Arbeitszeit und Frachtbriefe an einem Ort, nehmen Sie Aufträge direkt von Ihren eigenen Kunden an und lasten Sie freie Lkw über die Frachtenbörse aus. Trailertausch, Container und Expressfahrten in Finnland, den nordischen Ländern, dem Baltikum, Polen und Deutschland — der Auftraggeber stellt die Fracht einmal ein, findet einen Frachtführer und verfolgt den Transport Schritt für Schritt. Für den Erdbau: Kipperladungen, Wiegungen, Stunden und Rechnungen von der Baustelle.',
+      'RAHTIS ist die Arbeitsplattform und Frachtenbörse für Transportunternehmen. Verwalten Sie Fuhrpark, Fahrer, Arbeitszeit und Frachtbriefe an einem Ort, nehmen Sie Aufträge direkt von Ihren eigenen Kunden an und lasten Sie freie Lkw über die Frachtenbörse aus. Trailertausch, Container und Expressfahrten in Finnland, den nordischen Ländern, dem Baltikum, Polen, Deutschland, Belgien und den Niederlanden — der Auftraggeber stellt die Fracht einmal ein, findet einen Frachtführer und verfolgt den Transport Schritt für Schritt. Für den Erdbau: Kipperladungen, Wiegungen, Stunden und Rechnungen von der Baustelle.',
     termsDescription: 'Nutzungsbedingungen von RAHTIS: Pflichten der Parteien, Ablauf eines Auftrags, das Abonnement sowie Vertragslaufzeit.',
     privacyDescription:
       'Wie RAHTIS personenbezogene Daten verarbeitet: was erhoben wird, wofür es genutzt wird, wie lange es gespeichert wird und welche Rechte die betroffene Person hat.',
@@ -1301,7 +1301,7 @@ export const de = {
       'Nach jedem Auftrag zeigt die App, was er eingebracht hat und wie hoch die Monatssumme inzwischen ist. Die Zahlen sind eine Schätzung nach dem Modell, das das Transportunternehmen gewählt hat, oder nach Tariftabelle – keine Lohnabrechnung.',
     ai9: 'Die eigene Sprache des Fahrers',
     ai9Text:
-      'Die App spricht die Sprache des Handys: Finnisch, Englisch, Estnisch, Russisch, Schwedisch, Lettisch, Litauisch, Polnisch, Norwegisch, Dänisch, Rumänisch und Deutsch. Die Sprache lässt sich auch im Profil selbst wählen.',
+      'Die App spricht die Sprache des Handys: Finnisch, Englisch, Estnisch, Russisch, Schwedisch, Lettisch, Litauisch, Polnisch, Norwegisch, Dänisch, Rumänisch, Deutsch, Niederländisch und Französisch. Die Sprache lässt sich auch im Profil selbst wählen.',
 
     servicesEyebrow: 'Der Service wächst in Etappen',
     servicesTitle: "Trailertausch, Container, Expressfahrten und Kipper — alles in Betrieb",
@@ -1309,7 +1309,7 @@ export const de = {
     service1: 'Trailertransporte',
     service1Text:
       'Die Zugmaschine holt den Trailer im Hafen oder Terminal ab, erledigt die vereinbarten Be- und Entladungen und bringt den Trailer zum nächsten vereinbarten Ort.',
-    service1Text2: 'Wir fahren in Häfen an Ostsee und Nordsee: Finnland, Schweden, Norwegen, Dänemark, Estland, Lettland, Litauen, Polen und Deutschland.',
+    service1Text2: 'Wir fahren in Häfen an Ostsee und Nordsee: Finnland, Schweden, Norwegen, Dänemark, Estland, Lettland, Litauen, Polen, Deutschland, Belgien und die Niederlande.',
     service2: 'Containertransport',
     service2Text:
       'Die Zugmaschine holt den Container im Hafen oder Terminal ab — leer oder beladen — und bringt ihn an den vereinbarten Ort. Auf dem Rückweg geht der Container zurück in den Hafen.',
@@ -3066,7 +3066,7 @@ export const de = {
     saveDraft: 'Entwurf speichern',
     draftSaved: 'Als Entwurf gespeichert',
     required: 'für das Veröffentlichen von Aufträgen erforderlich',
-    registerHint: 'Wir akzeptieren einen Handelsregisterauszug, eine Gewerbeanmeldung oder einen gleichwertigen amtlichen Nachweis des Landes, in dem Ihr Unternehmen eingetragen ist – zum Beispiel in Polen odpis z KRS oder wydruk z CEIDG, in Schweden registreringsbevis und in Norwegen firmaattest. In Rumänien genügt ein certificat constatator (ONRC).',
+    registerHint: 'Wir akzeptieren einen Handelsregisterauszug, eine Gewerbeanmeldung oder einen gleichwertigen amtlichen Nachweis des Landes, in dem Ihr Unternehmen eingetragen ist – zum Beispiel in Polen odpis z KRS oder wydruk z CEIDG, in Schweden registreringsbevis und in Norwegen firmaattest. In Rumänien genügt ein certificat constatator (ONRC). In Belgien genügt ein Auszug aus der Zentralen Datenbank der Unternehmen (KBO/BCE), in den Niederlanden ein Auszug aus dem Handelsregister der KVK (uittreksel Handelsregister).',
     insuranceIntro: 'Erforderlich, bevor Sie Aufträge veröffentlichen. Senden Sie die Versicherungsbestätigung Ihrer Verkehrshaftungsversicherung zur Prüfung. Transportunternehmen sehen die geprüfte Versicherung und deren Ablaufdatum.',
     insuranceIntroOwner: 'Erforderlich, bevor Sie Aufträge veröffentlichen. Senden Sie die Versicherungsbestätigung Ihrer Betriebshaftpflichtversicherung zur Prüfung. Transportunternehmen sehen die geprüfte Versicherung und deren Ablaufdatum.',
     adminTitle: 'Veröffentlichen und Vergabe von Transporten',

@@ -393,4 +393,74 @@ export const DEFAULT_STEPS_TEXTS: Record<Locale, DefaultStepsCopy> = {
     error: 'Pasul nu a putut fi înregistrat. Reîncărcați pagina și încercați din nou.',
     confirmNeeded: 'Confirmați că doriți să înregistrați pasul acum.',
   },
+  nl: {
+    title: 'Stappen na de betalingsdrempel',
+    intro:
+      'Dit zijn alleen registraties en herinneringen: ze verplaatsen geen geld en geen voertuig. De verkoper registreert elke stap nadat hij de brief naar de koper heeft gestuurd, en de koper krijgt een melding in RAHTIS. Het einde van de verkoop registreer je hieronder zodra het voertuig is teruggegeven of jullie het eens zijn geworden.',
+    sendHint:
+      'RAHTIS stelt de brief op in de taal van het contract; de verkoper ondertekent hem en verstuurt hem zoals punt 11.2 van het contract voorschrijft. Een brief geldt als ontvangen op de eerstvolgende werkdag na verzending.',
+    holidayHint: 'Weekenden zijn meegerekend, feestdagen niet – controleer de datum.',
+    grace: { PERIOD: 'Extra betalingstermijn', WARNING: 'Schriftelijke waarschuwing met betalingstermijn' },
+    final: { WITHDRAWAL: 'Terugtrekking uit het contract', TERMINATION: 'Ontbinding van het contract', REPOSSESSION: 'Kennisgeving van terugname' },
+    graceRule: 'Ten minste {days} dagen na ontvangst van de brief ({term}, {law}; punt {clause} van het contract).',
+    finalRule: '{term}, {law}; punt {clause} van het contract.',
+    noGrace:
+      'Het recht van het land vereist geen extra termijn: zodra de drempel is bereikt, mag de verkoper meteen de schriftelijke kennisgeving sturen. De koper kan het voertuig toch houden door het achterstallige bedrag te betalen voordat het wordt teruggenomen.',
+    graceDone: 'Brief van {date}; laatste betaaldag {deadline}.',
+    finalDone: 'Verklaard op {date}.',
+    notYet: 'Niet geregistreerd.',
+    sentOn: 'Verzenddatum van de brief',
+    deadline: 'Laatste betaaldag: {deadline}',
+    record: 'Registreren',
+    letter: 'Brief (pdf)',
+    warnGraceRunning: 'De vorige termijn loopt tot {deadline}.',
+    warnDeadline:
+      'De extra termijn loopt tot {deadline}. In sommige landen kan de terugtrekking vooraf worden verklaard, maar overleg eerst met je advocaat.',
+    warnNoThreshold: 'Volgens de in RAHTIS geregistreerde betalingen is de drempel van het contract niet bereikt. Betalingen buiten RAHTIS zie je hier niet.',
+    confirm: 'Ik begrijp het en wil de stap nu registreren',
+    needGrace: 'Registreer eerst de extra termijn.',
+    stopped: 'Stap geregistreerd: RAHTIS stuurt voor deze deal geen betalingsherinneringen of nieuwe termijndocumenten meer.',
+    buyerHint: 'De verkoper heeft de onderstaande stappen geregistreerd. Betaal het achterstallige bedrag uiterlijk op de laatste betaaldag of neem contact op met de verkoper.',
+    notifyGraceBody:
+      'De verkoper heeft een termijn gesteld voor betaling van het achterstallige bedrag {amount}: {deadline} ({term}). Wordt het niet betaald, dan kan de verkoper de volgende stap volgens het contract zetten. Details staan op de dealpagina.',
+    notifyFinalBody:
+      'De verkoper heeft geregistreerd: {step} ({term}) op {date}. De teruggave van het voertuig en de afrekening volgen het contract; de verkoper mag het voertuig niet nemen zonder jouw toestemming of een beslissing van de autoriteiten. Details staan op de dealpagina.',
+    error: 'De stap kon niet worden geregistreerd. Vernieuw de pagina en probeer het opnieuw.',
+    confirmNeeded: 'Bevestig dat je de stap nu wilt registreren.',
+  },
+  fr: {
+    title: 'Étapes après le seuil de paiement',
+    intro:
+      'Il s’agit uniquement d’enregistrements et de rappels : ils ne déplacent ni argent ni véhicule. Le vendeur enregistre chaque étape après avoir envoyé la lettre à l’acheteur, et l’acheteur est notifié dans RAHTIS. La fin de la vente s’enregistre ci-dessous une fois le véhicule restitué ou un accord trouvé.',
+    sendHint:
+      'RAHTIS rédige la lettre dans la langue du contrat ; le vendeur la signe et l’envoie comme l’exige le point 11.2 du contrat. Une lettre est réputée reçue le jour ouvrable suivant son envoi.',
+    holidayHint: 'Les week-ends sont pris en compte, les jours fériés non – vérifiez la date.',
+    grace: { PERIOD: 'Délai supplémentaire de paiement', WARNING: 'Avertissement écrit avec délai de paiement' },
+    final: { WITHDRAWAL: 'Retrait du contrat', TERMINATION: 'Résolution du contrat', REPOSSESSION: 'Avis de reprise' },
+    graceRule: 'Au moins {days} jours à compter de la réception de la lettre ({term}, {law} ; point {clause} du contrat).',
+    finalRule: '{term}, {law} ; point {clause} du contrat.',
+    noGrace:
+      'Le droit du pays n’exige pas de délai supplémentaire : une fois le seuil atteint, le vendeur peut envoyer immédiatement l’avis écrit. L’acheteur peut néanmoins garder le véhicule en payant l’arriéré avant la reprise.',
+    graceDone: 'Lettre du {date} ; dernier jour de paiement {deadline}.',
+    finalDone: 'Déclaré le {date}.',
+    notYet: 'Non enregistré.',
+    sentOn: 'Date d’envoi de la lettre',
+    deadline: 'Dernier jour de paiement : {deadline}',
+    record: 'Enregistrer',
+    letter: 'Lettre (PDF)',
+    warnGraceRunning: 'Le délai précédent court jusqu’au {deadline}.',
+    warnDeadline:
+      'Le délai supplémentaire court jusqu’au {deadline}. Dans certains pays, le retrait peut être déclaré à l’avance, mais consultez d’abord votre avocat.',
+    warnNoThreshold: 'D’après les paiements enregistrés dans RAHTIS, le seuil du contrat n’est pas atteint. Les paiements effectués hors de RAHTIS n’apparaissent pas ici.',
+    confirm: 'Je comprends et je veux enregistrer l’étape maintenant',
+    needGrace: 'Enregistrez d’abord le délai supplémentaire.',
+    stopped: 'Étape enregistrée : RAHTIS n’envoie plus de rappels de paiement ni de nouveaux documents d’échéance pour cette opération.',
+    buyerHint: 'Le vendeur a enregistré les étapes ci-dessous. Payez l’arriéré au plus tard le dernier jour de paiement ou contactez le vendeur.',
+    notifyGraceBody:
+      'Le vendeur a fixé un délai pour le paiement de l’arriéré de {amount} : {deadline} ({term}). À défaut de paiement, le vendeur peut passer à l’étape suivante prévue au contrat. Détails sur la page de l’opération.',
+    notifyFinalBody:
+      'Le vendeur a enregistré : {step} ({term}) le {date}. La restitution du véhicule et le décompte suivent le contrat ; le vendeur ne peut pas reprendre le véhicule sans votre accord ou une décision des autorités. Détails sur la page de l’opération.',
+    error: 'L’étape n’a pas pu être enregistrée. Actualisez la page et réessayez.',
+    confirmNeeded: 'Confirmez que vous voulez enregistrer l’étape maintenant.',
+  },
 };

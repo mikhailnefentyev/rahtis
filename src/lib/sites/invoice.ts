@@ -125,6 +125,9 @@ export const STANDARD_VAT_BPS: Readonly<Record<string, number>> = {
   PL: 2300,
   DE: 1900,
   RO: 2100,
+  /* Бельгия и Нидерланды (25.11.2026): обычная ставка 21 %. */
+  BE: 2100,
+  NL: 2100,
 };
 
 export function standardVatBps(country: string | null | undefined): number | null {

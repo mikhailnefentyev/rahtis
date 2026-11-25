@@ -13,7 +13,19 @@
  * Без импортов из приложения: модуль читают сервер и тесты. Обычная
  * ставка страны продавца приходит параметром (standardVatBps в sites/invoice).
  */
-const EU = new Set(['FI', 'SE', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO']);
+/*
+ * Все 27 стран ЕС (25.11.2026). Раньше здесь были только страны пакетов, и
+ * финский перевозчик, выставлявший счёт бельгийскому, нидерландскому или
+ * французскому клиенту, получал «вне ЕС» вместо reverse charge.
+ */
+export const EU_COUNTRIES: ReadonlySet<string> = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+  'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+]);
+const EU = EU_COUNTRIES;
+
+/* Приставка номера НДС: у Греции в VIES — EL, у остальных — код страны. */
+const vatPrefix = (country: string) => (country === 'GR' ? 'EL' : country);
 
 export const REVERSE_CHARGE_NOTE =
   'Käännetty verovelvollisuus – ostaja on verovelvollinen (AVL 65 §, direktiivi 2006/112/EY 196 art.). / Reverse charge – VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC).';
@@ -60,7 +72,7 @@ export function freightVat(
   if (EU.has(seller) && EU.has(buyer)) {
     /* Номер НДС покупателя — его страны: «DE…» у немецкой фирмы, не чужой. */
     const vatId = (buyerVatNumber ?? '').replace(/\s+/g, '').toUpperCase();
-    if (!vatId || !vatId.startsWith(buyer)) return { ok: false, reason: 'NO_BUYER_VAT' };
+    if (!vatId || !vatId.startsWith(vatPrefix(buyer))) return { ok: false, reason: 'NO_BUYER_VAT' };
     if (sellerVatNumber !== undefined && !(sellerVatNumber ?? '').replace(/\s+/g, '')) return { ok: false, reason: 'NO_SELLER_VAT' };
     return { ok: true, vatBps: 0, note: seller === 'FI' ? REVERSE_CHARGE_NOTE : REVERSE_CHARGE_NOTE_EU };
   }

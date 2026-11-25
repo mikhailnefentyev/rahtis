@@ -7,6 +7,8 @@ import { ui as pl } from './i18n/pl';
 import { ui as de } from './i18n/de';
 import { ui as ru } from './i18n/ru';
 import { ui as ro } from './i18n/ro';
+import { ui as nl } from './i18n/nl';
+import { ui as fr } from './i18n/fr';
 import { withCountryTexts, type InstallmentCountryExtras } from './countryTexts';
 
 /**
@@ -432,7 +434,7 @@ const en: InstallmentUiCopy = {
   },
 };
 
-const BY_LOCALE: Record<Locale, InstallmentUiCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro };
+const BY_LOCALE: Record<Locale, InstallmentUiCopy> = { fi, en, sv, et, lv, lt, pl, de, nl, fr, ru, ro };
 
 /**
  * Тексты раздела. country — страна сделки (страна продавца) или, где сделки

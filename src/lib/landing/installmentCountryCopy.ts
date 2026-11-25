@@ -390,7 +390,76 @@ const ro: InstallmentCountryLandingCopy = {
   disclaimer: 'Calculatorul este orientativ și nu înlocuiește consultanța fiscală sau juridică.',
 };
 
-export const INSTALLMENT_COUNTRY_LANDING: Record<Locale, InstallmentCountryLandingCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro };
+/* Нидерландский (на «je») и французский (на «vous»), 25.11.2026: перевод с английского. */
+const nl: InstallmentCountryLandingCopy = {
+  countryLabel: 'Land van verkoop',
+  countryApply: 'Tonen',
+  lede:
+    'Een ondernemer die met pensioen gaat, krijgt een eerlijke prijs voor zijn truck, en een nieuw transportbedrijf kan starten zonder bank. De calculator toont de termijnen, het bedrag dat vóór de levering met btw verschuldigd is, de achterstandsdrempels in het land van de verkoper en wat er gebeurt als de betalingen stoppen.',
+  thresholdsTitle: 'Achterstandsdrempels ({country})',
+  firstInvoiceHint: 'Aanbetaling {down} + een bedrag gelijk aan de btw over de volledige prijs {vat}. De truck wordt geleverd zodra dit is betaald.',
+  scenarioText:
+    'De koper betaalt de eerste maanden en stopt dan. De tabel is een voorbeeld: de verkoper neemt de truck terug zodra de drempel is bereikt, en de waarde van de truck wordt aan de koper gecrediteerd. Wanneer de verkoper mag optreden – na de drempel uit de wet of het contract en, als het land dat vereist, na een schriftelijke extra termijn – en hoe de afrekening gebeurt, volgt uit het recht van het land van de verkoper en het contract.',
+  taxNote:
+    'De belasting van de verkoper op de verkoop hangt af van het land en de rechtsvorm, en de calculator berekent die niet. Laat je boekhouder de belasting bevestigen voordat je akkoord gaat.',
+  rateMax: 'Rente 0–{max} per jaar.',
+  how: {
+    contract:
+      'Het contract wordt schriftelijk opgesteld volgens het recht van het land van de verkoper en ondertekend voordat de truck wordt geleverd. De verkoper blijft eigenaar tot de volledige prijs is betaald.',
+    first:
+      'De aanbetaling en een bedrag gelijk aan de btw over de volledige prijs worden vóór de levering betaald. Welk document de verkoper daarvoor opmaakt, hangt af van het land – zie de vragen hieronder.',
+    register: 'Inschrijving, verzekering en vergunning volgen de regels van het land van de verkoper – zie de vragen hieronder.',
+    final: 'Zodra alles is betaald, gaat de eigendom over op de koper en wordt het register bijgewerkt volgens de regels van het land – zie de vragen hieronder.',
+  },
+  faq: {
+    lawQ: 'Welk recht is van toepassing, en wat stelt RAHTIS op?',
+    thresholdQ: 'Wanneer mag de verkoper de verkoop ontbinden of de truck terugnemen?',
+    thresholdA:
+      'Pas wanneer de achterstandsdrempel uit de wet of het contract is bereikt – de calculator hierboven toont die voor deze deal – en, als het land dat vereist, na een schriftelijke extra termijn. De afrekening gebeurt tussen de partijen volgens het recht van het land en het contract; RAHTIS voert die niet uit.',
+    beforeQ: 'Wat moet er vóór de levering gebeuren?',
+    invoicesQ: 'Hoe worden de facturen opgemaakt?',
+    afterQ: 'Wat gebeurt er als alles is betaald?',
+    taxQ: 'Stelt verkoop op afbetaling de belasting van de verkoper uit?',
+    taxA: 'Dat hangt af van het land en de rechtsvorm. Vraag je boekhouder in welk jaar de prijs wordt belast en hoe de afschrijving van de truck wordt verwerkt.',
+  },
+  disclaimer: 'De calculator is indicatief en vervangt geen fiscaal of juridisch advies.',
+};
+
+const fr: InstallmentCountryLandingCopy = {
+  countryLabel: 'Pays de la vente',
+  countryApply: 'Afficher',
+  lede:
+    'Un transporteur qui part à la retraite obtient un juste prix pour son camion, et une nouvelle entreprise de transport démarre sans banque. Le calculateur affiche les échéances, le montant dû avant la remise du véhicule TVA comprise, les seuils de retard du pays du vendeur et ce qui se passe si les paiements s’arrêtent.',
+  thresholdsTitle: 'Seuils de retard ({country})',
+  firstInvoiceHint: 'Acompte {down} + un montant égal à la TVA sur le prix total {vat}. Le camion est remis une fois ce montant payé.',
+  scenarioText:
+    'L’acheteur paie les premiers mois, puis s’arrête. Le tableau est une illustration : le vendeur reprend le camion une fois le seuil atteint, et la valeur du camion est portée au crédit de l’acheteur. Le moment où le vendeur peut agir – après le seuil prévu par la loi ou le contrat et, si le pays l’exige, après un délai supplémentaire accordé par écrit – et la manière dont le décompte est établi relèvent du droit du pays du vendeur et du contrat.',
+  taxNote:
+    'L’impôt du vendeur sur la vente dépend du pays et de la forme de la société, et le calculateur ne le calcule pas. Faites confirmer l’impôt par votre comptable avant de vous engager.',
+  rateMax: 'Taux d’intérêt 0–{max} par an.',
+  how: {
+    contract:
+      'Le contrat est établi par écrit selon le droit du pays du vendeur et signé avant la remise du camion. Le vendeur reste propriétaire jusqu’au paiement intégral du prix.',
+    first:
+      'L’acompte et un montant égal à la TVA sur le prix total sont payés avant la remise. Le document que le vendeur émet pour ce paiement dépend du pays – voir les questions ci-dessous.',
+    register: 'L’immatriculation, l’assurance et la licence de transport suivent les règles du pays du vendeur – voir les questions ci-dessous.',
+    final: 'Une fois tout payé, la propriété passe à l’acheteur et le registre est mis à jour selon les règles du pays – voir les questions ci-dessous.',
+  },
+  faq: {
+    lawQ: 'Quel droit s’applique, et que prépare RAHTIS ?',
+    thresholdQ: 'Quand le vendeur peut-il résoudre la vente ou reprendre le camion ?',
+    thresholdA:
+      'Seulement lorsque le seuil de retard prévu par la loi ou le contrat est atteint – le calculateur ci-dessus l’indique pour cette vente – et, si le pays l’exige, après un délai supplémentaire accordé par écrit. Le décompte est établi entre les parties selon le droit du pays et le contrat ; RAHTIS ne s’en charge pas.',
+    beforeQ: 'Que faut-il faire avant la remise ?',
+    invoicesQ: 'Comment les factures sont-elles émises ?',
+    afterQ: 'Que se passe-t-il une fois tout payé ?',
+    taxQ: 'La vente à tempérament reporte-t-elle l’impôt du vendeur ?',
+    taxA: 'Cela dépend du pays et de la forme de la société. Demandez à votre comptable en quelle année le prix est imposé et comment l’amortissement du camion est traité.',
+  },
+  disclaimer: 'Le calculateur est indicatif et ne remplace pas un conseil fiscal ou juridique.',
+};
+
+export const INSTALLMENT_COUNTRY_LANDING: Record<Locale, InstallmentCountryLandingCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr };
 
 export function installmentCountryLandingCopy(locale: string): InstallmentCountryLandingCopy {
   return INSTALLMENT_COUNTRY_LANDING[locale as Locale] ?? en;

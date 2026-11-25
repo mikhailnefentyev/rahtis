@@ -456,7 +456,88 @@ const ro: EquipmentSaleCopy = {
   linkLabel: 'Vehicule de vânzare cu plata în rate',
 };
 
-export const EQUIPMENT_SALE: Record<Locale, EquipmentSaleCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro };
+/* Нидерландский (на «je») и французский (на «vous»), 25.11.2026: перевод с английского. */
+const nl: EquipmentSaleCopy = {
+  metaTitle: 'Vrachtwagens en materieel te koop op afbetaling',
+  metaDescription:
+    'Vrachtwagens, trekkers en bestelwagens van geverifieerde bedrijven op afbetaling: prijs, aanbetaling en looptijd. Log in bij RAHTIS om een bod te doen.',
+  eyebrow: 'Materieel op afbetaling',
+  title: 'Vrachtwagens te koop op afbetaling',
+  lede: 'Vrachtwagens, trekkers, bestelwagens en kippers, verkocht door geverifieerde bedrijven. Prijs, aanbetaling en aantal termijnen zie je meteen – een bod doe je zodra je bent ingelogd.',
+  ctaOffer: 'Log in en doe een bod',
+  listTitle: 'Nu te koop',
+  filterCountry: 'Land',
+  filterClass: 'Type voertuig',
+  filterAll: 'Alle',
+  priceNote: 'excl. btw',
+  emptyTitle: 'Op dit moment geen voertuigen te koop',
+  emptyText: 'Heb je een vrachtwagen of ander materieel te koop? Meld je aan, voeg het voertuig toe en publiceer een advertentie – die verschijnt op deze pagina en wordt getoond aan geverifieerde vervoerders.',
+  emptyFiltered: 'Geen voertuigen gevonden met deze filters.',
+  showAll: 'Alles tonen',
+  howTitle: 'Zo verloopt een verkoop',
+  how: [
+    {
+      title: 'De verkoper publiceert een advertentie',
+      text: 'Elk geverifieerd bedrijf dat bij RAHTIS is geregistreerd, kan zijn voertuig op afbetaling verkopen. De voertuiggegevens worden gecontroleerd voordat de advertentie online gaat.',
+    },
+    {
+      title: 'De koper doet een bod',
+      text: 'De koper is een geverifieerde vervoerder met een geldige vergunning en verzekering. Prijs, aanbetaling en looptijd spreek je af in de dienst.',
+    },
+    {
+      title: 'Contract, documenten en herinneringen',
+      text: 'RAHTIS stelt het contract, het betalingsschema en de facturen op in naam van de verkoper en stuurt herinneringen voor de termijnen. De koper betaalt rechtstreeks op de rekening van de verkoper. In Polen en Roemenië maakt de verkoper de facturen zelf op in KSeF of RO e-Factura, en stuurt RAHTIS betalingsberichten.',
+    },
+  ],
+  calcLink: 'Reken een verkoop door met de afbetalingscalculator',
+  notParty: 'RAHTIS is geen partij bij de verkoop: de verkoop wordt gesloten tussen verkoper en koper, en RAHTIS ontvangt geen betalingen.',
+  sameCountry: 'Een verkoop wordt altijd gesloten tussen bedrijven uit hetzelfde land. Prijzen zijn in de valuta van de advertentie, exclusief btw.',
+  finalTitle: 'Heb je een voertuig te koop?',
+  finalText: 'Meld je aan, voeg het voertuig toe en publiceer een advertentie. Contract, documenten en herinneringen regel je in RAHTIS.',
+  linkLabel: 'Vrachtwagens te koop op afbetaling',
+};
+
+const fr: EquipmentSaleCopy = {
+  metaTitle: 'Camions et véhicules à vendre à tempérament',
+  metaDescription:
+    'Camions, tracteurs et fourgons vendus à tempérament par des entreprises vérifiées : prix, acompte et durée. Connectez-vous à RAHTIS pour faire une offre.',
+  eyebrow: 'Véhicules à tempérament',
+  title: 'Camions à vendre à tempérament',
+  lede: 'Camions, tracteurs, fourgons et camions-bennes vendus par des entreprises vérifiées. Le prix, l’acompte et le nombre d’échéances s’affichent d’emblée – vous faites une offre une fois connecté.',
+  ctaOffer: 'Se connecter pour faire une offre',
+  listTitle: 'En vente actuellement',
+  filterCountry: 'Pays',
+  filterClass: 'Type de véhicule',
+  filterAll: 'Tous',
+  priceNote: 'HT',
+  emptyTitle: 'Aucun véhicule en vente pour le moment',
+  emptyText: 'Vous avez un camion ou un autre véhicule à vendre ? Inscrivez-vous, ajoutez le véhicule et publiez une annonce – elle apparaît sur cette page et auprès des transporteurs vérifiés.',
+  emptyFiltered: 'Aucun véhicule ne correspond à ces filtres.',
+  showAll: 'Tout afficher',
+  howTitle: 'Le déroulement d’une vente',
+  how: [
+    {
+      title: 'Le vendeur publie une annonce',
+      text: 'Toute entreprise vérifiée inscrite sur RAHTIS peut vendre son véhicule à tempérament. Les données du véhicule sont contrôlées avant la mise en ligne de l’annonce.',
+    },
+    {
+      title: 'L’acheteur fait une offre',
+      text: 'L’acheteur est un transporteur vérifié, titulaire d’une licence de transport et d’une assurance valides. Le prix, l’acompte et la durée sont convenus dans le service.',
+    },
+    {
+      title: 'Contrat, documents et rappels',
+      text: 'RAHTIS établit le contrat, l’échéancier et les factures au nom du vendeur et envoie des rappels d’échéance. L’acheteur paie directement sur le compte du vendeur. En Pologne et en Roumanie, le vendeur émet lui-même les factures dans KSeF ou RO e-Factura, et RAHTIS envoie les avis de paiement.',
+    },
+  ],
+  calcLink: 'Simuler une vente avec le calculateur de paiement échelonné',
+  notParty: 'RAHTIS n’est pas partie à la vente : la vente est conclue entre le vendeur et l’acheteur, et RAHTIS ne perçoit pas les paiements.',
+  sameCountry: 'Une vente est toujours conclue entre entreprises d’un même pays. Les prix sont exprimés dans la devise de l’annonce, hors TVA.',
+  finalTitle: 'Vous avez un véhicule à vendre ?',
+  finalText: 'Inscrivez-vous, ajoutez le véhicule et publiez une annonce. Contrat, documents et rappels sont gérés dans RAHTIS.',
+  linkLabel: 'Camions à vendre à tempérament',
+};
+
+export const EQUIPMENT_SALE: Record<Locale, EquipmentSaleCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr };
 
 export function equipmentSaleCopy(locale: Locale | string): EquipmentSaleCopy {
   return EQUIPMENT_SALE[locale as Locale] ?? en;

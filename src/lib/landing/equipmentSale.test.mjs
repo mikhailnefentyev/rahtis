@@ -16,7 +16,7 @@ import {
   parseListingFilter,
 } from './equipmentSale.ts';
 
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro'];
+const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro', 'nl', 'fr'];
 
 test('адрес: финский слаг у финского, общий — у остальных языков', () => {
   assert.equal(equipmentSalePath('fi'), '/kalusto-osamaksulla');

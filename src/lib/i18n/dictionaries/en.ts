@@ -851,7 +851,7 @@ export const en = {
       'Own customers and direct orders, tracking link for the customer',
       'Freight exchange (load board) for trailer swaps, containers and express transport',
       'Earthworks and tipper trucks: weighed loads, Finnish waste transfer documents, hours and invoices from the worksite',
-      'Driver app in 12 languages, works offline',
+      'Driver app in 14 languages, works offline',
       'Working time and a pay estimate (not payroll): per kilometre, percentage of job value, hourly rate, Finnish collective agreement (TES) tables or agreed net pay',
       'Electronic consignment note (CMR), photos and signature',
       'Step-by-step job tracking with delay and waiting-time alerts',
@@ -870,7 +870,7 @@ export const en = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'vehicle / month, excl. VAT',
     homeDescription:
-      'RAHTIS is a transport management platform and freight exchange for carriers. Run your fleet, drivers, working time and CMR notes in one place, take orders directly from your own customers and fill empty trucks from the load board. Trailer swaps, containers and express transport in Finland, the Nordics, the Baltics, Poland and Germany — shippers publish once and follow the job step by step. For earthworks: tipper loads, weighbridge tickets, hours and invoices from the worksite.',
+      'RAHTIS is a transport management platform and freight exchange for carriers. Run your fleet, drivers, working time and CMR notes in one place, take orders directly from your own customers and fill empty trucks from the load board. Trailer swaps, containers and express transport in Finland, the Nordics, the Baltics, Poland, Germany, Belgium and the Netherlands — shippers publish once and follow the job step by step. For earthworks: tipper loads, weighbridge tickets, hours and invoices from the worksite.',
     termsDescription: 'Terms of service for RAHTIS: responsibilities of the parties, how a job runs, the subscription and the term of the agreement.',
     privacyDescription:
       'How RAHTIS handles personal data: what is collected, what it is used for, how long it is kept and what rights the data subject has.',
@@ -1357,7 +1357,7 @@ export const en = {
       'After a job the app shows what it came to and where the month now stands. The figures are an estimate from the model the carrier chose or from the collective agreement tables, not a payslip.',
     ai9: 'The driver\'s own language',
     ai9Text:
-      'The app uses the phone’s language: Finnish, English, Estonian, Russian, Swedish, Latvian, Lithuanian, Polish, Norwegian, Danish, Romanian and German. You can also pick the language in your profile.',
+      'The app uses the phone’s language: Finnish, English, Estonian, Russian, Swedish, Latvian, Lithuanian, Polish, Norwegian, Danish, Romanian, German, Dutch and French. You can also pick the language in your profile.',
 
     servicesEyebrow: 'The service grows in stages',
     servicesTitle: "Trailer swaps, containers, express and tippers — all up and running",
@@ -1365,7 +1365,7 @@ export const en = {
     service1: 'Semi-trailer swaps',
     service1Text:
       'A tractor unit collects the trailer from a port or terminal, handles the agreed loading and unloading, and delivers the trailer to the next agreed place.',
-    service1Text2: 'We operate in Baltic Sea and North Sea ports: Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland and Germany.',
+    service1Text2: 'We operate in Baltic Sea and North Sea ports: Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Belgium and the Netherlands.',
     /*
      * The second service is containers, not general cargo.
      *
@@ -3215,7 +3215,7 @@ export const en = {
     saveDraft: 'Save draft',
     draftSaved: 'Saved as a draft',
     required: 'needed for publishing orders',
-    registerHint: 'We accept a trade register extract or the equivalent official extract of the country where your company is registered – for example a Handelsregisterauszug or Gewerbeanmeldung in Germany, an odpis z KRS or wydruk z CEIDG in Poland, a registreringsbevis in Sweden or a firmaattest in Norway. In Romania, a certificat constatator (ONRC) is accepted.',
+    registerHint: 'We accept a trade register extract or the equivalent official extract of the country where your company is registered – for example a Handelsregisterauszug or Gewerbeanmeldung in Germany, an odpis z KRS or wydruk z CEIDG in Poland, a registreringsbevis in Sweden or a firmaattest in Norway. In Romania, a certificat constatator (ONRC) is accepted. In Belgium, an extract from the Crossroads Bank for Enterprises (KBO/BCE) is accepted; in the Netherlands, an extract from the KVK trade register (uittreksel Handelsregister).',
     insuranceIntro: 'Needed before publishing orders. Send the insurance certificate of your freight forwarder\'s liability insurance for review. Carriers see the checked insurance and its expiry date.',
     insuranceIntroOwner: 'Needed before publishing orders. Send the insurance certificate of your company\'s general liability insurance for review. Carriers see the checked insurance and its expiry date.',
     adminTitle: 'Publishing and giving transports',

@@ -699,6 +699,74 @@ export const PLACES: CuratedPlace[] = [
     position: { lat: 53.579675, lon: 8.547411 },
     terms: ['бремерхафен', 'bremerhaven', 'eurogate', 'ntb', 'контейнер', 'container', 'terminal', 'hafen', 'порт', 'port', 'terminaali', 'satama', 'ferry', 'prom'],
   },
+  /*
+   * Бельгия и Нидерланды (25.11.2026): страны объявлены на витрине, у
+   * полосы «откуда возим» должны быть их порты. Координаты — ответ TomTom
+   * на эти адреса (25.11.2026); у IJmuiden геокодер знает только улицу.
+   */
+  {
+    id: 'antwerpen-scheldelaan',
+    name: 'Antwerpen · Haven (Scheldelaan)',
+    address: 'Scheldelaan 410, 2040 Antwerpen',
+    city: 'Antwerpen',
+    country: 'BE',
+    position: { lat: 51.331341, lon: 4.283248 },
+    terms: ['антверпен', 'antwerpen', 'antwerp', 'anvers', 'scheldelaan', 'контейнер', 'container', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
+  {
+    id: 'zeebrugge-haven',
+    name: 'Zeebrugge · Haven (Leopold II-dam)',
+    address: 'Leopold II-dam 13, 8380 Brugge',
+    city: 'Zeebrugge',
+    country: 'BE',
+    position: { lat: 51.338954, lon: 3.186588 },
+    terms: ['зебрюгге', 'zeebrugge', 'brugge', 'bruges', 'leopold', 'ferry', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
+  {
+    id: 'rotterdam-maasvlakte',
+    name: 'Rotterdam · Maasvlakte (Europaweg)',
+    address: 'Europaweg 875, 3199 LD Maasvlakte Rotterdam',
+    city: 'Rotterdam',
+    country: 'NL',
+    position: { lat: 51.952286, lon: 4.031177 },
+    terms: ['роттердам', 'маасвлакте', 'rotterdam', 'maasvlakte', 'europaweg', 'контейнер', 'container', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
+  {
+    id: 'rotterdam-europoort',
+    name: 'Rotterdam · Europoort (Moezelweg)',
+    address: 'Moezelweg 101, 3198 LS Europoort Rotterdam',
+    city: 'Rotterdam',
+    country: 'NL',
+    position: { lat: 51.9166, lon: 4.201031 },
+    terms: ['роттердам', 'европорт', 'rotterdam', 'europoort', 'moezelweg', 'ferry', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
+  {
+    id: 'hoek-van-holland-stena',
+    name: 'Hoek van Holland · Stena Line',
+    address: 'Stationsweg 10, 3151 HS Hoek van Holland',
+    city: 'Hoek van Holland',
+    country: 'NL',
+    position: { lat: 51.975766, lon: 4.126347 },
+    terms: ['хук-ван-холланд', 'hoek', 'holland', 'stena', 'harwich', 'ferry', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
+  {
+    id: 'ijmuiden-ferry',
+    name: 'IJmuiden · Felison Terminal (DFDS)',
+    address: 'Sluisplein 70, 1975 AG IJmuiden',
+    city: 'IJmuiden',
+    country: 'NL',
+    position: { lat: 52.463464, lon: 4.587403 },
+    terms: ['эймейден', 'ijmuiden', 'felison', 'dfds', 'newcastle', 'ferry', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
+  {
+    id: 'amsterdam-westhaven',
+    name: 'Amsterdam · Westhaven',
+    address: 'Westhavenweg 70, 1042 AL Amsterdam',
+    city: 'Amsterdam',
+    country: 'NL',
+    position: { lat: 52.409555, lon: 4.826488 },
+    terms: ['амстердам', 'amsterdam', 'westhaven', 'westhavenweg', 'порт', 'port', 'terminal', 'terminaali', 'satama', 'haven'],
+  },
 ];
 
 /**

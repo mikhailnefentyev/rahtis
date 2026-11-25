@@ -847,7 +847,7 @@ export const ro = {
       'Clienți proprii și comenzi directe, link de urmărire pentru client',
       'Bursă de transport pentru schimburi de semiremorci, containere și transport expres',
       'Terasamente și camioane basculante: încărcături cântărite, documente finlandeze de transfer al deșeurilor, ore și facturi de pe șantier',
-      'Aplicație pentru șoferi în 12 limbi, funcționează și offline',
+      'Aplicație pentru șoferi în 14 limbi, funcționează și offline',
       'Timp de lucru și o estimare a salariului (nu calcul de salarizare): pe kilometru, procent din valoarea comenzii, tarif orar, tabelele contractului colectiv de muncă finlandez (TES) sau salariu net convenit',
       'Scrisoare de trăsură electronică (CMR), fotografii și semnătură',
       'Urmărirea comenzii pas cu pas, cu alerte de întârziere și de timp de așteptare',
@@ -866,7 +866,7 @@ export const ro = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'vehicul / lună, fără TVA',
     homeDescription:
-      'RAHTIS este o platformă de management al transporturilor și o bursă de transport pentru transportatori. Gestionați flota, șoferii, timpul de lucru și scrisorile CMR într-un singur loc, primiți comenzi direct de la clienții proprii și umpleți camioanele goale din bursa de transport. Schimburi de semiremorci, containere și transport expres în Finlanda, țările nordice, țările baltice, Polonia și Germania — expeditorii publică o singură dată și urmăresc comanda pas cu pas. Pentru terasamente: încărcături cu basculanta, bonuri de cântar, ore și facturi de pe șantier.',
+      'RAHTIS este o platformă de management al transporturilor și o bursă de transport pentru transportatori. Gestionați flota, șoferii, timpul de lucru și scrisorile CMR într-un singur loc, primiți comenzi direct de la clienții proprii și umpleți camioanele goale din bursa de transport. Schimburi de semiremorci, containere și transport expres în Finlanda, țările nordice, țările baltice, Polonia, Germania, Belgia și Țările de Jos — expeditorii publică o singură dată și urmăresc comanda pas cu pas. Pentru terasamente: încărcături cu basculanta, bonuri de cântar, ore și facturi de pe șantier.',
     termsDescription: 'Condițiile de utilizare RAHTIS: responsabilitățile părților, desfășurarea unei comenzi, abonamentul și durata contractului.',
     privacyDescription:
       'Cum prelucrează RAHTIS datele personale: ce date se colectează, în ce scop sunt folosite, cât timp sunt păstrate și ce drepturi are persoana vizată.',
@@ -1352,7 +1352,7 @@ export const ro = {
       'După o comandă, aplicația arată cât a ieșit și unde a ajuns luna. Cifrele sunt o estimare pe baza modelului ales de transportator sau a tabelelor contractului colectiv de muncă, nu un fluturaș de salariu.',
     ai9: 'Limba proprie a șoferului',
     ai9Text:
-      'Aplicația folosește limba telefonului: finlandeză, engleză, estonă, rusă, suedeză, letonă, lituaniană, poloneză, norvegiană, daneză, română și germană. Puteți alege limba și din profil.',
+      'Aplicația folosește limba telefonului: finlandeză, engleză, estonă, rusă, suedeză, letonă, lituaniană, poloneză, norvegiană, daneză, română, germană, neerlandeză și franceză. Puteți alege limba și din profil.',
 
     servicesEyebrow: 'Serviciul crește în etape',
     servicesTitle: "Schimburi de semiremorci, containere, transport expres și basculante — toate funcționează",
@@ -1360,7 +1360,7 @@ export const ro = {
     service1: 'Schimburi de semiremorci',
     service1Text:
       'Un cap tractor preia semiremorca dintr-un port sau terminal, efectuează încărcările și descărcările convenite și predă semiremorca în următorul loc convenit.',
-    service1Text2: 'Lucrăm în porturile de la Marea Baltică și Marea Nordului: Finlanda, Suedia, Norvegia, Danemarca, Estonia, Letonia, Lituania, Polonia și Germania.',
+    service1Text2: 'Lucrăm în porturile de la Marea Baltică și Marea Nordului: Finlanda, Suedia, Norvegia, Danemarca, Estonia, Letonia, Lituania, Polonia, Germania, Belgia și Țările de Jos.',
     /*
      * The second service is containers, not general cargo.
      *
@@ -3208,7 +3208,7 @@ export const ro = {
     saveDraft: 'Salvați ciorna',
     draftSaved: 'Salvat ca ciornă',
     required: 'necesar pentru publicarea comenzilor',
-    registerHint: 'Acceptăm un extras din registrul comerțului sau extrasul oficial echivalent din țara în care este înregistrată firma – de exemplu Handelsregisterauszug sau Gewerbeanmeldung în Germania, odpis z KRS sau wydruk z CEIDG în Polonia, registreringsbevis în Suedia sau firmaattest în Norvegia. În România se acceptă certificatul constatator (ONRC).',
+    registerHint: 'Acceptăm un extras din registrul comerțului sau extrasul oficial echivalent din țara în care este înregistrată firma – de exemplu Handelsregisterauszug sau Gewerbeanmeldung în Germania, odpis z KRS sau wydruk z CEIDG în Polonia, registreringsbevis în Suedia sau firmaattest în Norvegia. În România se acceptă certificatul constatator (ONRC). În Belgia se acceptă un extras din registrul întreprinderilor KBO/BCE, iar în Țările de Jos un extras din registrul comerțului KVK (uittreksel Handelsregister).',
     insuranceIntro: 'Necesar înainte de publicarea comenzilor. Trimiteți spre verificare certificatul asigurării de răspundere a casei de expediții. Transportatorii văd asigurarea verificată și data expirării.',
     insuranceIntroOwner: 'Necesar înainte de publicarea comenzilor. Trimiteți spre verificare certificatul asigurării de răspundere civilă generală a firmei. Transportatorii văd asigurarea verificată și data expirării.',
     adminTitle: 'Publicare și atribuire transporturi',

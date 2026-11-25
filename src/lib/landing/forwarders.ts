@@ -1132,6 +1132,230 @@ const ro: LandingCopy = {
   ],
 };
 
+/** Нидерландский (25.11.2026): перевод с английского, обращение на «je». */
+const nl: LandingCopy = {
+  metaTitle: "Voor expediteurs: een vervoerder voor elke lading",
+  metaDescription:
+    "Plaats een trailerwissel, containerrit of spoedrit één keer, kies een gecontroleerde vervoerder uit de aanbiedingen en volg de rit stap voor stap. Gratis voor expediteurs.",
+  eyebrow: "RAHTIS voor expediteurs",
+  title: "Een vervoerder voor elke lading – gratis",
+  lede: "Plaats een trailerwissel, containerrit of spoedrit één keer. Goedgekeurde vervoerders doen een aanbieding, jij kiest het voertuig en volgt de rit stap voor stap. De overeenkomst sluit je rechtstreeks met de vervoerder, en RAHTIS rekent geen commissie.",
+  ctaApply: "Meld je aan",
+  ctaSignIn: "Inloggen",
+  dayTitle: "Zo verloopt een rit",
+  day: [
+    {
+      title: "Order binnen",
+      text: "Typ de rit in, of stuur de ordermail, pdf of foto van je klant door naar RAHTIS. Er ontstaat een orderconcept dat je controleert voordat je het plaatst.",
+    },
+    {
+      title: "Eén keer plaatsen",
+      text: "Op de vrachtbeurs voor vervoerders met een geschikt goedgekeurd voertuig, rechtstreeks naar een van je vaste voertuigen, of eerst naar 2–10 van je eigen voertuigen en pas daarna op de beurs.",
+    },
+    {
+      title: "Kies een aanbieding",
+      text: "Maximaal drie vervoerders kunnen een aanbieding doen. Je ziet beoordelingen, het Geverifieerd-label, het aantal ritten, de stiptheid, het voertuig en de talen van de chauffeur. Geen veiling: de prijs is de prijs die jij hebt bepaald.",
+    },
+    {
+      title: "Volg elke stap",
+      text: "Aankomsten, laden, lossen en vertragingsmeldingen in één overzicht. Berichten aan de vervoerder en de chauffeur worden vertaald – iedereen leest in zijn eigen taal.",
+    },
+    {
+      title: "Afgeleverd",
+      text: "Vrachtbrief (CMR) en foto’s van laden, lossen en schade bij de rit. Een weekrapport van alle ritten, met rapporten in pdf, Excel en csv.",
+    },
+  ],
+  featuresTitle: "Wat je krijgt",
+  features: [
+    {
+      title: "Trailerwissels, containers, spoed",
+      text: "Wissels van opleggers tussen havens, terminals en klanten. Containervervoer in 20, 30, 40 en 45 ft, met controle van het containernummer. Spoedritten met bestelwagen of vrachtwagen.",
+    },
+    {
+      title: "Je vaste voertuigen",
+      text: "Een vrachtwagen die al voor je heeft gereden, en waarvan de vervoerder directe orders toestaat, voeg je toe aan je vaste voertuigen. Stuur een rit er rechtstreeks naartoe, of bied hem eerst aan je eigen voertuigen aan.",
+    },
+    {
+      title: "Orders uit je mail",
+      text: "Je bedrijf krijgt een eigen adres waar je ordermails van klanten naartoe doorstuurt. Je kunt ook tekst plakken of een pdf of foto uploaden. De order wordt een concept – zonder jou wordt niets geplaatst.",
+    },
+    {
+      title: "Iedereen in zijn eigen taal",
+      text: "Berichten over een rit tussen jou, de vervoerder en de chauffeur worden automatisch vertaald. Een Finse expediteur, een Estse vervoerder en een Poolse chauffeur begrijpen elkaar.",
+    },
+    {
+      title: "Gecontroleerde vervoerders",
+      text: "Elke vervoerder wordt vóór de eerste rit gecontroleerd: handelsregister, vergunning en verzekering, en elk voertuig wordt apart goedgekeurd. Het Geverifieerd-label laat zien dat de Finse rapporten over opdrachtgeversaansprakelijkheid (tilaajavastuu) geldig zijn.",
+    },
+    {
+      title: "API en webhooks",
+      text: "Koppel je TMS of ERP: REST API en ondertekende webhooks, beschreven in OpenAPI 3.1, sleutel uit je dashboard. Gratis – geen maandbedrag en geen prijs per call.",
+    },
+  ],
+  priceTitle: "Prijs",
+  priceText:
+    "Voor expediteurs is RAHTIS gratis: geen maandbedrag, geen percentage op ritten en geen kosten voor de API. De vervoerder factureert je rechtstreeks tegen de ritprijs.",
+  faqTitle: "Veelgestelde vragen",
+  faq: [
+    {
+      q: "Wat kost RAHTIS een expediteur?",
+      a: "Niets. Geen maandbedrag, geen percentage op ritten, en de API is gratis. Vervoerders betalen een maandbedrag per voertuig in gebruik.",
+    },
+    {
+      q: "Met wie sluit ik de overeenkomst?",
+      a: "Rechtstreeks met de vervoerder die de rit aanneemt. De vervoerder factureert jou, en RAHTIS rekent geen commissie.",
+    },
+    {
+      q: "Kan ik mijn eigen vervoerders gebruiken?",
+      a: "Ja. Vrachtwagens die voor je hebben gereden, voeg je toe aan je vaste voertuigen als hun vervoerder directe orders toestaat. Stuur een rit rechtstreeks naar één vrachtwagen, of eerst naar een groep van 2–10 vrachtwagens en daarna naar de vrachtbeurs.",
+    },
+    {
+      q: "Hoe worden bedrijven gecontroleerd?",
+      a: "Elke partij wordt gecontroleerd. Vervoerders: handelsregister, vergunning en verzekering, en elk voertuig wordt door een mens goedgekeurd. Expediteurs worden opgezocht in het Finse handelsregister; wordt het bedrijf daar niet automatisch gevonden, dan upload je vóór je eerste rit een uittreksel uit het register en de aansprakelijkheidsverzekering van de expediteur. Zo weet de vervoerder voor wie hij rijdt.",
+    },
+    {
+      q: "En als niemand een aanbieding doet of een vrachtwagen annuleert?",
+      a: "Bevestigt de gekozen vervoerder niet binnen 15 minuten of annuleert hij, dan gaat de rit terug naar de beurs en naar de volgende geschikte voertuigen. Komen er geen aanbiedingen, dan krijg je een melding en kun je de prijs verhogen of de rit rechtstreeks naar een bekende vrachtwagen sturen.",
+    },
+    {
+      q: "Kan ik RAHTIS koppelen aan ons eigen systeem?",
+      a: "Ja. Met de REST API maak en volg je ritten, en ondertekende webhooks melden statuswijzigingen. De API is beschreven in OpenAPI 3.1 in de API-documentatie, en de sleutel maak je aan in je dashboard.",
+    },
+  ],
+  finalTitle: "Plaats je eerste rit",
+  finalText:
+    "Registreer je bedrijf, plaats een rit en kies uit de aanbiedingen. Gratis voor expediteurs.",
+  teaserEyebrow: "Voor expediteurs",
+  teaserTitle: "Vervoerders voor je ladingen – gratis",
+  teaserText:
+    "Plaats trailerwissels, containers en spoedritten één keer, kies uit aanbiedingen van gecontroleerde vervoerders en volg elke rit stap voor stap. Geen commissie.",
+  teaserCta: "Lees meer",
+  footerLink: "RAHTIS voor expediteurs",
+  serviceType: "Vrachtbeurs voor expediteurs",
+  features_ld: [
+    "Trailerwissels, containervervoer (20–45 ft) en spoedvervoer",
+    "Plaatsen op de vrachtbeurs, rechtstreeks naar een vast voertuig of eerst naar je eigen voertuigen",
+    "Maximaal drie aanbiedingen, gekozen op beoordelingen en materieel",
+    "Orderconcept uit e-mail, pdf of foto",
+    "Stap-voor-stap tracking, vrachtbrief (CMR) en foto’s",
+    "Automatisch vertaalde berichten met de vervoerder en de chauffeur",
+    "Weekrapport",
+    "Gratis REST API en ondertekende webhooks",
+  ],
+};
+
+/** Французский (25.11.2026): перевод с английского, обращение на «vous». */
+const fr: LandingCopy = {
+  metaTitle: "Transitaires : un transporteur pour chaque chargement",
+  metaDescription:
+    "Publiez une seule fois un échange de remorque, un transport de conteneur ou une course express, choisissez un transporteur vérifié parmi les offres et suivez la course étape par étape. Gratuit pour les transitaires.",
+  eyebrow: "RAHTIS pour les transitaires",
+  title: "Un transporteur pour chaque chargement – gratuitement",
+  lede: "Publiez une seule fois un échange de remorque, un transport de conteneur ou une course express. Des transporteurs approuvés vous font des offres, vous choisissez le véhicule et suivez la course étape par étape. Le contrat est conclu directement avec le transporteur, et RAHTIS ne prend aucune commission.",
+  ctaApply: "Rejoindre RAHTIS",
+  ctaSignIn: "Se connecter",
+  dayTitle: "Le déroulement d’une course",
+  day: [
+    {
+      title: "La commande arrive",
+      text: "Saisissez la course, ou transférez à RAHTIS l’e-mail de commande, le PDF ou la photo de votre client. Elle devient un brouillon de commande que vous vérifiez avant publication.",
+    },
+    {
+      title: "Une seule publication",
+      text: "Sur la bourse de fret pour les transporteurs disposant d’un véhicule approuvé adapté, directement à l’un de vos véhicules habituels, ou d’abord à 2 à 10 de vos propres véhicules, puis seulement sur la bourse.",
+    },
+    {
+      title: "Choisissez une offre",
+      text: "Jusqu’à trois transporteurs peuvent faire une offre. Vous voyez les évaluations, le badge Vérifié, le nombre de courses, la ponctualité, le véhicule et les langues du chauffeur. Pas d’enchères : le prix est celui que vous avez fixé.",
+    },
+    {
+      title: "Suivez chaque étape",
+      text: "Arrivées, chargement, déchargement et alertes de retard dans une seule vue. Les messages au transporteur et au chauffeur sont traduits – chacun lit dans sa propre langue.",
+    },
+    {
+      title: "Livré",
+      text: "Lettre de voiture (CMR) et photos de chargement, de déchargement et des dommages jointes à la course. Un rapport hebdomadaire de toutes les courses, et des rapports en PDF, Excel et CSV.",
+    },
+  ],
+  featuresTitle: "Ce que vous obtenez",
+  features: [
+    {
+      title: "Échanges de remorque, conteneurs, express",
+      text: "Échanges de semi-remorques entre ports, terminaux et clients. Transport de conteneurs de 20, 30, 40 et 45 pieds, avec contrôle du numéro de conteneur. Courses express en fourgon ou en camion.",
+    },
+    {
+      title: "Vos véhicules habituels",
+      text: "Un camion qui a déjà roulé pour vous, et dont le transporteur accepte les commandes directes, peut être ajouté à vos véhicules habituels. Envoyez-lui une course directement, ou proposez-la d’abord à vos propres véhicules.",
+    },
+    {
+      title: "Commandes par e-mail",
+      text: "Votre entreprise reçoit sa propre adresse, vers laquelle vous transférez les e-mails de commande de vos clients. Vous pouvez aussi coller du texte ou importer un PDF ou une photo. La commande devient un brouillon – rien n’est publié sans vous.",
+    },
+    {
+      title: "Chacun dans sa langue",
+      text: "Les messages d’une course entre vous, le transporteur et le chauffeur sont traduits automatiquement. Un transitaire finlandais, un transporteur estonien et un chauffeur polonais se comprennent.",
+    },
+    {
+      title: "Transporteurs vérifiés",
+      text: "Chaque transporteur est vérifié avant sa première course : registre du commerce, licence de transport et assurance, et chaque véhicule est approuvé séparément. Le badge Vérifié indique que les attestations finlandaises de responsabilité du donneur d’ordre (tilaajavastuu) sont valides.",
+    },
+    {
+      title: "API et webhooks",
+      text: "Connectez votre TMS ou votre ERP : API REST et webhooks signés, décrits en OpenAPI 3.1, clé depuis votre tableau de bord. Gratuit – ni abonnement mensuel ni prix par appel.",
+    },
+  ],
+  priceTitle: "Prix",
+  priceText:
+    "Pour les transitaires, RAHTIS est gratuit : pas d’abonnement mensuel, pas de pourcentage sur les courses et pas de frais pour l’API. Le transporteur vous facture directement au prix de la course.",
+  faqTitle: "Questions fréquentes",
+  faq: [
+    {
+      q: "Combien coûte RAHTIS pour un transitaire ?",
+      a: "Rien. Pas d’abonnement mensuel, pas de pourcentage sur les courses, et l’API est gratuite. Ce sont les transporteurs qui paient un abonnement mensuel par véhicule utilisé.",
+    },
+    {
+      q: "Avec qui le contrat est-il conclu ?",
+      a: "Directement avec le transporteur qui accepte la course. Le transporteur vous facture, et RAHTIS ne prend aucune commission.",
+    },
+    {
+      q: "Puis-je travailler avec mes propres transporteurs ?",
+      a: "Oui. Les camions qui ont roulé pour vous peuvent être ajoutés à vos véhicules habituels si leur transporteur accepte les commandes directes. Envoyez une course directement à un camion, ou d’abord à un groupe de 2 à 10 camions, puis sur la bourse de fret.",
+    },
+    {
+      q: "Comment les entreprises sont-elles vérifiées ?",
+      a: "Chaque partie est vérifiée. Transporteurs : registre du commerce, licence de transport et assurance, et chaque véhicule est approuvé par une personne. Les transitaires sont recherchés dans le registre du commerce finlandais ; si l’entreprise n’y est pas trouvée automatiquement, un extrait de registre et l’assurance responsabilité du transitaire sont téléversés avant la publication de la première course. Ainsi, le transporteur sait pour qui il roule.",
+    },
+    {
+      q: "Et si personne ne fait d’offre ou qu’un camion annule ?",
+      a: "Si le transporteur choisi ne confirme pas dans les 15 minutes ou annule, la course retourne sur la bourse et passe aux véhicules adaptés suivants. Si aucune offre n’arrive, vous recevez une notification et pouvez augmenter le prix ou envoyer la course directement à un camion que vous connaissez.",
+    },
+    {
+      q: "Peut-on connecter RAHTIS à notre propre système ?",
+      a: "Oui. Avec l’API REST, vous créez et suivez des courses, et des webhooks signés signalent les changements de statut. L’API est décrite en OpenAPI 3.1 dans la documentation API, et la clé se crée dans votre tableau de bord.",
+    },
+  ],
+  finalTitle: "Publiez votre première course",
+  finalText:
+    "Inscrivez votre entreprise, publiez une course et choisissez parmi les offres. Gratuit pour les transitaires.",
+  teaserEyebrow: "Pour les transitaires",
+  teaserTitle: "Des transporteurs pour vos chargements – gratuitement",
+  teaserText:
+    "Publiez une seule fois échanges de remorque, conteneurs et courses express, choisissez parmi les offres de transporteurs vérifiés et suivez chaque course étape par étape. Sans commission.",
+  teaserCta: "En savoir plus",
+  footerLink: "RAHTIS pour les transitaires",
+  serviceType: "Bourse de fret pour les transitaires",
+  features_ld: [
+    "Échanges de remorque, transport de conteneurs (20–45 ft) et transport express",
+    "Publication sur la bourse de fret, directement à un véhicule habituel ou d’abord à vos propres véhicules",
+    "Jusqu’à trois offres, choisies selon les évaluations et l’équipement",
+    "Brouillon de commande à partir d’un e-mail, d’un PDF ou d’une photo",
+    "Suivi étape par étape, lettre de voiture (CMR) et photos",
+    "Messages traduits automatiquement avec le transporteur et le chauffeur",
+    "Rapport hebdomadaire",
+    "API REST gratuite et webhooks signés",
+  ],
+};
+
 export const FORWARDERS: Record<Locale, LandingCopy> = {
   fi,
   en,
@@ -1141,6 +1365,8 @@ export const FORWARDERS: Record<Locale, LandingCopy> = {
   lt,
   pl,
   de,
+  nl,
+  fr,
   ru,
   ro,
 };

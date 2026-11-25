@@ -125,6 +125,11 @@ async function loadPack(locale: DriverLocale): Promise<DriverPack> {
     /* Немецкий (21.11.2026) — так же срез словаря платформы: перевод экранов водителя в de.ts уже был. */
     case 'de':
       return packOf(await getDictionary('de'));
+    /* Нидерландский и французский (25.11.2026, Бельгия и Нидерланды) — срез словаря платформы. */
+    case 'nl':
+      return packOf(await getDictionary('nl'));
+    case 'fr':
+      return packOf(await getDictionary('fr'));
     default:
       return packOf(await getDictionary('fi'));
   }

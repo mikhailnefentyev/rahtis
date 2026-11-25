@@ -92,8 +92,8 @@ test('база: срок страны в днях тот же, что graceDays 
   assert.match(sql, /grant execute on function public\.record_installment_default_step\(uuid, text, date, date, jsonb, bigint, boolean\) to authenticated/);
 });
 
-test('тексты шагов: все поля на всех десяти языках, подстановки на месте', () => {
-  assert.equal(locales.length, 10);
+test('тексты шагов: все поля на всех двенадцати языках, подстановки на месте', () => {
+  assert.equal(locales.length, 12); // + nl, fr (25.11.2026)
   const keys = Object.keys(DEFAULT_STEPS_TEXTS.en);
   for (const l of locales) {
     const t = DEFAULT_STEPS_TEXTS[l];

@@ -834,7 +834,7 @@ export const sv = {
       'Egna kunder och direktorder, spårningslänk till kunden',
       'Lastbörs för trailerbyten, containrar och expresstransporter',
       'Markarbeten och tippbilar: vägda lass, finska transportdokument för avfall, timmar och fakturor från arbetsplatsen',
-      'Förarapp på 12 språk, fungerar offline',
+      'Förarapp på 14 språk, fungerar offline',
       'Arbetstid och löneuppskattning (ingen löneberäkning): per kilometer, procent av uppdragets pris, timlön, tabellerna i det finska kollektivavtalet (TES) eller avtalad nettolön',
       'Elektronisk fraktsedel (CMR), foton och signatur',
       'Uppföljning av uppdraget steg för steg med larm om förseningar och väntetid',
@@ -853,7 +853,7 @@ export const sv = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'fordon / månad, exkl. moms',
     homeDescription:
-      'RAHTIS är en plattform för transportledning och en lastbörs för åkerier. Hantera flotta, förare, arbetstid och fraktsedlar på ett ställe, ta emot order direkt från egna kunder och fyll tomma bilar från lastbörsen. Trailerbyten, containrar och expresstransporter i Finland, Norden, Baltikum, Polen och Tyskland – uppdragsgivaren publicerar en gång och följer uppdraget steg för steg. För markarbeten: tippbilarnas lass, vägning, timmar och fakturor från arbetsplatsen.',
+      'RAHTIS är en plattform för transportledning och en lastbörs för åkerier. Hantera flotta, förare, arbetstid och fraktsedlar på ett ställe, ta emot order direkt från egna kunder och fyll tomma bilar från lastbörsen. Trailerbyten, containrar och expresstransporter i Finland, Norden, Baltikum, Polen, Tyskland, Belgien och Nederländerna – uppdragsgivaren publicerar en gång och följer uppdraget steg för steg. För markarbeten: tippbilarnas lass, vägning, timmar och fakturor från arbetsplatsen.',
     termsDescription: 'Användarvillkor för RAHTIS: parternas ansvar, hur ett uppdrag genomförs, abonnemanget samt avtalets giltighetstid.',
     privacyDescription:
       'Hur RAHTIS behandlar personuppgifter: vad som samlas in, vad det används till, hur länge det sparas och vilka rättigheter den registrerade har.',
@@ -1301,7 +1301,7 @@ export const sv = {
       'Efter ett uppdrag visar appen vad det blev och var månaden står just nu. Siffrorna är en uppskattning utifrån den modell åkeriet valt eller kollektivavtalets tabeller, inte en lönespecifikation.',
     ai9: 'Förarens eget språk',
     ai9Text:
-      'Appen talar telefonens språk: finska, engelska, estniska, ryska, svenska, lettiska, litauiska, polska, norska, danska, rumänska och tyska. Språket kan också väljas i profilen.',
+      'Appen talar telefonens språk: finska, engelska, estniska, ryska, svenska, lettiska, litauiska, polska, norska, danska, rumänska, tyska, nederländska och franska. Språket kan också väljas i profilen.',
 
     servicesEyebrow: 'Tjänsten växer i etapper',
     servicesTitle: "Trailerbyten, containrar, expressfrakt och tippbilar — allt redan i drift",
@@ -1309,7 +1309,7 @@ export const sv = {
     service1: 'Trailerbyten',
     service1Text:
       'En dragbil hämtar trailern i en hamn eller terminal, sköter avtalad lastning och lossning och levererar trailern till nästa avtalade plats.',
-    service1Text2: 'Vi verkar i hamnar vid Östersjön och Nordsjön: Finland, Sverige, Norge, Danmark, Estland, Lettland, Litauen, Polen och Tyskland.',
+    service1Text2: 'Vi verkar i hamnar vid Östersjön och Nordsjön: Finland, Sverige, Norge, Danmark, Estland, Lettland, Litauen, Polen, Tyskland, Belgien och Nederländerna.',
     service2: 'Containertransport',
     service2Text:
       'Dragbilen hämtar containern i en hamn eller terminal – tom eller lastad – och levererar den dit det är avtalat. På returen går containern tillbaka till hamnen.',
@@ -3066,7 +3066,7 @@ export const sv = {
     saveDraft: 'Spara utkast',
     draftSaved: 'Sparat som utkast',
     required: 'behövs för att publicera ordrar',
-    registerHint: 'Registreringsbevis eller motsvarande officiellt utdrag från det land där företaget är registrerat godtas – till exempel Handelsregisterauszug eller Gewerbeanmeldung i Tyskland, odpis z KRS eller wydruk z CEIDG i Polen och firmaattest i Norge. I Rumänien godtas ett certificat constatator (ONRC).',
+    registerHint: 'Registreringsbevis eller motsvarande officiellt utdrag från det land där företaget är registrerat godtas – till exempel Handelsregisterauszug eller Gewerbeanmeldung i Tyskland, odpis z KRS eller wydruk z CEIDG i Polen och firmaattest i Norge. I Rumänien godtas ett certificat constatator (ONRC). I Belgien godtas ett utdrag ur företagsregistret KBO/BCE och i Nederländerna ett utdrag ur KVK:s handelsregister (uittreksel Handelsregister).',
     insuranceIntro: 'Behövs innan du publicerar ordrar. Skicka försäkringsbeviset för speditörens ansvarsförsäkring för granskning. Åkerierna ser den granskade försäkringen och dess giltighetstid.',
     insuranceIntroOwner: 'Behövs innan du publicerar ordrar. Skicka försäkringsbeviset för företagets ansvarsförsäkring för granskning. Åkerierna ser den granskade försäkringen och dess giltighetstid.',
     adminTitle: 'Publicering och tilldelning av transporter',

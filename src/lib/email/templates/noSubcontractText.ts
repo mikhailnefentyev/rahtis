@@ -360,8 +360,8 @@ const lt: NoticeTexts = {
   questions: 'Klausimų? Tiesiog atsakykite į šį laišką.',
 };
 
-/* Румынским компаниям (с 16.11.2026) уведомление 6.11 не отправлялось — английский текст на случай повторной рассылки. */
-const TEXTS: Record<NoticeLocale, NoticeTexts> = { fi, en, sv, ru, pl, de, et, lv, lt, ro: en };
+/* Румынским компаниям (с 16.11.2026) уведомление 6.11 не отправлялось — английский текст на случай повторной рассылки. Так же бельгийским и нидерландским (nl, fr — с 25.11.2026). */
+const TEXTS: Record<NoticeLocale, NoticeTexts> = { fi, en, sv, ru, pl, de, et, lv, lt, ro: en, nl: en, fr: en };
 
 /** Всё, из чего layout собирает письмо: тема, шапка, блоки, подвал. */
 export type NoticeContent = {

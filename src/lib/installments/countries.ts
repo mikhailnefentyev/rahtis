@@ -233,6 +233,9 @@ export const INSTALLMENT_COUNTRIES: Record<CountryCode, InstallmentCountryEntry>
    * НДС (art. 292). Все счета — только в RO e-Factura и только продавцом.
    */
   RO: { open: true, rules: 'RO_CC1755', contract: 'RO_RATE', contractLanguage: 'ro', vatOnFirstInvoice: false, sellerInvoices: true },
+  /* Бельгия и Нидерланды (25.11.2026): страны платформы, рассрочка пока закрыта — право стран не изучено. */
+  BE: CLOSED,
+  NL: CLOSED,
 };
 
 export type InstallmentCountry = {

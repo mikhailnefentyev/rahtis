@@ -858,7 +858,7 @@ export const fi = {
       'Omat asiakkaat ja suorat tilaukset, seurantalinkki asiakkaalle',
       'Rahtipörssi (tarjouspöytä) irtoperille, konteille ja pikakuljetuksille',
       'Maansiirto ja kippiautot: kuormat punnituksineen, siirtoasiakirjat, tunnit ja laskut työmaalta',
-      'Kuljettajan sovellus 12 kielellä, toimii ilman verkkoa',
+      'Kuljettajan sovellus 14 kielellä, toimii ilman verkkoa',
       'Työaika ja palkka-arvio (ei palkanlaskenta): kilometripalkka, prosentti keikasta, tuntipalkka, TES:n taulukot tai sovittu nettopalkka',
       'Sähköinen rahtikirja, kuvat ja allekirjoitus',
       'Kuljetuksen seuranta vaihe vaiheelta, myöhästymis- ja seisontahälytykset',
@@ -877,7 +877,7 @@ export const fi = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'auto / kuukausi, alv 0 %',
     homeDescription:
-      'RAHTIS on kuljetusliikkeen työalusta ja rahtipörssi. Hallitse kalustoa, kuljettajia, työaikaa ja rahtikirjoja yhdessä paikassa, ota tilaukset suoraan omilta asiakkailtasi ja täytä vapaat autot tarjouspöydältä. Irtoperät, kontit ja pikakuljetukset Suomessa, Pohjoismaissa, Baltiassa, Puolassa ja Saksassa — tilaaja saa tekijän yhdellä julkaisulla ja näkee kuljetuksen vaihe vaiheelta. Maansiirtoon kippiautoilla: kuormat, punnitukset, tunnit ja laskut työmaalta.',
+      'RAHTIS on kuljetusliikkeen työalusta ja rahtipörssi. Hallitse kalustoa, kuljettajia, työaikaa ja rahtikirjoja yhdessä paikassa, ota tilaukset suoraan omilta asiakkailtasi ja täytä vapaat autot tarjouspöydältä. Irtoperät, kontit ja pikakuljetukset Suomessa, Pohjoismaissa, Baltiassa, Puolassa, Saksassa, Belgiassa ja Alankomaissa — tilaaja saa tekijän yhdellä julkaisulla ja näkee kuljetuksen vaihe vaiheelta. Maansiirtoon kippiautoilla: kuormat, punnitukset, tunnit ja laskut työmaalta.',
     termsDescription:
       'RAHTIS-palvelun käyttöehdot: osapuolten vastuut, kuljetuksen kulku, kuukausimaksut ja sopimuksen voimassaolo.',
     privacyDescription:
@@ -1412,7 +1412,7 @@ export const fi = {
       'Keikan jälkeen sovellus näyttää, paljonko siitä kertyi ja mihin kuukauden summa on noussut. Luvut ovat arvio kuljetusliikkeen valitsemasta mallista tai työehtosopimuksen taulukoista, eivät palkkalaskelma.',
     ai9: 'Kuljettajan oma kieli',
     ai9Text:
-      'Sovellus puhuu puhelimen kieltä: suomi, englanti, viro, venäjä, ruotsi, latvia, liettua, puola, norja, tanska, romania ja saksa. Kielen voi myös valita itse profiilista.',
+      'Sovellus puhuu puhelimen kieltä: suomi, englanti, viro, venäjä, ruotsi, latvia, liettua, puola, norja, tanska, romania, saksa, hollanti ja ranska. Kielen voi myös valita itse profiilista.',
 
     servicesEyebrow: 'Palvelu laajenee vaiheittain',
     /*
@@ -1429,7 +1429,7 @@ export const fi = {
     service1: 'Irtoperävaunujen kuljetukset',
     service1Text:
       'Vetoauto noutaa perävaunun satamasta tai terminaalista, hoitaa sovitut lastaukset ja purut ja toimittaa perävaunun seuraavaan sovittuun paikkaan.',
-    service1Text2: 'Toimimme Itämeren ja Pohjanmeren satamissa: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola ja Saksa.',
+    service1Text2: 'Toimimme Itämeren ja Pohjanmeren satamissa: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola, Saksa, Belgia ja Alankomaat.',
     /*
      * Toinen palvelu on kontit, ei yleinen rahti.
      *
@@ -3331,7 +3331,7 @@ export const fi = {
     saveDraft: 'Tallenna luonnos',
     draftSaved: 'Tallennettu luonnoksena',
     required: 'tarvitaan tilausten julkaisemiseen',
-    registerHint: 'Kelpaa kaupparekisteriote tai sen maan vastaava virallinen ote, jossa yrityksesi on rekisteröity – esimerkiksi Saksassa Handelsregisterauszug tai Gewerbeanmeldung, Puolassa odpis z KRS tai wydruk z CEIDG, Ruotsissa registreringsbevis ja Norjassa firmaattest. Romaniassa kelpaa certificat constatator (ONRC).',
+    registerHint: 'Kelpaa kaupparekisteriote tai sen maan vastaava virallinen ote, jossa yrityksesi on rekisteröity – esimerkiksi Saksassa Handelsregisterauszug tai Gewerbeanmeldung, Puolassa odpis z KRS tai wydruk z CEIDG, Ruotsissa registreringsbevis ja Norjassa firmaattest. Romaniassa kelpaa certificat constatator (ONRC). Belgiassa kelpaa ote yritysrekisteristä KBO/BCE ja Alankomaissa KVK:n kaupparekisteriote (uittreksel Handelsregister).',
     insuranceIntro: 'Tarvitaan ennen tilausten julkaisemista. Lähetä huolitsijan vastuuvakuutuksen vakuutustodistus tarkastettavaksi. Kuljetusliikkeet näkevät tarkastetun vakuutuksen ja sen voimassaolopäivän.',
     insuranceIntroOwner: 'Tarvitaan ennen tilausten julkaisemista. Lähetä yrityksesi toiminnan vastuuvakuutuksen vakuutustodistus tarkastettavaksi. Kuljetusliikkeet näkevät tarkastetun vakuutuksen ja sen voimassaolopäivän.',
     adminTitle: 'Julkaiseminen ja kuljetusten antaminen',

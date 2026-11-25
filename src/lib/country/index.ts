@@ -18,7 +18,7 @@
  * только справочно).
  */
 
-export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO';
+export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL';
 
 export type RegistryKind =
   /** Финский PRH/YTJ: открытые данные, название, ALV, ennakkoperintä. */
@@ -52,6 +52,12 @@ export type CountryPack = {
   };
   /** Номер плательщика НДС из номера компании, если он из него следует; иначе его спрашивают отдельно. */
   vatFromBusinessId: ((normalized: string) => string) | null;
+  /**
+   * Проверка формата и контрольной цифры введённого номера НДС (вид «XX…»
+   * без пробелов), где номер спрашивается отдельно и алгоритм известен.
+   * Нет — проверяется только общий вид, остальное скажет VIES.
+   */
+  vatIsValid?: (vat: string) => boolean;
   registry: RegistryKind;
   /** Ссылка на карточку компании в реестре страны для оператора. */
   registryUrl: ((normalized: string) => string) | null;
@@ -159,6 +165,38 @@ function validRoCui(s: string): boolean {
   let r = (weighted(body, [7, 5, 3, 2, 1, 7, 5, 3, 2]) * 10) % 11;
   if (r === 10) r = 0;
   return r === Number(s[s.length - 1]);
+}
+
+/**
+ * Бельгийский номер предприятия (ondernemingsnummer / numéro d'entreprise,
+ * KBO/BCE): 10 цифр, первая 0 или 1; последние две — 97 минус остаток от
+ * деления первых восьми на 97. Сверено на Proximus 0202.239.951 и
+ * AB InBev 0417.497.106 (docs/countries/be.md). Номер с первой цифрой 2 —
+ * единица учреждения (филиал), не компания: не проходит.
+ */
+function validBeEnterprise(s: string): boolean {
+  if (!/^[01]\d{9}$/.test(s)) return false;
+  return 97 - (Number(s.slice(0, 8)) % 97) === Number(s.slice(8));
+}
+
+/**
+ * Нидерландский btw-id: NL + 9 цифр + B + 2 цифры. Верен, если 9 цифр
+ * проходят elfproef (номера юрлиц на основе RSIN) или весь номер проходит
+ * ISO 7064 MOD 97-10 (новые номера eenmanszaak с 2020 года). Алгоритм
+ * Belastingdienst не публикует — взят из python-stdnum и сверен на живых
+ * номерах (docs/countries/nl.md); последнее слово — за VIES.
+ */
+export function validNlVat(vat: string): boolean {
+  const m = /^NL(\d{9})B(\d{2})$/.exec(vat);
+  if (!m) return false;
+  const d = m[1];
+  const elf = (weighted(d, [9, 8, 7, 6, 5, 4, 3, 2]) - Number(d[8])) % 11 === 0 && d !== '000000000';
+  if (elf) return true;
+  const numeric = vat.replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));
+  /* Остаток по 97 по цифрам — число длиннее 2^53, BigInt недоступен при цели сборки ниже ES2020. */
+  let r = 0;
+  for (const ch of numeric) r = (r * 10 + Number(ch)) % 97;
+  return r === 1;
 }
 
 export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
@@ -406,6 +444,70 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     driverLanguage: 'RO',
     sample: { plate: 'B 123 ABC', city: 'Constanța', address: 'Incinta Port, 900900 Constanța', place: 'Port Constanța, Terminal Sud', person: 'Andrei Popescu', email: 'andrei@exemplu.ro' },
   },
+  /*
+   * Бельгия и Нидерланды (25.11.2026): решение владельца — включить и
+   * назвать на витрине сразу, вместе с интерфейсом на нидерландском и
+   * французском. Исследование — docs/countries/be.md и nl.md. Массы,
+   * шаблоны оплаты, документы на грунт, Peppol — отдельной задачей.
+   */
+  BE: {
+    code: 'BE',
+    eu: true,
+    timeZone: 'Europe/Brussels',
+    currency: 'EUR',
+    vatStandardBps: 2100,
+    businessId: {
+      label: 'Ondernemingsnummer / n° d’entreprise',
+      example: '0417.497.106',
+      isValid: validBeEnterprise,
+      /* Приставка BE, точки и пробелы убираются; старые номера из 9 цифр писали без ведущего 0. */
+      normalize: (raw) => {
+        const d = digits(raw.replace(/^\s*BE/i, ''));
+        return d.length === 9 ? `0${d}` : d;
+      },
+    },
+    /* Номер НДС — тот же номер предприятия с приставкой BE; VIES отдаёт название и адрес. */
+    vatFromBusinessId: (id) => `BE${id}`,
+    registry: 'VIES',
+    registryUrl: (id) => `https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=${encodeURIComponent(id)}`,
+    phonePrefix: '+32',
+    /* 1000–9999; за индексом — название города (номер дома из четырёх цифр не годится). */
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zÀ-ÿ])/,
+    enabled: true,
+    marketed: true,
+    /*
+     * Одно значение на страну: нидерландский (Фландрия — большая часть
+     * перевозчиков). Валлонский или брюссельский перевозчик выбирает
+     * французский водителю в профиле, водитель — сам в приложении.
+     */
+    driverLanguage: 'NL',
+    sample: { plate: '1-ABC-123', city: 'Antwerpen', address: 'Scheldelaan 450, 2040 Antwerpen', place: 'Port of Antwerp-Bruges, Deurganckdok', person: 'Jan Peeters', email: 'jan@voorbeeld.be' },
+  },
+  NL: {
+    code: 'NL',
+    eu: true,
+    timeZone: 'Europe/Amsterdam',
+    currency: 'EUR',
+    vatStandardBps: 2100,
+    businessId: {
+      /* KVK-nummer: 8 цифр с ведущими нулями, контрольной цифры нет — проверяется длина. */
+      label: 'KVK-nummer',
+      example: '24395749',
+      isValid: (s) => /^\d{8}$/.test(s),
+      normalize: (raw) => digits(raw.replace(/^\s*KVK/i, '')),
+    },
+    /* btw-id из KVK не выводится — спрашивается в заявке (как у EE и LT). */
+    vatFromBusinessId: null,
+    vatIsValid: validNlVat,
+    registry: 'VIES',
+    registryUrl: (id) => `https://www.kvk.nl/zoeken/?source=all&q=${encodeURIComponent(id)}`,
+    phonePrefix: '+31',
+    postcode: /\b[1-9]\d{3}\s?[A-Z]{2}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'NL',
+    sample: { plate: '12-BBB-3', city: 'Rotterdam', address: 'Europaweg 875, 3199 LD Maasvlakte Rotterdam', place: 'Rotterdam, Maasvlakte II', person: 'Jan de Vries', email: 'jan@voorbeeld.nl' },
+  },
 };
 
 export const COUNTRY_CODES = Object.keys(COUNTRY_PACKS) as CountryCode[];
@@ -491,6 +593,12 @@ export function phonePrefixForLocale(locale: string | null | undefined): string 
   const two = (locale ?? '').slice(0, 2).toUpperCase();
   /* Норвежский водитель — nb/nn, в пакете язык записан как NO. */
   const lang = two === 'NB' || two === 'NN' ? 'NO' : two;
+  /*
+   * Нидерландский — язык и Нидерландов, и Бельгии: nl → +31. Французский
+   * своей страны в пакетах не имеет, кроме Бельгии: fr → +32 (25.11.2026).
+   */
+  if (lang === 'NL') return COUNTRY_PACKS.NL.phonePrefix;
+  if (lang === 'FR') return COUNTRY_PACKS.BE.phonePrefix;
   const code = COUNTRY_CODES.find((c) => COUNTRY_PACKS[c].driverLanguage === lang);
   return code ? COUNTRY_PACKS[code].phonePrefix : COUNTRY_PACKS.FI.phonePrefix;
 }
@@ -553,6 +661,11 @@ export function businessIdLabelByShape(businessId: string, genericLabel: string)
 export function registryName(country: string): string {
   const pack = countryPack(country);
   return pack.registry === 'PRH' ? 'PRH' : pack.registry === 'VIES' ? 'VIES' : pack.registry === 'BRREG' ? 'Brønnøysund' : 'Rekisteri';
+}
+
+/** Верен ли номер НДС по алгоритму страны; страна без алгоритма в пакете — да (проверит VIES). */
+export function vatNumberValid(country: string, vat: string): boolean {
+  return countryPack(country).vatIsValid?.(vat) ?? true;
 }
 
 /** Номер плательщика НДС: из номера компании, если выводится, иначе введённый; в виде «XX…» без пробелов. */

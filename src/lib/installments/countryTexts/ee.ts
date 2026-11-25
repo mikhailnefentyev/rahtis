@@ -287,4 +287,58 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS nu calculează și nu efectuează decontarea. Decontarea finală (lõpparveldus) potrivit punctului 9.6 din contract se face între părți; litigiul îl soluționează instanța. Tratamentul TVA la restituire (factură de stornare sau revânzare) se stabilește cu contabilul. Cumpărătorul cere, în 5 zile lucrătoare de la restituire, radierea sa din registrul de circulație ca utilizator responsabil.',
   },
+  nl: {
+    intro:
+      'Verkoop je eigen vrachtwagen op afbetaling aan een geverifieerde vervoerder, of koop er een op afbetaling. RAHTIS stelt een overeenkomst naar Ests recht op (koop met eigendomsvoorbehoud, võlaõigusseadus § 233), het betalingsschema en de facturen op naam van de verkoper; de koper betaalt rechtstreeks op de rekening van de verkoper.',
+    introSeller:
+      'Verkoop een vrachtwagen op afbetaling aan een geverifieerde vervoerder. Voeg het voertuig toe dat je wilt verkopen; wij controleren de gegevens, en na goedkeuring kun je een advertentie publiceren. RAHTIS stelt een overeenkomst naar Ests recht op (koop met eigendomsvoorbehoud, võlaõigusseadus § 233), het betalingsschema en de facturen op naam van de verkoper; de koper betaalt rechtstreeks op jouw rekening.',
+    notAllowed:
+      'Elk geverifieerd Ests bedrijf dat in RAHTIS is geregistreerd, kan materieel op afbetaling verkopen; de koper is altijd een geverifieerde Estse vervoerder. De verkoop wordt gedaan door de hoofdgebruiker van het bedrijf.',
+    contract: 'Overeenkomst van koop op afbetaling (pdf, in het Ests)',
+    nextSteps:
+      'Vóór de overdracht: overeenkomst ondertekend, eerste factuur betaald, de koper ingeschreven in het Estse verkeersregister (liiklusregister, Transpordiamet) als verantwoordelijke gebruiker (vastutav kasutaja) terwijl de verkoper eigenaar blijft – de verkoper dient de aanvraag in met schriftelijke toestemming van de koper binnen 5 werkdagen na de wijziging; de verplichte motorrijtuigenverzekering (liikluskindlustus) door de koper afgesloten vanaf de dag van overdracht, en de verkoper als begunstigde vermeld op de cascopolis (kasko). Voordat de koper goederen tegen betaling vervoert, verkrijgt hij een afschrift van zijn vergunning voor het voertuig (tegevusloa ärakiri).',
+    invoiceNote:
+      'Facturen worden als pdf verstuurd. Staat de koper in het handelsregister (äriregister) vermeld als ontvanger van e-facturen en vraagt hij om een e-factuur (e-arve), dan moet de verkoper een machineleesbare factuur sturen vanuit zijn eigen boekhoudsoftware – RAHTIS maakt geen e-facturen.',
+    thresholdsText:
+      'De Estse wet kent geen standaarddrempels; die komen uit de overeenkomst (artikel 9.1). De verkoper mag pas beginnen de koop te beëindigen nadat een betaling ten minste 14 dagen achterstallig is en ten minste {tenth} (één termijn) of {twentieth} (twee of meer) achterstallig is – in deze verkoop: benodigde achterstallige termijnen – {needed}. De verkoper moet dan schriftelijk een aanvullende termijn van ten minste 14 dagen geven; pas nadat die is verstreken, mag de verkoper de overeenkomst ontbinden en de vrachtwagen terugvragen.',
+    thresholdTitle: 'Contractuele drempel bereikt: {plate}',
+    threshold:
+      'De achterstallige termijnen halen de drempel van artikel 9.1 van de overeenkomst. De volgende stap is een schriftelijke aanvullende betalingstermijn van ten minste 14 dagen (täiendav tähtaeg, VÕS § 114). Pas als die onbetaald verstrijkt, mag je het hele restant opeisen of de overeenkomst ontbinden en het voertuig terugvragen. Je mag het voertuig niet zelf meenemen: het wordt vrijwillig teruggegeven met een proces-verbaal van teruggave, of via de rechter en een gerechtsdeurwaarder (kohtutäitur). De startonderbreker wordt niet gebruikt voor het innen van schulden.',
+    checkRegister: 'De koper is in het verkeersregister (Transpordiamet) ingeschreven als verantwoordelijke gebruiker (vastutav kasutaja); de verkoper blijft eigenaar.',
+    checkInsurance: 'De verplichte motorrijtuigenverzekering (liikluskindlustus), afgesloten door de koper, is vanaf de dag van overdracht van kracht, en de verkoper staat als begunstigde vermeld op de cascopolis (kasko).',
+    afterPaid:
+      'De eigendom ging over op de koper op de dag van de laatste betaling. Binnen 5 werkdagen dienen de partijen een gezamenlijke aanvraag in bij Transpordiamet om de koper als eigenaar in te schrijven, of meldt de verkoper de overdracht en vraagt de koper de wijziging aan.',
+    terminationHint:
+      'Leg dit vast wanneer je de overeenkomst hebt ontbonden en het voertuig aan je is teruggegeven (vrijwillig of via de rechter en een gerechtsdeurwaarder), of wanneer jij en de koper hebben afgesproken de verkoop te beëindigen. Termijnfacturen en herinneringen stoppen. Dit kan niet ongedaan worden gemaakt.',
+    reasonRepossessed: 'De verkoper heeft de overeenkomst ontbonden en het voertuig is teruggegeven',
+    settlement:
+      'RAHTIS berekent de afrekening niet en voert die ook niet uit. De eindafrekening (lõpparveldus) volgens artikel 9.6 van de overeenkomst wordt tussen de partijen gemaakt; over een geschil beslist de rechter. Hoe de btw bij de teruggave wordt behandeld (creditfactuur of doorverkoop), spreek je af met een boekhouder. De koper vraagt binnen 5 werkdagen na de teruggave aan om als verantwoordelijke gebruiker uit het verkeersregister te worden geschrapt.',
+  },
+  fr: {
+    intro:
+      'Vendez votre propre camion à tempérament à un transporteur vérifié, ou achetez-en un à tempérament. RAHTIS établit un contrat de droit estonien (vente avec réserve de propriété, võlaõigusseadus § 233), l’échéancier et les factures au nom du vendeur ; l’acheteur paie directement sur le compte du vendeur.',
+    introSeller:
+      'Vendez un camion à tempérament à un transporteur vérifié. Ajoutez le véhicule que vous souhaitez vendre ; nous vérifions ses données et, une fois qu’il est validé, vous pouvez publier une annonce. RAHTIS établit un contrat de droit estonien (vente avec réserve de propriété, võlaõigusseadus § 233), l’échéancier et les factures au nom du vendeur ; l’acheteur paie directement sur votre compte.',
+    notAllowed:
+      'Toute entreprise estonienne vérifiée inscrite sur RAHTIS peut vendre du matériel à tempérament ; l’acheteur est toujours un transporteur estonien vérifié. La vente est réalisée par l’utilisateur principal de l’entreprise.',
+    contract: 'Contrat de vente à tempérament (PDF, en estonien)',
+    nextSteps:
+      'Avant la remise : contrat signé, première facture payée, l’acheteur inscrit au registre estonien de la circulation (liiklusregister, Transpordiamet) comme utilisateur responsable (vastutav kasutaja), le vendeur restant propriétaire – le vendeur dépose la demande avec le consentement écrit de l’acheteur dans les 5 jours ouvrables suivant le changement ; l’assurance automobile obligatoire (liikluskindlustus) souscrite par l’acheteur à compter de la date de remise, et le vendeur désigné comme bénéficiaire sur la police tous risques (kasko). Avant de transporter des marchandises pour compte d’autrui, l’acheteur obtient une copie de sa licence d’exploitation pour le véhicule (tegevusloa ärakiri).',
+    invoiceNote:
+      'Les factures sont envoyées en PDF. Si l’acheteur est indiqué au registre du commerce (äriregister) comme destinataire de factures électroniques et demande une facture électronique (e-arve), le vendeur doit envoyer une facture lisible par machine depuis son propre logiciel comptable – RAHTIS ne produit pas de factures électroniques.',
+    thresholdsText:
+      'Le droit estonien ne fixe pas de seuils par défaut ; ils découlent du contrat (article 9.1). Le vendeur ne peut engager la fin de la vente qu’après qu’un paiement est en retard d’au moins 14 jours et qu’au moins {tenth} (une échéance) ou {twentieth} (deux ou plus) est impayé – dans cette vente : échéances en retard nécessaires – {needed}. Le vendeur doit ensuite accorder par écrit un délai supplémentaire d’au moins 14 jours ; ce n’est qu’à son expiration qu’il peut résoudre le contrat et demander la restitution du camion.',
+    thresholdTitle: 'Seuil contractuel atteint : {plate}',
+    threshold:
+      'Les échéances en retard atteignent le seuil de l’article 9.1 du contrat. L’étape suivante est un délai supplémentaire de paiement écrit d’au moins 14 jours (täiendav tähtaeg, VÕS § 114). Ce n’est que s’il expire sans paiement que vous pouvez exiger la totalité du solde ou résoudre le contrat et demander la restitution du véhicule. Vous ne pouvez pas reprendre le véhicule vous-même : il est restitué volontairement avec un procès-verbal de restitution, ou par voie judiciaire et par un huissier de justice (kohtutäitur). L’antidémarrage n’est pas utilisé pour le recouvrement des dettes.',
+    checkRegister: 'L’acheteur est inscrit au registre de la circulation (Transpordiamet) comme utilisateur responsable (vastutav kasutaja) ; le vendeur reste propriétaire.',
+    checkInsurance: 'L’assurance automobile obligatoire (liikluskindlustus) souscrite par l’acheteur est en vigueur à compter de la date de remise, et le vendeur est désigné comme bénéficiaire sur la police tous risques (kasko).',
+    afterPaid:
+      'La propriété est passée à l’acheteur le jour du dernier paiement. Dans les 5 jours ouvrables, les parties déposent une demande conjointe auprès de Transpordiamet pour inscrire l’acheteur comme propriétaire, ou le vendeur déclare le transfert et l’acheteur demande la modification.',
+    terminationHint:
+      'Enregistrez ceci lorsque vous avez résolu le contrat et que le véhicule vous a été restitué (volontairement ou par voie judiciaire et par un huissier de justice), ou lorsque l’acheteur et vous avez convenu de mettre fin à la vente. Les factures d’échéances et les relances s’arrêtent. Cette action est irréversible.',
+    reasonRepossessed: 'Le vendeur a résolu le contrat et le véhicule a été restitué',
+    settlement:
+      'RAHTIS ne calcule ni n’effectue le décompte. Le décompte final (lõpparveldus) prévu à l’article 9.6 du contrat est établi entre les parties ; un litige est tranché par un tribunal. Le traitement de la TVA lors de la restitution (facture d’avoir ou revente) se décide avec un comptable. L’acheteur demande, dans les 5 jours ouvrables suivant la restitution, sa radiation du registre de la circulation en tant qu’utilisateur responsable.',
+  },
 };

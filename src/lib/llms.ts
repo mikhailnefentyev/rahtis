@@ -29,7 +29,8 @@ const eur = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 const pct = (bps: number) => `${bps / 100} %`;
 const euroFi = (cents: number) => (cents / 100).toFixed(2).replace('.', ',');
 
-const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland and Germany';
+/* Бельгия и Нидерланды — с 25.11.2026 (решение владельца: объявить сразу). */
+const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Belgium and the Netherlands';
 /* Интеграции в пилоте (24.11.2026): ни одна не проверена на живом аккаунте клиента; ABAX ждёт регистрации приложения. */
 const GPS = 'Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara and Webfleet; ABAX coming soon';
 
@@ -44,6 +45,8 @@ const LANG_NAME: Record<Locale, string> = {
   de: 'Deutsch',
   ru: 'Русский',
   ro: 'Română',
+  nl: 'Nederlands',
+  fr: 'Français',
 };
 
 function ladderLines(): string[] {
@@ -116,9 +119,9 @@ const CARRIER = `## For carriers (TMS)
 
 const DRIVER = `## Driver app
 
-- Progressive web app in 12 languages: Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German.
+- Progressive web app in 14 languages: Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch, French.
 - Stops in order, navigation, arrival and completion with a tap, load and damage photos, signature, CMR scanned to PDF; works offline (ports, pits) and sends entries when back online.
-- Map of nearly 4,900 truck parking and fuel places in the nine countries; showers and workshops in the Nordics and Estonia.
+- Map of nearly 4,900 truck parking and fuel places in nine countries from Finland to Germany; showers and workshops in the Nordics and Estonia.
 - Training (${SITE_URL}/en/driver/training): short quizzes in the driver app's language on the tachograph and driving and rest times, cargo securing, weights and dimensions, the daily vehicle check, ADR, occupational safety, first aid and road safety; beginner and experienced levels, a cheat sheet per topic and practice exercises (plan a shift, secure a load, axle loads, spot defects on a truck, ADR plates and equipment). Open without signing in; for a driver, progress is saved to the account.`;
 
 const EXCHANGE = `## Freight exchange (load board) and direct orders
@@ -155,15 +158,15 @@ const FORWARDERS_SECTION = `## For freight forwarders
 const TRAILER_SWAP_SECTION = `## Trailer swaps in ports (for carriers)
 
 - Page: ${SITE_URL}${trailerSwapPath('en')} (${SITE_URL}${trailerSwapPath('fi')}).
-- For carriers doing unaccompanied semi-trailer swaps between ports, terminals and customers. Ports and ferry/container terminals in all nine countries, for example Helsinki Vuosaari, Turku and HaminaKotka (FI), Muuga and Paldiski (EE), Riga and Ventspils (LV), Klaipėda (LT), Kapellskär, Stockholm and Gothenburg (SE), Oslo (NO), Copenhagen and Esbjerg (DK), Gdynia and Świnoujście (PL), Travemünde, Rostock, Kiel and Hamburg (DE).
+- For carriers doing unaccompanied semi-trailer swaps between ports, terminals and customers. Ports and ferry/container terminals in all eleven countries, for example Helsinki Vuosaari, Turku and HaminaKotka (FI), Muuga and Paldiski (EE), Riga and Ventspils (LV), Klaipėda (LT), Kapellskär, Stockholm and Gothenburg (SE), Oslo (NO), Copenhagen and Esbjerg (DK), Gdynia and Świnoujście (PL), Travemünde, Rostock, Kiel and Hamburg (DE), Antwerp and Zeebrugge (BE), Rotterdam, Hoek van Holland, IJmuiden and Amsterdam (NL).
 - Load-board jobs near the carrier's trucks ranked by empty kilometres; own customers' jobs with a tracking link; order e-mails become drafts for the truck named in the order.
-- Driver app in 12 languages with stops, arrival, photos, signature, CMR scanner, offline mode; trailers and combinations with maximum weights by country; GPS integrations (pilot) and fuel; working time, driver pay estimate and profit per truck.
+- Driver app in 14 languages with stops, arrival, photos, signature, CMR scanner, offline mode; trailers and combinations with maximum weights by country; GPS integrations (pilot) and fuel; working time, driver pay estimate and profit per truck.
 - Price: the carrier subscription above — first vehicle free, no percentage on any job.`;
 
 const ABOUT = `## Company
 
 - Platform name: RAHTIS. Legal entity: ${APP.operator.legalName}, Finland, business ID (Y-tunnus) ${APP.operator.businessId}.
-- Web interface in 10 languages (Finnish, English, Swedish, Estonian, Latvian, Lithuanian, Polish, German, Russian, Romanian). Companies are checked against registers: PRH/YTJ open data for Finland, the Brønnøysund registers for Norway, EU VIES (VAT number) for other EU countries, and by hand in the national register where no automatic check exists; carriers also by operating licence and insurance. Every application is approved by a person; a register match shows the company exists, not that the applicant represents it.
+- Web interface in 12 languages (Finnish, English, Swedish, Estonian, Latvian, Lithuanian, Polish, German, Dutch, French, Russian, Romanian). Companies are checked against registers: PRH/YTJ open data for Finland, the Brønnøysund registers for Norway, EU VIES (VAT number) for other EU countries, and by hand in the national register where no automatic check exists; carriers also by operating licence and insurance. Every application is approved by a person; a register match shows the company exists, not that the applicant represents it.
 - Load board order: loads are listed by publication time, newest first — no paid placement and no ranking by price, rating or subscription. A load is shown to carriers with an approved vehicle suitable for that transport type; a shipper can first offer it to a chosen group of vehicles for a limited time. Up to three carriers can offer; the chosen carrier confirms within 15 minutes or the load returns to the board.
 - Company checks: public registers at registration (PRH/YTJ, EU VIES, Brønnøysund for Norway), repeated weekly for shippers ordering directly; contractor documents and liability insurance checked by staff; each vehicle approved before it can take loads.
 - Complaints about the platform (account decisions, removed payment reports, document checks, technical problems) go to ${APP.operator.email}, are handled in order of arrival and answered in writing with reasons. Rules: ${SITE_URL}/en/rules.
@@ -171,7 +174,7 @@ const ABOUT = `## Company
 
 const FI = `## Suomeksi
 
-RAHTIS on kalustonhallintajärjestelmä ja kuljetusten hallintajärjestelmä (TMS) sekä rahtipörssi kuljetusliikkeille ja rahdinantajille: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola ja Saksa. Kuljetusliike hallitsee samassa paikassa kalustoa ja ajoneuvoyhdistelmiä, kuljettajia, polttoainetta, GPS-seurantaa, kannattavuutta, työaikaa, rahtikirjoja ja omia asiakkaitaan. Tarjouspöydältä eli rahtipörssistä hyväksytyt kuljetusliikkeet ottavat irtoperien vaihtoja, konttikuljetuksia ja pikakuljetuksia. Asiakkaan tilaussähköpostista syntyy tilausluonnos tilauksessa mainitulle autolle. Maansiirtoon kippiautoilla: kuormat punnituksineen, siirtoasiakirjat rakennusjätteelle ja pilaantuneelle maa-ainekselle, tunnit ja laskut työmaalta (${SITE_URL}/fi/maansiirto). Huolitsijoille: ${SITE_URL}${forwardersPath('fi')}. Perävaunun vaihto satamissa: ${SITE_URL}${trailerSwapPath('fi')}. Kuljetussopimus syntyy aina suoraan rahdinantajan ja kuljetusliikkeen välillä, eikä keikoista peritä prosenttia; rahdinantajalle palvelu on maksuton. Kuljetusliikkeen kuukausimaksu käytössä olevista autoista: ensimmäinen auto maksutta, jokainen seuraava ${euroFi(SUBSCRIPTION_LADDER[SUBSCRIPTION_LADDER.length - 1].cents)} € kuukaudessa (alv 0 %), ${ON_REQUEST_FROM} autosta alkaen tarjouksen mukaan; vuosi etukäteen −${ANNUAL_DISCOUNT_BPS / 100} %, ensimmäinen kuukausi maksutta. Ylläpitäjä ${APP.operator.legalName} (Y-tunnus ${APP.operator.businessId}).`;
+RAHTIS on kalustonhallintajärjestelmä ja kuljetusten hallintajärjestelmä (TMS) sekä rahtipörssi kuljetusliikkeille ja rahdinantajille: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola, Saksa, Belgia ja Alankomaat. Kuljetusliike hallitsee samassa paikassa kalustoa ja ajoneuvoyhdistelmiä, kuljettajia, polttoainetta, GPS-seurantaa, kannattavuutta, työaikaa, rahtikirjoja ja omia asiakkaitaan. Tarjouspöydältä eli rahtipörssistä hyväksytyt kuljetusliikkeet ottavat irtoperien vaihtoja, konttikuljetuksia ja pikakuljetuksia. Asiakkaan tilaussähköpostista syntyy tilausluonnos tilauksessa mainitulle autolle. Maansiirtoon kippiautoilla: kuormat punnituksineen, siirtoasiakirjat rakennusjätteelle ja pilaantuneelle maa-ainekselle, tunnit ja laskut työmaalta (${SITE_URL}/fi/maansiirto). Huolitsijoille: ${SITE_URL}${forwardersPath('fi')}. Perävaunun vaihto satamissa: ${SITE_URL}${trailerSwapPath('fi')}. Kuljetussopimus syntyy aina suoraan rahdinantajan ja kuljetusliikkeen välillä, eikä keikoista peritä prosenttia; rahdinantajalle palvelu on maksuton. Kuljetusliikkeen kuukausimaksu käytössä olevista autoista: ensimmäinen auto maksutta, jokainen seuraava ${euroFi(SUBSCRIPTION_LADDER[SUBSCRIPTION_LADDER.length - 1].cents)} € kuukaudessa (alv 0 %), ${ON_REQUEST_FROM} autosta alkaen tarjouksen mukaan; vuosi etukäteen −${ANNUAL_DISCOUNT_BPS / 100} %, ensimmäinen kuukausi maksutta. Ylläpitäjä ${APP.operator.legalName} (Y-tunnus ${APP.operator.businessId}).`;
 
 /** Короткая справка: суть, цены, ссылки на каждый язык. */
 export function llmsTxt(): string {

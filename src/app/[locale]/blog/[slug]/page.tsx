@@ -74,6 +74,8 @@ const OG_LOCALE: Record<string, string> = {
   lt: 'lt_LT',
   pl: 'pl_PL',
   de: 'de_DE',
+  nl: 'nl_NL',
+  fr: 'fr_BE',
   ru: 'ru_RU',
   ro: 'ro_RO',
 };

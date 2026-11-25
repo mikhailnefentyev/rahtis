@@ -834,7 +834,7 @@ export const pl = {
       'Własni klienci i zlecenia bezpośrednie, link do śledzenia dla klienta',
       'Giełda ładunków (tablica ofert) dla wymian naczep, kontenerów i transportu ekspresowego',
       'Roboty ziemne i wywrotki: ważone kursy, fińskie dokumenty przewozu odpadów, godziny i faktury z budowy',
-      'Aplikacja kierowcy w 12 językach, działa offline',
+      'Aplikacja kierowcy w 14 językach, działa offline',
       'Czas pracy i szacunkowe wynagrodzenie (to nie lista płac): za kilometr, procent od frachtu, stawka godzinowa, tabele fińskiego układu zbiorowego pracy (TES) lub uzgodnione wynagrodzenie netto',
       'Elektroniczny list przewozowy (CMR), zdjęcia i podpis',
       'Śledzenie przewozu krok po kroku z alertami o opóźnieniach i czasie oczekiwania',
@@ -853,7 +853,7 @@ export const pl = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'pojazd / miesiąc, netto',
     homeDescription:
-      'RAHTIS to platforma do zarządzania transportem i giełda ładunków dla przewoźników. Flota, kierowcy, czas pracy i listy przewozowe w jednym miejscu, zlecenia prosto od własnych klientów, a wolne auta zapełnisz z giełdy. Wymiany naczep, kontenery i transport ekspresowy w Finlandii, Skandynawii, krajach bałtyckich, Polsce i Niemczech — zleceniodawca publikuje zlecenie raz i śledzi przewóz krok po kroku. Do robót ziemnych: kursy wywrotek, ważenia, godziny i faktury z budowy.',
+      'RAHTIS to platforma do zarządzania transportem i giełda ładunków dla przewoźników. Flota, kierowcy, czas pracy i listy przewozowe w jednym miejscu, zlecenia prosto od własnych klientów, a wolne auta zapełnisz z giełdy. Wymiany naczep, kontenery i transport ekspresowy w Finlandii, Skandynawii, krajach bałtyckich, Polsce, Niemczech, Belgii i Holandii — zleceniodawca publikuje zlecenie raz i śledzi przewóz krok po kroku. Do robót ziemnych: kursy wywrotek, ważenia, godziny i faktury z budowy.',
     termsDescription: 'Regulamin RAHTIS: obowiązki stron, przebieg przewozu, abonament oraz okres obowiązywania umowy.',
     privacyDescription:
       'Jak RAHTIS przetwarza dane osobowe: co jest zbierane, w jakim celu, jak długo jest przechowywane i jakie prawa ma osoba, której dane dotyczą.',
@@ -1301,7 +1301,7 @@ export const pl = {
       'Po przewozie aplikacja pokazuje, ile wyszło i jak wygląda bieżący miesiąc. Liczby są szacunkiem według modelu wybranego przez przewoźnika lub tabel układu zbiorowego, a nie paskiem wypłaty.',
     ai9: 'Język kierowcy',
     ai9Text:
-      'Aplikacja działa w języku ustawionym w telefonie: fińskim, angielskim, estońskim, rosyjskim, szwedzkim, łotewskim, litewskim, polskim, norweskim, duńskim, rumuńskim i niemieckim. Język można też wybrać w profilu.',
+      'Aplikacja działa w języku ustawionym w telefonie: fińskim, angielskim, estońskim, rosyjskim, szwedzkim, łotewskim, litewskim, polskim, norweskim, duńskim, rumuńskim, niemieckim, niderlandzkim i francuskim. Język można też wybrać w profilu.',
 
     servicesEyebrow: 'Usługa rośnie etapami',
     servicesTitle: "Wymiany naczep, kontenery, przewozy ekspresowe i wywrotki — wszystko już działa",
@@ -1309,7 +1309,7 @@ export const pl = {
     service1: 'Wymiany naczep',
     service1Text:
       'Ciągnik odbiera naczepę z portu lub terminalu, obsługuje ustalone załadunki i rozładunki i dostarcza naczepę w kolejne ustalone miejsce.',
-    service1Text2: 'Działamy w portach Bałtyku i Morza Północnego: Finlandia, Szwecja, Norwegia, Dania, Estonia, Łotwa, Litwa, Polska i Niemcy.',
+    service1Text2: 'Działamy w portach Bałtyku i Morza Północnego: Finlandia, Szwecja, Norwegia, Dania, Estonia, Łotwa, Litwa, Polska, Niemcy, Belgia i Holandia.',
     service2: 'Przewozy kontenerowe',
     service2Text:
       'Ciągnik odbiera kontener z portu lub terminalu — pusty lub pełny — i dostarcza go w ustalone miejsce. W drodze powrotnej kontener wraca do portu.',
@@ -3065,7 +3065,7 @@ export const pl = {
     saveDraft: 'Zapisz szkic',
     draftSaved: 'Zapisano jako szkic',
     required: 'potrzebne do publikowania zleceń',
-    registerHint: 'Akceptujemy odpis z KRS, wydruk z CEIDG lub równoważny urzędowy dokument z kraju, w którym firma jest zarejestrowana – na przykład w Niemczech Handelsregisterauszug lub Gewerbeanmeldung, w Szwecji registreringsbevis, a w Norwegii firmaattest. W Rumunii wystarczy certificat constatator (ONRC).',
+    registerHint: 'Akceptujemy odpis z KRS, wydruk z CEIDG lub równoważny urzędowy dokument z kraju, w którym firma jest zarejestrowana – na przykład w Niemczech Handelsregisterauszug lub Gewerbeanmeldung, w Szwecji registreringsbevis, a w Norwegii firmaattest. W Rumunii wystarczy certificat constatator (ONRC). W Belgii wystarczy wyciąg z rejestru przedsiębiorstw KBO/BCE, a w Holandii wyciąg z rejestru handlowego KVK (uittreksel Handelsregister).',
     insuranceIntro: 'Potrzebne przed publikowaniem zleceń. Prześlij do weryfikacji polisę lub certyfikat ubezpieczenia OC spedytora. Przewoźnicy widzą sprawdzone ubezpieczenie i datę jego ważności.',
     insuranceIntroOwner: 'Potrzebne przed publikowaniem zleceń. Prześlij do weryfikacji polisę lub certyfikat ubezpieczenia OC działalności firmy. Przewoźnicy widzą sprawdzone ubezpieczenie i datę jego ważności.',
     adminTitle: 'Publikowanie i przekazywanie przewozów',

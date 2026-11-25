@@ -271,7 +271,7 @@ export function ApplyForm({
                   name="vat_number"
                   value={vatNumber}
                   onChange={(e) => setVatNumber(e.target.value)}
-                  placeholder={`${country}123456789`}
+                  placeholder={country === 'NL' ? 'NL123456789B01' : `${country}123456789`}
                   required
                 />
               )}

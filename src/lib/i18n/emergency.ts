@@ -13,6 +13,8 @@ export const EMERGENCY_TEXT = {
   pl: ['Serwis w tej chwili nie odpowiada', 'Dane przewozów są bezpieczne. Spróbuj ponownie za chwilę.', 'Spróbuj ponownie'],
   de: ['Der Dienst antwortet gerade nicht', 'Ihre Transportdaten sind gesichert. Bitte versuchen Sie es gleich noch einmal.', 'Erneut versuchen'],
   ru: ['Сервис сейчас не отвечает', 'Данные о перевозках сохранены. Попробуйте ещё раз через минуту.', 'Повторить'],
+  nl: ['De dienst reageert op dit moment niet', 'Je transportgegevens zijn veilig. Probeer het zo meteen opnieuw.', 'Opnieuw proberen'],
+  fr: ['Le service ne répond pas pour le moment', 'Vos données de transport sont en sécurité. Réessayez dans un instant.', 'Réessayer'],
   ro: ['Serviciul nu răspunde momentan', 'Datele transporturilor sunt în siguranță. Încercați din nou peste câteva momente.', 'Încercați din nou'],
 } as const;
 

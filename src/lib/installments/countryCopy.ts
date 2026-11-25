@@ -81,6 +81,18 @@ const COPY: Record<Locale, InstallmentCountryCopy> = {
     differentCountry: 'Vânzarea cu plata în rate se poate încheia doar între firme din aceeași țară. Vânzătorul este din altă țară decât firma dumneavoastră.',
     publicLink: 'Pagina publică de anunțuri',
   },
+  nl: {
+    country: 'Land',
+    otherCountry: 'Alleen verkocht aan bedrijven uit hetzelfde land ({country})',
+    differentCountry: 'Een verkoop op afbetaling kan alleen tussen bedrijven uit hetzelfde land worden gesloten. De verkoper komt uit een ander land dan jouw bedrijf.',
+    publicLink: 'Openbare advertentiepagina',
+  },
+  fr: {
+    country: 'Pays',
+    otherCountry: 'Vendu uniquement aux entreprises du même pays ({country})',
+    differentCountry: 'Une vente à tempérament ne peut être conclue qu’entre entreprises du même pays. Le vendeur est établi dans un autre pays que votre entreprise.',
+    publicLink: 'Page publique des annonces',
+  },
 };
 
 export function installmentCountryCopy(locale: Locale | string): InstallmentCountryCopy {

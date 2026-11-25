@@ -104,6 +104,18 @@ export const COMMON_TEXTS: Record<Locale, InstallmentCommonCopy> = {
     paidOn: 'Vânzarea a fost achitată integral la {date}.',
     allPaid: 'Toate ratele sunt plătite.',
   },
+  nl: {
+    payoff: 'Volledig af te lossen bedrag vandaag: {sum} (artikel 4.6 van het contract).',
+    rateHint: '0 = geen rente. De rente wordt op een aparte regel gefactureerd, los van de prijs; controleer de btw-behandeling bij je boekhouder.',
+    paidOn: 'Volledig afbetaald op {date}.',
+    allPaid: 'Alle termijnen zijn betaald.',
+  },
+  fr: {
+    payoff: 'Montant du remboursement intégral aujourd’hui : {sum} (point 4.6 du contrat).',
+    rateHint: '0 = sans intérêts. Les intérêts sont facturés sur une ligne distincte, séparément du prix ; vérifiez leur traitement TVA auprès de votre comptable.',
+    paidOn: 'Entièrement payé le {date}.',
+    allPaid: 'Toutes les échéances sont payées.',
+  },
 };
 
 /*
@@ -123,6 +135,8 @@ export const LEGAL_NOTICE: Record<Locale, string> = {
   de: 'Der Vertragstext wurde von der Plattform auf Grundlage des Rechts des Landes des Verkäufers ({country}) erstellt. RAHTIS ist nicht Partei des Kaufs und leistet keine Rechtsberatung – lassen Sie den Vertrag vor der Unterzeichnung von Ihrem eigenen Anwalt prüfen.',
   ru: 'Текст договора подготовлен платформой по праву страны продавца ({country}). RAHTIS не является стороной сделки и не даёт юридических консультаций — до подписания покажите договор своему юристу.',
   ro: 'Textul contractului este întocmit de platformă pe baza legii țării vânzătorului ({country}). RAHTIS nu este parte la vânzare și nu oferă consultanță juridică – înainte de semnare, dați contractul spre verificare propriului avocat.',
+  nl: 'De contracttekst is door het platform opgesteld op basis van het recht van het land van de verkoper ({country}). RAHTIS is geen partij bij de verkoop en geeft geen juridisch advies – laat het contract vóór ondertekening door je eigen jurist controleren.',
+  fr: 'Le texte du contrat est préparé par la plateforme sur la base du droit du pays du vendeur ({country}). RAHTIS n’est pas partie à la vente et ne donne pas de conseil juridique – faites vérifier le contrat par votre propre avocat avant de le signer.',
 };
 
 /** Страна со своими текстами кабинета; null — Финляндия и страны без текстов (им показывается основной текст). */

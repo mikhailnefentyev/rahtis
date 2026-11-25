@@ -85,8 +85,8 @@ test('реестр: Польша и Румыния открыты, свои пр
   assert.deepEqual(SELLER_INVOICE_SYSTEMS, { PL: 'KSeF', RO: 'RO e-Factura' });
 });
 
-test('каждая открытая страна: правила, договор, тексты документов и кабинета на всех десяти языках', () => {
-  assert.equal(locales.length, 10);
+test('каждая открытая страна: правила, договор, тексты документов и кабинета на всех двенадцати языках', () => {
+  assert.equal(locales.length, 12); // + nl, fr (25.11.2026)
   for (const code of openInstallmentCountries()) {
     const c = installmentCountry(code);
     assert.ok(INSTALLMENT_RULES[c.rules], code);

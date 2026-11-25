@@ -834,7 +834,7 @@ export const lv = {
       'Savi klienti un tiešie pasūtījumi, izsekošanas saite klientam',
       'Kravu birža (piedāvājumu tabula) piekabju maiņai, konteineriem un ekspresa pārvadājumiem',
       'Zemes darbi un pašizgāzēji: svērtās kravas, Somijas atkritumu pavadzīmes, stundas un rēķini no objekta',
-      'Vadītāja lietotne 12 valodās, darbojas bez interneta',
+      'Vadītāja lietotne 14 valodās, darbojas bez interneta',
       'Darba laiks un algas aplēse (nevis algu aprēķins): par kilometru, procenti no reisa cenas, stundas likme, Somijas darba koplīguma (TES) tabulas vai norunāta neto alga',
       'Elektroniskā pavadzīme (CMR), foto un paraksts',
       'Reisa izsekošana pa posmiem ar brīdinājumiem par kavēšanos un gaidīšanu',
@@ -853,7 +853,7 @@ export const lv = {
     /* Единица цены абонемента в разметке: за машину в месяц, без налога. */
     priceUnit: 'automašīna / mēnesī, bez PVN',
     homeDescription:
-      'RAHTIS ir transporta vadības platforma un kravu birža pārvadātājiem. Pārvaldiet autoparku, vadītājus, darba laiku un pavadzīmes vienuviet, saņemiet pasūtījumus tieši no saviem klientiem un noslogojiet brīvās mašīnas ar reisiem no biržas. Piekabju maiņa, konteineri un ekspresa pārvadājumi Somijā, Ziemeļvalstīs, Baltijā, Polijā un Vācijā — pasūtītājs vienā publikācijā atrod izpildītāju un redz pārvadājumu soli pa solim. Zemes darbiem: pašizgāzēju kravas, svēršana, stundas un rēķini no objekta.',
+      'RAHTIS ir transporta vadības platforma un kravu birža pārvadātājiem. Pārvaldiet autoparku, vadītājus, darba laiku un pavadzīmes vienuviet, saņemiet pasūtījumus tieši no saviem klientiem un noslogojiet brīvās mašīnas ar reisiem no biržas. Piekabju maiņa, konteineri un ekspresa pārvadājumi Somijā, Ziemeļvalstīs, Baltijā, Polijā, Vācijā, Beļģijā un Nīderlandē — pasūtītājs vienā publikācijā atrod izpildītāju un redz pārvadājumu soli pa solim. Zemes darbiem: pašizgāzēju kravas, svēršana, stundas un rēķini no objekta.',
     termsDescription: 'RAHTIS lietošanas noteikumi: pušu atbildība, kā noris pārvadājums, abonēšanas maksa, līguma termiņš.',
     privacyDescription:
       'Kā RAHTIS apstrādā personas datus: kādus datus vāc, kam tos izmanto, cik ilgi tos glabā un kādas tiesības ir datu subjektam.',
@@ -1301,7 +1301,7 @@ export const lv = {
       'Pēc reisa lietotne parāda, cik par to nopelnīts un cik sanāk mēnesī kopā. Tā ir aplēse pēc pārvadātāja izvēlētā modeļa vai darba koplīguma tabulām, nevis algas lapiņa.',
     ai9: 'Vadītāja dzimtā valoda',
     ai9Text:
-      'Lietotne runā telefona valodā: somu, angļu, igauņu, krievu, zviedru, latviešu, lietuviešu, poļu, norvēģu, dāņu, rumāņu un vācu. Valodu var izvēlēties arī profilā.',
+      'Lietotne runā telefona valodā: somu, angļu, igauņu, krievu, zviedru, latviešu, lietuviešu, poļu, norvēģu, dāņu, rumāņu, vācu, nīderlandiešu un franču. Valodu var izvēlēties arī profilā.',
 
     servicesEyebrow: 'Pakalpojums aug pa posmiem',
     servicesTitle: "Piekabju maiņa, konteineri, steidzami pārvadājumi un pašizgāzēji – viss jau darbojas",
@@ -1309,7 +1309,7 @@ export const lv = {
     service1: 'Piekabju maiņa',
     service1Text:
       'Vilcējs paņem piekabi ostā vai terminālī, veic norunātās iekraušanas un izkraušanas un nogādā piekabi nākamajā norunātajā vietā.',
-    service1Text2: 'Strādājam Baltijas jūras un Ziemeļjūras ostās: Somijā, Zviedrijā, Norvēģijā, Dānijā, Igaunijā, Latvijā, Lietuvā, Polijā un Vācijā.',
+    service1Text2: 'Strādājam Baltijas jūras un Ziemeļjūras ostās: Somijā, Zviedrijā, Norvēģijā, Dānijā, Igaunijā, Latvijā, Lietuvā, Polijā, Vācijā, Beļģijā un Nīderlandē.',
     service2: 'Konteineru pārvadājumi',
     service2Text:
       'Vilcējs paņem konteineru ostā vai terminālī — tukšu vai pilnu — un nogādā to norunātajā vietā. Atpakaļceļā konteiners atgriežas ostā.',
@@ -3066,7 +3066,7 @@ export const lv = {
     saveDraft: 'Saglabāt melnrakstu',
     draftSaved: 'Saglabāts kā melnraksts',
     required: 'nepieciešams pasūtījumu publicēšanai',
-    registerHint: 'Der uzņēmumu reģistra izziņa vai tās valsts līdzvērtīgs oficiāls izraksts, kurā uzņēmums ir reģistrēts, – piemēram, Vācijā Handelsregisterauszug vai Gewerbeanmeldung, Polijā odpis z KRS vai wydruk z CEIDG, Zviedrijā registreringsbevis un Norvēģijā firmaattest. Rumānijā der certificat constatator (ONRC).',
+    registerHint: 'Der uzņēmumu reģistra izziņa vai tās valsts līdzvērtīgs oficiāls izraksts, kurā uzņēmums ir reģistrēts, – piemēram, Vācijā Handelsregisterauszug vai Gewerbeanmeldung, Polijā odpis z KRS vai wydruk z CEIDG, Zviedrijā registreringsbevis un Norvēģijā firmaattest. Rumānijā der certificat constatator (ONRC). Beļģijā der izraksts no uzņēmumu reģistra KBO/BCE, Nīderlandē – KVK komercreģistra izraksts (uittreksel Handelsregister).',
     insuranceIntro: 'Nepieciešams pirms pasūtījumu publicēšanas. Nosūtiet pārbaudei ekspeditora civiltiesiskās atbildības apdrošināšanas apliecību. Pārvadātāji redz pārbaudīto apdrošināšanu un tās derīguma termiņu.',
     insuranceIntroOwner: 'Nepieciešams pirms pasūtījumu publicēšanas. Nosūtiet pārbaudei uzņēmuma civiltiesiskās atbildības apdrošināšanas apliecību. Pārvadātāji redz pārbaudīto apdrošināšanu un tās derīguma termiņu.',
     adminTitle: 'Publicēšana un pārvadājumu nodošana',
