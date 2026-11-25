@@ -532,6 +532,8 @@ export const COUNTRY_TZ: Readonly<Record<string, string>> = {
   PL: 'Europe/Warsaw', PT: 'Europe/Lisbon', RO: 'Europe/Bucharest', RS: 'Europe/Belgrade',
   RU: 'Europe/Moscow', SE: 'Europe/Stockholm', SI: 'Europe/Ljubljana', SK: 'Europe/Bratislava',
   TR: 'Europe/Istanbul', UA: 'Europe/Kyiv',
+  // Средний коридор Европа — Турция — Кавказ — Казахстан (25.11.2026, просьба клиента).
+  AZ: 'Asia/Baku', GE: 'Asia/Tbilisi', KZ: 'Asia/Almaty',
 };
 
 /** Пояс страны по таблице; неизвестная — null (решает вызывающий). */
@@ -543,7 +545,10 @@ export function countryTimeZone(country: string | null | undefined): string | nu
  * Страны, в которых ищутся адреса (TomTom countrySet) — шире, чем страны
  * заявок (CountryPack.enabled): рейс RO→HU→AT→DE строится через страны,
  * из которых компании на платформу не принимаются.
- * ЕС + ЕЭЗ (IS, LI, NO) + CH, GB, UA, MD, RS, TR, BA, MK, AL, ME.
+ * ЕС + ЕЭЗ (IS, LI, NO) + CH, GB, UA, MD, RS, TR, BA, MK, AL, ME
+ * и Средний коридор в Азию: GE, AZ, KZ (25.11.2026 — клиенту нужны рейсы из Европы
+ * в Турцию, Грузию и Казахстан; путь через Россию для машин ЕС закрыт санкциями,
+ * поэтому Азербайджан с паромом Баку — Актау тоже нужен).
  */
 export const ADDRESS_COUNTRIES: readonly string[] = [
   // ЕС
@@ -553,6 +558,8 @@ export const ADDRESS_COUNTRIES: readonly string[] = [
   'IS', 'LI', 'NO',
   // прочие страны рейсов
   'CH', 'GB', 'UA', 'MD', 'RS', 'TR', 'BA', 'MK', 'AL', 'ME',
+  // Средний коридор: Грузия, Азербайджан, Казахстан
+  'GE', 'AZ', 'KZ',
 ];
 
 
