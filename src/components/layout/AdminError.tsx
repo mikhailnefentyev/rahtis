@@ -28,6 +28,8 @@ export async function AdminError({
     reviewNoteRequired: t.moderation.reviewNoteRequired,
     onlyForward: t.billing.onlyForward,
     notDone: t.billing.notDone,
+    dualRoleNote: t.dualRole.adminNoteRequired,
+    dualRoleBusy: t.dualRole.adminBusy,
     generic: t.error.generic,
   };
 

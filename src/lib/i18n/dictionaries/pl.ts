@@ -5620,6 +5620,31 @@ export const pl = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Wybierz rolę",
+    badge: "Obie role",
+    ownOrder: "Nie można złożyć oferty na własne zlecenie ani go przyjąć.",
+    resale: "Transportu nie można opublikować ponownie: trasa pokrywa się z transportem, który Państwa firma wykonuje jako przewoźnik. Transportu przyjętego jako przewoźnik nie wolno odsprzedawać.",
+    quotePeek: "Nie można zaoferować ceny: mniej niż 48 godzin temu opublikowali Państwo własne zapytanie o cenę na tej samej trasie.",
+    roleNotEnabled: "Państwa firma nie ma tej roli. Drugą rolę włączają administratorzy RAHTIS.",
+    adminTitle: "Obie role",
+    adminIntro: "Druga rola jest włączana dopiero po sprawdzeniu floty, licencji i ubezpieczeń. Obowiązują zwykłe wymagania dla przewoźnika: przed przyjmowaniem transportów licencja i ubezpieczenie muszą być ważne, a pojazdy zatwierdzone. Firma nie może składać ofert na własne zlecenia, ponownie publikować przyjętego transportu ani używać własnych zapytań o cenę do poznawania cen konkurentów.",
+    adminEnableCarrier: "Włącz rolę przewoźnika",
+    adminEnableShipper: "Włącz rolę zleceniodawcy",
+    adminDisableCarrier: "Odbierz rolę przewoźnika",
+    adminDisableShipper: "Odbierz rolę zleceniodawcy",
+    adminNoteLabel: "Notatka",
+    adminNotePlaceholder: "Co sprawdzono (flota, licencja, ubezpieczenie) lub dlaczego rola jest odbierana",
+    adminNoteRequired: "Wpisz notatkę: co sprawdzono lub dlaczego rola jest odbierana.",
+    adminBusy: "Roli nie można odebrać, dopóki ma otwarte oferty, transporty lub zlecenia. Aby natychmiast wstrzymać działalność, zamroź firmę.",
+    adminSince: "Włączona od {date}",
+    adminHistory: "Zmiany",
+    adminResaleTitle: "Zgoda na ponowną publikację",
+    adminResaleHint: "Jeśli zlecenie zostało zablokowane, bo jego trasa pokrywa się z transportem wykonywanym przez firmę, administratorzy mogą z uzasadnionego powodu zezwolić na publikację tego jednego zlecenia.",
+    adminResaleRef: "Numer zlecenia (RS-…)",
+    adminResaleButton: "Zezwól na publikację",
+  },
   boardQuotes: {
     pricingQUOTE: "Zapytaj o cenę",
     formHint: "Przewoźnicy podają swoją cenę (netto), a Ty wybierasz najlepszą ofertę. Przyjmujemy do dziesięciu ofert, a na wybór nie ma terminu.",

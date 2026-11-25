@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
+import { companyRoles, resolveActiveRole, type WorkRole } from '@/lib/companies/roles';
 import type { Company, PartyRole, Profile } from '@/types/db';
 
 /**
@@ -29,7 +30,14 @@ export type Viewer =
       userId: string;
       email: string | null;
       profile: Profile;
+      /**
+       * Роль, с которой работает пользователь. У компании с двумя ролями —
+       * выбранная в шапке, если компания её имеет (как app.current_party_role
+       * в базе), иначе основная — profile.role (25.11.2026).
+       */
       role: PartyRole;
+      /** Роли компании: основная первой; две — в шапке переключатель. */
+      roles: WorkRole[];
       /** У администратора компании нет. */
       company: Company | null;
       /** Двухэтапный вход включён (есть подтверждённый фактор TOTP). */
@@ -84,7 +92,8 @@ export const getViewer = cache(async (): Promise<Viewer> => {
     userId: user.id,
     email: user.email ?? null,
     profile,
-    role: profile.role,
+    role: resolveActiveRole(profile.role, profile.active_role, company),
+    roles: companyRoles(company),
     company: company ?? null,
     twoStep,
   };

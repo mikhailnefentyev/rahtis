@@ -5621,6 +5621,31 @@ export const de = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Rolle wählen",
+    badge: "Beide Rollen",
+    ownOrder: "Auf einen eigenen Auftrag können Sie kein Angebot abgeben und ihn nicht übernehmen.",
+    resale: "Der Transport kann nicht erneut veröffentlicht werden: Die Route entspricht einem Transport, den Ihr Unternehmen als Frachtführer fährt. Ein als Frachtführer angenommener Transport darf nicht weiterverkauft werden.",
+    quotePeek: "Sie können keinen Preis anbieten: Vor weniger als 48 Stunden haben Sie eine eigene Preisanfrage für dieselbe Route veröffentlicht.",
+    roleNotEnabled: "Ihr Unternehmen hat diese Rolle nicht. Die zweite Rolle wird von den RAHTIS-Administratoren freigeschaltet.",
+    adminTitle: "Beide Rollen",
+    adminIntro: "Die zweite Rolle wird erst freigeschaltet, wenn Fuhrpark, Lizenz und Versicherungen geprüft sind. Es gelten die üblichen Voraussetzungen für Frachtführer: gültige Lizenz und Versicherung sowie freigegebene Fahrzeuge, bevor das Unternehmen Transporte übernimmt. Das Unternehmen kann keine Angebote auf eigene Aufträge abgeben, keinen angenommenen Transport erneut veröffentlichen und eigene Preisanfragen nicht nutzen, um Preise der Wettbewerber zu erfahren.",
+    adminEnableCarrier: "Frachtführerrolle freischalten",
+    adminEnableShipper: "Auftraggeberrolle freischalten",
+    adminDisableCarrier: "Frachtführerrolle entziehen",
+    adminDisableShipper: "Auftraggeberrolle entziehen",
+    adminNoteLabel: "Notiz",
+    adminNotePlaceholder: "Was geprüft wurde (Fuhrpark, Lizenz, Versicherung) oder warum die Rolle entzogen wird",
+    adminNoteRequired: "Schreiben Sie eine Notiz: was geprüft wurde oder warum die Rolle entzogen wird.",
+    adminBusy: "Die Rolle kann nicht entzogen werden, solange offene Angebote, Transporte oder Aufträge bestehen. Um die Tätigkeit sofort zu stoppen, sperren Sie das Unternehmen.",
+    adminSince: "Freigeschaltet seit {date}",
+    adminHistory: "Änderungen",
+    adminResaleTitle: "Erneute Veröffentlichung erlauben",
+    adminResaleHint: "Wird ein Auftrag gesperrt, weil seine Route einem Transport des Unternehmens entspricht, können die Administratoren die Veröffentlichung dieses einen Auftrags aus begründetem Anlass erlauben.",
+    adminResaleRef: "Auftragsnummer (RS-…)",
+    adminResaleButton: "Veröffentlichung erlauben",
+  },
   boardQuotes: {
     pricingQUOTE: "Preis anfragen",
     formHint: "Transportunternehmen nennen ihren Preis (netto), und Sie wählen das passende Angebot. Es werden bis zu zehn Angebote angenommen, und für die Auswahl gibt es keine Frist.",

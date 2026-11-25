@@ -25,6 +25,9 @@ export type AdminErrorCode =
   | 'inviteNotSent'
   | 'noClauses'
   | 'reviewNoteRequired'
+  /* Вторая роль компании (25.11.2026): нет заметки; есть незакрытая работа роли. */
+  | 'dualRoleNote'
+  | 'dualRoleBusy'
   | 'generic';
 
 const BY_SQLSTATE: Record<string, AdminErrorCode> = {
@@ -38,6 +41,8 @@ const BY_SQLSTATE: Record<string, AdminErrorCode> = {
   '55005': 'onlyForward',
   /* activate_legal_version: в редакции нет ни одного пункта. */
   '55006': 'noClauses',
+  /* admin_set_company_role: у роли есть незакрытые отклики, рейсы или заказы. */
+  '55025': 'dualRoleBusy',
 };
 
 export function explainAdmin(error: PostgrestError | null | undefined): AdminErrorCode | null {

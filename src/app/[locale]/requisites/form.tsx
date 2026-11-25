@@ -1,5 +1,6 @@
 'use client';
 
+import { companyHasRole } from '@/lib/companies/roles';
 import { useActionState, useState, useTransition } from 'react';
 import {
   Button,
@@ -43,7 +44,10 @@ export function RequisitesForm({
   const [state, formAction, pending] = useActionState(saveRequisitesAction, initial);
   const keepFormAction = useKeepOnError(state);
 
-  const isCarrier = company.kind === 'CARRIER';
+  /* Без полей счёта заказчика — только у чистого перевозчика; со второй ролью заказчика они нужны (25.11.2026). */
+  const isCarrier = !companyHasRole(company, 'SHIPPER');
+  /* IBAN обязателен при любой роли перевозчика, и второй тоже (companies_active_requires_requisites). */
+  const ibanRequired = companyHasRole(company, 'CARRIER');
 
   /*
    * Компания уже работает: форма только правит реквизиты. Согласие с
@@ -375,7 +379,7 @@ export function RequisitesForm({
             <Field
               label={t.requisites.iban}
               hint={isCarrier ? t.requisites.ibanHint : t.requisites.ibanHintShipper}
-              required={isCarrier}
+              required={ibanRequired}
               error={ibanError}
               className="sm:col-span-2"
             >
@@ -383,7 +387,7 @@ export function RequisitesForm({
                 <InputMono
                   {...p}
                   name="iban"
-                  required={isCarrier}
+                  required={ibanRequired}
                   value={iban}
                   onChange={(e) => setIban(e.target.value)}
                   onBlur={() => setIban(formatIban(iban))}

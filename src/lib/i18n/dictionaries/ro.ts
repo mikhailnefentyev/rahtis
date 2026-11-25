@@ -5776,6 +5776,31 @@ export const ro = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Alegeți rolul",
+    badge: "Ambele roluri",
+    ownOrder: "Nu puteți face o ofertă pentru propria comandă și nici nu o puteți prelua.",
+    resale: "Transportul nu poate fi republicat: ruta coincide cu un transport pe care compania dvs. îl efectuează ca transportator. Un transport acceptat ca transportator nu poate fi revândut.",
+    quotePeek: "Nu puteți oferi un preț: acum mai puțin de 48 de ore ați publicat propria cerere de preț pentru aceeași rută.",
+    roleNotEnabled: "Compania dvs. nu are acest rol. Al doilea rol este activat de administratorii RAHTIS.",
+    adminTitle: "Ambele roluri",
+    adminIntro: "Al doilea rol se activează numai după verificarea flotei, a licenței și a asigurărilor. Se aplică cerințele obișnuite pentru transportatori: licență și asigurare valabile și vehicule aprobate înainte ca firma să preia transporturi. Firma nu poate face oferte pentru propriile comenzi, nu poate republica un transport acceptat și nu își poate folosi cererile de preț pentru a afla prețurile concurenților.",
+    adminEnableCarrier: "Activează rolul de transportator",
+    adminEnableShipper: "Activează rolul de beneficiar",
+    adminDisableCarrier: "Retrage rolul de transportator",
+    adminDisableShipper: "Retrage rolul de beneficiar",
+    adminNoteLabel: "Notă",
+    adminNotePlaceholder: "Ce s-a verificat (flotă, licență, asigurare) sau de ce se retrage rolul",
+    adminNoteRequired: "Scrieți o notă: ce s-a verificat sau de ce se retrage rolul.",
+    adminBusy: "Rolul nu poate fi retras cât timp are oferte, transporturi sau comenzi nefinalizate. Pentru a opri imediat activitatea, înghețați compania.",
+    adminSince: "Activat din {date}",
+    adminHistory: "Modificări",
+    adminResaleTitle: "Permite republicarea",
+    adminResaleHint: "Dacă o comandă este blocată deoarece ruta ei coincide cu un transport efectuat de companie, administratorii pot permite, pentru un motiv întemeiat, publicarea acelei singure comenzi.",
+    adminResaleRef: "Număr comandă (RS-…)",
+    adminResaleButton: "Permite publicarea",
+  },
   boardQuotes: {
     pricingQUOTE: "Cereți preț",
     formHint: "Transportatorii își indică prețul (fără TVA), iar dumneavoastră alegeți oferta potrivită. Se acceptă cel mult zece oferte, iar alegerea nu are termen.",

@@ -5780,6 +5780,31 @@ export const nl = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Kies rol",
+    badge: "Beide rollen",
+    ownOrder: "U kunt geen offerte uitbrengen op uw eigen order en deze niet aannemen.",
+    resale: "Het transport kan niet opnieuw worden gepubliceerd: de route komt overeen met een transport dat uw bedrijf als vervoerder uitvoert. Een als vervoerder aangenomen transport mag niet worden doorverkocht.",
+    quotePeek: "U kunt geen prijs bieden: minder dan 48 uur geleden heeft u een eigen prijsaanvraag voor dezelfde route gepubliceerd.",
+    roleNotEnabled: "Uw bedrijf heeft deze rol niet. De tweede rol wordt ingeschakeld door de beheerders van RAHTIS.",
+    adminTitle: "Beide rollen",
+    adminIntro: "De tweede rol wordt pas ingeschakeld nadat wagenpark, vergunning en verzekeringen zijn gecontroleerd. De gewone eisen voor vervoerders gelden: een geldige vergunning en verzekering en goedgekeurde voertuigen voordat het bedrijf transporten aanneemt. Het bedrijf kan geen offertes uitbrengen op eigen orders, een aangenomen transport niet opnieuw publiceren en eigen prijsaanvragen niet gebruiken om prijzen van concurrenten te achterhalen.",
+    adminEnableCarrier: "Vervoerdersrol inschakelen",
+    adminEnableShipper: "Opdrachtgeversrol inschakelen",
+    adminDisableCarrier: "Vervoerdersrol intrekken",
+    adminDisableShipper: "Opdrachtgeversrol intrekken",
+    adminNoteLabel: "Notitie",
+    adminNotePlaceholder: "Wat is gecontroleerd (wagenpark, vergunning, verzekering) of waarom de rol wordt ingetrokken",
+    adminNoteRequired: "Schrijf een notitie: wat is gecontroleerd of waarom de rol wordt ingetrokken.",
+    adminBusy: "De rol kan niet worden ingetrokken zolang er open offertes, transporten of orders zijn. Bevries het bedrijf om de activiteit direct te stoppen.",
+    adminSince: "Ingeschakeld sinds {date}",
+    adminHistory: "Wijzigingen",
+    adminResaleTitle: "Herpublicatie toestaan",
+    adminResaleHint: "Als een order wordt geblokkeerd omdat de route overeenkomt met een transport van het bedrijf, kunnen de beheerders om gegronde reden publicatie van die ene order toestaan.",
+    adminResaleRef: "Ordernummer (RS-…)",
+    adminResaleButton: "Publicatie toestaan",
+  },
   boardQuotes: {
     pricingQUOTE: "Prijs aanvragen",
     formHint: "Vervoerders geven hun prijs op (excl. btw) en jij kiest de offerte die het best past. Er worden maximaal tien offertes aangenomen en voor de keuze geldt geen termijn.",

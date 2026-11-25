@@ -28,7 +28,17 @@ type Step = {
   action: string;
 };
 
-export async function OnboardingSteps({ locale, company }: { locale: Locale; company: Company }) {
+export async function OnboardingSteps({
+  locale,
+  company,
+  role,
+}: {
+  locale: Locale;
+  company: Company;
+  /** Роль кабинета: у компании с двумя ролями чек-лист — выбранной роли (25.11.2026). */
+  role?: 'CARRIER' | 'SHIPPER' | 'ADMIN';
+}) {
+  const kind = role ?? company.kind;
   const { t } = await getViewerI18n(locale);
   const o = t.onboarding;
   const supabase = await createClient();
@@ -38,7 +48,7 @@ export async function OnboardingSteps({ locale, company }: { locale: Locale; com
 
   let steps: Step[];
 
-  if (company.kind === 'CARRIER') {
+  if (kind === 'CARRIER') {
     const [{ data: readiness }, { count: vehicles }, { count: drivers }] = await Promise.all([
       supabase.rpc('company_readiness', { p_company_id: company.id }),
       supabase.from('vehicles').select('id', { count: 'exact', head: true }).eq('company_id', company.id),
@@ -88,7 +98,7 @@ export async function OnboardingSteps({ locale, company }: { locale: Locale; com
         action: o.deskAction,
       },
     ];
-  } else if (company.kind === 'SHIPPER') {
+  } else if (kind === 'SHIPPER') {
     const { count: orders } = await supabase
       .from('orders')
       .select('id', { count: 'exact', head: true })

@@ -10,6 +10,7 @@ import { getViewer } from '@/lib/auth/viewer';
 import { isLocale } from '@/lib/i18n';
 import { lookupCompany } from '@/lib/registry/prh';
 import { RequisitesForm } from '../requisites/form';
+import { companyHasRole, companyRoles } from '@/lib/companies/roles';
 import { createClient } from '@/lib/supabase/server';
 import { ChangePasswordForm } from './form';
 import { MembersPanel } from './MembersPanel';
@@ -149,7 +150,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
    * документы — в любом статусе: экспедитор должен видеть и отказ.
    * Там же документы заказчика — выписка, налоги, право подписи.
    */
-  const shipper = company && company.kind === 'SHIPPER' && company.status === 'ACTIVE' && !company.client_of ? company : null;
+  const shipper = company && companyHasRole(company, 'SHIPPER') && company.status === 'ACTIVE' && !company.client_of ? company : null;
   const [forwarder, forwarderDocs] = shipper
     ? await Promise.all([
         loadForwarderState(),
@@ -233,12 +234,12 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         )}
 
         {/* Недельный счёт заказчику от имени перевозчика (17.11.2026). */}
-        {company && company.status === 'ACTIVE' && company.kind === 'CARRIER' && (
+        {company && company.status === 'ACTIVE' && companyHasRole(company, 'CARRIER') && (
           <InvoicingForm enabled={company.weekly_invoicing} from={company.weekly_invoicing_from} canEdit={isOwner} />
         )}
 
         {/* Новые заказы стола письмом-сводкой (25.11.2026); в кабинет они приходят всегда. */}
-        {company && company.status === 'ACTIVE' && company.kind === 'CARRIER' && !company.client_of && (
+        {company && company.status === 'ACTIVE' && companyHasRole(company, 'CARRIER') && !company.client_of && (
           <NewOrdersEmailForm enabled={company.notify_new_orders_email} />
         )}
 
@@ -285,7 +286,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         )}
 
         {/* Регистрации перевозчика отходов — только у перевозчика, печатаются в документах на отходы. */}
-        {company && company.kind === 'CARRIER' && company.status === 'ACTIVE' && (
+        {company && companyHasRole(company, 'CARRIER') && company.status === 'ACTIVE' && (
           <WasteRegistrationsForm registrations={parseRegistrations(company.waste_registrations)} />
         )}
 
@@ -305,12 +306,16 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
                 {t.legal.ownDocuments}
               </h2>
               <div className="flex flex-col gap-2 text-[13px]">
-                <Link
-                  href={`/${locale}/${company.kind === 'CARRIER' ? 'carrier' : 'shipper'}/terms`}
-                  className="font-semibold text-accent hover:underline"
-                >
-                  {company.kind === 'CARRIER' ? t.legal.CARRIER_AGREEMENT : t.legal.SHIPPER_AGREEMENT}
-                </Link>
+                {/* Две роли — два договора (25.11.2026). */}
+                {companyRoles(company).map((r) => (
+                  <Link
+                    key={r}
+                    href={`/${locale}/${r === 'CARRIER' ? 'carrier' : 'shipper'}/terms`}
+                    className="font-semibold text-accent hover:underline"
+                  >
+                    {r === 'CARRIER' ? t.legal.CARRIER_AGREEMENT : t.legal.SHIPPER_AGREEMENT}
+                  </Link>
+                ))}
                 <Link
                   href={`/${locale}/${locale === 'fi' ? 'kayttoehdot' : 'terms'}`}
                   className="text-ink-muted hover:text-ink"

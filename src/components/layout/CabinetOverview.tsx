@@ -165,7 +165,7 @@ export async function CabinetOverview({
         </Card>
       )}
 
-      {steps && company && <OnboardingSteps locale={locale} company={company} />}
+      {steps && company && <OnboardingSteps locale={locale} company={company} role={role} />}
 
       {(role === 'CARRIER' || role === 'SHIPPER') && <OverviewBody locale={locale} role={role} />}
 

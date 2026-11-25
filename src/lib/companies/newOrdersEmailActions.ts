@@ -1,5 +1,6 @@
 'use server';
 
+import { companyHasRole } from '@/lib/companies/roles';
 import { revalidatePath } from 'next/cache';
 import { getViewer } from '@/lib/auth/viewer';
 import { defaultLocale, isLocale, type Locale } from '@/lib/i18n';
@@ -23,7 +24,7 @@ export async function saveNewOrdersEmailAction(
   const locale: Locale = isLocale(raw) ? raw : defaultLocale;
   const t = await getDictionary(locale);
   const viewer = await getViewer();
-  if (viewer.status !== 'ready' || !viewer.company || viewer.company.kind !== 'CARRIER') {
+  if (viewer.status !== 'ready' || !viewer.company || !companyHasRole(viewer.company, 'CARRIER')) {
     return { error: t.forwarder.roleError, saved: false };
   }
 

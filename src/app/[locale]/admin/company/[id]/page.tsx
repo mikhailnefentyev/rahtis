@@ -26,6 +26,8 @@ import { AdminVerification } from './AdminVerification';
 import { ForwarderReview } from '../../forwarders/ForwarderReview';
 import { SHIPPER_DOC_KINDS } from '@/lib/shipper-docs/model';
 import { AdminPaymentReports } from './AdminPaymentReports';
+import { AdminDualRole } from './AdminDualRole';
+import { companyHasRole } from '@/lib/companies/roles';
 import { loadDocsGates } from '@/lib/forwarders/docsGateServer';
 import { pendingKinds } from '@/lib/forwarders/docsGate';
 
@@ -68,7 +70,8 @@ export default async function AdminCompanyPage({
 
   if (!company) notFound();
 
-  const carrier = company.kind === 'CARRIER';
+  /* Со второй ролью (25.11.2026) — и блоки этой роли: документы, парк, проверка. */
+  const carrier = companyHasRole(company, 'CARRIER');
 
   /*
    * Всё одним заходом: страница читается целиком и сразу, а не
@@ -100,7 +103,7 @@ export default async function AdminCompanyPage({
   const twoStep = new Set((twoStepRows ?? []).map((r) => r.user_id));
 
   /* Экспедитор: роль, полис и лицензия с решениями оператора (6.11.2026). */
-  const shipper = company.kind === 'SHIPPER' && !company.client_of;
+  const shipper = companyHasRole(company, 'SHIPPER') && !company.client_of;
   const [{ data: forwarderDocs }, { data: forwarderRows }, { data: shipperDocs }] = shipper
     ? await Promise.all([
         supabase
@@ -182,6 +185,7 @@ export default async function AdminCompanyPage({
               {t.companyStatus[company.status]}
             </Badge>
             <Badge>{t.role[company.kind]}</Badge>
+            {(company.also_carrier || company.also_shipper) && <Badge tone="live">{t.dualRole.badge}</Badge>}
             {company.frozen_at && <Badge tone="danger">{t.moderation.frozen}</Badge>}
             {company.is_test && <Badge tone="warn">{t.moderation.test}</Badge>}
           </div>
@@ -228,6 +232,8 @@ export default async function AdminCompanyPage({
           </div>
         )}
       </header>
+
+      <AdminDualRole locale={locale} company={company} />
 
       {carrier && (
         <div className="mt-6">

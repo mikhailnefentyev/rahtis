@@ -5595,6 +5595,31 @@ export const sv = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Välj roll",
+    badge: "Båda rollerna",
+    ownOrder: "Ni kan inte lämna anbud på eller ta er egen order.",
+    resale: "Transporten kan inte publiceras igen: rutten är densamma som för en transport som ert företag kör som åkeri. En transport som tagits emot som åkeri får inte säljas vidare.",
+    quotePeek: "Ni kan inte lämna pris: för mindre än 48 timmar sedan publicerade ni en egen prisförfrågan för samma rutt.",
+    roleNotEnabled: "Ert företag har inte den här rollen. Den andra rollen aktiveras av RAHTIS administratörer.",
+    adminTitle: "Båda rollerna",
+    adminIntro: "Den andra rollen aktiveras först när fordonsparken, trafiktillståndet och försäkringarna har kontrollerats. De vanliga kraven för åkerier gäller: giltigt trafiktillstånd och försäkring samt godkända fordon innan företaget kan ta transporter. Företaget kan inte lämna anbud på egna ordrar, inte publicera om en transport det tagit emot och inte använda egna prisförfrågningar för att ta reda på konkurrenters priser.",
+    adminEnableCarrier: "Aktivera åkeriroll",
+    adminEnableShipper: "Aktivera beställarroll",
+    adminDisableCarrier: "Ta bort åkeriroll",
+    adminDisableShipper: "Ta bort beställarroll",
+    adminNoteLabel: "Anteckning",
+    adminNotePlaceholder: "Vad som kontrollerats (fordonspark, trafiktillstånd, försäkring) eller varför rollen tas bort",
+    adminNoteRequired: "Skriv en anteckning: vad som kontrollerats eller varför rollen tas bort.",
+    adminBusy: "Rollen kan inte tas bort medan den har öppna anbud, transporter eller ordrar. Frys företaget om verksamheten måste stoppas genast.",
+    adminSince: "Aktiv sedan {date}",
+    adminHistory: "Ändringar",
+    adminResaleTitle: "Tillåt ny publicering",
+    adminResaleHint: "Om en order stoppas för att rutten är densamma som för en transport företaget kör kan administratörerna av vägande skäl tillåta publicering av den enskilda ordern.",
+    adminResaleRef: "Ordernummer (RS-…)",
+    adminResaleButton: "Tillåt publicering",
+  },
   boardQuotes: {
     pricingQUOTE: "Begär pris",
     formHint: "Åkerierna anger sitt pris (exkl. moms) och du väljer det anbud som passar bäst. Högst tio anbud tas emot, och det finns ingen tidsgräns för valet.",

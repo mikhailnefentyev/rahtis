@@ -275,6 +275,9 @@ function explain(error: { code?: string; message?: string }): ApiError {
   if (error.code === '55009') return new ApiError('forbidden', 'The current terms must be accepted in the RAHTIS cabinet first.');
   /* 55018 — экспедитору нужны принятые выписка и полис (forwarder_docs_gate). */
   if (isDocsGateError(error)) return new ApiError('forbidden', DOCS_GATE_API_MESSAGE);
+  /* 55022 — правило перепродажи у компании с двумя ролями (25.11.2026). */
+  if (error.code === '55022')
+    return new ApiError('forbidden', 'The route matches a transport your company is carrying as a carrier; a transport accepted as a carrier may not be re-posted.');
   if (error.code === '42501') return new ApiError('forbidden', 'This key cannot create orders.');
   if (error.code === '55000') return new ApiError('forbidden', 'The company account must be active with billing details filled in.');
   if (error.code === '23514') {

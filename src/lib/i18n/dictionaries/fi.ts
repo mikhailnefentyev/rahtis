@@ -5908,6 +5908,31 @@ export const fi = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Valitse rooli",
+    badge: "Molemmat roolit",
+    ownOrder: "Omaan tilaukseen ei voi tehdä tarjousta eikä sitä voi ottaa ajettavaksi.",
+    resale: "Kuljetusta ei voi julkaista uudelleen: reitti on sama kuin kuljetuksella, jonka yrityksenne ajaa kuljetusliikkeenä. Vastaanotettua kuljetusta ei saa myydä edelleen.",
+    quotePeek: "Hintaa ei voi tarjota: olette julkaisseet alle 48 tuntia sitten oman hintapyynnön samalle reitille.",
+    roleNotEnabled: "Yrityksellänne ei ole tätä roolia. Toisen roolin ottaa käyttöön RAHTIKSEN ylläpito.",
+    adminTitle: "Molemmat roolit",
+    adminIntro: "Toinen rooli otetaan käyttöön vasta, kun kalusto, liikennelupa ja vakuutukset on tarkastettu. Kuljetusliikkeen rooliin sovelletaan tavalliset edellytykset: liikenneluvan ja vakuutuksen on oltava voimassa ja autojen hyväksyttyjä, ennen kuin yritys voi ottaa kuljetuksia. Omaan tilaukseen ei voi tarjota, vastaanotettua kuljetusta ei voi julkaista uudelleen eikä omia hintapyyntöjä voi käyttää kilpailijoiden hintojen selvittämiseen.",
+    adminEnableCarrier: "Ota käyttöön kuljetusliikkeen rooli",
+    adminEnableShipper: "Ota käyttöön tilaajan rooli",
+    adminDisableCarrier: "Poista kuljetusliikkeen rooli",
+    adminDisableShipper: "Poista tilaajan rooli",
+    adminNoteLabel: "Muistiinpano",
+    adminNotePlaceholder: "Mitä tarkastettiin (kalusto, liikennelupa, vakuutus) tai miksi rooli poistetaan",
+    adminNoteRequired: "Kirjoita muistiinpano: mitä tarkastettiin tai miksi rooli poistetaan.",
+    adminBusy: "Roolia ei voi poistaa, koska sillä on keskeneräisiä tarjouksia, kuljetuksia tai tilauksia. Jos toiminta on keskeytettävä heti, jäädytä yritys.",
+    adminSince: "Käytössä {date} alkaen",
+    adminHistory: "Muutokset",
+    adminResaleTitle: "Uudelleenjulkaisun salliminen",
+    adminResaleHint: "Jos tilaus estetään, koska sen reitti on sama kuin yrityksen ajamalla kuljetuksella, ylläpito voi sallia julkaisun yksittäiselle tilaukselle perustellusta syystä.",
+    adminResaleRef: "Tilausnumero (RS-…)",
+    adminResaleButton: "Salli julkaisu",
+  },
   boardQuotes: {
     pricingQUOTE: "Pyydä hinta",
     formHint: "Kuljetusliikkeet ilmoittavat hintansa (alv 0 %), ja valitset tarjouksista sopivimman. Tarjouksia otetaan enintään kymmenen, eikä valinnalla ole määräaikaa.",

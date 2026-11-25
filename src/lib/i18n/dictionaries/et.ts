@@ -5581,6 +5581,31 @@ export const et = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Vali roll",
+    badge: "Mõlemad rollid",
+    ownOrder: "Oma tellimusele ei saa pakkumist teha ega seda vedamiseks võtta.",
+    resale: "Vedu ei saa uuesti avaldada: marsruut on sama mis veol, mida teie ettevõte veab vedajana. Vedajana vastu võetud vedu ei tohi edasi müüa.",
+    quotePeek: "Hinda ei saa pakkuda: avaldasite vähem kui 48 tundi tagasi samale marsruudile oma hinnapäringu.",
+    roleNotEnabled: "Teie ettevõttel seda rolli ei ole. Teise rolli lülitavad sisse RAHTISe haldurid.",
+    adminTitle: "Mõlemad rollid",
+    adminIntro: "Teine roll lülitatakse sisse alles pärast autopargi, tegevusloa ja kindlustuste kontrollimist. Kehtivad tavalised vedaja nõuded: enne vedude võtmist peavad tegevusluba ja kindlustus kehtima ning autod olema kinnitatud. Ettevõte ei saa teha pakkumisi oma tellimustele, avaldada uuesti vastu võetud vedu ega kasutada oma hinnapäringuid konkurentide hindade väljaselgitamiseks.",
+    adminEnableCarrier: "Lülita sisse vedaja roll",
+    adminEnableShipper: "Lülita sisse tellija roll",
+    adminDisableCarrier: "Eemalda vedaja roll",
+    adminDisableShipper: "Eemalda tellija roll",
+    adminNoteLabel: "Märkus",
+    adminNotePlaceholder: "Mida kontrolliti (autopark, tegevusluba, kindlustus) või miks roll eemaldatakse",
+    adminNoteRequired: "Kirjutage märkus: mida kontrolliti või miks roll eemaldatakse.",
+    adminBusy: "Rolli ei saa eemaldada, kuni sellel on lõpetamata pakkumisi, vedusid või tellimusi. Tegevuse kohe peatamiseks külmutage ettevõte.",
+    adminSince: "Kasutusel alates {date}",
+    adminHistory: "Muudatused",
+    adminResaleTitle: "Uuesti avaldamise lubamine",
+    adminResaleHint: "Kui tellimus blokeeritakse, sest selle marsruut on sama mis ettevõtte veetaval veol, võivad haldurid põhjendatud juhul lubada selle ühe tellimuse avaldamise.",
+    adminResaleRef: "Tellimuse number (RS-…)",
+    adminResaleButton: "Luba avaldamine",
+  },
   boardQuotes: {
     pricingQUOTE: "Küsi hinda",
     formHint: "Vedajad pakuvad oma hinna (km-ta) ja sina valid sobivaima pakkumise. Vastu võetakse kuni kümme pakkumist ja valikul tähtaega ei ole.",

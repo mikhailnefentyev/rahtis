@@ -5784,6 +5784,31 @@ export const en = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Choose role",
+    badge: "Both roles",
+    ownOrder: "You cannot offer on or take your own order.",
+    resale: "The transport cannot be re-posted: its route matches a transport your company is carrying as a carrier. A transport accepted as a carrier may not be resold.",
+    quotePeek: "You cannot quote: less than 48 hours ago you published your own quote request for the same route.",
+    roleNotEnabled: "Your company does not have this role. The second role is enabled by RAHTIS administrators.",
+    adminTitle: "Both roles",
+    adminIntro: "The second role is enabled only after the fleet, operator licence and insurance have been checked. The usual carrier requirements apply: a valid operator licence and insurance and approved vehicles before the company can take transports. The company cannot offer on its own orders, cannot re-post a transport it has accepted and cannot use its own quote requests to find out competitors' prices.",
+    adminEnableCarrier: "Enable carrier role",
+    adminEnableShipper: "Enable shipper role",
+    adminDisableCarrier: "Withdraw carrier role",
+    adminDisableShipper: "Withdraw shipper role",
+    adminNoteLabel: "Note",
+    adminNotePlaceholder: "What was checked (fleet, operator licence, insurance) or why the role is withdrawn",
+    adminNoteRequired: "Write a note: what was checked or why the role is withdrawn.",
+    adminBusy: "The role cannot be withdrawn while it has open offers, transports or orders. To stop the company at once, freeze it.",
+    adminSince: "Enabled since {date}",
+    adminHistory: "Changes",
+    adminResaleTitle: "Allow re-posting",
+    adminResaleHint: "If an order is blocked because its route matches a transport the company is carrying, the administrators may allow publication of that single order for a justified reason.",
+    adminResaleRef: "Order number (RS-…)",
+    adminResaleButton: "Allow publication",
+  },
   boardQuotes: {
     pricingQUOTE: "Request a quote",
     formHint: "Carriers state their price (excl. VAT) and you pick the offer that suits you best. Up to ten offers are taken, and there is no deadline for choosing.",

@@ -1,5 +1,6 @@
 'use server';
 
+import { companyHasRole } from '@/lib/companies/roles';
 import { revalidatePath } from 'next/cache';
 import { getViewer } from '@/lib/auth/viewer';
 import { defaultLocale, isLocale, type Locale } from '@/lib/i18n';
@@ -22,7 +23,7 @@ export async function saveWeeklyInvoicingAction(_previous: InvoicingState, formD
   if (
     viewer.status !== 'ready' ||
     !viewer.company ||
-    viewer.company.kind !== 'CARRIER' ||
+    !companyHasRole(viewer.company, 'CARRIER') ||
     viewer.profile.member_kind === 'DISPATCHER'
   ) {
     return { error: t.forwarder.roleOwnerOnly, saved: false };

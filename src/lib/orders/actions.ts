@@ -25,6 +25,7 @@ import { siteUrl } from '@/lib/config';
 import { isCurrency, type Currency } from '@/lib/money/currency';
 import { explainCapacityError } from '@/lib/capacity/explain';
 import { isDocsGateError } from '@/lib/forwarders/docsGate';
+import { explainDualRole } from '@/lib/companies/roles';
 
 export type PublishState = {
   error: string | null;
@@ -275,6 +276,9 @@ function haulKind(value: string): HaulKind {
 function explainPublish(t: Dictionary, code: string | undefined, message: string | undefined): string {
   /* 55018 — экспедитору нужны принятые выписка и полис (forwarder_docs_gate). */
   if (isDocsGateError({ code })) return t.docsGate.error;
+  /* 55021–55024 — правила двух ролей: свой заказ, перепродажа (25.11.2026). */
+  const dual = explainDualRole(t, code);
+  if (dual) return dual;
   if (code === '55009') return t.legal.reacceptNeeded;
   if (code === '55000' && message?.includes('реквизиты')) return t.orderForm.needActive;
   if (code === '42501') return t.direct.notKnown;

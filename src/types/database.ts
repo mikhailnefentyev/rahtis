@@ -1220,6 +1220,9 @@ export type Database = {
           weekly_invoicing: boolean
           weekly_invoicing_from: string | null
           notify_new_orders_email: boolean
+          also_carrier: boolean
+          also_shipper: boolean
+          dual_role_since: string | null
           auto_invoice: boolean
           activated_at: string | null
           approved_at: string | null
@@ -1271,6 +1274,9 @@ export type Database = {
           weekly_invoicing?: boolean
           weekly_invoicing_from?: string | null
           notify_new_orders_email?: boolean
+          also_carrier?: boolean
+          also_shipper?: boolean
+          dual_role_since?: string | null
           auto_invoice?: boolean
           activated_at?: string | null
           approved_at?: string | null
@@ -1322,6 +1328,9 @@ export type Database = {
           weekly_invoicing?: boolean
           weekly_invoicing_from?: string | null
           notify_new_orders_email?: boolean
+          also_carrier?: boolean
+          also_shipper?: boolean
+          dual_role_since?: string | null
           auto_invoice?: boolean
           activated_at?: string | null
           approved_at?: string | null
@@ -1373,6 +1382,44 @@ export type Database = {
           {
             foreignKeyName: "companies_client_of_fkey"
             columns: ["client_of"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_role_changes: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          company_id: string
+          enabled: boolean
+          id: number
+          note: string
+          role: Database["public"]["Enums"]["party_role"]
+        }
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          company_id: string
+          enabled: boolean
+          id?: never
+          note: string
+          role: Database["public"]["Enums"]["party_role"]
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          company_id?: string
+          enabled?: boolean
+          id?: never
+          note?: string
+          role?: Database["public"]["Enums"]["party_role"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_role_changes_company_id_fkey"
+            columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
             referencedColumns: ["id"]
@@ -2438,10 +2485,10 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "drivers_company_fk"
-            columns: ["company_id", "company_kind"]
+            columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
-            referencedColumns: ["id", "kind"]
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5252,6 +5299,8 @@ export type Database = {
       orders: {
         Row: {
           carrier_invoice_id: string | null
+          resale_allowed_at?: string | null
+          resale_allowed_by?: string | null
           assigned_company_id: string | null
           assigned_driver_id: string | null
           assigned_trailer_id: string | null
@@ -5315,6 +5364,8 @@ export type Database = {
           waiting_cents: number
         }
         Insert: {
+          resale_allowed_at?: string | null
+          resale_allowed_by?: string | null
           carrier_invoice_id?: string | null
           assigned_company_id?: string | null
           assigned_driver_id?: string | null
@@ -5379,6 +5430,8 @@ export type Database = {
           waiting_cents?: number
         }
         Update: {
+          resale_allowed_at?: string | null
+          resale_allowed_by?: string | null
           carrier_invoice_id?: string | null
           assigned_company_id?: string | null
           assigned_driver_id?: string | null
@@ -5480,10 +5533,10 @@ export type Database = {
           },
           {
             foreignKeyName: "orders_company_fk"
-            columns: ["shipper_company_id", "shipper_company_kind"]
+            columns: ["shipper_company_id"]
             isOneToOne: false
             referencedRelation: "companies"
-            referencedColumns: ["id", "kind"]
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "orders_terms_document_id_fkey"
@@ -5613,6 +5666,7 @@ export type Database = {
           full_name: string | null
           id: string
           member_kind: string
+          active_role: Database["public"]["Enums"]["party_role"] | null
           phone: string | null
           role: Database["public"]["Enums"]["party_role"]
           updated_at: string
@@ -5623,6 +5677,7 @@ export type Database = {
           full_name?: string | null
           id: string
           member_kind?: string
+          active_role?: Database["public"]["Enums"]["party_role"] | null
           phone?: string | null
           role: Database["public"]["Enums"]["party_role"]
           updated_at?: string
@@ -5633,6 +5688,7 @@ export type Database = {
           full_name?: string | null
           id?: string
           member_kind?: string
+          active_role?: Database["public"]["Enums"]["party_role"] | null
           phone?: string | null
           role?: Database["public"]["Enums"]["party_role"]
           updated_at?: string
@@ -7388,10 +7444,10 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "vehicles_company_fk"
-            columns: ["company_id", "company_kind"]
+            columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
-            referencedColumns: ["id", "kind"]
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -11212,6 +11268,23 @@ export type Database = {
           p_company_id: string
           p_mode: Database["public"]["Enums"]["partnership_mode"]
         }
+        Returns: undefined
+      }
+      set_active_role: {
+        Args: { p_role: Database["public"]["Enums"]["party_role"] }
+        Returns: Database["public"]["Enums"]["party_role"]
+      }
+      admin_set_company_role: {
+        Args: {
+          p_company_id: string
+          p_enabled: boolean
+          p_note: string
+          p_role: Database["public"]["Enums"]["party_role"]
+        }
+        Returns: undefined
+      }
+      admin_allow_order_resale: {
+        Args: { p_note: string; p_order_id: string }
         Returns: undefined
       }
       set_company_test: {

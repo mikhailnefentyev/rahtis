@@ -1,5 +1,6 @@
 'use server';
 
+import { companyHasRole } from '@/lib/companies/roles';
 import { revalidatePath } from 'next/cache';
 import { stepUpRequired } from '@/lib/auth/mfa';
 import { getViewer } from '@/lib/auth/viewer';
@@ -75,7 +76,8 @@ export async function saveRequisitesAction(
   }
 
   const company = viewer.company;
-  const isCarrier = company.kind === 'CARRIER';
+  /* Без полей счёта заказчика — только у чистого перевозчика; со второй ролью заказчика они нужны (25.11.2026). */
+  const isCarrier = !companyHasRole(company, 'SHIPPER');
 
   const vat = text(formData, 'vat_number')?.replace(/\s+/g, '').toUpperCase() ?? null;
   const iban = text(formData, 'iban');

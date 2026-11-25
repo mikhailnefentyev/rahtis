@@ -5623,6 +5623,31 @@ export const lt = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Pasirinkite vaidmenį",
+    badge: "Abu vaidmenys",
+    ownOrder: "Savam užsakymui negalima teikti pasiūlymo ir jo negalima priimti vykdyti.",
+    resale: "Pervežimo negalima paskelbti iš naujo: maršrutas sutampa su pervežimu, kurį jūsų įmonė vykdo kaip vežėjas. Kaip vežėjo priimto pervežimo negalima perparduoti.",
+    quotePeek: "Kainos pasiūlyti negalima: mažiau nei prieš 48 valandas paskelbėte savo kainos užklausą tam pačiam maršrutui.",
+    roleNotEnabled: "Jūsų įmonė neturi šio vaidmens. Antrąjį vaidmenį įjungia RAHTIS administratoriai.",
+    adminTitle: "Abu vaidmenys",
+    adminIntro: "Antrasis vaidmuo įjungiamas tik patikrinus transporto parką, licenciją ir draudimus. Taikomi įprasti vežėjo reikalavimai: prieš priimant pervežimus licencija ir draudimas turi galioti, o transporto priemonės būti patvirtintos. Įmonė negali teikti pasiūlymų savo užsakymams, iš naujo skelbti priimto pervežimo ar naudoti savo kainų užklausų konkurentų kainoms sužinoti.",
+    adminEnableCarrier: "Įjungti vežėjo vaidmenį",
+    adminEnableShipper: "Įjungti užsakovo vaidmenį",
+    adminDisableCarrier: "Pašalinti vežėjo vaidmenį",
+    adminDisableShipper: "Pašalinti užsakovo vaidmenį",
+    adminNoteLabel: "Pastaba",
+    adminNotePlaceholder: "Kas patikrinta (parkas, licencija, draudimas) arba kodėl vaidmuo šalinamas",
+    adminNoteRequired: "Parašykite pastabą: kas patikrinta arba kodėl vaidmuo šalinamas.",
+    adminBusy: "Vaidmens negalima pašalinti, kol jis turi neužbaigtų pasiūlymų, pervežimų ar užsakymų. Norėdami veiklą sustabdyti iš karto, įšaldykite įmonę.",
+    adminSince: "Įjungta nuo {date}",
+    adminHistory: "Pakeitimai",
+    adminResaleTitle: "Leidimas skelbti iš naujo",
+    adminResaleHint: "Jei užsakymas užblokuotas, nes jo maršrutas sutampa su įmonės vykdomu pervežimu, administratoriai dėl pagrįstos priežasties gali leisti paskelbti šį vieną užsakymą.",
+    adminResaleRef: "Užsakymo numeris (RS-…)",
+    adminResaleButton: "Leisti skelbti",
+  },
   boardQuotes: {
     pricingQUOTE: "Prašyti kainos",
     formHint: "Vežėjai nurodo savo kainą (be PVM), o jūs pasirenkate tinkamiausią pasiūlymą. Priimama ne daugiau kaip dešimt pasiūlymų, o pasirinkimui termino nėra.",

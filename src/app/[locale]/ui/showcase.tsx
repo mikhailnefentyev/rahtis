@@ -50,6 +50,7 @@ import { applyDriverReport, spaceLabel } from '@/lib/capacity/compute';
 import type { CabColor } from '@/lib/fleet/cabColors';
 import { useI18n } from '@/lib/i18n/provider';
 import { QuoteShowcase } from './QuoteShowcase';
+import { DualRoleShowcase } from './DualRoleShowcase';
 
 /*
  * Витрина UI-кита.
@@ -103,6 +104,10 @@ export function UiKitShowcase({ deadlines }: { deadlines: DemoDeadlines }) {
       </header>
 
       <div className="flex flex-col gap-12">
+        <Section title="Две роли: переключатель в шапке (25.11.2026)">
+          <DualRoleShowcase />
+        </Section>
+
         <Section title="Запрос цены на столе (25.11.2026)">
           <QuoteShowcase />
         </Section>

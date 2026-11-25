@@ -5781,6 +5781,31 @@ export const fr = {
   },
 
   /* Запрос цены на столе и прошедшая дата забора (25.11.2026). */
+  dualRole: {
+    /* Одна компания — заказчик и перевозчик (25.11.2026): переключатель роли, правила, оператор. */
+    switchLabel: "Choisir le rôle",
+    badge: "Deux rôles",
+    ownOrder: "Vous ne pouvez pas faire d'offre sur votre propre commande ni la prendre.",
+    resale: "Le transport ne peut pas être republié : l'itinéraire correspond à un transport que votre entreprise effectue en tant que transporteur. Un transport accepté en tant que transporteur ne peut pas être revendu.",
+    quotePeek: "Vous ne pouvez pas proposer de prix : il y a moins de 48 heures, vous avez publié votre propre demande de prix pour le même itinéraire.",
+    roleNotEnabled: "Votre entreprise n'a pas ce rôle. Le second rôle est activé par les administrateurs de RAHTIS.",
+    adminTitle: "Deux rôles",
+    adminIntro: "Le second rôle n'est activé qu'après vérification de la flotte, de la licence et des assurances. Les conditions habituelles du transporteur s'appliquent : licence et assurance valides et véhicules approuvés avant de pouvoir prendre des transports. L'entreprise ne peut pas faire d'offre sur ses propres commandes, republier un transport accepté ni utiliser ses propres demandes de prix pour connaître les prix de ses concurrents.",
+    adminEnableCarrier: "Activer le rôle de transporteur",
+    adminEnableShipper: "Activer le rôle de donneur d'ordre",
+    adminDisableCarrier: "Retirer le rôle de transporteur",
+    adminDisableShipper: "Retirer le rôle de donneur d'ordre",
+    adminNoteLabel: "Note",
+    adminNotePlaceholder: "Ce qui a été vérifié (flotte, licence, assurance) ou pourquoi le rôle est retiré",
+    adminNoteRequired: "Rédigez une note : ce qui a été vérifié ou pourquoi le rôle est retiré.",
+    adminBusy: "Le rôle ne peut pas être retiré tant qu'il a des offres, transports ou commandes en cours. Pour arrêter l'activité immédiatement, gelez l'entreprise.",
+    adminSince: "Activé depuis le {date}",
+    adminHistory: "Modifications",
+    adminResaleTitle: "Autoriser la republication",
+    adminResaleHint: "Si une commande est bloquée parce que son itinéraire correspond à un transport effectué par l'entreprise, les administrateurs peuvent, pour un motif justifié, autoriser la publication de cette seule commande.",
+    adminResaleRef: "Numéro de commande (RS-…)",
+    adminResaleButton: "Autoriser la publication",
+  },
   boardQuotes: {
     pricingQUOTE: "Demander un prix",
     formHint: "Les transporteurs indiquent leur prix (HT) et vous choisissez l’offre qui vous convient. Jusqu’à dix offres sont acceptées, sans délai pour choisir.",

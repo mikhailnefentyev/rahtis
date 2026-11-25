@@ -13,6 +13,8 @@ import { createClient } from '@/lib/supabase/server';
 import type { Company, PartyRole } from '@/types/db';
 import { SideNav, TabBar, type NavGroup, type NavItem } from './CabinetNav';
 import { NavIcon } from './NavIcon';
+import { RoleSwitch } from './RoleSwitch';
+import { companyRoles } from '@/lib/companies/roles';
 import { getViewerI18n } from '@/lib/i18n/viewer';
 import { inboxBadgeCount } from '@/lib/inbox/badge';
 import { installmentsAvailable } from '@/lib/installments/access';
@@ -96,6 +98,14 @@ export async function CabinetShell({
           {role !== 'ADMIN' && <LegalReaccept locale={locale} companyStatus={company?.status} compact />}
 
           <div className="ml-auto flex items-center gap-2">
+            {/* Две роли у компании (25.11.2026): выбор кабинета прямо в шапке. */}
+            <RoleSwitch
+              locale={locale}
+              roles={companyRoles(company)}
+              current={role}
+              labels={{ CARRIER: t.role.CARRIER, SHIPPER: t.role.SHIPPER }}
+              title={t.dualRole.switchLabel}
+            />
             {company && (
               <span className="cab-top__status">
                 <Badge tone={companyStatusTone[company.status]}>{t.companyStatus[company.status]}</Badge>
