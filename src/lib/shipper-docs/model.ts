@@ -26,8 +26,6 @@ export function needsIssuedOn(kind: ShipperDocKind): boolean {
 
 /** Справка о налогах без указанного срока — 90 дней от выдачи. */
 export const TAX_DEBT_DAYS = 90;
-/** Выписка из реестра «свежая» 12 месяцев от выдачи. */
-export const EXTRACT_MONTHS = 12;
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -35,16 +33,6 @@ function addDays(iso: string, days: number): string {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
-}
-
-/* Как date + interval в Postgres: 29.02 + 12 мес. = 28.02. */
-function addMonths(iso: string, months: number): string {
-  const [y, m, day] = iso.split('-').map(Number);
-  const total = m - 1 + months;
-  const year = y + Math.floor(total / 12);
-  const month = ((total % 12) + 12) % 12;
-  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  return `${year}-${String(month + 1).padStart(2, '0')}-${String(Math.min(day, last)).padStart(2, '0')}`;
 }
 
 /**
@@ -55,11 +43,8 @@ export function freshUntil(kind: ShipperDocKind, issuedOn: string | null, validU
   const issued = issuedOn && ISO.test(issuedOn) ? issuedOn : null;
   const until = validUntil && ISO.test(validUntil) ? validUntil : null;
   if (kind === 'TAX_DEBT_CERTIFICATE') return until ?? (issued ? addDays(issued, TAX_DEBT_DAYS) : null);
-  if (kind === 'REGISTER_EXTRACT') {
-    const byAge = issued ? addMonths(issued, EXTRACT_MONTHS) : null;
-    if (until && byAge) return until < byAge ? until : byAge;
-    return until ?? byAge;
-  }
+  /* Выписка из реестра бессрочна (решение владельца 25.11.2026): отметка действует, пока её не отозвал оператор. */
+  if (kind === 'REGISTER_EXTRACT') return until;
   return until;
 }
 

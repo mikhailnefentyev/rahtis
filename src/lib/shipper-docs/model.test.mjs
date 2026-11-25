@@ -9,10 +9,10 @@ test('документы заказчика: срок налоговой спр�
 });
 
 test('документы заказчика: свежесть выписки — 12 месяцев', () => {
-  assert.equal(freshUntil('REGISTER_EXTRACT', '2026-11-01', null), '2027-11-01');
-  assert.equal(freshUntil('REGISTER_EXTRACT', '2024-02-29', null), '2025-02-28');
+  assert.equal(freshUntil('REGISTER_EXTRACT', '2026-11-01', null), null);
+  assert.equal(freshUntil('REGISTER_EXTRACT', '2022-03-24', null), null);
   assert.equal(freshUntil('REGISTER_EXTRACT', '2026-11-01', '2027-03-01'), '2027-03-01');
-  assert.equal(freshUntil('REGISTER_EXTRACT', '2026-11-01', '2030-01-01'), '2027-11-01');
+  assert.equal(freshUntil('REGISTER_EXTRACT', '2026-11-01', '2030-01-01'), '2030-01-01');
   assert.equal(freshUntil('REGISTER_EXTRACT', 'мусор', null), null);
 });
 
