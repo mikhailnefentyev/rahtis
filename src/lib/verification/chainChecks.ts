@@ -13,9 +13,18 @@
  *        за зарплату водителя BW 7:616a–f (с 1.1.2017), для земляных работ
  *        (aanneming van werk) — Invorderingswet art. 35: G-rekening и
  *        verklaring betalingsgedrag.
+ *
+ * Австрия и Люксембург (26.11.2026, docs/market/at-lu-legislation-2026-11.md
+ * § 2.9; кроме VIES по первоисточникам НЕ подтверждено):
+ *   AT — UID в VIES, Firmenbuch / GISA, Konzession (GütbefG) или
+ *        Gemeinschaftslizenz, для строительных работ — Auftraggeberhaftung
+ *        § 67a ASVG и § 82a EStG (HFU-Gesamtliste ÖGK), декларация
+ *        командирования иностранного перевозчика (LSD-BG, IMI);
+ *   LU — RCS (LBR), VIES, autorisation d'établissement и licence
+ *        communautaire, декларация командирования (IMI).
  */
 
-export type ChainCountry = 'BE' | 'NL';
+export type ChainCountry = 'BE' | 'NL' | 'AT' | 'LU';
 
 export type ChainCheckId =
   | 'BE_KBO'
@@ -27,18 +36,27 @@ export type ChainCheckId =
   | 'NL_VIES'
   | 'NL_LICENCE'
   | 'NL_WAGES'
-  | 'NL_PAYMENT';
+  | 'NL_PAYMENT'
+  | 'AT_UID'
+  | 'AT_REGISTER'
+  | 'AT_LICENCE'
+  | 'AT_HFU'
+  | 'AT_POSTING'
+  | 'LU_RCS'
+  | 'LU_VIES'
+  | 'LU_LICENCE'
+  | 'LU_POSTING';
 
 export type ChainCheck = {
   id: ChainCheckId;
   /** Куда идти проверять; null — только пояснение. */
   url: string | null;
-  /** Касается только земляных работ и сноса (BE 30bis, NL Invorderingswet 35). */
+  /** Касается только земляных работ и сноса (BE 30bis, NL Invorderingswet 35, AT § 67a ASVG). */
   earthworks: boolean;
 };
 
 export function chainCountry(country: string | null | undefined): ChainCountry | null {
-  return country === 'BE' || country === 'NL' ? country : null;
+  return country === 'BE' || country === 'NL' || country === 'AT' || country === 'LU' ? country : null;
 }
 
 const VIES = 'https://ec.europa.eu/taxation_customs/vies/';
@@ -78,6 +96,23 @@ export function chainChecksFor(country: string | null | undefined, businessId?: 
         url: 'https://www.belastingdienst.nl/wps/wcm/connect/nl/betalenenontvangen/content/verklaring-betalingsgedrag-ketenaansprakelijkheid',
         earthworks: true,
       },
+    ];
+  }
+  if (c === 'AT') {
+    return [
+      { id: 'AT_UID', url: VIES, earthworks: false },
+      { id: 'AT_REGISTER', url: 'https://www.gisa.gv.at', earthworks: false },
+      { id: 'AT_LICENCE', url: 'https://www.usp.gv.at', earthworks: false },
+      { id: 'AT_HFU', url: 'https://www.gesundheitskasse.at', earthworks: true },
+      { id: 'AT_POSTING', url: 'https://www.postingdeclaration.eu', earthworks: false },
+    ];
+  }
+  if (c === 'LU') {
+    return [
+      { id: 'LU_RCS', url: 'https://www.lbr.lu', earthworks: false },
+      { id: 'LU_VIES', url: VIES, earthworks: false },
+      { id: 'LU_LICENCE', url: 'https://guichet.public.lu', earthworks: false },
+      { id: 'LU_POSTING', url: 'https://www.postingdeclaration.eu', earthworks: false },
     ];
   }
   return [];

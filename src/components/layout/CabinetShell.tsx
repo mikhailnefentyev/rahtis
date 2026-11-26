@@ -185,30 +185,38 @@ function navigation(
             done,
           ],
         },
+        /* Меню перевозчика по смыслу (26.11.2026): техника, деньги, документы и аккаунт — отдельно. */
         {
-          label: t.nav.groupCompany,
+          label: t.nav.groupFleet,
           items: [
             { href: `/${locale}/carrier/fleet`, label: t.fleet.title, icon: 'fleet' },
             { href: `/${locale}/carrier/drivers`, label: t.drivers.title, icon: 'drivers' },
+            { href: `/${locale}/carrier/gps`, label: t.gps.nav, icon: 'gps' },
             { href: `/${locale}/carrier/maintenance`, label: t.maintenance.nav, icon: 'maintenance' },
             { href: `/${locale}/carrier/fuel`, label: t.fuel.nav, icon: 'fuel' },
-            { href: `/${locale}/carrier/economics`, label: t.economics.nav, icon: 'economics' },
-            /* Рассрочка техники (22.11.2026) — по финскому закону и только между финскими компаниями: другим пункт не нужен. */
-            ...(installments ? [{ href: `/${locale}/carrier/installments`, label: installmentUiCopy(locale).nav, icon: 'billing' as const }] : []),
-            { href: `/${locale}/carrier/gps`, label: t.gps.nav, icon: 'gps' },
             { href: `/${locale}/carrier/parts`, label: t.parts.nav, icon: 'parts' },
-            { href: `/${locale}/carrier/partners`, label: t.partners.title, icon: 'clients' },
           ],
         },
         {
-          label: t.nav.groupDocuments,
+          label: t.nav.groupMoney,
           items: [
-            { href: `/${locale}/carrier/reports`, label: t.periodReport.title, icon: 'reports' },
+            { href: `/${locale}/carrier/partners`, label: t.partners.title, icon: 'clients' },
             /* Счета заказчикам за прямые перевозки, выставленные от имени перевозчика (22.11.2026). */
             { href: `/${locale}/carrier/invoices`, label: t.carrierInvoices.title, icon: 'billing' },
+            /* Kirjanpito: выгрузки счетов за месяц и заявки на интеграцию с бухгалтерской программой (26.11.2026). */
+            { href: `/${locale}/carrier/accounting`, label: t.accounting.nav, icon: 'accounting' },
+            { href: `/${locale}/carrier/economics`, label: t.economics.nav, icon: 'economics' },
+            /* Рассрочка техники между компаниями — только в открытых странах. */
+            ...(installments ? [{ href: `/${locale}/carrier/installments`, label: installmentUiCopy(locale).nav, icon: 'billing' as const }] : []),
+          ],
+        },
+        {
+          label: t.nav.groupAccount,
+          items: [
+            { href: `/${locale}/carrier/reports`, label: t.periodReport.title, icon: 'reports' },
             { href: `/${locale}/carrier/verification`, label: t.verification.nav, icon: 'legal' },
-            { href: `/${locale}/carrier/subscription`, label: t.subscription.nav, icon: 'billing' },
             { href: `/${locale}/carrier/claims`, label: t.claims.title, icon: 'claims' },
+            { href: `/${locale}/carrier/subscription`, label: t.subscription.nav, icon: 'billing' },
           ],
         },
       ],
@@ -259,6 +267,12 @@ function navigation(
         label: t.nav.groupPlatform,
         items: [
           { href: `/${locale}/admin/reports`, label: t.periodReport.title, icon: 'reports' },
+          /* Партнёры-реселлеры (26.11.2026). */
+          { href: `/${locale}/admin/partners`, label: t.partnerProgram.adminNav, icon: 'clients' },
+          /* Kuukauden täsmäytys (26.11.2026): сверка месяца, напоминание 5-го. */
+          { href: `/${locale}/admin/reconciliation`, label: t.reconciliation.nav, icon: 'economics' },
+          /* Заявки на интеграцию с бухгалтерской программой (26.11.2026). */
+          { href: `/${locale}/admin/integrations`, label: t.accounting.adminNav, icon: 'accounting' },
           { href: `/${locale}/admin/outbox`, label: t.outbox.title, icon: 'outbox' },
           { href: `/${locale}/admin/lanes`, label: t.backhaul.adminNav, icon: 'reports' },
           { href: `/${locale}/admin/incidents`, label: t.incidents.title, icon: 'incidents' },

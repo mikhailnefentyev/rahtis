@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import type { Locale } from '@/lib/i18n';
 import type { PartyRole } from '@/types/db';
-import { cabinetPath, noAccessPath, signInPath, twoStepSetupPath } from './paths';
+import { cabinetPath, noAccessPath, partnerPath, signInPath, twoStepSetupPath } from './paths';
 import { getViewer, type Viewer } from './viewer';
 
 type ReadyViewer = Extract<Viewer, { status: 'ready' }>;
@@ -32,7 +32,7 @@ export async function requireRole(locale: Locale, role: PartyRole): Promise<Read
   }
 
   if (viewer.status === 'orphan') {
-    redirect(noAccessPath(locale));
+    redirect(viewer.partnerId ? partnerPath(locale) : noAccessPath(locale));
   }
 
   /*
@@ -58,4 +58,25 @@ export async function requireRole(locale: Locale, role: PartyRole): Promise<Read
   }
 
   return viewer;
+}
+
+type PartnerViewer = Extract<Viewer, { status: 'orphan' }> & { partnerId: string };
+
+/**
+ * Кабинет партнёра-реселлера (26.11.2026). Партнёр — пользователь без
+ * профиля компании со строкой в partner_members. Пользователя компании
+ * или оператора уводим в его кабинет, остальных без профиля — в тупик.
+ * Данные всё равно отдаёт только база (app.partner_scope).
+ */
+export async function requirePartner(locale: Locale): Promise<PartnerViewer> {
+  const viewer = await getViewer();
+
+  if (viewer.status === 'guest') redirect(signInPath(locale, partnerPath(locale)));
+  if (viewer.status === 'mfa') {
+    redirect(viewer.step === 'code' ? signInPath(locale, partnerPath(locale)) : twoStepSetupPath(locale));
+  }
+  if (viewer.status === 'ready') redirect(cabinetPath(locale, viewer.role));
+  if (!viewer.partnerId) redirect(noAccessPath(locale));
+
+  return { ...viewer, partnerId: viewer.partnerId };
 }

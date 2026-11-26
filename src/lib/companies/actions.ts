@@ -22,6 +22,7 @@ import { checkBusinessId, countryPack, isCountryCode, registryLink, registryName
 import { getDictionary, getI18n, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
 import { checkCompanyRegistry, type RegistryCheck } from '@/lib/registry';
 import { lookupCompany } from '@/lib/registry/prh';
+import { isPartnerCode, normalizePartnerCode } from '@/lib/partnerProgram/commission';
 import type { CompanyRole } from '@/types/db';
 
 function toLocale(value: FormDataEntryValue | null): Locale {
@@ -124,6 +125,20 @@ export async function submitApplicationAction(
   const shipperRole = kind === 'SHIPPER' && formData.get('shipper_role') === 'CARGO_OWNER' ? 'CARGO_OWNER' : 'FORWARDER';
 
   const admin = createAdminClient();
+
+  /*
+   * Код партнёра-реселлера (26.11.2026): необязательное видимое поле,
+   * ссылка партнёра ?partner=КОД заполняет его заранее. Неизвестный или
+   * неактивный код — понятный отказ, а не молча потерянная привязка.
+   */
+  const partnerCode = normalizePartnerCode(String(formData.get('partner_code') ?? ''));
+  if (partnerCode) {
+    const { data: partner } = isPartnerCode(partnerCode)
+      ? await admin.from('partners').select('id').eq('code', partnerCode).eq('active', true).maybeSingle()
+      : { data: null };
+    if (!partner) return { error: t.partnerProgram.applyUnknown, done: false };
+  }
+
   const { data: company, error } = await admin
     .from('companies')
     .insert({
@@ -148,14 +163,15 @@ export async function submitApplicationAction(
        * переключателю.
        */
       language: emailLocaleOf(locale),
+      partner_code: partnerCode || null,
     })
     .select('id')
     .single();
 
   if (error || !company) {
-    /* 23505 — сработал частичный уникальный индекс по (country, business_id). */
+    /* 23505 — сработал частичный уникальный индекс по (country, business_id); 22023 — код партнёра снят между проверкой и записью. */
     return {
-      error: error?.code === '23505' ? t.apply.duplicate : t.apply.failed,
+      error: error?.code === '23505' ? t.apply.duplicate : error?.code === '22023' ? t.partnerProgram.applyUnknown : t.apply.failed,
       done: false,
     };
   }

@@ -18,7 +18,7 @@
  * только справочно).
  */
 
-export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL';
+export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
 
 export type RegistryKind =
   /** Финский PRH/YTJ: открытые данные, название, ALV, ennakkoperintä. */
@@ -197,6 +197,39 @@ export function validNlVat(vat: string): boolean {
   let r = 0;
   for (const ch of numeric) r = (r * 10 + Number(ch)) % 97;
   return r === 1;
+}
+
+/**
+ * Австрийская UID-Nummer (цифровая часть с «U»): U + 7 цифр + контрольная.
+ * Контрольная = (6 − сумма Луна семи цифр) mod 10 — алгоритм python-stdnum
+ * at/uid.py. Сверено 26.11.2026: U43143200 (ASFINAG) проходит и действителен
+ * в VIES (docs/market/at-lu-legislation-2026-11.md).
+ */
+export function validAtUid(s: string): boolean {
+  const m = /^U(\d{8})$/.exec(s);
+  if (!m) return false;
+  const d = m[1];
+  let sum = 0;
+  for (let i = 0; i < 7; i++) {
+    let x = Number(d[6 - i]);
+    if (i % 2 === 1) {
+      x *= 2;
+      if (x > 9) x -= 9;
+    }
+    sum += x;
+  }
+  return (((6 - (sum % 10)) % 10) + 10) % 10 === Number(d[7]);
+}
+
+/**
+ * Люксембургский n° TVA: LU + 8 цифр; последние две — остаток первых шести
+ * по 89 (python-stdnum lu/tva.py). Сверено 26.11.2026 на LU15027442 (VIES
+ * valid) и LU15550623 (Cargolux, transports.public.lu).
+ */
+export function validLuVat(vat: string): boolean {
+  const m = /^LU(\d{8})$/.exec(vat);
+  if (!m) return false;
+  return String(Number(m[1].slice(0, 6)) % 89).padStart(2, '0') === m[1].slice(6);
 }
 
 export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
@@ -507,6 +540,69 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     marketed: true,
     driverLanguage: 'NL',
     sample: { plate: '12-BBB-3', city: 'Rotterdam', address: 'Europaweg 875, 3199 LD Maasvlakte Rotterdam', place: 'Rotterdam, Maasvlakte II', person: 'Jan de Vries', email: 'jan@voorbeeld.nl' },
+  },
+  /*
+   * Австрия и Люксембург (26.11.2026): решение владельца — включить и назвать
+   * на витрине сразу. Исследование — docs/market/at-lu-legislation-2026-11.md.
+   */
+  AT: {
+    code: 'AT',
+    eu: true,
+    timeZone: 'Europe/Vienna',
+    currency: 'EUR',
+    vatStandardBps: 2000,
+    businessId: {
+      /*
+       * Решение владельца 26.11.2026: как у Германии — по UID-Nummer.
+       * Firmenbuchnummer есть не у каждого Einzelunternehmer и контрольной
+       * цифры не имеет; UID есть у всякого перевозчика с рейсами в ЕС.
+       */
+      label: 'UID-Nummer',
+      example: 'ATU43143200',
+      isValid: validAtUid,
+      normalize: (raw) => raw.replace(/[\s.-]/g, '').toUpperCase().replace(/^AT/, ''),
+    },
+    vatFromBusinessId: (id) => `AT${id}`,
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+43',
+    /* 1010–9992; за индексом — название места (номер дома из четырёх цифр не годится). */
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zÄÖÜäöüß])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'DE',
+    sample: { plate: 'W-12345X', city: 'Wien', address: 'Seitenhafenstraße 15, 1020 Wien', place: 'Wien, Hafen Freudenau (WienCont)', person: 'Josef Huber', email: 'josef@beispiel.at' },
+  },
+  LU: {
+    code: 'LU',
+    eu: true,
+    timeZone: 'Europe/Luxembourg',
+    currency: 'EUR',
+    vatStandardBps: 1700,
+    businessId: {
+      /*
+       * Решение владельца 26.11.2026: номер RCS (Luxembourg Business
+       * Registers) — B у обществ, A у коммерсантов-физлиц, прочие буквы у
+       * иных форм; контрольной цифры нет. Номер TVA из него не выводится —
+       * спрашивается в заявке, как у NL.
+       */
+      label: 'N° RCS',
+      example: 'B12345',
+      isValid: (s) => /^[A-Z]\d{1,7}$/.test(s),
+      normalize: (raw) => raw.replace(/^\s*(R\.?\s*C\.?\s*S\.?)?\s*(Luxembourg)?\s*/i, '').replace(/[\s.-]/g, '').toUpperCase(),
+    },
+    vatFromBusinessId: null,
+    vatIsValid: validLuVat,
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+352',
+    /* «L-1499 Luxembourg» или «1499 Luxembourg»; за индексом — название места. */
+    postcode: /\b(?:L-?)?[1-9]\d{3}(?=\s+[A-Za-zÀ-ÿ])/i,
+    enabled: true,
+    marketed: true,
+    /* Французский: язык Code de la route, CCT и судов; водители — в основном фронтальеры из FR и BE. Немецкий — по выбору. */
+    driverLanguage: 'FR',
+    sample: { plate: 'AB 1234', city: 'Bettembourg', address: '4, place de l’Europe, L-1499 Luxembourg', place: 'Bettembourg, terminal multimodal CFL', person: 'Marc Weber', email: 'marc@exemple.lu' },
   },
 };
 

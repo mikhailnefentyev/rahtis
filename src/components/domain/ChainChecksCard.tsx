@@ -3,7 +3,7 @@ import type { I18n } from '@/lib/i18n';
 import { chainChecksFor, chainCountry } from '@/lib/verification/chainChecks';
 
 /**
- * Местные проверки контрагента для компаний BE и NL (25.11.2026) — вместо
+ * Местные проверки контрагента для компаний BE и NL (25.11.2026; AT и LU — 26.11.2026) — вместо
  * пунктов финского пакета tilaajavastuu. Только справка и ссылки на реестры:
  * RAHTIS их не выполняет. Для прочих стран не рисуется.
  */
@@ -25,7 +25,7 @@ export function ChainChecksCard({
     <Card stripe="info">
       <CardBody className="flex flex-col gap-3">
         <div>
-          <h3 className="text-[13px] font-semibold tracking-tight">{c === 'BE' ? ch.titleBE : ch.titleNL}</h3>
+          <h3 className="text-[13px] font-semibold tracking-tight">{c === 'BE' ? ch.titleBE : c === 'NL' ? ch.titleNL : c === 'AT' ? ch.titleAT : ch.titleLU}</h3>
           <p className="mt-1 text-xs leading-relaxed text-ink-muted">{ch.hint}</p>
         </div>
         <ul className="flex flex-col divide-y divide-line">

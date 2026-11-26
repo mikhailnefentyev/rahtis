@@ -14,6 +14,7 @@ import { companyHasRole, companyRoles } from '@/lib/companies/roles';
 import { createClient } from '@/lib/supabase/server';
 import { ChangePasswordForm } from './form';
 import { MembersPanel } from './MembersPanel';
+import { ClosurePanel } from './ClosurePanel';
 import { WasteRegistrationsForm } from './WasteRegistrationsForm';
 import { CurrencyForm } from './CurrencyForm';
 import { InvoicingForm } from './InvoicingForm';
@@ -61,8 +62,15 @@ export async function generateMetadata({
  * Раздел общий для всех трёх ролей. У оператора компании нет, поэтому
  * вторая половина у него просто отсутствует.
  */
-export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AccountPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ closure?: string }>;
+}) {
   const { locale } = await params;
+  const { closure: closureNotice } = await searchParams;
   if (!isLocale(locale)) notFound();
 
   const viewer = await getViewer();
@@ -352,6 +360,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         )}
 
         {twoStepCard}
+
+        {/* Lopeta palvelun käyttö (26.11.2026): пожелание закончить пользование — видимой кнопкой. */}
+        {viewer.status === 'ready' && company && !company.client_of && (
+          <ClosurePanel locale={locale} canManage={isOwner} notice={closureNotice} />
+        )}
 
         <Card>
           <CardBody className="flex flex-col gap-4">

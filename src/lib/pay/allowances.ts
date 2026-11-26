@@ -576,7 +576,14 @@ export function computeAllowances(input: {
 export type WageWarning =
   | { code: 'OUTPUT_PAY' }
   | { code: 'BELOW_MINIMUM'; month: string; wageCents: number; minCents: number; currency: string }
-  | { code: 'LEGALITY'; level: 'GREY' | 'NON_COMPLIANT' };
+  | { code: 'LEGALITY'; level: 'GREY' | 'NON_COMPLIANT' }
+  /**
+   * Расчёт приблизительный по правилам страны (26.11.2026, решение владельца):
+   * Австрия — KV Güterbeförderungsgewerbe платит ночную надбавку только за
+   * сверхурочные, усредняет время до 26 недель и даёт 13-ю и 14-ю зарплаты;
+   * движок этого не считает.
+   */
+  | { code: 'APPROXIMATION'; country: 'AT' };
 
 /**
  * Проверки оплаты:
@@ -599,6 +606,7 @@ export function wageWarnings(input: {
   const out: WageWarning[] = [];
   if (input.model === 'PER_KM' || input.model === 'TRIP_PERCENT') out.push({ code: 'OUTPUT_PAY' });
   if (input.legality === 'GREY' || input.legality === 'NON_COMPLIANT') out.push({ code: 'LEGALITY', level: input.legality });
+  if ((input.country ?? '').toUpperCase() === 'AT' && input.model) out.push({ code: 'APPROXIMATION', country: 'AT' });
   if (input.minMonthlyCents && input.wageByMonth) {
     for (const [month, wage] of Object.entries(input.wageByMonth)) {
       if (wage < input.minMonthlyCents) {

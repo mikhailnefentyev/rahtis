@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
+import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validAtUid, validLuVat, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
 
 const REAL = {
   FI: ['3592993-6', '0112038-9'], // Aivomaa Oy, Nokia Oyj
@@ -22,6 +22,9 @@ const REAL = {
   RO: ['14399840', 'RO 14399840', '1590082', '160796'], // Dante International (eMAG), OMV Petrom, Automobile Dacia
   BE: ['0202.239.951', '0417.497.106', 'BE 0417 497 106', '417497106'], // Proximus, AB InBev (с BE, без ведущего 0)
   NL: ['24395749', '04073282', 'KVK 27207661'], // Bas Kooij Transport, Rhenus Bulk Road, Van Duijn en Zonen
+  AT: ['ATU43143200', 'U43143200', 'ATU 431 432 00'], // ASFINAG (VIES valid 26.11.2026)
+  /* Номер RCS — вид, не контрольная (её нет); настоящий номер не сверялся с LBR. */
+  LU: ['B12345', 'R.C.S. Luxembourg B 12345', 'b 123 456'],
 };
 
 /*
@@ -51,7 +54,7 @@ test('настоящие номера компаний проходят пров
 });
 
 test('номер с ошибкой в одной цифре не проходит', () => {
-  const broken = { FI: '3592993-5', SE: '556012-5791', NO: '923609017', DK: '22756215', EE: '10238428', PL: '5260250994', DE: '136695977', RO: '14399841', BE: '0417497107' };
+  const broken = { FI: '3592993-5', SE: '556012-5791', NO: '923609017', DK: '22756215', EE: '10238428', PL: '5260250994', DE: '136695977', RO: '14399841', BE: '0417497107', AT: 'U43143201' };
   for (const [country, id] of Object.entries(broken)) assert.equal(checkBusinessId(country, id).valid, false, `${country} ${id}`);
 });
 
@@ -101,7 +104,7 @@ test('часовой пояс точки: по стране, пустая и н�
 });
 
 test('индекс в адресе распознаётся по стране', () => {
-  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht' };
+  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht', AT: 'Schnirchgasse 17, 1030 Wien', LU: '4, place de l’Europe, L-1499 Luxembourg' };
   for (const [country, address] of Object.entries(cases)) assert.match(address, COUNTRY_PACKS[country].postcode, country);
 });
 
@@ -190,4 +193,34 @@ test('Нидерланды: btw-id — elfproef или MOD 97-10', () => {
   assert.equal(vatNumberValid('NL', 'NL815801981B01'), true);
   assert.equal(vatNumberValid('NL', 'NL815801982B01'), false);
   assert.equal(vatNumberValid('EE', 'EE100366327'), true);
+});
+
+test('Австрия: UID-Nummer — U + 8 цифр, контрольная по Луну; НДС = AT + номер', () => {
+  assert.equal(validAtUid('U43143200'), true);
+  assert.equal(validAtUid('U13585627'), true); // пример python-stdnum
+  assert.equal(validAtUid('U13585626'), false);
+  assert.equal(validAtUid('43143200'), false);
+  assert.equal(checkBusinessId('AT', 'atu43143200').normalized, 'U43143200');
+  assert.equal(vatNumberFor('AT', 'U43143200', null), 'ATU43143200');
+  assert.equal(countryPack('AT').vatStandardBps, 2000);
+  assert.equal(stopTimeZone('AT'), 'Europe/Vienna');
+  assert.equal(normalizeIntlPhone('+43 0664 123 4567'), '+436641234567');
+  /* Номер дома из четырёх цифр перед улицей — не индекс. */
+  assert.doesNotMatch('Hauptstraße 1234', COUNTRY_PACKS.AT.postcode);
+});
+
+test('Люксембург: RCS — буква и цифры, TVA спрашивается отдельно и проверяется mod 89', () => {
+  assert.equal(checkBusinessId('LU', 'RCS B 12345').normalized, 'B12345');
+  assert.equal(checkBusinessId('LU', '12345').valid, false);
+  assert.equal(validLuVat('LU15027442'), true); // HITEC Luxembourg, VIES valid 26.11.2026
+  assert.equal(validLuVat('LU15550623'), true); // Cargolux, transports.public.lu
+  assert.equal(validLuVat('LU15550624'), false);
+  assert.equal(vatNumberValid('LU', 'LU15550623'), true);
+  assert.equal(vatNumberValid('LU', 'LU15550624'), false);
+  assert.equal(vatNumberFor('LU', 'B12345', 'lu 155 506 23'), 'LU15550623');
+  assert.equal(vatNumberFor('LU', 'B12345', null), null);
+  assert.equal(countryPack('LU').vatStandardBps, 1700);
+  assert.equal(countryPack('LU').driverLanguage, 'FR');
+  /* У люксембургских номеров нет национального «0» — номер не портится. */
+  assert.equal(normalizeIntlPhone('+352 621 123 456'), '+352621123456');
 });

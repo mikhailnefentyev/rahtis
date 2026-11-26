@@ -90,7 +90,7 @@ import type { VatMode } from './calc.ts';
 import { installmentCountryEntry } from './countries.ts';
 import type { Bilingual, InvoiceLabels } from '../sites/invoiceLabels.ts';
 
-export type InvoiceTextCountry = 'FI' | 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO' | 'BE' | 'NL';
+export type InvoiceTextCountry = 'FI' | 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
 
 /**
  * Подстановки примечания первого документа. Поля после vatMode (23.11.2026)
@@ -1991,7 +1991,288 @@ const NL: InstallmentInvoiceTexts = {
   },
 };
 
-const TEXTS: Record<InvoiceTextCountry, InstallmentInvoiceTexts> = { FI, EE, LV, SE, DK, LT, DE, PL, RO, BE, NL };
+/* ── Люксембург ──────────────────────────────────────────────────────── */
+
+/*
+ * Люксембург (26.11.2026, договор contractText/lu.ts). Порядок как в Бельгии:
+ * первый счёт — вся цена и весь НДС 17 % (взнос и НДС до передачи),
+ * ежемесячно — demande de paiement без НДС (DP-<договор>-NN), отмена до
+ * передачи — note de crédit. В отличие от Бельгии Peppol между компаниями не
+ * обязателен (peppolInvoices у LU нет): PDF — законный счёт с согласия
+ * покупателя (договор п. 4.2). Обязательный B2B e-invoicing с 2028 года —
+ * только законопроект 8815, не принят; когда примут — пересмотреть.
+ * Тексты — французский / английский. Ставка в тексте не зашита: её даёт
+ * vatPercent (17 %). Юристом и expert-comptable не проверено.
+ */
+const LU_ISSUER =
+  'Établi au nom et pour le compte du vendeur ; RAHTIS (Aivomaa Oy) n’est pas partie à la vente et ne reçoit aucun paiement. / Issued in the name and on behalf of the seller; RAHTIS (Aivomaa Oy) is not a party to the sale and does not receive the payment.';
+const LU_PDF =
+  'Facture électronique au format PDF, acceptée par l’acheteur (contrat, point 4.2). / PDF invoice sent with the buyer’s consent (contract clause 4.2).';
+
+const LU_LABELS: InvoiceLabels = {
+  docName: 'Facture',
+  creditDocName: 'Note-de-credit',
+  title: 'FACTURE / INVOICE',
+  vatId: 'N° TVA / VAT no.',
+  businessId: 'N° RCS',
+  customer: ['Acheteur', 'Customer'],
+  number: ['N° de facture', 'Invoice no.'],
+  date: ['Date de facture', 'Invoice date'],
+  due: ['Échéance', 'Due date'],
+  job: ['Objet de la vente', 'Item sold'],
+  period: ['Période', 'Period'],
+  colDate: 'Date',
+  colText: 'Description',
+  colQty: 'Qté / Qty',
+  colPrice: 'Prix unitaire / Unit',
+  colAmount: 'Montant / Total',
+  net: 'Total HTVA / Total excl. VAT',
+  total: 'Total',
+  totalDue: 'À payer / Total due',
+  iban: ['Compte (IBAN)', 'Bank account'],
+  reference: ['Communication', 'Reference'],
+  amountDue: ['À payer', 'Amount due'],
+  footer: 'Établi dans le service RAHTIS',
+};
+
+const LU_DOC_LABELS: Partial<InvoiceLabels> = { number: ['N° de document', 'Document no.'], date: ['Date', 'Date'] };
+
+const LU: InstallmentInvoiceTexts = {
+  country: 'LU',
+  intl: 'fr-LU',
+  date: paddedDate,
+  unit: 'pce',
+  labels: LU_LABELS,
+  filePrefix: 'Facture',
+  vatLabel: (percent) => (percent ? `TVA / VAT ${percent} %` : 'TVA / VAT 0 %'),
+  first: {
+    line: ({ what, contract }) => `${what} – prix, contrat de vente à tempérament n° ${contract} / purchase price, instalment sale contract`,
+    jobLabel: ['Objet de la vente', 'Item sold'],
+    periodLabel: ['Livraison (remise)', 'Delivery (handover)'],
+    payNowLabel: ['À payer avant la livraison', 'Due before handover'],
+    note: ({ down, vat, rest, months, contract }) =>
+      lines(
+        `Vente à tempérament avec réserve de propriété : cette facture porte sur la totalité du prix avec mention distincte de la TVA (contrat, point 4.2). À payer avant la livraison : acompte ${down} plus la totalité de la TVA ${vat}. Le solde ${rest} est payé en ${months} échéances sans TVA selon le contrat n° ${contract}. Le vendeur reste propriétaire jusqu’au paiement intégral.`,
+        `Instalment sale with retention of title: this invoice covers the whole price with VAT shown separately. Due before handover: down payment plus the whole VAT. The remainder is paid in ${months} instalments under contract ${contract}, without VAT. The seller retains ownership until the price is paid in full.`,
+        LU_PDF,
+        LU_ISSUER,
+      ),
+    mailSubject: ({ number, seller, contract }) => `Facture ${number} · ${seller} · contrat ${contract}`,
+    mailText: (a) =>
+      [
+        'Bonjour,',
+        '',
+        `Veuillez trouver ci-joint la facture ${a.number} relative au contrat de vente à tempérament ${a.contract} (${a.what}) de ${a.seller}.`,
+        `À payer avant la livraison : ${a.payNow} (acompte et totalité de la TVA de la vente), échéance ${a.due}.`,
+        `Compte (IBAN) ${a.iban}, communication ${a.reference}.`,
+        'Le paiement est fait directement au vendeur, ni à RAHTIS ni à Aivomaa Oy.',
+        '',
+        `Questions : répondez à cet e-mail (${a.sellerEmail}).`,
+        '',
+        '—',
+        `Attached is invoice ${a.number} for instalment sale contract ${a.contract} (${a.what}) from ${a.seller}. Due before handover ${a.payNow} (down payment and the whole VAT), due date ${a.due}, IBAN ${a.iban}, reference ${a.reference}. Pay the seller directly, not RAHTIS or Aivomaa Oy.`,
+      ].join('\n'),
+  },
+  payment: {
+    jobLabel: ['Contrat de vente à tempérament', 'Instalment sale contract'],
+    periodLabel: ['Échéance', 'Instalment'],
+    line: ({ n, months, contract, what }) => `Échéance ${n}/${months}, contrat n° ${contract} (${what}) / Instalment ${n}/${months}`,
+    interestLine: 'Intérêts selon le point 4.4 du contrat – octroi de crédit exonéré de TVA (art. 44 loi TVA) / Interest, VAT-exempt credit',
+    note: ({ firstNumber }) =>
+      [
+        `Cette demande de paiement n’est pas une facture et ne mentionne pas de TVA : la totalité de la TVA de la vente a été portée en compte ${firstNumber ? `sur la facture n° ${firstNumber}` : 'sur la facture du vendeur relative à la totalité du prix'} (contrat, point 4.3). / This payment request is not an invoice and shows no VAT: the whole VAT was charged ${firstNumber ? `on invoice ${firstNumber}` : 'on the seller’s invoice for the whole price'}.`,
+        LU_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, n, months, contract }) => `Demande de paiement · ${seller} · échéance ${n}/${months}, contrat ${contract}`,
+    mailText: (a) =>
+      [
+        'Bonjour,',
+        '',
+        `Veuillez trouver ci-joint la demande de paiement de l’échéance ${a.n}/${a.months} du contrat de vente à tempérament ${a.contract} (${a.what}).`,
+        `Montant ${a.total}, échéance ${a.due}. Compte (IBAN) ${a.iban}.`,
+        'Le paiement est fait directement au vendeur, ni à RAHTIS ni à Aivomaa Oy.',
+        '',
+        '—',
+        `Attached is the payment request for instalment ${a.n}/${a.months} of contract ${a.contract}. Amount ${a.total}, due ${a.due}, IBAN ${a.iban}. Pay the seller directly.`,
+      ].join('\n'),
+    mailFooter: ({ number, reference }) => `Document ${number} · communication / reference ${reference}`,
+  },
+  credit: {
+    linePrefix: 'Note de crédit / Credit: ',
+    job: ({ contract }) => `${contract} · annulé / cancelled`,
+    periodLabel: ['Facture créditée', 'Credited invoice'],
+    title: 'NOTE DE CRÉDIT / CREDIT NOTE',
+    payNowLabel: ['Remboursement', 'Refund'],
+    amountLabel: ['Remboursement', 'Refund'],
+    note: ({ original, originalDate, contract, refund }) =>
+      [
+        `NOTE DE CRÉDIT. Crédite intégralement la facture n° ${original} du ${originalDate}, la vente ${contract} ayant été annulée avant la livraison du véhicule ; la TVA est régularisée conformément à la loi modifiée du 12 février 1979. ${refund ? `Le vendeur rembourse à l’acheteur le montant payé de ${refund}.` : 'La facture n’était pas payée ; rien n’est remboursé.'} / CREDIT NOTE. Cancels invoice ${original} in full because sale ${contract} was cancelled before handover. ${refund ? `The seller refunds the ${refund} paid to the buyer.` : 'The invoice was not paid, so nothing is refunded.'}`,
+        LU_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, original }) => `Note de crédit · ${seller} · facture ${original}`,
+    mailText: ({ original, contract }) =>
+      [
+        'Bonjour,',
+        '',
+        `Veuillez trouver ci-joint la note de crédit relative à la facture ${original} : la vente ${contract} a été annulée avant la livraison.`,
+        '',
+        '—',
+        `Attached is a credit note cancelling invoice ${original}: sale ${contract} was cancelled before handover.`,
+      ].join('\n'),
+  },
+  notice: null,
+  paymentDoc: {
+    title: 'DEMANDE DE PAIEMENT / PAYMENT REQUEST',
+    docName: 'Demande-de-paiement',
+    labels: LU_DOC_LABELS,
+    noVat: true,
+    filePrefix: 'Demande-de-paiement',
+    number: ({ contract, n }) => `DP-${contract}-${String(n ?? 0).padStart(2, '0')}`,
+  },
+};
+
+/* ── Австрия ─────────────────────────────────────────────────────────── */
+
+/*
+ * Австрия (26.11.2026): порядок как в Германии — первый счёт со всей ценой и
+ * всем НДС 20 % (UStG 1994), взнос и НДС до передачи; ежемесячно —
+ * Zahlungsaufforderung без НДС (не счёт по § 11 UStG 1994). Немецкой
+ * границы 2027 года нет: обязательного электронного счёта между
+ * предприятиями в Австрии нет, PDF — счёт с согласия покупателя (§ 11 Abs. 2
+ * UStG 1994, договор п. 4.2) в любую дату; notice: null — documentKind и
+ * firstDocumentKind дают для AT всегда INVOICE. Проценты — отдельной
+ * строкой, освобождение § 6 Abs. 1 Z 8 lit. a UStG 1994 (по первоисточнику
+ * не проверено). Тексты — черновик, Steuerberater не проверял.
+ */
+const AT_ISSUER =
+  'Erstellt im Namen und für Rechnung des Verkäufers (§ 11 UStG 1994); RAHTIS (Aivomaa Oy) ist nicht Partei des Kaufs und nimmt keine Zahlungen entgegen. / Issued in the name and on behalf of the seller; RAHTIS (Aivomaa Oy) is not a party to the sale and does not receive the payment.';
+const AT_PDF =
+  'Diese Rechnung wird mit Zustimmung des Käufers (Vertrag Ziffer 4.2) als elektronische Rechnung im PDF-Format übermittelt (§ 11 Abs. 2 UStG 1994). / Sent as PDF with the buyer’s consent (contract clause 4.2).';
+
+const AT_LABELS: InvoiceLabels = {
+  docName: 'Rechnung',
+  creditDocName: 'Stornorechnung',
+  title: 'RECHNUNG / INVOICE',
+  vatId: 'UID-Nummer',
+  businessId: 'Firmenbuchnummer',
+  customer: ['Käufer', 'Customer'],
+  number: ['Rechnungsnummer', 'Invoice no.'],
+  date: ['Rechnungsdatum', 'Invoice date'],
+  due: ['Fällig am', 'Due date'],
+  job: ['Kaufgegenstand', 'Item sold'],
+  period: ['Zeitraum', 'Period'],
+  colDate: 'Datum / Date',
+  colText: 'Beschreibung / Description',
+  colQty: 'Menge / Qty',
+  colPrice: 'Einzelpreis / Unit',
+  colAmount: 'Betrag / Total',
+  net: 'Summe netto / Total excl. VAT',
+  total: 'Summe / Total',
+  totalDue: 'Zu zahlen / Total due',
+  iban: ['Bankverbindung (IBAN)', 'Bank account'],
+  reference: ['Verwendungszweck', 'Reference'],
+  amountDue: ['Zu zahlen', 'Amount due'],
+  footer: 'Erstellt im Dienst RAHTIS',
+};
+
+const AT_DOC_LABELS: Partial<InvoiceLabels> = { number: ['Dokumentnummer', 'Document no.'], date: ['Datum', 'Date'] };
+
+const AT: InstallmentInvoiceTexts = {
+  country: 'AT',
+  intl: 'de-AT',
+  date: paddedDate,
+  unit: 'Stk.',
+  labels: AT_LABELS,
+  filePrefix: 'Rechnung',
+  vatLabel: (percent) => (percent ? `USt / VAT ${percent} %` : 'USt / VAT 0 %'),
+  first: {
+    line: ({ what, contract }) => `${what} – Kaufpreis, Kaufvertrag mit Ratenzahlung und Eigentumsvorbehalt Nr. ${contract} / purchase price, instalment sale contract`,
+    jobLabel: ['Kaufgegenstand', 'Item sold'],
+    periodLabel: ['Lieferung (Übergabe)', 'Delivery (handover)'],
+    payNowLabel: ['Vor Übergabe zu zahlen', 'Due now'],
+    note: ({ down, vat, rest, months, contract }) =>
+      lines(
+        `Kauf unter Eigentumsvorbehalt (§§ 1053, 1063 ABGB): Diese Rechnung umfasst den gesamten Kaufpreis mit gesondertem Ausweis der Umsatzsteuer (Vertrag Ziffer 4.2). Vor der Übergabe zu zahlen: Anzahlung ${down} zuzüglich der gesamten Umsatzsteuer ${vat}. Der Restkaufpreis ${rest} wird in ${months} Raten nach Vertrag Nr. ${contract} gezahlt; die Raten enthalten keine Umsatzsteuer. Die Lieferung wird mit der Übergabe des Fahrzeugs ausgeführt. Das Eigentum bleibt bis zur vollständigen Zahlung beim Verkäufer.`,
+        `Sale with retention of title: this invoice covers the whole price with VAT shown separately. Due before handover: down payment plus the whole VAT. The remainder is paid in ${months} instalments under contract ${contract}, without VAT. The supply takes place on handover; the seller retains ownership until the price is paid in full.`,
+        AT_PDF,
+        AT_ISSUER,
+      ),
+    mailSubject: ({ number, seller, contract }) => `Rechnung ${number} · ${seller} · Kaufvertrag ${contract}`,
+    mailText: (a) =>
+      [
+        'Guten Tag,',
+        '',
+        `anbei die Rechnung ${a.number} zum Kaufvertrag mit Ratenzahlung ${a.contract} (${a.what}). Rechnungsaussteller: ${a.seller}.`,
+        `Vor der Übergabe zu zahlen: ${a.payNow} (Anzahlung und die gesamte Umsatzsteuer des Kaufs), fällig am ${a.due}.`,
+        `Bankverbindung (IBAN) ${a.iban}, Verwendungszweck ${a.reference}.`,
+        'Die Zahlung geht direkt an den Verkäufer, nicht an RAHTIS oder die Aivomaa Oy.',
+        '',
+        `Fragen: Antworten Sie auf diese E-Mail (${a.sellerEmail}).`,
+        '',
+        '—',
+        `Attached is invoice ${a.number} for instalment sale contract ${a.contract} (${a.what}) from ${a.seller}. Due before handover ${a.payNow} (down payment and the whole VAT), due date ${a.due}, IBAN ${a.iban}, reference ${a.reference}. Pay the seller directly, not RAHTIS or Aivomaa Oy.`,
+      ].join('\n'),
+  },
+  payment: {
+    jobLabel: ['Kaufvertrag mit Ratenzahlung', 'Instalment sale contract'],
+    periodLabel: ['Rate', 'Instalment'],
+    line: ({ n, months, contract, what }) => `Rate ${n}/${months}, Kaufvertrag Nr. ${contract} (${what}) / Instalment ${n}/${months}`,
+    /* Проценты — отдельной строкой (договор п. 4.4); освобождение по первоисточнику не проверено. */
+    interestLine: 'Zinsen nach Ziffer 4.4 des Vertrags – steuerfrei nach § 6 Abs. 1 Z 8 lit. a UStG 1994 / Interest, VAT-exempt credit',
+    note: ({ firstNumber }) =>
+      [
+        `Diese Zahlungsaufforderung ist keine Rechnung im Sinne des § 11 UStG 1994 und weist keine Umsatzsteuer aus: Die gesamte Umsatzsteuer des Kaufs ist ${firstNumber ? `mit der Rechnung Nr. ${firstNumber}` : 'mit der Rechnung des Verkäufers über den gesamten Kaufpreis'} berechnet (Vertrag Ziffer 4.3). / This payment request is not an invoice and shows no VAT: the whole VAT of the sale was charged ${firstNumber ? `on invoice ${firstNumber}` : 'on the seller’s invoice for the whole price'}.`,
+        AT_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, n, months, contract }) => `Zahlungsaufforderung · ${seller} · Rate ${n}/${months}, Vertrag ${contract}`,
+    mailText: (a) =>
+      [
+        'Guten Tag,',
+        '',
+        `anbei die Zahlungsaufforderung für die Rate ${a.n}/${a.months} aus dem Kaufvertrag mit Ratenzahlung ${a.contract} (${a.what}).`,
+        `Zu zahlen ${a.total}, fällig am ${a.due}. Bankverbindung (IBAN) ${a.iban}.`,
+        'Die Zahlung geht direkt an den Verkäufer, nicht an RAHTIS oder die Aivomaa Oy.',
+        '',
+        '—',
+        `Attached is the payment request for instalment ${a.n}/${a.months} of instalment sale contract ${a.contract}. Amount ${a.total}, due ${a.due}, IBAN ${a.iban}. Pay the seller directly.`,
+      ].join('\n'),
+    mailFooter: ({ number, reference }) => `Dokument / Document ${number} · Verwendungszweck / reference ${reference}`,
+  },
+  credit: {
+    linePrefix: 'Storno / Credit: ',
+    job: ({ contract }) => `${contract} · storniert / cancelled`,
+    periodLabel: ['Berichtigte Rechnung', 'Corrected invoice'],
+    title: 'STORNORECHNUNG / CREDIT NOTE',
+    payNowLabel: ['Rückzahlung', 'Refund'],
+    amountLabel: ['Rückzahlung', 'Refund'],
+    note: ({ original, originalDate, contract, refund }) =>
+      [
+        `STORNORECHNUNG. Storniert die Rechnung Nr. ${original} vom ${originalDate} vollständig, weil der Kauf ${contract} vor der Übergabe des Fahrzeugs aufgehoben wurde; die Umsatzsteuer wird nach § 16 UStG 1994 berichtigt. ${refund ? `Der Verkäufer zahlt dem Käufer den gezahlten Betrag von ${refund} zurück.` : 'Die Rechnung war nicht bezahlt; es wird nichts zurückgezahlt.'} / CREDIT NOTE. Cancels invoice ${original} in full because sale ${contract} was cancelled before handover. ${refund ? `The seller refunds the ${refund} paid to the buyer.` : 'The invoice was not paid, so nothing is refunded.'}`,
+        AT_ISSUER,
+      ].join('\n'),
+    mailSubject: ({ seller, original }) => `Stornorechnung · ${seller} · Rechnung ${original}`,
+    mailText: ({ original, contract }) =>
+      [
+        'Guten Tag,',
+        '',
+        `anbei die Stornorechnung zur Rechnung ${original}: Der Kauf ${contract} wurde vor der Übergabe aufgehoben.`,
+        '',
+        '—',
+        `Attached is a credit note cancelling invoice ${original}: sale ${contract} was cancelled before handover.`,
+      ].join('\n'),
+  },
+  notice: null,
+  paymentDoc: {
+    title: 'ZAHLUNGSAUFFORDERUNG',
+    docName: 'Zahlungsaufforderung',
+    labels: AT_DOC_LABELS,
+    noVat: true,
+    filePrefix: 'Zahlungsaufforderung',
+    number: ({ contract, n }) => `ZA-${contract}-${String(n ?? 0).padStart(2, '0')}`,
+  },
+};
+
+const TEXTS: Record<InvoiceTextCountry, InstallmentInvoiceTexts> = { FI, EE, LV, SE, DK, LT, DE, PL, RO, BE, NL, AT, LU };
 
 /** Есть ли у страны свои тексты счетов — для проверки, что открытую страну можно обслуживать. */
 export function invoiceTextsExist(country: string | null | undefined): boolean {

@@ -19,7 +19,7 @@ import {
 const MIGRATION = new URL('../../../supabase/migrations/20261203100000_installment_versions_default_steps.sql', import.meta.url);
 
 /* Первая версия шаблона — день, когда страна открыта: Бельгия и Нидерланды — 25.11.2026, остальные — 23.11.2026. */
-const FIRST_VERSION = { BE_AFBETALING: '2026-11-25', NL_HUURKOOP: '2026-11-25' };
+const FIRST_VERSION = { BE_AFBETALING: '2026-11-25', NL_HUURKOOP: '2026-11-25', AT_RATENKAUF: '2026-11-26', LU_VENTE_TEMPERAMENT: '2026-11-26' };
 
 /* Последнее определение функции среди миграций (25.11.2026: app.installment_contract_current переопределена для BE и NL). */
 function latestFunction(marker, end) {

@@ -32,12 +32,12 @@ export default async function ApplyPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ invite?: string; kind?: string }>;
+  searchParams: Promise<{ invite?: string; kind?: string; partner?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const [{ t }, { invite: token, kind }] = await Promise.all([getI18n(locale), searchParams]);
+  const [{ t }, { invite: token, kind, partner }] = await Promise.all([getI18n(locale), searchParams]);
   const invite = token ? await inviteByToken(token) : null;
 
   return (
@@ -64,7 +64,12 @@ export default async function ApplyPage({
           <p className="label-micro mt-2">{t.brand.tagline}</p>
         </div>
 
-        <ApplyForm invite={invite} defaultKind={kind === 'shipper' ? 'SHIPPER' : 'CARRIER'} />
+        <ApplyForm
+          invite={invite}
+          defaultKind={kind === 'shipper' ? 'SHIPPER' : 'CARRIER'}
+          /* Ссылка партнёра (26.11.2026): код только подставляется в видимое поле, ни куки, ни хранилища. */
+          partnerCode={typeof partner === 'string' ? partner.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) : ''}
+        />
 
         <p className="mt-5 text-center text-[13px] text-ink-muted">
           <Link href={signInPath(locale)} className="text-accent hover:underline">

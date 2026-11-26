@@ -18,6 +18,8 @@ import { plContractText } from './pl.ts';
 import { roContractText } from './ro.ts';
 import { beContractText } from './be.ts';
 import { nlContractText } from './nl.ts';
+import { atContractText } from './at.ts';
+import { luContractText } from './lu.ts';
 
 export type CountryContractId = Exclude<InstallmentContractId, 'FI_OSAMAKSU'>;
 
@@ -55,6 +57,9 @@ export const COUNTRY_CONTRACTS: Record<CountryContractId, CountryContract> = {
    */
   BE_AFBETALING: { build: beContractText, intl: 'nl-BE', filePrefix: 'Koopovereenkomst-op-afbetaling' },
   NL_HUURKOOP: { build: nlContractText, intl: 'nl-NL', filePrefix: 'Huurkoopovereenkomst' },
+  /* Австрия и Люксембург (26.11.2026): даты «дд.мм.гггг»; AT — de-AT, LU — fr-LU. */
+  AT_RATENKAUF: { build: atContractText, intl: 'de-AT', filePrefix: 'Kaufvertrag-Ratenzahlung' },
+  LU_VENTE_TEMPERAMENT: { build: luContractText, intl: 'fr-LU', filePrefix: 'Contrat-vente-a-temperament' },
 };
 
 /**
@@ -75,6 +80,8 @@ export const COUNTRY_CONTRACT_VERSIONS: Record<Exclude<ContractVersionId, `FI_OS
   'RO_RATE@2026-11-23': COUNTRY_CONTRACTS.RO_RATE,
   'BE_AFBETALING@2026-11-25': COUNTRY_CONTRACTS.BE_AFBETALING,
   'NL_HUURKOOP@2026-11-25': COUNTRY_CONTRACTS.NL_HUURKOOP,
+  'AT_RATENKAUF@2026-11-26': COUNTRY_CONTRACTS.AT_RATENKAUF,
+  'LU_VENTE_TEMPERAMENT@2026-11-26': COUNTRY_CONTRACTS.LU_VENTE_TEMPERAMENT,
 };
 
 /** Шаблоны, у которых договор есть: финский компонент и тексты стран. Для проверки реестра стран. */

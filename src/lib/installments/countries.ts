@@ -142,7 +142,9 @@ export type InstallmentRulesId =
   | 'PL_KC589'
   | 'RO_CC1755'
   | 'BE_PANDWET69'
-  | 'NL_BW7_90';
+  | 'NL_BW7_90'
+  | 'AT_ABGB1063'
+  | 'LU_CC1184';
 
 /**
  * Шаблон договора. FI_OSAMAKSU — ContractPdf.tsx, договор по финскому праву;
@@ -163,7 +165,9 @@ export type InstallmentContractId =
   | 'PL_RATY'
   | 'RO_RATE'
   | 'BE_AFBETALING'
-  | 'NL_HUURKOOP';
+  | 'NL_HUURKOOP'
+  | 'AT_RATENKAUF'
+  | 'LU_VENTE_TEMPERAMENT';
 
 export type InstallmentCountryEntry = {
   /** Раздел открыт компаниям этой страны. */
@@ -304,6 +308,26 @@ export const INSTALLMENT_COUNTRIES: Record<CountryCode, InstallmentCountryEntry>
    * (Stcrt. 2023, 17200, п. 3.4.1): первый счёт как в Финляндии.
    */
   NL: { open: true, rules: 'NL_BW7_90', contract: 'NL_HUURKOOP', contractLanguage: 'nl', vatOnFirstInvoice: true, repossessionVatAuto: false },
+  /*
+   * Австрия (26.11.2026, решение владельца — открыть сразу): Kauf unter
+   * Eigentumsvorbehalt (ABGB §§ 1053, 1063; отказ от договора — § 918 с
+   * Nachfrist). Поставка — при передаче (UStG 1994 § 3), весь НДС 20 % первым
+   * счётом, как в Германии. Шаблон по австрийскому праву — черновик без
+   * проверки австрийским юристом (оговорка в кабинете). Законная ставка за
+   * просрочку (§ 456 UGB: Basiszinssatz + 9,2 п. п.) в числах не известна —
+   * в STATUTORY_LATE_INTEREST её нет, тексты говорят «gesetzliche Zinsen».
+   */
+  /* 26.11.2026 владелец: страна включена, рассрочка закрыта, пока договор не проверит местный юрист (шаблон готов). */
+  AT: { open: false, rules: 'AT_ABGB1063', contract: 'AT_RATENKAUF', contractLanguage: 'de', vatOnFirstInvoice: true, repossessionVatAuto: false },
+  /*
+   * Люксембург (26.11.2026, решение владельца — открыть сразу): vente à
+   * tempérament avec clause de réserve de propriété — оговорка письменно не
+   * позже поставки (Code de commerce art. 567-1, loi du 31.03.2000), clause
+   * résolutoire expresse (Code civil art. 1184). Весь НДС 17 % первым счётом.
+   * Договор по-французски; черновик без проверки люксембургским юристом.
+   */
+  /* 26.11.2026 владелец: страна включена, рассрочка закрыта, пока договор не проверит местный юрист (шаблон готов). */
+  LU: { open: false, rules: 'LU_CC1184', contract: 'LU_VENTE_TEMPERAMENT', contractLanguage: 'fr', vatOnFirstInvoice: true, repossessionVatAuto: false },
 };
 
 /**

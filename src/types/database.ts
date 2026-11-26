@@ -39,6 +39,221 @@ export type Database = {
   }
   public: {
     Tables: {
+      company_closure_requests: {
+        Row: {
+          id: string
+          company_id: string
+          status: string
+          last_day: string | null
+          reason: string | null
+          requested_at: string
+          requested_by: string | null
+          handled_at: string | null
+          handled_by: string | null
+          operator_note: string | null
+        }
+        Insert: {
+          id?: string
+          company_id: string
+          status?: string
+          last_day?: string | null
+          reason?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          handled_at?: string | null
+          handled_by?: string | null
+          operator_note?: string | null
+        }
+        Update: {
+          id?: string
+          company_id?: string
+          status?: string
+          last_day?: string | null
+          reason?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          handled_at?: string | null
+          handled_by?: string | null
+          operator_note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_closure_requests_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reconciliation_months: {
+        Row: {
+          month: string
+          reminded_at: string | null
+          reminders: number
+          reconciled_at: string | null
+          reconciled_by: string | null
+          note: string | null
+        }
+        Insert: {
+          month: string
+          reminded_at?: string | null
+          reminders?: number
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          note?: string | null
+        }
+        Update: {
+          month?: string
+          reminded_at?: string | null
+          reminders?: number
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          note?: string | null
+        }
+        Relationships: []
+      }
+      subscription_credit_notes: {
+        Row: {
+          id: string
+          number: string
+          fee_id: string
+          company_id: string
+          invoice_id: string | null
+          issued_on: string
+          net_cents: number
+          vat_bps: number
+          gross_cents: number
+          months: number | null
+          reason: string
+          file_path: string | null
+          refunded_on: string | null
+          refunded_by: string | null
+          created_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          number: string
+          fee_id: string
+          company_id: string
+          invoice_id?: string | null
+          issued_on?: string
+          net_cents: number
+          vat_bps: number
+          gross_cents: number
+          months?: number | null
+          reason: string
+          file_path?: string | null
+          refunded_on?: string | null
+          refunded_by?: string | null
+          created_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          number?: string
+          fee_id?: string
+          company_id?: string
+          invoice_id?: string | null
+          issued_on?: string
+          net_cents?: number
+          vat_bps?: number
+          gross_cents?: number
+          months?: number | null
+          reason?: string
+          file_path?: string | null
+          refunded_on?: string | null
+          refunded_by?: string | null
+          created_at?: string
+          created_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_credit_notes_fee_id_fkey"
+            columns: ["fee_id"]
+            isOneToOne: false
+            referencedRelation: "carrier_subscription_fees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_credit_notes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_credit_notes_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      accounting_integration_requests: {
+        Row: {
+          id: string
+          company_id: string
+          program: string
+          program_other: string | null
+          scopes: string[]
+          contact_name: string
+          contact_email: string
+          comment: string | null
+          status: string
+          operator_note: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+          status_changed_at: string | null
+          status_changed_by: string | null
+        }
+        Insert: {
+          id?: string
+          company_id: string
+          program: string
+          program_other?: string | null
+          scopes: string[]
+          contact_name: string
+          contact_email: string
+          comment?: string | null
+          status?: string
+          operator_note?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+          status_changed_at?: string | null
+          status_changed_by?: string | null
+        }
+        Update: {
+          id?: string
+          company_id?: string
+          program?: string
+          program_other?: string | null
+          scopes?: string[]
+          contact_name?: string
+          contact_email?: string
+          comment?: string | null
+          status?: string
+          operator_note?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+          status_changed_at?: string | null
+          status_changed_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_integration_requests_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       allowance_rates: {
         Row: {
           country: string
@@ -1223,6 +1438,9 @@ export type Database = {
           also_carrier: boolean
           also_shipper: boolean
           dual_role_since: string | null
+          partner_attributed_at: string | null
+          partner_code: string | null
+          partner_id: string | null
           auto_invoice: boolean
           activated_at: string | null
           approved_at: string | null
@@ -1277,6 +1495,9 @@ export type Database = {
           also_carrier?: boolean
           also_shipper?: boolean
           dual_role_since?: string | null
+          partner_attributed_at?: string | null
+          partner_code?: string | null
+          partner_id?: string | null
           auto_invoice?: boolean
           activated_at?: string | null
           approved_at?: string | null
@@ -1331,6 +1552,9 @@ export type Database = {
           also_carrier?: boolean
           also_shipper?: boolean
           dual_role_since?: string | null
+          partner_attributed_at?: string | null
+          partner_code?: string | null
+          partner_id?: string | null
           auto_invoice?: boolean
           activated_at?: string | null
           approved_at?: string | null
@@ -1387,6 +1611,177 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      partner_attributions: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          company_id: string
+          id: number
+          note: string | null
+          partner_id: string | null
+          previous_partner_id: string | null
+          source: string
+        }
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          company_id: string
+          id?: never
+          note?: string | null
+          partner_id?: string | null
+          previous_partner_id?: string | null
+          source: string
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          company_id?: string
+          id?: never
+          note?: string | null
+          partner_id?: string | null
+          previous_partner_id?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
+      partner_company_terms: {
+        Row: {
+          commission_bps: number
+          commission_months: number
+          company_id: string
+          partner_id: string
+          set_at: string
+        }
+        Insert: {
+          commission_bps: number
+          commission_months: number
+          company_id: string
+          partner_id: string
+          set_at?: string
+        }
+        Update: {
+          commission_bps?: number
+          commission_months?: number
+          company_id?: string
+          partner_id?: string
+          set_at?: string
+        }
+        Relationships: []
+      }
+      partner_members: {
+        Row: {
+          email: string
+          invited_at: string
+          invited_by: string | null
+          partner_id: string
+          user_id: string
+        }
+        Insert: {
+          email: string
+          invited_at?: string
+          invited_by?: string | null
+          partner_id: string
+          user_id: string
+        }
+        Update: {
+          email?: string
+          invited_at?: string
+          invited_by?: string | null
+          partner_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      partner_payouts: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          created_by: string | null
+          id: string
+          note: string | null
+          paid_on: string
+          partner_id: string
+          partner_invoice_number: string
+        }
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          paid_on: string
+          partner_id: string
+          partner_invoice_number: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          paid_on?: string
+          partner_id?: string
+          partner_invoice_number?: string
+        }
+        Relationships: []
+      }
+      partners: {
+        Row: {
+          active: boolean
+          billing_email: string
+          business_id: string
+          code: string
+          commission_bps: number
+          commission_months: number
+          contract_end: string | null
+          contract_start: string | null
+          country: string
+          created_at: string
+          created_by: string | null
+          id: string
+          legal_name: string
+          notes: string | null
+          updated_at: string
+          vat_number: string | null
+        }
+        Insert: {
+          active?: boolean
+          billing_email: string
+          business_id: string
+          code: string
+          commission_bps?: number
+          commission_months?: number
+          contract_end?: string | null
+          contract_start?: string | null
+          country: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          legal_name: string
+          notes?: string | null
+          updated_at?: string
+          vat_number?: string | null
+        }
+        Update: {
+          active?: boolean
+          billing_email?: string
+          business_id?: string
+          code?: string
+          commission_bps?: number
+          commission_months?: number
+          contract_end?: string | null
+          contract_start?: string | null
+          country?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          legal_name?: string
+          notes?: string | null
+          updated_at?: string
+          vat_number?: string | null
+        }
+        Relationships: []
       }
       company_role_changes: {
         Row: {
@@ -7809,6 +8204,60 @@ export type Database = {
       }
     }
     Functions: {
+      admin_issue_subscription_credit_note: {
+        Args: { p_cancel_plan?: boolean; p_fee_id: string; p_last_day?: string; p_months?: number; p_net_cents: number; p_reason: string }
+        Returns: string
+      }
+      admin_set_closure_request: {
+        Args: { p_id: string; p_note?: string; p_status: string }
+        Returns: undefined
+      }
+      admin_set_credit_note_refunded: {
+        Args: { p_id: string; p_refunded_on: string | null }
+        Returns: undefined
+      }
+      admin_set_reconciled: {
+        Args: { p_done: boolean; p_month: string; p_note?: string }
+        Returns: undefined
+      }
+      cancel_company_closure: {
+        Args: { p_id: string }
+        Returns: undefined
+      }
+      partner_refund_lines: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          company_id: string
+          credit_note_id: string
+          fee_id: string
+          kind: string
+          month: string
+          net_cents: number
+          recorded_on: string
+        }[]
+      }
+      request_company_closure: {
+        Args: { p_last_day: string | null; p_reason: string | null }
+        Returns: string
+      }
+      admin_set_accounting_integration_status: {
+        Args: { p_id: string; p_note: string; p_status: string }
+        Returns: {
+          company_id: string
+          previous_status: string
+        }[]
+      }
+      request_accounting_integration: {
+        Args: {
+          p_comment: string
+          p_contact_email: string
+          p_contact_name: string
+          p_program: string
+          p_program_other: string
+          p_scopes: string[]
+        }
+        Returns: string
+      }
       abandon_order: {
         Args: { p_order_id: string; p_reason?: string }
         Returns: {
@@ -11273,6 +11722,102 @@ export type Database = {
       set_active_role: {
         Args: { p_role: Database["public"]["Enums"]["party_role"] }
         Returns: Database["public"]["Enums"]["party_role"]
+      }
+      partner_me: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          active: boolean
+          billing_email: string
+          business_id: string
+          code: string
+          commission_bps: number
+          commission_months: number
+          contract_end: string | null
+          contract_start: string | null
+          country: string
+          id: string
+          legal_name: string
+          vat_number: string | null
+        }[]
+      }
+      partner_clients: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          applied_on: string
+          approved_on: string | null
+          attributed_at: string | null
+          company_id: string
+          country: string
+          name: string
+          status: string
+        }[]
+      }
+      partner_fee_lines: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          active_vehicles: number
+          commission_bps: number
+          commission_months: number
+          company_id: string
+          fee_id: string
+          kind: string
+          month: string
+          net_cents: number
+          paid_on: string
+        }[]
+      }
+      partner_payouts_list: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          amount_cents: number
+          id: string
+          paid_on: string
+          partner_invoice_number: string
+        }[]
+      }
+      admin_save_partner: {
+        Args: {
+          p_active: boolean
+          p_billing_email: string
+          p_business_id: string
+          p_code: string
+          p_commission_bps: number
+          p_commission_months: number
+          p_contract_end: string | null
+          p_contract_start: string | null
+          p_country: string
+          p_id: string | null
+          p_legal_name: string
+          p_notes: string | null
+          p_vat_number: string | null
+        }
+        Returns: string
+      }
+      admin_add_partner_member: {
+        Args: { p_email: string; p_partner_id: string; p_user_id: string }
+        Returns: undefined
+      }
+      admin_remove_partner_member: {
+        Args: { p_partner_id: string; p_user_id: string }
+        Returns: undefined
+      }
+      admin_set_company_partner: {
+        Args: { p_company_id: string; p_note?: string | null; p_partner_id: string | null }
+        Returns: undefined
+      }
+      admin_record_partner_payout: {
+        Args: {
+          p_amount_cents: number
+          p_invoice_number: string
+          p_note?: string | null
+          p_paid_on: string
+          p_partner_id: string
+        }
+        Returns: string
+      }
+      admin_delete_partner_payout: {
+        Args: { p_payout_id: string }
+        Returns: undefined
       }
       admin_set_company_role: {
         Args: {

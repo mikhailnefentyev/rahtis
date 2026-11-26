@@ -122,7 +122,7 @@ export async function getArticle(slug: string): Promise<Article | null> {
  * и на www. Ссылки на мусорные «источники» (снимки чужих форумов) снимаем,
  * текст остаётся.
  */
-const SITE_LOCALES = 'fi|en|sv|et|lv|lt|pl|de|ru|ro';
+const SITE_LOCALES = 'fi|en|sv|et|lv|lt|pl|de|ru|ro|nl|fr';
 const JUNK_LINKS = /sentinel-team\.org/i;
 
 export function cleanArticleHtml(html: string, lang = 'fi'): string {

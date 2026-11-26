@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Badge, Card, CardBody, Stat, StatRow, Table, TableFrame, Td, Th, Tr } from '@/components/ui';
 import { requireRole } from '@/lib/auth/guard';
@@ -55,7 +56,7 @@ export default async function SubscriptionPage({ params }: { params: Promise<{ l
    * месяце пользовались в RAHTIS (public.carrier_vehicles_in_use →
    * app.vehicles_in_use). Служебным клиентом: функция открыта только ему.
    */
-  const [{ data: inUse, error: inUseError }, { data: fees }, { data: plans }, { data: terms }] = await Promise.all([
+  const [{ data: inUse, error: inUseError }, { data: fees }, { data: plans }, { data: terms }, { data: credits }] = await Promise.all([
     admin.rpc('carrier_vehicles_in_use', { p_company_id: company.id, p_month: monthStart }),
     supabase
       .from('carrier_subscription_fees')
@@ -65,6 +66,12 @@ export default async function SubscriptionPage({ params }: { params: Promise<{ l
       .limit(24),
     supabase.from('carrier_annual_plans').select('id, vehicles, starts_on, ends_on, cancelled_at').eq('company_id', company.id).order('starts_on', { ascending: false }),
     admin.from('legal_documents').select('version').eq('kind', 'TERMS').eq('status', 'ACTIVE').maybeSingle(),
+    /* Hyvityslaskut (26.11.2026): свои кредит-ноты по RLS; до миграции — пусто. */
+    supabase
+      .from('subscription_credit_notes')
+      .select('id, number, issued_on, net_cents, gross_cents, reason, file_path, refunded_on')
+      .eq('company_id', company.id)
+      .order('issued_on', { ascending: false }),
   ]);
 
   /* База недоступна или миграция ещё не выложена — оценка 0, страница работает. */
@@ -211,6 +218,50 @@ export default async function SubscriptionPage({ params }: { params: Promise<{ l
                   <Td numeric>{fee.active_vehicles}</Td>
                   <Td numeric>{f.eur(fee.net_cents)}</Td>
                   <Td numeric>{f.eur(fee.gross_cents)}</Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </TableFrame>
+      )}
+
+      {(credits ?? []).length > 0 && (
+        <TableFrame caption={t.creditNotes.carrierTitle} className="mt-6 max-w-5xl">
+          <p className="px-4 pt-3 text-[12px] leading-relaxed text-ink-dim">{t.creditNotes.carrierHint}</p>
+          <Table>
+            <thead>
+              <tr>
+                <Th>{t.creditNotes.colNumber}</Th>
+                <Th>{t.creditNotes.colDate}</Th>
+                <Th>{t.creditNotes.colReason}</Th>
+                <Th numeric>{s.colNet}</Th>
+                <Th numeric>{s.colGross}</Th>
+                <Th>{t.creditNotes.colRefunded}</Th>
+                <Th>{t.creditNotes.pdf}</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {(credits ?? []).map((note) => (
+                <Tr key={note.id}>
+                  <Td mono>{note.number}</Td>
+                  <Td mono>{date(note.issued_on)}</Td>
+                  <Td>{note.reason}</Td>
+                  <Td numeric>−{f.eur(note.net_cents)}</Td>
+                  <Td numeric>−{f.eur(note.gross_cents)}</Td>
+                  <Td>
+                    <Badge tone={note.refunded_on ? 'ok' : 'warn'}>
+                      {note.refunded_on ? t.creditNotes.refundedOn.replace('{date}', date(note.refunded_on)) : t.creditNotes.notRefunded}
+                    </Badge>
+                  </Td>
+                  <Td>
+                    {note.file_path ? (
+                      <Link href={`/${locale}/reports/credit-note/${note.id}`} prefetch={false} className="text-accent hover:underline">
+                        {t.creditNotes.pdf}
+                      </Link>
+                    ) : (
+                      '—'
+                    )}
+                  </Td>
                 </Tr>
               ))}
             </tbody>

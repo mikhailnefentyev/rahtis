@@ -95,6 +95,20 @@
  *     сроком не меньше 14 дней, и только потом — требование остатка или
  *     ontbinding и afgifte (7:90). Без согласия покупателя — суд (7:91, Rv 491).
  *
+ *   · AT_ABGB1063 — Австрия (26.11.2026): для компаний законных порогов нет
+ *     (ABGB § 1063 — Eigentumsvorbehalt, § 918 — Rücktritt nach Nachfrist).
+ *     Договор п. 9.1 — как у Германии: два взноса подряд и 10 % цены с НДС
+ *     (5 % при сроке больше трёх лет) либо весь остаток; затем Nachfrist не
+ *     меньше 14 дней, и только потом Terminsverlust или Rücktritt (п. 9.2).
+ *     Забрать машину самому нельзя (§ 339 ABGB, Besitzstörung): добровольно
+ *     или через суд и Gerichtsvollzieher.
+ *   · LU_CC1184 — Люксембург (26.11.2026): порогов в законе нет; договор
+ *     п. 9.1 — как у Бельгии: два неуплаченных взноса и 10 % (5 %) цены с
+ *     НДС либо весь остаток; затем mise en demeure со сроком не меньше 15
+ *     дней, и только потом exigibilité или résolution по clause résolutoire
+ *     (Code civil art. 1184) и revendication. Забрать машину — добровольно
+ *     или через суд и huissier de justice.
+ *
  * База порога (23.11.2026). До Швеции и Дании доля считалась только от цены
  * с НДС, и вызывающий передавал её сам. Теперь базу даёт набор (base): у
  * Финляндии и Эстонии — та же цена с НДС, что и раньше, у Швеции и Дании —
@@ -439,6 +453,13 @@ function nlThresholdReached(overdue: Overdue[], todayIso: string, _base: number,
   return late.some((o) => addMonthsIso(o.dueDate, NL_MONTHS_LATE) <= todayIso);
 }
 
+/* ── Австрия и Люксембург (26.11.2026) ──────────────────────────────────── */
+
+/** Австрия, договор п. 9.1: Nachfrist после порога — не меньше 14 дней (§ 918 ABGB: angemessene Nachfrist). */
+export const AT_GRACE_DAYS = 14;
+/** Люксембург, договор п. 9.1: срок после mise en demeure — не меньше 15 дней. */
+export const LU_GRACE_DAYS = 15;
+
 export const INSTALLMENT_RULES: Record<InstallmentRulesId, InstallmentRules> = {
   FI_OSKL: { id: 'FI_OSKL', source: 'LAW', graceDays: 0, thresholds, base: priceGross, remedyAllowed },
   EE_VOS: { id: 'EE_VOS', source: 'CONTRACT', graceDays: GRACE_DAYS, thresholds: eeThresholds, base: priceGross, remedyAllowed: eeThresholdReached },
@@ -511,6 +532,24 @@ export const INSTALLMENT_RULES: Record<InstallmentRulesId, InstallmentRules> = {
     thresholds: nlThresholds,
     base: priceGross,
     remedyAllowed: nlThresholdReached,
+  },
+  /* Австрия: как Германия — два взноса подряд и 10 % (5 %) цены с НДС, затем Nachfrist 14 дней. */
+  AT_ABGB1063: {
+    id: 'AT_ABGB1063',
+    source: 'CONTRACT',
+    graceDays: AT_GRACE_DAYS,
+    thresholds: deThresholds,
+    base: deThresholdCents,
+    remedyAllowed: deThresholdReached,
+  },
+  /* Люксембург: как Бельгия — два взноса (не обязательно подряд) и 10 % (5 %) цены с НДС, затем mise en demeure 15 дней. */
+  LU_CC1184: {
+    id: 'LU_CC1184',
+    source: 'CONTRACT',
+    graceDays: LU_GRACE_DAYS,
+    thresholds: deThresholds,
+    base: deThresholdCents,
+    remedyAllowed: beThresholdReached,
   },
 };
 

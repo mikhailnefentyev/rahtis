@@ -24,6 +24,7 @@ export type NavIconName =
   | 'api'
   | 'onboarding'
   | 'billing'
+  | 'accounting'
   | 'legal'
   | 'training'
   | 'operator'
@@ -149,6 +150,13 @@ const PATHS: Record<NavIconName, React.ReactNode> = {
     <>
       <path d="M12 3v12M7 10l5 5 5-5" />
       <path d="M5 21h14" />
+    </>
+  ),
+  /* Kirjanpito (26.11.2026): книга учёта со строками. */
+  accounting: (
+    <>
+      <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
+      <path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4" />
     </>
   ),
   billing: (

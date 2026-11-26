@@ -6,7 +6,7 @@ import { requireRole } from '@/lib/auth/guard';
 import { deleteVehicleCostAction } from '@/lib/economics/actions';
 import { loadEconomics, monthRange } from '@/lib/economics/load';
 import type { MonthEconomics } from '@/lib/economics/profit';
-import { eurPerKm, tollRate } from '@/lib/economics/tolls';
+import { eurovignetteCents, eurPerKm, tollRate } from '@/lib/economics/tolls';
 import { parseFuelMonth } from '@/lib/fuel/month';
 import { isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
@@ -63,6 +63,24 @@ export default async function VehicleEconomicsPage({
    * (Viapass, vrachtwagenheffing) рядом с журналом; сами суммы — из счёта провайдера.
    */
   const tollLine = (() => {
+    /* 26.11.2026: Австрия — GO-Maut (€/км по осям), Люксембург — Eurovignette (по времени). */
+    if (company.country === 'AT') {
+      const rate = tollRate({ country: 'AT', on: today, massKg: 40_000, euro: 6, axles: 5 });
+      if (!rate) return null;
+      const km = new Intl.NumberFormat(t.meta.intl, { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+      return s.tollRefAT.replace('{date}', f.date(`${today}T12:00:00Z`)).replace('{at}', km.format(eurPerKm(rate)));
+    }
+    if (company.country === 'LU') {
+      const q = { on: today, massKg: 40_000, axles: 5, euro: 6 };
+      const day = eurovignetteCents({ ...q, period: 'DAY' });
+      const year = eurovignetteCents({ ...q, period: 'YEAR' });
+      if (day === null || year === null) return null;
+      const eur = new Intl.NumberFormat(t.meta.intl, { maximumFractionDigits: 0 });
+      return s.tollRefLU
+        .replace('{date}', f.date(`${today}T12:00:00Z`))
+        .replace('{day}', eur.format(day / 100))
+        .replace('{year}', eur.format(year / 100));
+    }
     if (company.country !== 'BE' && company.country !== 'NL') return null;
     const heavy = { on: today, massKg: 40_000, euro: 6 as const };
     const rates = [tollRate({ country: 'NL', ...heavy }), ...(['VL', 'WAL', 'BXL'] as const).map((region) => tollRate({ country: 'BE', region, ...heavy }))];

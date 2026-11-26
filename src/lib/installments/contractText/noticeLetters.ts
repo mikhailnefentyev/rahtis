@@ -364,6 +364,66 @@ const TEXTS: Record<InstallmentRulesId, LetterTexts> = {
       ],
     },
   },
+  /* Австрия (26.11.2026): договор at.ts п. 9.1–9.5, по образцу DE_BGB449; юристом не проверено. */
+  AT_ABGB1063: {
+    idLabel: 'UID-Nummer',
+    seller: 'Verkäufer',
+    buyer: 'Käufer',
+    contract: 'Kaufvertrag mit Ratenzahlung',
+    vehicle: 'Fahrzeug',
+    head: ['Rate', 'Fällig am', 'Offen'],
+    total: 'Rückstand insgesamt',
+    pay: (iban) => `Zahlung auf das Konto des Verkäufers ${iban}.`,
+    sign: 'Unterschrift und Name des Verkäufers',
+    footer: (c) => `Schreiben zum Kaufvertrag ${c} · erstellt im Dienst RAHTIS im Namen des Verkäufers; die Aivomaa Oy ist nicht Vertragspartei`,
+    grace: {
+      title: 'NACHFRISTSETZUNG',
+      body: (a) => [
+        `Der Käufer ist mit Zahlungen aus dem Kaufvertrag ${a.c} in Verzug. Zum ${a.date} sind folgende Raten fällig und unbezahlt, insgesamt ${a.total}.`,
+        `Der Rückstand erfüllt die Voraussetzungen der Ziffer 9.1 Nr. 1 des Vertrags. Der Verkäufer setzt dem Käufer eine Nachfrist zur Zahlung des rückständigen Betrags bis zum ${a.deadline} (Ziffer 9.1 Nr. 2 des Vertrags, § 918 Abs. 1 ABGB).`,
+        'Nach fruchtlosem Ablauf der Nachfrist wird der Verkäufer nach seiner Wahl den gesamten noch offenen Restkaufpreis sofort fällig stellen oder vom Vertrag zurücktreten und die Herausgabe des Fahrzeugs verlangen (Ziffer 9.2). Der Käufer kann dies abwenden, indem er innerhalb der Nachfrist den rückständigen Betrag samt Verzugszinsen und Kosten zahlt (Ziffer 9.7).',
+      ],
+    },
+    graceRef: (a) => `Mit Schreiben vom ${a.graceOn} hat der Verkäufer eine Nachfrist bis zum ${a.graceDeadline} gesetzt; der Rückstand wurde nicht bezahlt.`,
+    final: {
+      title: 'RÜCKTRITTSERKLÄRUNG',
+      body: (a) => [
+        `Der Käufer ist mit Zahlungen aus dem Kaufvertrag ${a.c} in Verzug. Zum ${a.date} sind folgende Raten fällig und unbezahlt, insgesamt ${a.total}.`,
+        `Der Verkäufer erklärt hiermit den Rücktritt vom Kaufvertrag ${a.c} (Ziffer 9.2 Nr. 2 des Vertrags, § 918 ABGB) und verlangt die Herausgabe des Fahrzeugs aufgrund des vorbehaltenen Eigentums (§ 1063 ABGB).`,
+        'Der Käufer hat das Fahrzeug samt Zubehör, Schlüsseln, Zulassungsschein und Wartungsunterlagen unverzüglich herauszugeben (Ziffer 9.4). Der Verkäufer nimmt das Fahrzeug nicht ohne oder gegen den Willen des Käufers an sich; gibt der Käufer es nicht freiwillig heraus, wird der Anspruch gerichtlich durchgesetzt. Die Abrechnung erfolgt nach Ziffer 9.5.',
+      ],
+    },
+  },
+  /* Люксембург (26.11.2026): договор lu.ts п. 9.1–9.5, только по-французски; юристом не проверено. */
+  LU_CC1184: {
+    idLabel: 'N° RCS',
+    seller: 'Vendeur',
+    buyer: 'Acheteur',
+    contract: 'Contrat de vente à tempérament',
+    vehicle: 'Véhicule',
+    head: ['Échéance', 'Date d’échéance', 'Impayé'],
+    total: 'Arriéré total',
+    pay: (iban) => `Paiement sur le compte du vendeur ${iban}.`,
+    sign: 'Signature et nom du vendeur',
+    footer: (c) => `Lettre relative au contrat ${c} · établie dans le service RAHTIS au nom du vendeur ; Aivomaa Oy n’est pas partie au contrat`,
+    grace: {
+      title: 'MISE EN DEMEURE',
+      body: (a) => [
+        `L’acheteur n’a pas payé les échéances du contrat de vente à tempérament ${a.c}. Au ${a.date}, les échéances suivantes sont impayées, pour un total de ${a.total}.`,
+        `L’arriéré remplit les conditions du point 9.1, 1° du contrat. Le vendeur met l’acheteur en demeure de payer le montant arriéré au plus tard le ${a.deadline} (point 9.1, 2° du contrat ; articles 1139 et 1146 du Code civil).`,
+        'À l’expiration de ce délai sans paiement intégral, le vendeur peut, à son choix, rendre exigible la totalité du solde ou résoudre le contrat de plein droit en vertu de la clause résolutoire expresse et revendiquer le véhicule (point 9.2). L’acheteur peut l’éviter en payant dans le délai le montant arriéré avec les intérêts de retard et les frais (point 9.7).',
+      ],
+    },
+    graceRef: (a) => `Par lettre du ${a.graceOn}, le vendeur a mis l’acheteur en demeure de payer jusqu’au ${a.graceDeadline} ; l’arriéré n’a pas été payé.`,
+    final: {
+      title: 'NOTIFICATION DE LA RÉSOLUTION',
+      body: (a) => [
+        `L’acheteur n’a pas payé les échéances du contrat de vente à tempérament ${a.c}. Au ${a.date}, les échéances suivantes sont impayées, pour un total de ${a.total}.`,
+        `Le vendeur résout par la présente le contrat ${a.c} de plein droit, en vertu de la clause résolutoire expresse, en raison du défaut de paiement mentionné ci-dessus (point 9.2, 2° du contrat ; article 1184 du Code civil) et revendique le véhicule, dont il est resté propriétaire en vertu de la réserve de propriété (point 5.1).`,
+        'L’acheteur restitue sans délai le véhicule avec ses accessoires, ses clés, le certificat d’immatriculation et les documents d’entretien (point 9.4). Le vendeur ne prend pas possession du véhicule sans l’accord ou contre la volonté de l’acheteur ; à défaut de restitution volontaire, la restitution est poursuivie en justice et exécutée par un huissier de justice. Le décompte est établi selon le point 9.5.',
+      ],
+    },
+  },
 };
 
 /** Есть ли письмо такого шага у страны: у Финляндии, Швеции и Дании — только последний шаг. */
@@ -430,4 +490,7 @@ export const LETTER_PRINT: Record<InstallmentRulesId, { intl: string; isoDates?:
   /* Бельгия и Нидерланды (25.11.2026): числа «12.345,67», даты «дд.мм.гггг». */
   BE_PANDWET69: { intl: 'nl-BE', filePrefix: 'Brief-Lettre' },
   NL_BW7_90: { intl: 'nl-NL', filePrefix: 'Brief' },
+  /* Австрия и Люксембург (26.11.2026). */
+  AT_ABGB1063: { intl: 'de-AT', filePrefix: 'Schreiben' },
+  LU_CC1184: { intl: 'fr-LU', filePrefix: 'Lettre' },
 };

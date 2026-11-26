@@ -142,6 +142,15 @@ const PLANS: Record<InstallmentRulesId, PlanShape> = {
     grace: { kind: 'PERIOD', clause: '9.1', term: 'ingebrekestelling', law: 'art. 6:82 BW' },
     final: { kind: 'TERMINATION', clause: '9.2', term: 'ontbinding', law: 'art. 6:265, 6:267 en 7:90 BW', returnClause: '9.4', returnDays: null },
   },
+  /* Австрия и Люксембург (26.11.2026): договоры at.ts и lu.ts, п. 9.1–9.4; срок возврата — «unverzüglich» / «sans délai». */
+  AT_ABGB1063: {
+    grace: { kind: 'PERIOD', clause: '9.1', term: 'Nachfrist', law: '§ 918 Abs. 1 ABGB' },
+    final: { kind: 'WITHDRAWAL', clause: '9.2', term: 'Rücktritt vom Vertrag', law: '§ 918, § 1063 ABGB', returnClause: '9.4', returnDays: null },
+  },
+  LU_CC1184: {
+    grace: { kind: 'PERIOD', clause: '9.1', term: 'mise en demeure', law: 'art. 1139 et 1146 du Code civil' },
+    final: { kind: 'TERMINATION', clause: '9.2', term: 'résolution', law: 'art. 1184 du Code civil', returnClause: '9.4', returnDays: null },
+  },
 };
 
 export function defaultStepPlanById(id: InstallmentRulesId): DefaultStepPlan {

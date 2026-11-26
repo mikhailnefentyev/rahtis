@@ -205,7 +205,13 @@ export function PayProfilePanel({
   );
   const warningTexts = [
     ...warnings.map((w) =>
-      w.code === 'OUTPUT_PAY' ? t.paySetup.warnOutput : w.code === 'LEGALITY' ? t.paySetup.warnLegality[w.level] : null,
+      w.code === 'OUTPUT_PAY'
+        ? t.paySetup.warnOutput
+        : w.code === 'LEGALITY'
+          ? t.paySetup.warnLegality[w.level]
+          : w.code === 'APPROXIMATION'
+            ? m('dayPay.warn.APPROXIMATION_AT')
+            : null,
     ),
     allowanceLegality !== 'LEGAL' ? t.paySetup.warnAllowanceLegality[allowanceLegality] : null,
   ].filter((text): text is string => Boolean(text));

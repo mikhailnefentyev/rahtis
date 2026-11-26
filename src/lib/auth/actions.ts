@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/server';
 import { recordIncident } from '@/lib/incidents/record';
 import { getDictionary, isLocale, type Dictionary, type Locale, defaultLocale } from '@/lib/i18n';
 import { recordSignIn } from './mfa';
-import { cabinetPath, noAccessPath, safeRedirect, signInPath, twoStepSetupPath } from './paths';
+import { cabinetPath, noAccessPath, partnerPath, safeRedirect, signInPath, twoStepSetupPath } from './paths';
 import { clientIp, throttleAllowed } from './throttle';
 import { getViewer, type Viewer } from './viewer';
 
@@ -18,6 +18,7 @@ export type SignInState = { error: string | null; code?: boolean };
 function landingFor(locale: Locale, viewer: Viewer): string {
   if (viewer.status === 'ready') return cabinetPath(locale, viewer.role);
   if (viewer.status === 'mfa') return viewer.step === 'code' ? signInPath(locale) : twoStepSetupPath(locale);
+  if (viewer.status === 'orphan' && viewer.partnerId) return partnerPath(locale);
   return noAccessPath(locale);
 }
 
@@ -235,7 +236,7 @@ export async function redirectIfSignedIn(locale: Locale): Promise<boolean> {
     redirect(cabinetPath(locale, viewer.role));
   }
   if (viewer.status === 'orphan') {
-    redirect(noAccessPath(locale));
+    redirect(viewer.partnerId ? partnerPath(locale) : noAccessPath(locale));
   }
   return false;
 }

@@ -40,6 +40,7 @@ import { SaleVehicleCard } from './SaleVehicleCard';
 import { VehicleCard } from './VehicleCard';
 import { ForwarderReview, type ReviewDocument } from './forwarders/ForwarderReview';
 import { SHIPPER_DOC_KINDS } from '@/lib/shipper-docs/model';
+import { ReconciliationNotice } from './ReconciliationNotice';
 
 /**
  * Пульт оператора: очередь заявок и последние решения.
@@ -198,6 +199,12 @@ export default async function AdminPage({
     ? await supabase.from('companies').select('id, name').in('id', inviterIds)
     : { data: [] };
   const inviterName = new Map((inviters ?? []).map((c) => [c.id, c.name]));
+  /* Код партнёра в заявке, чей партнёр сейчас неактивен: при одобрении привязки не будет (26.11.2026). */
+  const queueCodes = [...new Set((pending ?? []).map((c) => c.partner_code).filter((code): code is string => Boolean(code)))];
+  const { data: codePartners } = queueCodes.length
+    ? await supabase.from('partners').select('code, active').in('code', queueCodes)
+    : { data: [] };
+  const activeCodes = new Set((codePartners ?? []).filter((row) => row.active).map((row) => row.code));
   const invitedBy = new Map(
     /* Звала платформа — перевозчика нет, подпись «RAHTIS». */
     (invites ?? []).map((i) => [i.applied_company_id, i.carrier_company_id ? (inviterName.get(i.carrier_company_id) ?? null) : 'RAHTIS']),
@@ -237,6 +244,8 @@ export default async function AdminPage({
   return (
     <main className="cab-page cab-page--wide">
       <AdminError locale={locale} code={failure} />
+      {/* Kuukauden täsmäytys odottaa (26.11.2026): с 5-го, пока месяц не отмечен. */}
+      <ReconciliationNotice locale={locale} />
 
       {/* Разделы — в боковой панели; кнопки-дубли над заголовком убраны (8.10.2026). */}
       <h1 className="page-title">{t.moderation.applications}</h1>
@@ -274,6 +283,7 @@ export default async function AdminPage({
                 key={company.id}
                 company={company}
                 invitedBy={invitedBy.get(company.id) ?? null}
+                partnerInactive={Boolean(company.partner_code) && !activeCodes.has(company.partner_code ?? '')}
                 docsRequired={docsGates[company.id]?.required ?? false}
                 /* Реестр страны (YTJ, Äriregister…) или VIES — оператор сверяет номер вручную (ТЗ §3). */
                 ytjUrl={registryLink(company.country, company.business_id)}

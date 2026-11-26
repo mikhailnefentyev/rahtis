@@ -27,6 +27,8 @@ import { ForwarderReview } from '../../forwarders/ForwarderReview';
 import { SHIPPER_DOC_KINDS } from '@/lib/shipper-docs/model';
 import { AdminPaymentReports } from './AdminPaymentReports';
 import { AdminDualRole } from './AdminDualRole';
+import { AdminPartner } from './AdminPartner';
+import { AdminSubscription } from './AdminSubscription';
 import { companyHasRole } from '@/lib/companies/roles';
 import { loadDocsGates } from '@/lib/forwarders/docsGateServer';
 import { pendingKinds } from '@/lib/forwarders/docsGate';
@@ -53,9 +55,9 @@ export default async function AdminCompanyPage({
   searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; credit?: string }>;
 }) {
-  const [{ locale, id }, { error: failure }] = await Promise.all([params, searchParams]);
+  const [{ locale, id }, { error: failure, credit }] = await Promise.all([params, searchParams]);
   if (!isLocale(locale)) notFound();
 
   await requireRole(locale, 'ADMIN');
@@ -234,6 +236,11 @@ export default async function AdminCompanyPage({
       </header>
 
       <AdminDualRole locale={locale} company={company} />
+
+      <AdminPartner locale={locale} company={company} />
+
+      {/* Tilausmaksut, hyvityslaskut ja lopettamispyynnöt (26.11.2026). */}
+      <AdminSubscription locale={locale} company={company} notice={credit} />
 
       {carrier && (
         <div className="mt-6">

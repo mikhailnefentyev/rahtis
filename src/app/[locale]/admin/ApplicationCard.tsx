@@ -100,6 +100,7 @@ export function ApplicationCard({
   ytjUrl,
   invitedBy = null,
   docsRequired = false,
+  partnerInactive = false,
 }: {
   company: Company;
   ytjUrl: string;
@@ -107,6 +108,8 @@ export function ApplicationCard({
   docsRequired?: boolean;
   /** Перевозчик, пригласивший заказчика: после одобрения связь с ним сразу активна. */
   invitedBy?: string | null;
+  /** Код партнёра в заявке есть, но партнёр неактивен: при одобрении привязки не будет. */
+  partnerInactive?: boolean;
 }) {
   const { t, locale, f } = useI18n();
   const [rejecting, setRejecting] = useState(false);
@@ -152,6 +155,13 @@ export function ApplicationCard({
               )}
               <Kv k={t.company.email} v={company.contact_email} />
               {invitedBy && <Kv k={t.moderation.invitedBy} v={invitedBy} />}
+              {/* Код партнёра из заявки: при одобрении компания привяжется к партнёру (26.11.2026). */}
+              {company.partner_code && <Kv k={t.partnerProgram.applyLabel} v={<Mono>{company.partner_code}</Mono>} />}
+              {company.partner_code && partnerInactive && (
+                <p className="mt-1 max-w-xl rounded-control border border-warn/35 bg-warn/10 px-3 py-2 text-[13px] leading-relaxed text-warn">
+                  {t.partnerProgram.applicationInactive}
+                </p>
+              )}
               <Kv k={t.moderation.decidedAt} v={<Mono>{f.dateTime(company.created_at)}</Mono>} />
             </div>
             {docsRequired && <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-warn">{t.docsGate.adminApplication}</p>}

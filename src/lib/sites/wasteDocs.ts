@@ -16,15 +16,19 @@
  *   NL — begeleidingsbrief (Wm 10.39, 10.44), печатаем сами, с номером
  *        VIHB перевозчика (Wm 10.55) — 25.11.2026;
  *   BE — по регионам: Фландрия Grondbank, Валлония Walterre, Брюссель
- *        Bruxelles Environnement (Brudalex) — 25.11.2026.
+ *        Bruxelles Environnement (Brudalex) — 25.11.2026;
+ *   AT — опасный — Begleitschein только в EDM; обычный грунт — запись о
+ *        рейсе с весом (AWG 2002); LU — запись о рейсе, документы уточнить в
+ *        Administration de l'environnement (loi du 21.03.2012) — 26.11.2026,
+ *        по первоисточнику НЕ подтверждено.
  *
  * Где нужна госсистема, RAHTIS пока туда не подаёт: страница показывает
  * это прямо и даёт данные рейса для ввода — не выдаёт свою бумагу за
  * законный документ.
  */
 
-export type SiteCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL';
-export const SITE_COUNTRIES: readonly SiteCountry[] = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL'];
+export type SiteCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
+export const SITE_COUNTRIES: readonly SiteCountry[] = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL', 'AT', 'LU'];
 
 /**
  * Регион Бельгии по индексу объекта (25.11.2026). Регион в объекте не
@@ -170,6 +174,21 @@ const LABELS: Record<SiteCountry, Labels> = {
     ticket: 'Weegbon', pending: 'Wacht op bevestiging werfleider',
     soil: 'Kwaliteit bodem', contaminated: 'Verontreinigde grond', clean: 'Niet-verontreinigde grond',
   },
+  /* AT, LU — 26.11.2026; носителем не вычитано. */
+  AT: {
+    holder: 'Abfallbesitzer / Bauherr', carrier: 'Beförderer (Sammler)', receiver: 'Übernehmer', time: 'Datum und Uhrzeit der Fuhre',
+    from: 'Anfallsort (Baustelle)', to: 'Übernahmeort', waste: 'Abfallart (Schlüsselnummer) und Bezeichnung', quantity: 'Menge',
+    holderOk: 'Bestätigung Abfallbesitzer', carrierOk: 'Bestätigung Beförderer', receiverOk: 'Bestätigung Übernehmer',
+    ticket: 'Wiegeschein', pending: 'Wartet auf Bestätigung des Bauleiters',
+    soil: 'Bodenaushub', contaminated: 'Verunreinigter Bodenaushub', clean: 'Nicht verunreinigter Bodenaushub',
+  },
+  LU: {
+    holder: 'Producteur / maître d’ouvrage', carrier: 'Transporteur', receiver: 'Destinataire', time: 'Date et heure du transport',
+    from: 'Lieu de chargement (chantier)', to: 'Lieu de destination', waste: 'Code et dénomination du déchet', quantity: 'Quantité',
+    holderOk: 'Confirmation du producteur', carrierOk: 'Confirmation du transporteur', receiverOk: 'Confirmation du destinataire',
+    ticket: 'Ticket de pesée', pending: 'En attente de la confirmation du chef de chantier',
+    soil: 'Terres d’excavation', contaminated: 'Terres polluées', clean: 'Terres non polluées',
+  },
   DE: {
     holder: 'Abfallerzeuger / Besitzer', carrier: 'Beförderer', receiver: 'Annahmestelle', time: 'Datum und Uhrzeit der Fuhre',
     from: 'Anfallstelle (Baustelle)', to: 'Verbleib (Annahmestelle)', waste: 'Abfallschlüssel und Bezeichnung', quantity: 'Menge',
@@ -214,7 +233,7 @@ export type WasteDoc = {
   state: StateSystem | null;
   /** Строки для номеров, которых у нас нет (25.11.2026). */
   blanks: readonly BlankField[];
-  /** Язык подписей и названий груза: у BE 'nl' или 'fr' по региону, иначе код страны строчными. */
+  /** Язык подписей и названий груза: у BE 'nl' или 'fr' по региону, AT 'de', LU 'fr', иначе код страны строчными. */
   lang: string;
   /** Регион Бельгии, по которому выбран документ; null — не определён или не BE. */
   region: BeRegion | null;
@@ -230,6 +249,7 @@ const SYSTEMS = {
   BE_VL: { name: 'Grondbank', url: 'https://www.grondbank.be' },
   BE_WAL: { name: 'Walterre', url: 'https://www.walterre.be' },
   BE_BXL: { name: 'Bruxelles Environnement', url: 'https://environnement.brussels' },
+  AT: { name: 'EDM (Elektronisches Datenmanagement)', url: 'https://edm.gv.at' },
 } as const;
 
 /** Уточнения к документу: груз и адрес объекта (25.11.2026). */
@@ -256,7 +276,8 @@ export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: strin
   const region = country === 'BE' ? beRegionOf(options.address) : null;
   const french = region === 'WAL' || region === 'BXL';
   const labels = french ? LABELS_BE_FR : LABELS[country];
-  const lang = country === 'BE' ? (french ? 'fr' : 'nl') : country.toLowerCase();
+  /* AT — немецкий, LU — французский (26.11.2026): своего языка интерфейса у них нет. */
+  const lang = country === 'BE' ? (french ? 'fr' : 'nl') : country === 'AT' ? 'de' : country === 'LU' ? 'fr' : country.toLowerCase();
   const base = { country, labels, lang, region };
   const print = (title: string, titleEn: string, law: string, note: WasteDoc['note'] = null, blanks: readonly BlankField[] = []): WasteDoc => ({
     ...base, mode: 'PRINT', title, titleEn, law, note, state: null, blanks,
@@ -378,6 +399,31 @@ export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: strin
         'The soil transport document depends on the region: Flanders — Grondbank, Wallonia — Walterre, Brussels — Brussels Environment (Brudalex). Add the site postcode to show the right one.');
       return { ...doc, state: doc.state && { ...doc.state, more: [SYSTEMS.BE_WAL, SYSTEMS.BE_BXL] } };
     }
+    /*
+     * Австрия (26.11.2026, docs/market/at-lu-legislation-2026-11.md § 2.8;
+     * по первоисточнику НЕ подтверждено): Begleitschein — только для опасных
+     * отходов и только в EDM; сбор и перевозка чужих отходов — с разрешением
+     * Abfallsammler (AWG 2002 § 24a). Наша бумага — запись о рейсе с весом.
+     */
+    case 'AT':
+      return hazardous
+        ? state('Begleitschein (gefährliche Abfälle)', 'Consignment note (hazardous waste)', 'AWG 2002 § 18; Abfallnachweisverordnung 2012', SYSTEMS.AT,
+            'Gefährlicher Abfall: der Begleitschein wird elektronisch im EDM erstellt. RAHTIS übermittelt noch nicht – Daten unten im EDM übernehmen.',
+            'Hazardous waste: the consignment note is made electronically in EDM. RAHTIS does not submit it yet – use the data below.')
+        : print('Wiegeschein / Fuhrennachweis', 'Weigh ticket / load record', 'AWG 2002 (Aufzeichnungspflichten)', {
+            local: 'Nicht gefährlicher Abfall: der Nachweis hält Fuhre, Gewicht und Übernehmer fest. Wer fremde Abfälle sammelt oder befördert, braucht eine Erlaubnis nach § 24a AWG 2002 und eine EDM-Registrierung. Für Aushubmaterial gelten zusätzlich die Vorgaben des Bundes-Abfallwirtschaftsplans – im Zweifel bei der Landesbehörde nachfragen.',
+            en: 'Non-hazardous waste: the record shows the load, weight and receiver. Collecting or transporting other parties’ waste requires a permit under AWG 2002 § 24a and EDM registration. Excavated soil is also subject to the Federal Waste Management Plan – check with the provincial authority if in doubt.',
+          });
+    /*
+     * Люксембург (26.11.2026, там же; НЕ подтверждено): режим отходов — loi
+     * modifiée du 21 mars 2012; какой документ сопровождает рейс с землёй
+     * выемки, не выяснено — печатаем запись о рейсе и отсылаем к ведомству.
+     */
+    case 'LU':
+      return print('Fiche de trajet (terres et déchets)', 'Load record', 'Loi modifiée du 21 mars 2012 relative aux déchets', {
+        local: 'La fiche enregistre le chargement, le poids et le destinataire. Vérifiez auprès de l’Administration de l’environnement l’autorisation requise pour collecter ou transporter les déchets d’autrui et le document qui accompagne les terres d’excavation. Cette fiche ne remplace pas un document réglementaire.',
+        en: 'This record shows the load, weight and receiver. Check with the Environment Agency (Administration de l’environnement) which permit is needed to collect or transport other parties’ waste and which document must accompany excavated soil. This record does not replace a regulatory document.',
+      });
     case 'PL':
       return state('Karta przekazania odpadów (KPO)', 'Waste transfer card (KPO)', 'Ustawa o odpadach, art. 67 i 69', SYSTEMS.PL,
         'KPO tworzy się wyłącznie w BDO przed rozpoczęciem transportu; wydruk z RAHTIS nie zastępuje karty. RAHTIS nie łączy się jeszcze z BDO – wpisz dane poniżej w BDO.',

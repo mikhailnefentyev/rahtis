@@ -65,6 +65,17 @@ export const DOC_NAMES: Record<string, Partial<Record<ShipperDocKind, string>>> 
     TAX_DEBT_CERTIFICATE: 'Verovelkatodistus (OmaVero)',
     VAT_CERTIFICATE: 'YTJ-yritysote, josta näkyy arvonlisäverorekisteröinti',
   },
+  /* AT, LU — 26.11.2026; названия документов по первоисточнику не подтверждены. */
+  AT: {
+    REGISTER_EXTRACT: 'Firmenbuchauszug oder GISA-Auszug (Gewerbeinformationssystem)',
+    TAX_DEBT_CERTIFICATE: 'Rückstandsbescheinigung des Finanzamts',
+    VAT_CERTIFICATE: 'Bestätigung der UID-Nummer (Finanzamt / FinanzOnline)',
+  },
+  LU: {
+    REGISTER_EXTRACT: 'Extrait du Registre de commerce et des sociétés (LBR)',
+    TAX_DEBT_CERTIFICATE: 'Certificat de situation fiscale (Administration des contributions directes)',
+    VAT_CERTIFICATE: 'Attestation d’immatriculation à la TVA (Administration de l’enregistrement, des domaines et de la TVA)',
+  },
   DE: {
     REGISTER_EXTRACT: 'Handelsregisterauszug oder Gewerbeanmeldung',
     TAX_DEBT_CERTIFICATE: 'Unbedenklichkeitsbescheinigung des Finanzamts',

@@ -132,7 +132,7 @@ test('тексты шагов: все поля на всех двенадцат�
 });
 
 const party = (name) => ({ name, businessId: '123', address: 'Street 1', email: 'a@b.c' });
-const LANG_HINT = { FI_OSKL: 'Ostaja', EE_VOS: 'Ostja', LV_CL2070: 'Pircējs', SE_AVBL: 'Köpare', DK_KAL: 'Køber', LT_CK6414: 'Pirkėjas', DE_BGB449: 'Käufer', PL_KC589: 'Kupujący', RO_CC1755: 'Cumpărător', BE_PANDWET69: 'Koper / Acheteur', NL_BW7_90: 'Koper' };
+const LANG_HINT = { FI_OSKL: 'Ostaja', EE_VOS: 'Ostja', LV_CL2070: 'Pircējs', SE_AVBL: 'Köpare', DK_KAL: 'Køber', LT_CK6414: 'Pirkėjas', DE_BGB449: 'Käufer', PL_KC589: 'Kupujący', RO_CC1755: 'Cumpărător', BE_PANDWET69: 'Koper / Acheteur', NL_BW7_90: 'Koper', AT_ABGB1063: 'Käufer', LU_CC1184: 'Acheteur' };
 
 test('письма: у каждой открытой страны — на языке договора, с договором, просрочкой, сроком и последствием', () => {
   for (const code of openInstallmentCountries()) {

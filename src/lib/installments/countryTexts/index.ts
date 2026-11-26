@@ -20,12 +20,14 @@ import { PL_TEXTS } from './pl.ts';
 import { RO_TEXTS } from './ro.ts';
 import { BE_TEXTS } from './be.ts';
 import { NL_TEXTS } from './nl.ts';
+import { AT_TEXTS } from './at.ts';
+import { LU_TEXTS } from './lu.ts';
 import { SELLER_INVOICE_SYSTEMS, SELLER_INVOICE_TEXTS, type SellerInvoiceCountry } from './sellerInvoices.ts';
 import type { InstallmentCommonCopy, InstallmentLawCopy } from './types.ts';
 
 export type { InstallmentCommonCopy, InstallmentLawCopy } from './types.ts';
 
-export type LawCountry = 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO' | 'BE' | 'NL';
+export type LawCountry = 'EE' | 'LV' | 'SE' | 'DK' | 'LT' | 'DE' | 'PL' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
 
 export const LAW_TEXTS: Record<LawCountry, Record<Locale, InstallmentLawCopy>> = {
   EE: EE_TEXTS,
@@ -39,6 +41,9 @@ export const LAW_TEXTS: Record<LawCountry, Record<Locale, InstallmentLawCopy>> =
   /* Бельгия и Нидерланды (25.11.2026): be.ts и nl.ts. */
   BE: BE_TEXTS,
   NL: NL_TEXTS,
+  /* Австрия и Люксембург (26.11.2026): at.ts и lu.ts. */
+  AT: AT_TEXTS,
+  LU: LU_TEXTS,
 };
 
 /*

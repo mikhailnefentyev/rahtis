@@ -74,6 +74,18 @@
  *        с 1.5.2018); Фландрия 48 т (CNG/LNG 49, без выхлопа 50) с 6.12.2021
  *        (vlaanderen.be «tonnageverhoging voor vrachtverkeer»); LZV 60 т —
  *        пилот Фландрии до 30.6.2027 (решение Vlaamse Regering 24.04.2026).
+ *   AT — KFG 1967 § 4 Abs. 7, 7a, 8 (RIS, BGBl. I Nr. 79/2026, прочитано
+ *        26.11.2026): ось 10 т, ведущая 11,5 т; 2 оси 18 т; 3 оси 25 т,
+ *        26 т при сдвоенных колёсах и пневмоподвеске ведущей оси; больше 3
+ *        осей 32 т (при тех же условиях); сцепка — 40 т; 44 т только в
+ *        Vor- und Nachlaufverkehr комбинированной перевозки и при вывозе
+ *        леса и сборе молока до 100 км (класс AT_KOMBI44, всегда «до»).
+ *        Процентного допуска в § 101 Abs. 1 lit. a нет.
+ *   LU — Code de la route (arrêté grand-ducal 23.11.1955) art. 12 п. 2–3,
+ *        консолидация Legilux 12.06.2026 (прочитано 26.11.2026): ось 10 т,
+ *        ведущая 11,5 т (12 т на пневмо); машина 2 оси 19 т, 3 оси 26 т,
+ *        4+ оси 32 т; ensemble de véhicules couplés — 44 т (нулевой выхлоп
+ *        46 т, альтернативное топливо 45 т — вида топлива у нас нет).
  *   NL — Regeling voertuigen (BWBR0025798, текст на 1.7.2026) 5.18.17a–e:
  *        потолок 50 т и для машин, зарегистрированных не в NL; меньшее из
  *        50 т, техмассы и 5 × нагрузки на ведущие оси; оси 5.18.17d/e;
@@ -82,20 +94,22 @@
  *   PL, LT, LV, EE — пока по директиве; национальные исключения не проверены.
  */
 
-export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL';
-export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL'];
+export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
+export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU'];
 
 /**
  * Класс дороги там, где он меняет предел: SE BK1/BK4, NO сеть 50/60 т, DK обычная/модульная;
  * 25.11.2026: BE — Валлония 50 т, Фландрия 48 т, LZV 60 т; NL — LZV 60 т по разрешению RDW.
  */
-export type RoadClass = 'BK1' | 'BK4' | 'NET50' | 'NET60' | 'STANDARD' | 'EMS' | 'BE_WAL50' | 'BE_VL48' | 'LZV';
+export type RoadClass = 'BK1' | 'BK4' | 'NET50' | 'NET60' | 'STANDARD' | 'EMS' | 'BE_WAL50' | 'BE_VL48' | 'LZV' | 'AT_KOMBI44';
 export const ROAD_CLASSES: Partial<Record<MassCountry, readonly RoadClass[]>> = {
   SE: ['BK1', 'BK4'],
   NO: ['NET50', 'NET60'],
   DK: ['STANDARD', 'EMS'],
   BE: ['STANDARD', 'BE_WAL50', 'BE_VL48', 'LZV'],
   NL: ['STANDARD', 'LZV'],
+  /* 26.11.2026: AT — 40 т; 44 т только в Vor-/Nachlauf комбинированной перевозки, вывозе леса и сборе молока (KFG § 4 Abs. 7a). */
+  AT: ['STANDARD', 'AT_KOMBI44'],
 };
 
 export type MotorUnit = {
@@ -230,6 +244,14 @@ function finnishCombination(totalAxles: number, twin: boolean, centerAxleOnly: b
   if (totalAxles < 4) return Number.POSITIVE_INFINITY;
   return FI_COMBINATION[totalAxles];
 }
+
+/* ── Австрия и Люксембург (26.11.2026) ── */
+
+/* KFG § 4 Abs. 7: 2 оси 18 т; 3 оси 26 т и 4+ оси 32 т — при сдвоенных колёсах и пневмоподвеске (иначе 25 т). */
+const AT_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/* Code de la route art. 12 п. 3: 19 / 26 / 32 т; сцепка — 44 т. */
+const LU_RIGID: Record<number, number> = { 2: 19_000, 3: 26_000, 4: 32_000 };
+const LU_CAP = 44_000;
 
 /* ── Бельгия ── */
 
@@ -398,6 +420,26 @@ export function legalMassKg(
       const kg = Math.min(NL_CAP, parts.reduce((s, p) => s + p.kg, 0));
       const sure = Math.min(NL_CAP, parts.reduce((s, p) => s + p.sure, 0));
       return { kg, basis: sure >= kg ? 'exact' : 'upper' };
+    }
+    case 'AT': {
+      /*
+       * 26.11.2026: KFG § 4 Abs. 7. Трёхосный 26 т и четырёхосный 32 т —
+       * только при сдвоенных колёсах и пневмоподвеске ведущей оси, поэтому «до».
+       */
+      if (solo) return { kg: rigid(AT_RIGID, motor.axles), basis: motor.axles <= 2 ? 'exact' : 'upper' };
+      if (options.roadClass === 'AT_KOMBI44') return { kg: 44_000, basis: 'upper' };
+      /* Abs. 7a: сумма масс сцепки не больше 40 т; четырёхосной — 36 т по 96/53, «до». */
+      return { kg: euCombination(totalAxles), basis: totalAxles >= 5 ? 'exact' : 'upper' };
+    }
+    case 'LU': {
+      /* 26.11.2026: art. 12 п. 3 — 19/26/32 т без условий подвески. */
+      if (solo) return { kg: rigid(LU_RIGID, motor.axles), basis: 'exact' };
+      /*
+       * Сцепка — 44 т, но масса — сумма нагрузок на оси (п. 2): у 2+3 выходит
+       * меньше (по ITF/OECD — 42 т), поэтому «до». Четырёхосной сцепке
+       * отдельного предела в art. 12 нет — берётся 36 т по 96/53, «до».
+       */
+      return { kg: totalAxles >= 5 ? LU_CAP : euCombination(totalAxles), basis: 'upper' };
     }
     case 'DE':
       /* 24.11.2026: трёхосный по 96/53 — 25 т, 26 т только при сдвоенных колёсах и пневмоподвеске ведущей оси, поэтому «до». */

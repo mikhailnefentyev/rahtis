@@ -20,12 +20,20 @@ export const ACCOUNT_SEGMENT = 'account';
 /** Недельные отчёты: страница выдаёт подписанную ссылку на файл. */
 export const REPORTS_SEGMENT = 'reports';
 
+/** Кабинет партнёра-реселлера (26.11.2026): вход без профиля компании. */
+export const PARTNER_SEGMENT = 'partner';
+
 /** Разделы, доступные только вошедшим. Проверяется в proxy.ts. */
 export const PROTECTED_SEGMENTS = [
   ...Object.values(cabinetSegment),
   ACCOUNT_SEGMENT,
   REPORTS_SEGMENT,
+  PARTNER_SEGMENT,
 ];
+
+export function partnerPath(locale: Locale): string {
+  return `/${locale}/${PARTNER_SEGMENT}`;
+}
 
 export function accountPath(locale: Locale): string {
   return `/${locale}/${ACCOUNT_SEGMENT}`;

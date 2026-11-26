@@ -53,6 +53,8 @@ export function warningText(w: ReportWarning, i18n: { t: Dictionary; m: MessageF
       });
     case 'LEGALITY':
       return m(w.level === 'GREY' ? 'dayPay.warn.LEGALITY_GREY' : 'dayPay.warn.LEGALITY_NON_COMPLIANT', { set });
+    case 'APPROXIMATION':
+      return m('dayPay.warn.APPROXIMATION_AT');
     /* Договорённость «на руки» против законной схемы (lib/pay/agreed). */
     case 'GAP':
       return m('agreed.warn.GAP', {

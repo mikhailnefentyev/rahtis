@@ -84,3 +84,16 @@ test('Бельгия: документ региона, без индекса —
   assert.deepEqual(none.state.more.map((m) => m.name), ['Walterre', 'Bruxelles Environnement']);
   assert.equal(none.region, null);
 });
+
+test('AT и LU (26.11.2026): AT опасный — EDM, обычный — запись о рейсе по-немецки; LU — запись по-французски', async () => {
+  const { wasteDocFor: doc } = await import('./wasteDocs.ts');
+  assert.equal(doc('AT', true, '2026-12-01').mode, 'STATE');
+  assert.equal(doc('AT', true, '2026-12-01').state.name, 'EDM (Elektronisches Datenmanagement)');
+  const at = doc('AT', false, '2026-12-01');
+  assert.equal(at.mode, 'PRINT');
+  assert.equal(at.lang, 'de');
+  const lu = doc('LU', false, '2026-12-01');
+  assert.equal(lu.mode, 'PRINT');
+  assert.equal(lu.lang, 'fr');
+  assert.equal(lu.labels.carrier, 'Transporteur');
+});

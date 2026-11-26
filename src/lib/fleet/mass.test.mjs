@@ -243,3 +243,21 @@ test('NL: техпаспорт режет закон — тягач FI с GCW 44
   assert.equal(m.limitKg, 44_000);
   assert.equal(m.payloadKg, 28_000);
 });
+
+/* Австрия и Люксембург (26.11.2026): KFG § 4 и Code de la route art. 12. */
+test('AT: сцепка 40 т, 44 т только по классу AT_KOMBI44; одиночные 18 / 26 / 32 т', () => {
+  assert.deepEqual(legalMassKg('AT', tractor2, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('AT', tractor3, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('AT', tractor3, [semi3], { roadClass: 'AT_KOMBI44' }), { kg: 44_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('AT', { kind: 'TRUCK', axles: 2 }, []), { kg: 18_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('AT', { kind: 'TRUCK', axles: 3 }, []), { kg: 26_000, basis: 'upper' });
+  assert.equal(legalMassKg('AT', { kind: 'TRUCK', axles: 4 }, []).kg, 32_000);
+});
+
+test('LU: одиночные 19 / 26 / 32 т; сцепка от пяти осей — до 44 т', () => {
+  assert.deepEqual(legalMassKg('LU', { kind: 'TRUCK', axles: 2 }, []), { kg: 19_000, basis: 'exact' });
+  assert.equal(legalMassKg('LU', { kind: 'TRUCK', axles: 3 }, []).kg, 26_000);
+  assert.equal(legalMassKg('LU', nuppi4, []).kg, 32_000);
+  assert.deepEqual(legalMassKg('LU', tractor3, [semi3]), { kg: 44_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('LU', tractor2, [semi3]), { kg: 44_000, basis: 'upper' });
+});

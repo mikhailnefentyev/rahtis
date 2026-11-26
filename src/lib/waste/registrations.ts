@@ -4,7 +4,7 @@
  * Без импортов: проверяется node --test.
  */
 
-export const REGISTRATION_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'NL'] as const;
+export const REGISTRATION_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'NL', 'AT', 'LU'] as const;
 export type RegistrationCountry = (typeof REGISTRATION_COUNTRIES)[number];
 
 /** Название регистрации на языке страны — так его ищут в своих бумагах. */
@@ -20,6 +20,9 @@ export const REGISTRATION_LABEL: Record<RegistrationCountry, string> = {
   DE: 'Anzeige § 53 KrWG / Beförderernummer',
   /* NL — запись в VIHB-lijst NIWO (Wm 10.55), 25.11.2026. */
   NL: 'VIHB-nummer (NIWO)',
+  /* AT, LU — 26.11.2026; названия по первоисточнику не подтверждены. */
+  AT: 'Erlaubnis als Abfallsammler (§ 24a AWG 2002) / GLN im EDM',
+  LU: 'Autorisation de collecteur-transporteur de déchets (Administration de l’environnement)',
 };
 
 export type WasteRegistrations = Partial<Record<RegistrationCountry, string>>;

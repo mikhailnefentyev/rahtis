@@ -15,10 +15,13 @@ const initial: ApplyState = { error: null, done: false };
 export function ApplyForm({
   invite = null,
   defaultKind = 'CARRIER',
+  partnerCode: initialPartnerCode = '',
 }: {
   invite?: ApplyInvite | null;
   /* Ссылка «julkaise oma kuljetuksesi» со страницы отслеживания открывает ветку заказчика. */
   defaultKind?: CompanyRole;
+  /* Код партнёра-реселлера из ссылки ?partner=КОД (26.11.2026). */
+  partnerCode?: string;
 }) {
   const { t, m } = useI18n();
   const { locale } = useI18n();
@@ -47,6 +50,7 @@ export function ApplyForm({
   const [businessId, setBusinessId] = useState(invite?.businessId ?? '');
   const [vatNumber, setVatNumber] = useState('');
   const [email, setEmail] = useState(invite?.email ?? '');
+  const [partnerCode, setPartnerCode] = useState(initialPartnerCode);
 
   /*
    * Название по Y-tunnus из YTJ. Подставляется, если поле пустое или в нём
@@ -271,7 +275,7 @@ export function ApplyForm({
                   name="vat_number"
                   value={vatNumber}
                   onChange={(e) => setVatNumber(e.target.value)}
-                  placeholder={country === 'NL' ? 'NL123456789B01' : `${country}123456789`}
+                  placeholder={country === 'NL' ? 'NL123456789B01' : country === 'LU' ? 'LU15550623' : `${country}123456789`}
                   required
                 />
               )}
@@ -288,6 +292,21 @@ export function ApplyForm({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ops@company.fi"
                 required
+              />
+            )}
+          </Field>
+
+          {/* Код партнёра — видимое необязательное поле; ссылка партнёра заполняет его заранее. */}
+          <Field label={t.partnerProgram.applyLabel} hint={t.partnerProgram.applyHint}>
+            {(p) => (
+              <InputMono
+                {...p}
+                name="partner_code"
+                value={partnerCode}
+                onChange={(e) => setPartnerCode(e.target.value.toUpperCase())}
+                maxLength={20}
+                autoComplete="off"
+                spellCheck={false}
               />
             )}
           </Field>

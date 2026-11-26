@@ -28,3 +28,14 @@ test('NL: KVK по номеру, G-rekening только для земляных
   assert.deepEqual(checks.filter((c) => c.earthworks).map((c) => c.id), ['NL_PAYMENT']);
   assert.match(chainChecksFor('NL', null)[0].url, /kvk\.nl\/zoeken\/$/);
 });
+
+test('AT и LU (26.11.2026): свои проверки; HFU-лист — только для строительных работ', () => {
+  assert.equal(chainCountry('AT'), 'AT');
+  assert.equal(chainCountry('LU'), 'LU');
+  const at = chainChecksFor('AT', 'U43143200');
+  assert.deepEqual(at.map((c) => c.id), ['AT_UID', 'AT_REGISTER', 'AT_LICENCE', 'AT_HFU', 'AT_POSTING']);
+  assert.deepEqual(at.filter((c) => c.earthworks).map((c) => c.id), ['AT_HFU']);
+  const lu = chainChecksFor('LU', 'B12345');
+  assert.deepEqual(lu.map((c) => c.id), ['LU_RCS', 'LU_VIES', 'LU_LICENCE', 'LU_POSTING']);
+  assert.ok(lu.every((c) => !c.earthworks));
+});

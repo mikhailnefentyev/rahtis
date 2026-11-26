@@ -4,7 +4,8 @@
  * Не расчёт: в доходности машины дорожные сборы — строка журнала «Tiemaksut»
  * по счёту провайдера бортового устройства. Таблица нужна, чтобы показать
  * перевозчику порядок цифр (€/км) и не потерять дату действия ставки.
- * Ставки хранятся в тысячных долях евро за км (233 = 0,233 €/км), без НДС.
+ * Ставки хранятся в тысячных долях евро за км (233 = 0,233 €/км; у AT с
+ * одним знаком после запятой — 572,4), без НДС.
  *
  * Источники:
  *   BE — Viapass, тарифы с 1.7.2026, автомагистрали (https://www.viapass.be/en/rates/;
@@ -20,9 +21,21 @@
  *        +2,6 %, точные суммы ещё не утверждены (RDW, «Tarieven vrachtwagenheffing
  *        2027») — после 31.12.2026 null, пока не внесём.
  *   Масса для класса у тягача (своя или с полуприцепом) — не подтверждено.
+ *   AT — GO-Maut 2026 (26.11.2026): инфолист WKO «Lkw- und Bus-Maut in
+ *        Österreich 2026» по Mauttarifverordnung 2025 (BGBl. II 298/2025),
+ *        цент/км без НДС, на автомагистралях и скоростных дорогах для ТС
+ *        > 3,5 т. Ставка — по ЧИСЛУ ОСЕЙ (2, 3, 4+) и тарифной группе
+ *        (E — электро и водород = CO₂-класс 5; A — Euro 6 CO₂-класс 1;
+ *        B — Euro 5/EEV; C — Euro 4). Euro 6 CO₂-классов 2–4 — на 0,50–0,99
+ *        ц/км дешевле, точные значения не прочитаны — null. Sondermautstrecken
+ *        (A13, S16, A9, A10, A11) и надбавка A12/A13 не учитываются. 2027 — не
+ *        опубликовано, после 31.12.2026 null.
+ *   LU — Eurovignette (26.11.2026, eurovignettes.eu «Tariffs in Euro»):
+ *        сбор по времени, а не по км, для ТС от 12 т на автомагистралях LU
+ *        (и SE); тарифы 01.01–31.12.2026 и 01.01–25.03.2027 одинаковы.
  */
 
-export type TollCountry = 'BE' | 'NL';
+export type TollCountry = 'BE' | 'NL' | 'AT';
 export type BelgianRegion = 'VL' | 'WAL' | 'BXL';
 export type EuroClass = 4 | 5 | 6;
 
@@ -62,6 +75,15 @@ const NL_TABLES: { period: Period; rows: [NlRow, NlRow, NlRow, NlRow] }[] = [
 ];
 const BE_PERIOD: Period = { from: '2026-07-01', to: null };
 
+/* AT: цент/км без НДС по осям [2, 3, 4+]; группа E — CO₂-класс 5 (электро, водород). */
+const AT_PERIOD: Period = { from: '2026-01-01', to: '2026-12-31' };
+const AT_2026: Record<'E' | 6 | 5 | 4, [number, number, number]> = {
+  E: [5.87, 8.06, 11.89],
+  6: [27.74, 38.56, 57.24],
+  5: [29.24, 40.86, 60.24],
+  4: [31.14, 42.96, 63.24],
+};
+
 export type TollQuery = {
   country: TollCountry;
   /** Дата поездки, YYYY-MM-DD. */
@@ -73,6 +95,8 @@ export type TollQuery = {
   co2Class?: number;
   /** Регион Бельгии; для NL не нужен. */
   region?: BelgianRegion;
+  /** Число осей (AT: ставка по осям — 2, 3, 4 и больше); по умолчанию 4+. */
+  axles?: number;
 };
 
 export type TollRate = { milliEurPerKm: number; validFrom: string; validTo: string | null };
@@ -83,6 +107,15 @@ const within = (on: string, p: Period) => on >= p.from && (p.to === null || on <
 export function tollRate(q: TollQuery): TollRate | null {
   const co2 = q.co2Class ?? 1;
   if (q.massKg <= 3_500) return null;
+  if (q.country === 'AT') {
+    if (!within(q.on, AT_PERIOD)) return null;
+    const col = Math.min(Math.max((q.axles ?? 4) - 2, 0), 2);
+    /* Тысячные евро с одним знаком: 57,24 ц/км → 572,4. */
+    const milli = (cents: number) => Math.round(cents * 100) / 10;
+    if (co2 === 5) return { milliEurPerKm: milli(AT_2026.E[col]), ...periodOf(AT_PERIOD) };
+    if (co2 !== 1 && q.euro === 6) return null;
+    return { milliEurPerKm: milli(AT_2026[q.euro][col]), ...periodOf(AT_PERIOD) };
+  }
   if (q.country === 'NL') {
     const table = NL_TABLES.find((t) => within(q.on, t.period));
     if (!table) return null;
@@ -106,7 +139,38 @@ function periodOf(p: Period) {
   return { validFrom: p.from, validTo: p.to };
 }
 
-/** Ставка в евро за км числом: 0,233. */
+/** Ставка в евро за км числом: 0,233 (AT — до десятитысячных: 0,5724). */
 export function eurPerKm(rate: TollRate): number {
-  return rate.milliEurPerKm / 1000;
+  return Math.round(rate.milliEurPerKm * 10) / 10_000;
+}
+
+/* ── Люксембург: Eurovignette (по времени) ──────────────────────────────── */
+
+export type VignettePeriod = 'DAY' | 'WEEK' | 'MONTH' | 'YEAR';
+
+/*
+ * Евро за период: [1–3 оси, 4+ оси]. CO₂-класс 1 — по классу Euro (0–6),
+ * классы 2–5 — независимо от Euro. eurovignettes.eu, 01.01.2026–25.03.2027.
+ */
+const EV_PERIOD: Period = { from: '2026-01-01', to: '2027-03-25' };
+const EV_EURO: Record<VignettePeriod, Record<number, [number, number]>> = {
+  YEAR: { 0: [1434, 2404], 1: [1246, 2081], 2: [1085, 1810], 3: [944, 1572], 4: [858, 1431], 5: [811, 1352], 6: [764, 1274] },
+  MONTH: { 0: [143, 240], 1: [124, 208], 2: [108, 181], 3: [94, 157], 4: [85, 143], 5: [81, 135], 6: [76, 124] },
+  WEEK: { 0: [50, 84], 1: [44, 73], 2: [38, 63], 3: [33, 55], 4: [30, 50], 5: [28, 47], 6: [27, 45] },
+  DAY: { 0: [14, 24], 1: [12, 21], 2: [11, 18], 3: [9, 16], 4: [9, 14], 5: [8, 14], 6: [8, 13] },
+};
+const EV_CO2: Record<VignettePeriod, Record<number, [number, number]>> = {
+  YEAR: { 2: [688, 1146], 3: [592, 987], 4: [459, 764], 5: [191, 319] },
+  MONTH: { 2: [68, 114], 3: [59, 98], 4: [45, 76], 5: [19, 31] },
+  WEEK: { 2: [24, 40], 3: [21, 35], 4: [16, 27], 5: [7, 12] },
+  DAY: { 2: [7, 12], 3: [6, 10], 4: [5, 8], 5: [2, 4] },
+};
+
+/** Eurovignette в евро-центах (НДС не облагается — сбор) или null: вне известных дат, легче 12 т. */
+export function eurovignetteCents(q: { on: string; massKg: number; axles: number; euro: number; co2Class?: number; period: VignettePeriod }): number | null {
+  if (!within(q.on, EV_PERIOD) || q.massKg < 12_000) return null;
+  const col = q.axles >= 4 ? 1 : 0;
+  const co2 = q.co2Class ?? 1;
+  const row = co2 >= 2 ? EV_CO2[q.period][co2] : EV_EURO[q.period][Math.min(Math.max(Math.round(q.euro), 0), 6)];
+  return row ? row[col] * 100 : null;
 }

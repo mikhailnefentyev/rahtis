@@ -401,6 +401,10 @@ const countryHolidayCache = new Map<string, Set<string>>();
  *   NL: CAO Beroepsgoederenvervoer 2026 ст. 32 (docs/countries/nl.md):
  *       Koningsdag 27.4 (26.4, если 27-е — воскресенье), 5 мая — раз в
  *       5 лет (2025, 2030). Первые дни Пасхи и Троицы — воскресенья.
+ *   AT: Arbeitsruhegesetz § 7 Abs. 2 = KV Güterbeförderungsgewerbe Art. VIII
+ *       (WKO, 26.11.2026): 13 дней; Karfreitag с 2019 года не праздник.
+ *   LU: Code du travail art. L.232-2 (с 9 мая — loi du 25.04.2019): 11 дней.
+ *       Компенсационный день за праздник в выходной не учтён.
  * Воскресные праздники (Пасха, Троица) в списке — для надбавки за праздник.
  * Прочие страны — пусто.
  */
@@ -465,6 +469,14 @@ export function countryHolidays(country: string | null | undefined, year: number
         addDays(e, 50), `${y}-12-25`, `${y}-12-26`];
       break;
     }
+    case 'AT':
+      days = [`${y}-01-01`, `${y}-01-06`, e, addDays(e, 1), `${y}-05-01`, addDays(e, 39), addDays(e, 49), addDays(e, 50),
+        addDays(e, 60), `${y}-08-15`, `${y}-10-26`, `${y}-11-01`, `${y}-12-08`, `${y}-12-25`, `${y}-12-26`];
+      break;
+    case 'LU':
+      days = [`${y}-01-01`, e, addDays(e, 1), `${y}-05-01`, `${y}-05-09`, addDays(e, 39), addDays(e, 49), addDays(e, 50),
+        `${y}-06-23`, `${y}-08-15`, `${y}-11-01`, `${y}-12-25`, `${y}-12-26`];
+      break;
     default:
       days = [];
   }

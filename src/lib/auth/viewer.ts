@@ -23,7 +23,13 @@ import type { Company, PartyRole, Profile } from '@/types/db';
  */
 export type Viewer =
   | { status: 'guest' }
-  | { status: 'orphan'; userId: string; email: string | null }
+  | {
+      status: 'orphan';
+      userId: string;
+      email: string | null;
+      /** Вход партнёра-реселлера (26.11.2026): профиля нет, есть строка partner_members. */
+      partnerId: string | null;
+    }
   | { status: 'mfa'; step: 'code' | 'enrol'; userId: string; email: string | null }
   | {
       status: 'ready';
@@ -82,7 +88,16 @@ export const getViewer = cache(async (): Promise<Viewer> => {
     .maybeSingle();
 
   if (error || !data) {
-    return { status: 'orphan', userId: user.id, email: user.email ?? null };
+    /*
+     * Без профиля бывает и партнёр-реселлер (26.11.2026): у него своя
+     * строка в partner_members, её пользователь видит сам (RLS).
+     */
+    const { data: member } = await supabase
+      .from('partner_members')
+      .select('partner_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    return { status: 'orphan', userId: user.id, email: user.email ?? null, partnerId: member?.partner_id ?? null };
   }
 
   const { company, ...profile } = data as Profile & { company: Company | null };

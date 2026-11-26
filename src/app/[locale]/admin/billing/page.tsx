@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CompletedList } from '@/components/domain/CompletedList';
 import { OperatorTrend } from '@/components/domain/OperatorTrend';
@@ -144,7 +145,20 @@ function SubscriptionFees({
             {rows.map((row) => (
               <Tr key={row.fee_id}>
                 <Td mono>{row.month.slice(0, 7)}</Td>
-                <Td>{row.carrier_name}</Td>
+                <Td>
+                  {/* Карточка компании: сборы, кредит-ноты и возвраты (26.11.2026). */}
+                  <Link href={`/${locale}/admin/company/${row.carrier_id}#subscription`} className="text-accent hover:underline">
+                    {row.carrier_name}
+                  </Link>
+                  {row.paid_at && (
+                    <Link
+                      href={`/${locale}/admin/company/${row.carrier_id}#subscription`}
+                      className="ml-2 text-[12px] text-ink-dim underline underline-offset-2"
+                    >
+                      {t.creditNotes.openCompany}
+                    </Link>
+                  )}
+                </Td>
                 <Td numeric>{row.active_vehicles}</Td>
                 <Td numeric>{f.eur(row.gross_cents)}</Td>
                 <Td numeric>{row.open_cents > 0 ? f.eur(row.open_cents) : '—'}</Td>
