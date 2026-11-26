@@ -5630,6 +5630,9 @@ export const lt = {
     ownOrder: "Savam užsakymui negalima teikti pasiūlymo ir jo negalima priimti vykdyti.",
     resale: "Pervežimo negalima paskelbti iš naujo: maršrutas sutampa su pervežimu, kurį jūsų įmonė vykdo kaip vežėjas. Kaip vežėjo priimto pervežimo negalima perparduoti.",
     quotePeek: "Kainos pasiūlyti negalima: mažiau nei prieš 48 valandas paskelbėte savo kainos užklausą tam pačiam maršrutui.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Neįmanoma: vežanti įmonė turi savo atvirą užsakymą tam pačiam maršrutui. Įmonė, turinti abi roles, negali vežti maršruto, kurį pati paskelbė kaip užsakovas.",
+    quoteOpenOffers: "Kainos užklausos paskelbti negalima: jūsų įmonė turi atvirų kainos pasiūlymų kitų užsakovų kainos užklausoms tame pačiame maršrute. Pirmiausia juos atšaukite arba palaukite, kol užsakovai pasirinks.",
     roleNotEnabled: "Jūsų įmonė neturi šio vaidmens. Antrąjį vaidmenį įjungia RAHTIS administratoriai.",
     adminTitle: "Abu vaidmenys",
     adminIntro: "Antrasis vaidmuo įjungiamas tik patikrinus transporto parką, licenciją ir draudimus. Taikomi įprasti vežėjo reikalavimai: prieš priimant pervežimus licencija ir draudimas turi galioti, o transporto priemonės būti patvirtintos. Įmonė negali teikti pasiūlymų savo užsakymams, iš naujo skelbti priimto pervežimo ar naudoti savo kainų užklausų konkurentų kainoms sužinoti.",

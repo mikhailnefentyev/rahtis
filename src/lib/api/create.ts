@@ -270,11 +270,17 @@ async function prepare(body: unknown): Promise<Prepared> {
 }
 
 /** Отказ базы словами для программы: код и понятная причина. */
-function explain(error: { code?: string; message?: string }): ApiError {
+function explain(error: { code?: string; message?: string; hint?: string }): ApiError {
   const msg = error.message ?? '';
   if (error.code === '55009') return new ApiError('forbidden', 'The current terms must be accepted in the RAHTIS cabinet first.');
   /* 55018 — экспедитору нужны принятые выписка и полис (forwarder_docs_gate). */
   if (isDocsGateError(error)) return new ApiError('forbidden', DOCS_GATE_API_MESSAGE);
+  /* 55022 own_route — исполнитель прямого заказа держит свой заказ на этот маршрут (25.11.2026). */
+  if (error.code === '55022' && error.hint === 'own_route')
+    return new ApiError('conflict', "The vehicle's carrier has its own open order on the same route and cannot carry this one.");
+  /* 55023 open_quotes — свой запрос цены при открытых своих предложениях цены той же полосы (25.11.2026). */
+  if (error.code === '55023' && error.hint === 'open_quotes')
+    return new ApiError('forbidden', "Your company has open price offers on other shippers' quote requests for the same route; withdraw them before publishing a quote request.");
   /* 55022 — правило перепродажи у компании с двумя ролями (25.11.2026). */
   if (error.code === '55022')
     return new ApiError('forbidden', 'The route matches a transport your company is carrying as a carrier; a transport accepted as a carrier may not be re-posted.');

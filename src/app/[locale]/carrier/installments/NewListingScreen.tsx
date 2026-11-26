@@ -110,6 +110,10 @@ export async function NewListingScreen({
 
   return (
     <main className="cab-page flex flex-col gap-4">
+      {/* Обратно в раздел (26.11.2026): у вложенных экранов рассрочки ссылки назад не было. */}
+      <Link href={home} className="text-[13px] text-ink-muted hover:text-ink">
+        ‹ {ui.title}
+      </Link>
       <h1 className="page-title">{ui.listing.newTitle}</h1>
       <LegalNotice ui={ui} locale={locale} />
       <Card>

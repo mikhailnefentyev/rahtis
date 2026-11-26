@@ -1,7 +1,7 @@
 'use client';
 
 import { useHashTarget } from '@/lib/useHashTarget';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { OrderRouteMap } from '@/components/domain/RouteMap';
 import { HaulBadge } from '@/components/domain/HaulBadge';
 import { RouteStops } from '@/components/domain/RouteStops';
@@ -63,6 +63,21 @@ export function CompletedList({
   const { t, m, f } = useI18n();
   const [opened, setOpened] = useState<string | null>(null);
   useHashTarget('done', setOpened);
+  /*
+   * Кнопки в свёрнутой карточке (26.11.2026, правило владельца: каждое
+   * доступное действие — своей кнопкой на виду): документы, счёт,
+   * претензия, оценка. Нажатие раскрывает рейс и ведёт к разделу.
+   */
+  type DoneSection = 'docs' | 'invoice' | 'claim' | 'rate';
+  const [jump, setJump] = useState<{ id: string; section: DoneSection; n: number } | null>(null);
+  const openAt = (id: string, section: DoneSection) => {
+    setOpened(id);
+    setJump((prev) => ({ id, section, n: (prev?.n ?? 0) + 1 }));
+  };
+  useEffect(() => {
+    if (!jump) return;
+    document.getElementById(`done-${jump.id}-${jump.section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [jump]);
 
   const weeks = useMemo(() => {
     const byWeek = new Map<string, CompletedOrder[]>();
@@ -177,9 +192,31 @@ export function CompletedList({
                              */}
                             {order.rating_score != null && <Stars value={order.rating_score} />}
   
-                            <Button size="sm" onClick={() => setOpened(open ? null : order.id)}>
-                              {open ? t.done.collapse : t.done.open}
-                            </Button>
+                            <div className="flex flex-wrap justify-end gap-1.5">
+                              {documents.length > 0 && (
+                                <Button size="sm" onClick={() => openAt(order.id, 'docs')} aria-label={`${t.trip.documents} ${order.ref}`}>
+                                  {t.trip.documents}
+                                </Button>
+                              )}
+                              {canClaim && order.contract_party === 'CARRIER' && freightInvoices[order.id] && (
+                                <Button size="sm" onClick={() => openAt(order.id, 'invoice')} aria-label={`${t.trustWins.invoiceTitle} ${order.ref}`}>
+                                  {t.trustWins.invoiceTitle}
+                                </Button>
+                              )}
+                              {canClaim && order.contract_party !== 'CARRIER' && (
+                                <Button size="sm" onClick={() => openAt(order.id, 'claim')} aria-label={`${t.claims.file} ${order.ref}`}>
+                                  {t.claims.file}
+                                </Button>
+                              )}
+                              {order.can_rate && (
+                                <Button size="sm" onClick={() => openAt(order.id, 'rate')} aria-label={`${t.rating.rate} ${order.ref}`}>
+                                  {t.rating.rate}
+                                </Button>
+                              )}
+                              <Button size="sm" onClick={() => setOpened(open ? null : order.id)}>
+                                {open ? t.done.collapse : t.done.open}
+                              </Button>
+                            </div>
                           </div>
                         </div>
   
@@ -224,7 +261,7 @@ export function CompletedList({
                               </>
                             )}
   
-                            <div className="mt-4">
+                            <div id={`done-${order.id}-docs`} className="mt-4 scroll-mt-24">
                               <p className="label-micro mb-2.5">{t.trip.documents}</p>
                               <DocumentList documents={documents} />
                             </div>
@@ -235,7 +272,7 @@ export function CompletedList({
                              */}
                             {canClaim &&
                               (order.contract_party === 'CARRIER' ? (
-                                <>
+                                <div id={`done-${order.id}-invoice`} className="scroll-mt-24">
                                   <p className="mt-4 border-t border-line pt-4 text-xs text-ink-muted">{t.claims.directDeal}</p>
                                   {/* Оплата прямого рейса: отметка перевозчика для сводки о заказчике. */}
                                   {freightInvoices[order.id] && (
@@ -244,9 +281,9 @@ export function CompletedList({
                                   {paymentReports[order.id] && (
                                     <PaymentReportControl orderId={order.id} value={paymentReports[order.id]} className="mt-3" />
                                   )}
-                                </>
+                                </div>
                               ) : (
-                                <div className="mt-4 border-t border-line pt-4">
+                                <div id={`done-${order.id}-claim`} className="mt-4 scroll-mt-24 border-t border-line pt-4">
                                   <FileClaim orderId={order.id} stops={stops} />
                                 </div>
                               ))}
@@ -258,12 +295,14 @@ export function CompletedList({
                              * завело бы второе место, где это решается.
                              */}
                             {order.can_rate ? (
+                              <div id={`done-${order.id}-rate`} className="scroll-mt-24">
                               <RateTrip
                                 orderId={order.id}
                                 score={order.rating_score}
                                 comment={order.rating_comment}
                                 className="mt-4 border-t border-line pt-4"
                               />
+                              </div>
                             ) : (
                               order.rating_score != null && (
                                 <div className="mt-4 border-t border-line pt-4">

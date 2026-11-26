@@ -106,12 +106,16 @@ export default async function OwnOrdersPage({
       plate: plates.get(o.id) ?? '',
       created_at: o.created_at,
       track: o.track_token ? `${site}/${locale}/track/${o.track_token}` : null,
-      /* Сам рейс — на столе (идущие и ждущие) или среди выполненных. */
+      /*
+       * Сам рейс — на столе (идущие и ждущие) или среди выполненных. С якорем
+       * (26.11.2026): раньше «Avaa» вёл в начало стола, и рейс приходилось
+       * искать среди всех; теперь карточка раскрывается сама (useHashTarget).
+       */
       href:
         o.status === 'AWAIT_DRIVER' || o.status === 'IN_PROGRESS'
-          ? `/${locale}/carrier/desk`
+          ? `/${locale}/carrier/desk#trip-${o.id}`
           : o.status === 'DONE'
-            ? `/${locale}/carrier/done`
+            ? `/${locale}/carrier/done#done-${o.id}`
             : null,
     };
   });

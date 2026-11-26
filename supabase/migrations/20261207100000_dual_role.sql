@@ -36,14 +36,27 @@
 --      заказ с тем же первым городом забора и последним городом выгрузки
 --      (город и страна) и датой забора ±1 день. И наоборот: пока у неё
 --      висит такой свой заказ (OPEN … IN_PROGRESS), она не откликается
---      как перевозчик на такой же маршрут. Код 55022. Снять запрет для
+--      как перевозчик на такой же маршрут и не становится исполнителем
+--      такого заказа никаким путём (выбор отклика, прямой заказ, группа,
+--      запрос места, назначение оператором) — отложенный триггер на
+--      orders.assigned_company_id и вход в AWAIT_DRIVER / IN_PROGRESS
+--      (ревью 25.11.2026). Код 55022. Снять запрет для
 --      одного заказа может оператор (admin_allow_order_resale) — заказ
 --      тогда публикуется как обычно. Проверка — отложенным триггером в
 --      конце транзакции: точки маршрута пишутся после строки заказа.
+--      «Тот же маршрут» (app.same_route): та же страна и тот же город
+--      (без регистра, пробелов и знаков) или точки с координатами не
+--      дальше 30 км — у забора и у выгрузки; даты забора ±1 день.
 --   3. Подсмотр цен: 48 часов после публикации своего запроса цены
 --      (QUOTE) компания не предлагает цену на чужие запросы цены с той
 --      же парой стран забор → выгрузка, а если у обоих заборов есть
---      координаты — с забором в пределах 50 км. Код 55023.
+--      координаты — с забором в пределах 50 км. Правило действует и на
+--      смену цены (update_quote). И наоборот: пока у компании открыты
+--      невыбранные предложения цены на такие чужие запросы, свой запрос
+--      цены на этот маршрут она не публикует — сначала снимает их
+--      (ревью 25.11.2026). Код 55023.
+--      Разные случаи одного кода различает HINT ошибки (own_route,
+--      open_quotes) — интерфейс выбирает текст по нему, а не по тексту.
 --   4. Рейтинги и статистика: сделка компании с самой собой невозможна
 --      по пункту 1, отдельной защиты не нужно.
 --
@@ -469,27 +482,52 @@ comment on column public.orders.resale_allowed_at is
 /* У orders SELECT выдан по колонкам — без гранта select('*') падает с 42501. */
 grant select (resale_allowed_at, resale_allowed_by) on public.orders to authenticated;
 
-/* Первая точка забора и последняя точка выгрузки заказа. */
-create or replace function app.order_route_ends(p_order_id uuid)
+/*
+ * Город для сравнения: без регистра, а пробелы и знаки («Helsinki-Vantaa»,
+ * «Helsinki , Vantaa», двойной пробел) сводятся к одному пробелу. Пустой
+ * город — NULL: по пустому городу места не совпадают.
+ */
+create or replace function app.route_city_key(p_city text)
+returns text
+language sql
+immutable
+security definer
+set search_path = ''
+as $$
+  select nullif(btrim(regexp_replace(lower(coalesce(p_city, '')), '[[:space:][:punct:]]+', ' ', 'g')), '');
+$$;
+
+revoke all on function app.route_city_key(text) from public, anon, authenticated;
+
+/*
+ * Первая точка забора и последняя точка выгрузки заказа. Функция
+ * появилась в этой же (ещё не применённой) миграции; выгрузка отдаёт и
+ * координаты (ревью 25.11.2026) — при повторном прогоне меняется тип
+ * результата, поэтому drop перед create.
+ */
+drop function if exists app.same_route(uuid, uuid);
+drop function if exists app.order_route_ends(uuid);
+
+create function app.order_route_ends(p_order_id uuid)
 returns table (
   from_city text, from_country text, from_date date, from_lat double precision, from_lon double precision,
-  to_city text, to_country text
+  to_city text, to_country text, to_lat double precision, to_lon double precision
 )
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select f.city, f.country, f.scheduled_date, f.lat, f.lon, t.city, t.country
+  select f.city, f.country, f.scheduled_date, f.lat, f.lon, t.city, t.country, t.lat, t.lon
   from (
-    select lower(btrim(s.city)) as city, upper(coalesce(s.country, 'FI')) as country, s.scheduled_date, s.lat, s.lon
+    select app.route_city_key(s.city) as city, upper(coalesce(s.country, 'FI')) as country, s.scheduled_date, s.lat, s.lon
     from public.order_stops s
     where s.order_id = p_order_id and s.role in ('PICKUP', 'EXTRA_LOAD')
     order by s.sequence
     limit 1
   ) f
   cross join (
-    select lower(btrim(s.city)) as city, upper(coalesce(s.country, 'FI')) as country
+    select app.route_city_key(s.city) as city, upper(coalesce(s.country, 'FI')) as country, s.lat, s.lon
     from public.order_stops s
     where s.order_id = p_order_id
     order by (s.role in ('DELIVERY', 'EXTRA_UNLOAD')) desc, s.sequence desc
@@ -500,11 +538,40 @@ $$;
 revoke all on function app.order_route_ends(uuid) from public, anon, authenticated;
 
 /*
- * Совпадение маршрутов для правила перепродажи: тот же первый город
- * забора и последний город выгрузки (город и страна), даты забора не
- * дальше суток друг от друга; без даты — считается совпадением.
+ * Одно и то же место для правила перепродажи (ревью 25.11.2026): та же
+ * страна и либо тот же город (app.route_city_key), либо у обеих точек
+ * есть координаты и между ними не больше 30 км («Vantaa» и «Helsinki»,
+ * «Tallinn» и «Tallinna», город, записанный по-разному).
  */
-create or replace function app.same_route(p_a uuid, p_b uuid)
+create or replace function app.same_place(
+  p_country1 text, p_city1 text, p_lat1 double precision, p_lon1 double precision,
+  p_country2 text, p_city2 text, p_lat2 double precision, p_lon2 double precision
+)
+returns boolean
+language sql
+immutable
+security definer
+set search_path = ''
+as $$
+  select coalesce(p_country1 = p_country2, false)
+     and (
+       coalesce(p_city1 = p_city2, false)
+       or (
+         p_lat1 is not null and p_lon1 is not null and p_lat2 is not null and p_lon2 is not null
+         and coalesce(app.km_between(p_lat1, p_lon1, p_lat2, p_lon2) <= 30, false)
+       )
+     );
+$$;
+
+revoke all on function app.same_place(text, text, double precision, double precision, text, text, double precision, double precision)
+  from public, anon, authenticated;
+
+/*
+ * Совпадение маршрутов для правила перепродажи: то же место первого
+ * забора и то же место последней выгрузки (app.same_place), даты забора
+ * не дальше суток друг от друга; без даты — считается совпадением.
+ */
+create function app.same_route(p_a uuid, p_b uuid)
 returns boolean
 language sql
 stable
@@ -512,14 +579,40 @@ security definer
 set search_path = ''
 as $$
   select coalesce((
-    select a.from_city = b.from_city and a.from_country = b.from_country
-       and a.to_city = b.to_city and a.to_country = b.to_country
+    select app.same_place(a.from_country, a.from_city, a.from_lat, a.from_lon,
+                          b.from_country, b.from_city, b.from_lat, b.from_lon)
+       and app.same_place(a.to_country, a.to_city, a.to_lat, a.to_lon,
+                          b.to_country, b.to_city, b.to_lat, b.to_lon)
        and (a.from_date is null or b.from_date is null or abs(a.from_date - b.from_date) <= 1)
     from app.order_route_ends(p_a) a, app.order_route_ends(p_b) b
   ), false);
 $$;
 
 revoke all on function app.same_route(uuid, uuid) from public, anon, authenticated;
+
+/*
+ * Полоса запроса цены (правило подсмотра цен): та же пара стран забор →
+ * выгрузка; если у обоих заборов есть координаты — заборы не дальше 50 км.
+ */
+create or replace function app.quote_lane_match(p_a uuid, p_b uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((
+    select a.from_country = b.from_country
+       and a.to_country = b.to_country
+       and (
+         a.from_lat is null or a.from_lon is null or b.from_lat is null or b.from_lon is null
+         or app.km_between(a.from_lat, a.from_lon, b.from_lat, b.from_lon) <= 50
+       )
+    from app.order_route_ends(p_a) a, app.order_route_ends(p_b) b
+  ), false);
+$$;
+
+revoke all on function app.quote_lane_match(uuid, uuid) from public, anon, authenticated;
 
 /*
  * Номер рейса, с которым конфликтует заказ p_order_id компании-заказчика,
@@ -549,10 +642,117 @@ $$;
 revoke all on function app.resale_conflict(uuid) from public, anon, authenticated;
 
 /*
+ * Перепродажа наоборот: номер своего живого заказа компании p_company_id
+ * (OPEN … IN_PROGRESS, без разрешения оператора) на тот же маршрут, что
+ * у заказа p_order_id, или NULL. Общая для отклика и для назначения
+ * исполнителем любым путём (ревью 25.11.2026).
+ */
+create or replace function app.own_route_conflict(p_company_id uuid, p_order_id uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select q.ref
+  from public.orders q
+  where q.shipper_company_id = p_company_id
+    and q.id <> p_order_id
+    and q.status in ('OPEN', 'REQUESTED', 'AWAIT_DRIVER', 'IN_PROGRESS')
+    and q.resale_allowed_at is null
+    and app.same_route(q.id, p_order_id)
+  order by q.created_at desc
+  limit 1;
+$$;
+
+revoke all on function app.own_route_conflict(uuid, uuid) from public, anon, authenticated;
+
+/*
+ * Подсмотр цен: номер своего запроса цены компании p_company_id, после
+ * публикации которого не прошло 48 часов, на ту же полосу, что у
+ * запроса цены p_order_id, или NULL.
+ */
+create or replace function app.quote_peek_conflict(p_company_id uuid, p_order_id uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select q.ref
+  from public.orders q
+  where q.shipper_company_id = p_company_id
+    and q.id <> p_order_id
+    and q.pricing_mode = 'QUOTE'
+    and q.status <> 'DRAFT'
+    and coalesce(q.published_at, q.created_at) >= now() - interval '48 hours'
+    and app.quote_lane_match(q.id, p_order_id)
+  order by q.created_at desc
+  limit 1;
+$$;
+
+revoke all on function app.quote_peek_conflict(uuid, uuid) from public, anon, authenticated;
+
+/*
+ * Подсмотр цен наоборот (ревью 25.11.2026): компания с двумя ролями
+ * публикует свой запрос цены p_order_id, а у неё открыты невыбранные
+ * предложения цены на чужие запросы цены той же полосы. Номер такого
+ * чужого заказа или NULL. Только первые 48 часов своего запроса — как и
+ * прямое правило; публикация всегда попадает в это окно.
+ */
+create or replace function app.open_quotes_conflict(p_order_id uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select o2.ref
+  from public.orders o
+  join public.companies c on c.id = o.shipper_company_id
+  join public.order_offers f on f.carrier_company_id = o.shipper_company_id
+  join public.orders o2 on o2.id = f.order_id
+  where o.id = p_order_id
+    and o.pricing_mode = 'QUOTE'
+    and o.status in ('OPEN', 'REQUESTED')
+    and coalesce(o.published_at, o.created_at) >= now() - interval '48 hours'
+    and (c.also_carrier or (c.kind = 'CARRIER' and c.also_shipper))
+    and o2.id <> o.id
+    and o2.pricing_mode = 'QUOTE'
+    and o2.status in ('OPEN', 'REQUESTED')
+    and o2.chosen_offer_id is distinct from f.id
+    and app.quote_lane_match(o.id, o2.id)
+  order by o2.created_at desc
+  limit 1;
+$$;
+
+revoke all on function app.open_quotes_conflict(uuid) from public, anon, authenticated;
+
+/*
+ * Проверки одной компании с двумя ролями идут по очереди (ревью
+ * 25.11.2026): публикация своего заказа и назначение её исполнителем в
+ * двух параллельных транзакциях иначе не видят друг друга. Замок до
+ * конца транзакции; компании с одной ролью его не берут.
+ */
+create or replace function app.dual_role_lock(p_company_id uuid)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  select pg_advisory_xact_lock(hashtextextended('rahtis.dual_role:' || p_company_id::text, 0));
+$$;
+
+revoke all on function app.dual_role_lock(uuid) from public, anon, authenticated;
+
+/*
  * Отложенная проверка (конец транзакции): create_order пишет точки
  * маршрута после строки заказа, а правка маршрута меняет точки
  * опубликованного заказа. Проверяется публикация (вставка не черновиком
- * или выход из черновика) и правка точек живого заказа.
+ * или выход из черновика) и правка точек живого заказа: перепродажа
+ * (55022) и — у запроса цены — открытые предложения цены той же
+ * полосы (55023).
  */
 create or replace function app.order_resale_guard()
 returns trigger
@@ -562,7 +762,8 @@ set search_path = ''
 as $$
 declare
   v_order_id uuid;
-  v_status public.order_status;
+  v_order public.orders;
+  v_dual boolean;
   v_ref text;
 begin
   if tg_table_name = 'orders' then
@@ -574,15 +775,29 @@ begin
     v_order_id := new.order_id;
   end if;
 
-  select o.status into v_status from public.orders o where o.id = v_order_id;
-  if v_status is null or v_status in ('DRAFT', 'CANCELLED', 'DONE') then
+  select * into v_order from public.orders o where o.id = v_order_id;
+  if v_order.id is null or v_order.status in ('DRAFT', 'CANCELLED', 'DONE') then
     return null;
   end if;
+
+  /* Обе проверки — только у компании с двумя ролями. */
+  select (c.also_carrier or c.also_shipper) into v_dual
+  from public.companies c where c.id = v_order.shipper_company_id;
+  if not coalesce(v_dual, false) then
+    return null;
+  end if;
+  perform app.dual_role_lock(v_order.shipper_company_id);
 
   v_ref := app.resale_conflict(v_order_id);
   if v_ref is not null then
     raise exception 'Перевыставить взятую перевозку нельзя: маршрут совпадает с рейсом %, который компания везёт как перевозчик.', v_ref
       using errcode = '55022';
+  end if;
+
+  v_ref := app.open_quotes_conflict(v_order_id);
+  if v_ref is not null then
+    raise exception 'Опубликовать запрос цены нельзя: у компании открыто предложение цены на чужой запрос % той же полосы. Сначала снимите его.', v_ref
+      using errcode = '55023', hint = 'open_quotes';
   end if;
   return null;
 end;
@@ -590,15 +805,80 @@ $$;
 
 revoke all on function app.order_resale_guard() from public, anon, authenticated;
 
+drop trigger if exists orders_zz_resale_guard on public.orders;
 create constraint trigger orders_zz_resale_guard
   after insert or update of status on public.orders
   deferrable initially deferred
   for each row execute function app.order_resale_guard();
 
+drop trigger if exists order_stops_zz_resale_guard on public.order_stops;
 create constraint trigger order_stops_zz_resale_guard
-  after insert or update of city, country, scheduled_date, role, sequence on public.order_stops
+  after insert or update of city, country, scheduled_date, role, sequence, lat, lon on public.order_stops
   deferrable initially deferred
   for each row execute function app.order_resale_guard();
+
+/*
+ * Перепродажа наоборот при любом пути к исполнителю (ревью 25.11.2026):
+ * выбор отклика, прямой заказ, группа, запрос места, назначение
+ * оператором. Проверка, когда у заказа появляется или меняется
+ * исполнитель или заказ входит в AWAIT_DRIVER / IN_PROGRESS (переход
+ * AWAIT_DRIVER → IN_PROGRESS не проверяется: рейс уже идёт, а свой
+ * заказ на этот маршрут компания опубликовать не могла — его не пускает
+ * orders_zz_resale_guard). Только исполнитель с двумя ролями.
+ * Отложенно: прямой заказ пишет точки маршрута после строки заказа.
+ */
+create or replace function app.order_carrier_resale_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_order public.orders;
+  v_dual boolean;
+  v_ref text;
+begin
+  if new.assigned_company_id is null then
+    return null;
+  end if;
+  if tg_op = 'UPDATE'
+     and new.assigned_company_id is not distinct from old.assigned_company_id
+     and not (new.status in ('AWAIT_DRIVER', 'IN_PROGRESS')
+              and old.status not in ('AWAIT_DRIVER', 'IN_PROGRESS')) then
+    return null;
+  end if;
+
+  /* Состояние на конец транзакции: исполнитель мог смениться ещё раз. */
+  select * into v_order from public.orders o where o.id = new.id;
+  if v_order.id is null
+     or v_order.assigned_company_id is distinct from new.assigned_company_id
+     or v_order.status not in ('AWAIT_DRIVER', 'IN_PROGRESS') then
+    return null;
+  end if;
+
+  select (c.also_shipper or (c.kind = 'SHIPPER' and c.also_carrier)) into v_dual
+  from public.companies c where c.id = v_order.assigned_company_id;
+  if not coalesce(v_dual, false) then
+    return null;
+  end if;
+  perform app.dual_role_lock(v_order.assigned_company_id);
+
+  v_ref := app.own_route_conflict(v_order.assigned_company_id, v_order.id);
+  if v_ref is not null then
+    raise exception 'Везти этот заказ компания не может: у неё свой заказ % на этот же маршрут.', v_ref
+      using errcode = '55022', hint = 'own_route';
+  end if;
+  return null;
+end;
+$$;
+
+revoke all on function app.order_carrier_resale_guard() from public, anon, authenticated;
+
+drop trigger if exists orders_zz_carrier_resale_guard on public.orders;
+create constraint trigger orders_zz_carrier_resale_guard
+  after insert or update of assigned_company_id, status on public.orders
+  deferrable initially deferred
+  for each row execute function app.order_carrier_resale_guard();
 
 /* Оператор разрешает опубликовать один заказ вопреки правилу. */
 create or replace function public.admin_allow_order_resale(p_order_id uuid, p_note text)
@@ -637,6 +917,11 @@ grant execute on function public.admin_allow_order_resale(uuid, text) to authent
 
 -- ── 8. Отклик: свой заказ, перепродажа, подсмотр цен ───────────────
 
+/*
+ * Отклик и смена цены отклика. Смена цены (update_quote: меняются только
+ * price_cents и note) проверяет одно правило 3 — 48 часов действуют и на
+ * новую цену (ревью 25.11.2026); правила 1 и 2 уже проверены при отклике.
+ */
 create or replace function app.order_offer_role_guard()
 returns trigger
 language plpgsql
@@ -646,14 +931,23 @@ as $$
 declare
   v_order public.orders;
   v_ref text;
+  v_price_only boolean := tg_op = 'UPDATE'
+    and new.order_id is not distinct from old.order_id
+    and new.carrier_company_id is not distinct from old.carrier_company_id;
 begin
+  if v_price_only
+     and new.price_cents is not distinct from old.price_cents
+     and new.note is not distinct from old.note then
+    return new;
+  end if;
+
   select * into v_order from public.orders where id = new.order_id;
   if v_order.id is null then
     return new;
   end if;
 
   -- 1. Свой заказ.
-  if v_order.shipper_company_id = new.carrier_company_id then
+  if not v_price_only and v_order.shipper_company_id = new.carrier_company_id then
     raise exception 'На свой заказ компания не откликается.' using errcode = '55021';
   end if;
 
@@ -663,36 +957,17 @@ begin
   end if;
 
   -- 2. Перепродажа наоборот: свой живой заказ на тот же маршрут.
-  select q.ref into v_ref
-  from public.orders q
-  where q.shipper_company_id = new.carrier_company_id
-    and q.id <> v_order.id
-    and q.status in ('OPEN', 'REQUESTED', 'AWAIT_DRIVER', 'IN_PROGRESS')
-    and q.resale_allowed_at is null
-    and app.same_route(q.id, v_order.id)
-  limit 1;
-  if v_ref is not null then
-    raise exception 'Откликнуться нельзя: у компании свой заказ % на этот же маршрут.', v_ref using errcode = '55022';
+  if not v_price_only then
+    v_ref := app.own_route_conflict(new.carrier_company_id, v_order.id);
+    if v_ref is not null then
+      raise exception 'Откликнуться нельзя: у компании свой заказ % на этот же маршрут.', v_ref
+        using errcode = '55022', hint = 'own_route';
+    end if;
   end if;
 
-  -- 3. Подсмотр цен: 48 часов после своего запроса цены.
+  -- 3. Подсмотр цен: 48 часов после своего запроса цены — и при отклике, и при смене цены.
   if v_order.pricing_mode = 'QUOTE' then
-    select q.ref into v_ref
-    from public.orders q,
-         app.order_route_ends(q.id) mine,
-         app.order_route_ends(v_order.id) theirs
-    where q.shipper_company_id = new.carrier_company_id
-      and q.id <> v_order.id
-      and q.pricing_mode = 'QUOTE'
-      and q.status <> 'DRAFT'
-      and coalesce(q.published_at, q.created_at) >= now() - interval '48 hours'
-      and mine.from_country = theirs.from_country
-      and mine.to_country = theirs.to_country
-      and (
-        mine.from_lat is null or mine.from_lon is null or theirs.from_lat is null or theirs.from_lon is null
-        or app.km_between(mine.from_lat, mine.from_lon, theirs.from_lat, theirs.from_lon) <= 50
-      )
-    limit 1;
+    v_ref := app.quote_peek_conflict(new.carrier_company_id, v_order.id);
     if v_ref is not null then
       raise exception 'Предложить цену нельзя: 48 часов после своего запроса цены % на такой же маршрут.', v_ref using errcode = '55023';
     end if;
@@ -704,8 +979,9 @@ $$;
 
 revoke all on function app.order_offer_role_guard() from public, anon, authenticated;
 
+drop trigger if exists order_offers_role_guard on public.order_offers;
 create trigger order_offers_role_guard
-  before insert or update of order_id, carrier_company_id on public.order_offers
+  before insert or update of order_id, carrier_company_id, price_cents, note on public.order_offers
   for each row execute function app.order_offer_role_guard();
 
 /* Назначение, группа, прямой заказ: исполнитель — не сам заказчик. */

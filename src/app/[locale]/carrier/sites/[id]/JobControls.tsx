@@ -38,8 +38,9 @@ export function JobControls({
         <SiteJobForm job={job} scaleSites={scaleSites} onClose={() => setEditing(false)} />
       ) : (
         <div className="flex flex-wrap gap-2">
+          {/* Открывает форму правки объекта — «Muokkaa», не «Lisätiedot» (26.11.2026). */}
           <Button size="sm" onClick={() => setEditing(true)}>
-            {t.action.details}
+            {t.orderEdit.button}
           </Button>
           <form action={setSiteJobStatusAction}>
             <input type="hidden" name="locale" value={locale} />

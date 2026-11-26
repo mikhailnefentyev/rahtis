@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { Card, CardBody } from '@/components/ui';
 import { requireRole } from '@/lib/auth/guard';
-import { CABINET_VAT_MODE, installmentsAvailable, type InstallmentCabinet } from '@/lib/installments/access';
+import { CABINET_VAT_MODE, installmentsAvailable, installmentsBase, type InstallmentCabinet } from '@/lib/installments/access';
 import { installmentCurrency } from '@/lib/installments/countries';
 import { installmentRules } from '@/lib/installments/rules';
 import { installmentUiCopy } from '@/lib/installments/copy';
@@ -51,6 +52,10 @@ export async function EditListingScreen({
 
   return (
     <main className="cab-page flex flex-col gap-4">
+      {/* Обратно в раздел (26.11.2026): у вложенных экранов рассрочки ссылки назад не было. */}
+      <Link href={`/${locale}${installmentsBase(role)}`} className="text-[13px] text-ink-muted hover:text-ink">
+        ‹ {ui.title}
+      </Link>
       <h1 className="page-title">{ui.listing.editTitle}</h1>
       <LegalNotice ui={ui} locale={locale} />
       <Card>

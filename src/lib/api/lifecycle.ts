@@ -58,12 +58,16 @@ const DIRECT_CODES: Record<string, [code: 'forbidden' | 'conflict' | 'unprocessa
   '55009': ['conflict', "The vehicle's carrier has not accepted the current RAHTIS terms yet, so the vehicle cannot be assigned. Choose another vehicle or ask the carrier to sign in to RAHTIS."],
 };
 
-async function explain(action: Action, error: { code?: string; message?: string }): Promise<ApiError> {
+async function explain(action: Action, error: { code?: string; message?: string; hint?: string }): Promise<ApiError> {
   const code = error.code ?? '';
   const msg = error.message ?? '';
 
   /* 55018 — экспедитору нужны принятые выписка и полис (forwarder_docs_gate). */
   if (isDocsGateError(error)) return new ApiError('forbidden', DOCS_GATE_API_MESSAGE);
+  /* 55022 own_route — перевозчик машины держит свой заказ на этот маршрут (две роли, 25.11.2026). */
+  if (code === '55022' && error.hint === 'own_route') {
+    return new ApiError('conflict', "The vehicle's carrier has its own open order on the same route and cannot carry this one.");
+  }
   if (action === 'direct_assign_order' && DIRECT_CODES[code]) {
     const [c, m] = DIRECT_CODES[code];
     return new ApiError(c, m);

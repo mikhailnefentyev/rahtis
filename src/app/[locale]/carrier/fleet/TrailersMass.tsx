@@ -74,8 +74,9 @@ export function TrailersMass({ trailers }: { vehicles?: Vehicle[]; trailers: Tra
                   )}
                 </div>
                 <div className="flex gap-2">
+                  {/* Открывает форму правки прицепа — «Muokkaa», не «Lisätiedot» (26.11.2026). */}
                   <Button size="sm" onClick={() => setEditing(trailer)}>
-                    {t.action.details}
+                    {t.orderEdit.button}
                   </Button>
                   <DeleteTrailer id={trailer.id} />
                 </div>

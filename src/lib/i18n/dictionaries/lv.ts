@@ -5628,6 +5628,9 @@ export const lv = {
     ownOrder: "Savam pasūtījumam nevar iesniegt piedāvājumu un to nevar pieņemt izpildei.",
     resale: "Pārvadājumu nevar publicēt atkārtoti: maršruts sakrīt ar pārvadājumu, ko jūsu uzņēmums veic kā pārvadātājs. Kā pārvadātājam pieņemtu pārvadājumu nedrīkst pārdot tālāk.",
     quotePeek: "Cenu nevar piedāvāt: pirms mazāk nekā 48 stundām jūs publicējāt savu cenas pieprasījumu tam pašam maršrutam.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Nav iespējams: pārvadājošajam uzņēmumam ir savs atvērts pasūtījums tam pašam maršrutam. Uzņēmums ar abām lomām nedrīkst veikt pārvadājumu maršrutā, ko pats publicējis kā pasūtītājs.",
+    quoteOpenOffers: "Cenas pieprasījumu nevar publicēt: jūsu uzņēmumam ir atvērti cenu piedāvājumi citu pasūtītāju cenas pieprasījumiem tajā pašā maršrutā. Vispirms atsauciet tos vai pagaidiet, līdz pasūtītāji izvēlas.",
     roleNotEnabled: "Jūsu uzņēmumam nav šīs lomas. Otro lomu ieslēdz RAHTIS administratori.",
     adminTitle: "Abas lomas",
     adminIntro: "Otro lomu ieslēdz tikai pēc autoparka, licences un apdrošināšanas pārbaudes. Piemēro parastās pārvadātāja prasības: pirms pārvadājumu pieņemšanas licencei un apdrošināšanai jābūt derīgām un transportlīdzekļiem apstiprinātiem. Uzņēmums nevar iesniegt piedāvājumus saviem pasūtījumiem, atkārtoti publicēt pieņemtu pārvadājumu vai izmantot savus cenas pieprasījumus konkurentu cenu noskaidrošanai.",

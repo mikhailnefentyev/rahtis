@@ -5787,6 +5787,9 @@ export const nl = {
     ownOrder: "U kunt geen offerte uitbrengen op uw eigen order en deze niet aannemen.",
     resale: "Het transport kan niet opnieuw worden gepubliceerd: de route komt overeen met een transport dat uw bedrijf als vervoerder uitvoert. Een als vervoerder aangenomen transport mag niet worden doorverkocht.",
     quotePeek: "U kunt geen prijs bieden: minder dan 48 uur geleden heeft u een eigen prijsaanvraag voor dezelfde route gepubliceerd.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Niet mogelijk: het uitvoerende bedrijf heeft een eigen openstaande order op dezelfde route. Een bedrijf met beide rollen mag geen route rijden die het zelf als opdrachtgever heeft gepubliceerd.",
+    quoteOpenOffers: "De prijsaanvraag kan niet worden gepubliceerd: uw bedrijf heeft openstaande prijsoffertes op prijsaanvragen van andere opdrachtgevers voor dezelfde route. Trek deze eerst in of wacht tot de opdrachtgevers hebben gekozen.",
     roleNotEnabled: "Uw bedrijf heeft deze rol niet. De tweede rol wordt ingeschakeld door de beheerders van RAHTIS.",
     adminTitle: "Beide rollen",
     adminIntro: "De tweede rol wordt pas ingeschakeld nadat wagenpark, vergunning en verzekeringen zijn gecontroleerd. De gewone eisen voor vervoerders gelden: een geldige vergunning en verzekering en goedgekeurde voertuigen voordat het bedrijf transporten aanneemt. Het bedrijf kan geen offertes uitbrengen op eigen orders, een aangenomen transport niet opnieuw publiceren en eigen prijsaanvragen niet gebruiken om prijzen van concurrenten te achterhalen.",

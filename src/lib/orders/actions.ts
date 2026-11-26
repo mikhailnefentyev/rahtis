@@ -273,11 +273,16 @@ function haulKind(value: string): HaulKind {
  * форму: машина перестала быть знакомой, сейчас не выходит на рейсы или
  * не подходит заказу. Коды те же, что у отклика со стола.
  */
-function explainPublish(t: Dictionary, code: string | undefined, message: string | undefined): string {
+function explainPublish(t: Dictionary, code: string | undefined, message: string | undefined, hint?: string | null): string {
   /* 55018 — экспедитору нужны принятые выписка и полис (forwarder_docs_gate). */
   if (isDocsGateError({ code })) return t.docsGate.error;
-  /* 55021–55024 — правила двух ролей: свой заказ, перепродажа (25.11.2026). */
-  const dual = explainDualRole(t, code);
+  /*
+   * 55021–55024 — правила двух ролей: свой заказ, перепродажа (25.11.2026).
+   * Подсказка базы различает случаи кода: исполнитель прямого заказа со
+   * своим заказом на этот маршрут (own_route), запрос цены при открытых
+   * своих предложениях цены той же полосы (open_quotes).
+   */
+  const dual = explainDualRole(t, code, hint);
   if (dual) return dual;
   if (code === '55009') return t.legal.reacceptNeeded;
   if (code === '55000' && message?.includes('реквизиты')) return t.orderForm.needActive;
@@ -538,7 +543,7 @@ export async function publishOrderAction(
   });
 
   if (error || !data) {
-    return { error: explainPublish(t, error?.code, error?.message), ref: null };
+    return { error: explainPublish(t, error?.code, error?.message, error?.hint), ref: null };
   }
   await closeEmailDraft(supabase, formData, data.id);
 
@@ -591,7 +596,7 @@ export async function publishDraftOrderAction(formData: FormData): Promise<void>
   const { data, error } = await supabase.rpc('publish_draft_order', { p_order_id: str(formData, 'order_id') });
   if (error || !data) {
     const gone = error?.code === 'P0002' || (error?.code === '55000' && !error.message.includes('реквизиты'));
-    await flashError(gone ? t.capacity.unavailable : explainPublish(t, error?.code, error?.message));
+    await flashError(gone ? t.capacity.unavailable : explainPublish(t, error?.code, error?.message, error?.hint));
   } else {
     await dispatchPublishedOrder(data.id);
   }
@@ -666,7 +671,7 @@ export async function ownOrderAction(_previous: PublishState, formData: FormData
   if (error || !data) {
     if (error?.code === '55010') return { error: t.own.subscriptionOnly, ref: null };
     if (error?.code === '22023' && error.message.includes('клиент')) return { error: t.own.clientInvalid, ref: null };
-    return { error: explainPublish(t, error?.code, error?.message), ref: null };
+    return { error: explainPublish(t, error?.code, error?.message, error?.hint), ref: null };
   }
   await closeEmailDraft(supabase, formData, data.id);
 

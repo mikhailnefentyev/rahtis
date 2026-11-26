@@ -5602,6 +5602,9 @@ export const sv = {
     ownOrder: "Ni kan inte lämna anbud på eller ta er egen order.",
     resale: "Transporten kan inte publiceras igen: rutten är densamma som för en transport som ert företag kör som åkeri. En transport som tagits emot som åkeri får inte säljas vidare.",
     quotePeek: "Ni kan inte lämna pris: för mindre än 48 timmar sedan publicerade ni en egen prisförfrågan för samma rutt.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Inte möjligt: det transporterande företaget har en egen öppen order på samma rutt. Ett företag med båda rollerna kan inte köra en rutt som det själv har publicerat som beställare.",
+    quoteOpenOffers: "Prisförfrågan kan inte publiceras: ert företag har öppna prisanbud på andra beställares prisförfrågningar för samma rutt. Dra tillbaka dem först eller vänta tills beställarna väljer.",
     roleNotEnabled: "Ert företag har inte den här rollen. Den andra rollen aktiveras av RAHTIS administratörer.",
     adminTitle: "Båda rollerna",
     adminIntro: "Den andra rollen aktiveras först när fordonsparken, trafiktillståndet och försäkringarna har kontrollerats. De vanliga kraven för åkerier gäller: giltigt trafiktillstånd och försäkring samt godkända fordon innan företaget kan ta transporter. Företaget kan inte lämna anbud på egna ordrar, inte publicera om en transport det tagit emot och inte använda egna prisförfrågningar för att ta reda på konkurrenters priser.",

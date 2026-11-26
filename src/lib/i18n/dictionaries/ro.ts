@@ -5783,6 +5783,9 @@ export const ro = {
     ownOrder: "Nu puteți face o ofertă pentru propria comandă și nici nu o puteți prelua.",
     resale: "Transportul nu poate fi republicat: ruta coincide cu un transport pe care compania dvs. îl efectuează ca transportator. Un transport acceptat ca transportator nu poate fi revândut.",
     quotePeek: "Nu puteți oferi un preț: acum mai puțin de 48 de ore ați publicat propria cerere de preț pentru aceeași rută.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Nu este posibil: compania care efectuează transportul are propria comandă deschisă pe aceeași rută. O companie cu ambele roluri nu poate efectua o rută pe care a publicat-o ea însăși ca expeditor.",
+    quoteOpenOffers: "Cererea de preț nu poate fi publicată: compania dvs. are oferte de preț deschise la cererile de preț ale altor expeditori pentru aceeași rută. Retrageți-le mai întâi sau așteptați până când expeditorii aleg.",
     roleNotEnabled: "Compania dvs. nu are acest rol. Al doilea rol este activat de administratorii RAHTIS.",
     adminTitle: "Ambele roluri",
     adminIntro: "Al doilea rol se activează numai după verificarea flotei, a licenței și a asigurărilor. Se aplică cerințele obișnuite pentru transportatori: licență și asigurare valabile și vehicule aprobate înainte ca firma să preia transporturi. Firma nu poate face oferte pentru propriile comenzi, nu poate republica un transport acceptat și nu își poate folosi cererile de preț pentru a afla prețurile concurenților.",

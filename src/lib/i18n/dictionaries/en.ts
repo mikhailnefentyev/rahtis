@@ -5791,6 +5791,9 @@ export const en = {
     ownOrder: "You cannot offer on or take your own order.",
     resale: "The transport cannot be re-posted: its route matches a transport your company is carrying as a carrier. A transport accepted as a carrier may not be resold.",
     quotePeek: "You cannot quote: less than 48 hours ago you published your own quote request for the same route.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Not possible: the carrying company has its own open order on the same route. A company with both roles cannot carry a route it has posted itself as a shipper.",
+    quoteOpenOffers: "The quote request cannot be published: your company has open price offers on other shippers' quote requests for the same route. Withdraw them first or wait until the shippers choose.",
     roleNotEnabled: "Your company does not have this role. The second role is enabled by RAHTIS administrators.",
     adminTitle: "Both roles",
     adminIntro: "The second role is enabled only after the fleet, operator licence and insurance have been checked. The usual carrier requirements apply: a valid operator licence and insurance and approved vehicles before the company can take transports. The company cannot offer on its own orders, cannot re-post a transport it has accepted and cannot use its own quote requests to find out competitors' prices.",

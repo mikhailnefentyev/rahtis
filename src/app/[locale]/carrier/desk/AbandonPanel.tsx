@@ -26,9 +26,23 @@ import { useKeepOnError } from '@/lib/forms/keepOnError';
 
 const initial: LifecycleState = { error: null, done: false };
 
-export function AbandonPanel({ orderId, className }: { orderId: string; className?: string }) {
+export function AbandonPanel({
+  orderId,
+  className,
+  openSignal = 0,
+}: {
+  orderId: string;
+  className?: string;
+  /** Растёт при нажатии «En pysty ajamaan» в строке рейса: форма раскрывается (26.11.2026). */
+  openSignal?: number;
+}) {
   const { t, locale } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(openSignal > 0);
+  const [seen, setSeen] = useState(openSignal);
+  if (seen !== openSignal) {
+    setSeen(openSignal);
+    if (openSignal > 0) setOpen(true);
+  }
   const [state, formAction, pending] = useActionState(abandonOrderAction, initial);
   const keepFormAction = useKeepOnError(state);
 

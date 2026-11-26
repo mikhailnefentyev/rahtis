@@ -67,8 +67,28 @@ export const DUAL_ROLE_CODES = {
 
 export type DualRoleGuard = keyof typeof DUAL_ROLE_CODES;
 
-/** Какое правило двух ролей сработало, по коду ошибки базы; null — не наше. */
-export function dualRoleGuardOf(code: string | null | undefined): DualRoleGuard | null {
+/**
+ * Разные случаи одного кода различает HINT ошибки базы (ревью 25.11.2026),
+ * а не русский текст сообщения:
+ *   · 55022 + own_route — у компании свой живой заказ на этот же маршрут,
+ *     а она откликается или становится исполнителем (любым путём);
+ *   · 55023 + open_quotes — свой запрос цены не публикуется, пока открыты
+ *     предложения цены на чужие запросы той же полосы.
+ */
+export const DUAL_ROLE_HINTS = {
+  resaleOwnRoute: ['55022', 'own_route'],
+  quoteOpenOffers: ['55023', 'open_quotes'],
+} as const;
+
+export type DualRoleMessage = DualRoleGuard | keyof typeof DUAL_ROLE_HINTS;
+
+/** Какое правило двух ролей сработало, по коду (и подсказке) ошибки базы; null — не наше. */
+export function dualRoleGuardOf(code: string | null | undefined, hint?: string | null): DualRoleMessage | null {
+  if (hint) {
+    for (const [key, [c, h]] of Object.entries(DUAL_ROLE_HINTS)) {
+      if (c === code && h === hint) return key as DualRoleMessage;
+    }
+  }
   for (const [key, value] of Object.entries(DUAL_ROLE_CODES)) {
     if (value === code) return key as DualRoleGuard;
   }
@@ -77,9 +97,10 @@ export function dualRoleGuardOf(code: string | null | undefined): DualRoleGuard 
 
 /** Текст отказа по правилу двух ролей; null — код не наш. */
 export function explainDualRole(
-  t: { dualRole: Record<DualRoleGuard, string> },
+  t: { dualRole: Record<DualRoleMessage, string> },
   code: string | null | undefined,
+  hint?: string | null,
 ): string | null {
-  const guard = dualRoleGuardOf(code);
+  const guard = dualRoleGuardOf(code, hint);
   return guard ? t.dualRole[guard] : null;
 }

@@ -27,12 +27,15 @@ function toLocale(value: FormDataEntryValue | null): Locale {
  * вышел, места заняли или заказ забрал другой. Показывать код или
  * английское сообщение Postgres здесь бессмысленно.
  */
-async function explain(locale: Locale, code: string | undefined, message: string | undefined) {
+async function explain(locale: Locale, code: string | undefined, message: string | undefined, hint?: string | null) {
   const t = await getDictionary(locale);
 
   if (code === '23505') return t.matching.alreadyTaken;
-  /* 55021–55024 — правила двух ролей: свой заказ, перепродажа, подсмотр цен (25.11.2026). */
-  const dual = explainDualRole(t, code);
+  /*
+   * 55021–55024 — правила двух ролей: свой заказ, перепродажа, подсмотр цен (25.11.2026).
+   * Подсказка базы (own_route) — у компании свой заказ на этот маршрут.
+   */
+  const dual = explainDualRole(t, code, hint);
   if (dual) return dual;
   /* 55018 — заказчику-экспедитору нужны принятые выписка и полис (forwarder_docs_gate). */
   if (isDocsGateError({ code })) return t.docsGate.error;
@@ -99,20 +102,20 @@ export async function takeOrderAction(
 
   revalidateOrder(locale);
 
-  return { error: error ? await explain(locale, error.code, error.message) : null };
+  return { error: error ? await explain(locale, error.code, error.message, error.hint) : null };
 }
 
 /**
  * Отказы по запросу цены словами (25.11.2026). Места, цена, «уже выбрано»
  * — свои тексты; остальное (машина, вес, кузов, срок) — как у отклика.
  */
-async function explainQuote(locale: Locale, code: string | undefined, message: string | undefined) {
+async function explainQuote(locale: Locale, code: string | undefined, message: string | undefined, hint?: string | null) {
   const t = await getDictionary(locale);
   if (code === '55000' && message?.includes('Мест нет')) return t.boardQuotes.noSlotsLeft;
   if (code === '55000' && message?.includes('уже выбрано')) return t.boardQuotes.notEditable;
   if (code === '22023' && message?.includes('цену')) return t.boardQuotes.priceRequired;
   if (code === 'P0002') return t.matching.tooLate;
-  return explain(locale, code, message);
+  return explain(locale, code, message, hint);
 }
 
 /**
@@ -141,7 +144,7 @@ export async function quoteOfferAction(_previous: MatchingState, formData: FormD
   });
 
   revalidateOrder(locale);
-  return { error: error ? await explainQuote(locale, error.code, error.message) : null };
+  return { error: error ? await explainQuote(locale, error.code, error.message, error.hint) : null };
 }
 
 /** Новая цена своего предложения, пока заказчик не выбрал. */
@@ -163,7 +166,7 @@ export async function updateQuoteAction(_previous: MatchingState, formData: Form
   });
 
   revalidateOrder(locale);
-  return { error: error ? await explainQuote(locale, error.code, error.message) : null };
+  return { error: error ? await explainQuote(locale, error.code, error.message, error.hint) : null };
 }
 
 /** Перевозчик снимает своё предложение, пока заказчик не выбрал. */
@@ -180,7 +183,7 @@ export async function withdrawQuoteAction(_previous: MatchingState, formData: Fo
   });
 
   revalidateOrder(locale);
-  return { error: error ? await explainQuote(locale, error.code, error.message) : null };
+  return { error: error ? await explainQuote(locale, error.code, error.message, error.hint) : null };
 }
 
 /**
@@ -220,7 +223,7 @@ export async function groupTakeAction(
       : /* Заказчик — экспедитор без принятых документов: объясняем перевозчику, а не «заказчику». */
         isDocsGateError(error)
         ? (await getDictionary(locale)).docsGate.carrierError
-        : await explain(locale, error.code, error.message),
+        : await explain(locale, error.code, error.message, error.hint),
   );
   return { error: null };
 }
@@ -257,7 +260,7 @@ export async function chooseOfferAction(
   if (error?.code === '55000' && error.message?.includes('Цена предложения изменилась')) {
     return { error: (await getDictionary(locale)).boardQuotes.priceChanged };
   }
-  return { error: error ? await explain(locale, error.code, error.message) : null };
+  return { error: error ? await explain(locale, error.code, error.message, error.hint) : null };
 }
 
 /** Подтверждение работы выбранным перевозчиком. */
@@ -281,7 +284,7 @@ export async function confirmOrderAction(
 
   revalidateOrder(locale);
 
-  return { error: error ? await explain(locale, error.code, error.message) : null };
+  return { error: error ? await explain(locale, error.code, error.message, error.hint) : null };
 }
 
 /**
@@ -299,7 +302,7 @@ export async function cancelOrderAction(formData: FormData): Promise<void> {
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc('cancel_order', { p_order_id: orderId });
-  if (error) await flashError(await explain(locale, error.code, error.message));
+  if (error) await flashError(await explain(locale, error.code, error.message, error.hint));
 
   if (!published && data?.status === 'OPEN') await dispatchPublishedOrder(orderId);
 
@@ -339,7 +342,7 @@ export async function directAssignAction(
 
   if (error) {
     const message =
-      explainDualRole(t, error.code) ??
+      explainDualRole(t, error.code, error.hint) ??
       (isDocsGateError(error)
         ? t.docsGate.error
         : error.code === '55009'
@@ -383,5 +386,5 @@ export async function setTripTrailerAction(_previous: MatchingState, formData: F
     p_trailer_id: (trailer || null) as string,
   });
   revalidateOrder(locale);
-  return { error: error ? await explain(locale, error.code, error.message) : null };
+  return { error: error ? await explain(locale, error.code, error.message, error.hint) : null };
 }

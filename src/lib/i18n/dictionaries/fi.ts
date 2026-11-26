@@ -5915,6 +5915,9 @@ export const fi = {
     ownOrder: "Omaan tilaukseen ei voi tehdä tarjousta eikä sitä voi ottaa ajettavaksi.",
     resale: "Kuljetusta ei voi julkaista uudelleen: reitti on sama kuin kuljetuksella, jonka yrityksenne ajaa kuljetusliikkeenä. Vastaanotettua kuljetusta ei saa myydä edelleen.",
     quotePeek: "Hintaa ei voi tarjota: olette julkaisseet alle 48 tuntia sitten oman hintapyynnön samalle reitille.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Ei mahdollista: kuljettavalla yrityksellä on oma avoin tilaus samalle reitille. Yritys, jolla on molemmat roolit, ei voi ajaa reittiä, jonka se on itse julkaissut tilaajana.",
+    quoteOpenOffers: "Hintapyyntöä ei voi julkaista: yrityksellänne on avoimia hintatarjouksia muiden hintapyyntöihin samalla reitillä. Perukaa ne ensin tai odottakaa, että tilaajat valitsevat.",
     roleNotEnabled: "Yrityksellänne ei ole tätä roolia. Toisen roolin ottaa käyttöön RAHTIKSEN ylläpito.",
     adminTitle: "Molemmat roolit",
     adminIntro: "Toinen rooli otetaan käyttöön vasta, kun kalusto, liikennelupa ja vakuutukset on tarkastettu. Kuljetusliikkeen rooliin sovelletaan tavalliset edellytykset: liikenneluvan ja vakuutuksen on oltava voimassa ja autojen hyväksyttyjä, ennen kuin yritys voi ottaa kuljetuksia. Omaan tilaukseen ei voi tarjota, vastaanotettua kuljetusta ei voi julkaista uudelleen eikä omia hintapyyntöjä voi käyttää kilpailijoiden hintojen selvittämiseen.",

@@ -5627,6 +5627,9 @@ export const pl = {
     ownOrder: "Nie można złożyć oferty na własne zlecenie ani go przyjąć.",
     resale: "Transportu nie można opublikować ponownie: trasa pokrywa się z transportem, który Państwa firma wykonuje jako przewoźnik. Transportu przyjętego jako przewoźnik nie wolno odsprzedawać.",
     quotePeek: "Nie można zaoferować ceny: mniej niż 48 godzin temu opublikowali Państwo własne zapytanie o cenę na tej samej trasie.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Nie jest to możliwe: firma wykonująca przewóz ma własne otwarte zlecenie na tej samej trasie. Firma z obiema rolami nie może wykonywać przewozu na trasie, którą sama opublikowała jako zleceniodawca.",
+    quoteOpenOffers: "Nie można opublikować zapytania o cenę: Państwa firma ma otwarte oferty cenowe na zapytania innych zleceniodawców na tej samej trasie. Najpierw je wycofajcie albo poczekajcie, aż zleceniodawcy dokonają wyboru.",
     roleNotEnabled: "Państwa firma nie ma tej roli. Drugą rolę włączają administratorzy RAHTIS.",
     adminTitle: "Obie role",
     adminIntro: "Druga rola jest włączana dopiero po sprawdzeniu floty, licencji i ubezpieczeń. Obowiązują zwykłe wymagania dla przewoźnika: przed przyjmowaniem transportów licencja i ubezpieczenie muszą być ważne, a pojazdy zatwierdzone. Firma nie może składać ofert na własne zlecenia, ponownie publikować przyjętego transportu ani używać własnych zapytań o cenę do poznawania cen konkurentów.",

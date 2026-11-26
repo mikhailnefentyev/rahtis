@@ -5628,6 +5628,9 @@ export const de = {
     ownOrder: "Auf einen eigenen Auftrag können Sie kein Angebot abgeben und ihn nicht übernehmen.",
     resale: "Der Transport kann nicht erneut veröffentlicht werden: Die Route entspricht einem Transport, den Ihr Unternehmen als Frachtführer fährt. Ein als Frachtführer angenommener Transport darf nicht weiterverkauft werden.",
     quotePeek: "Sie können keinen Preis anbieten: Vor weniger als 48 Stunden haben Sie eine eigene Preisanfrage für dieselbe Route veröffentlicht.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Nicht möglich: Das ausführende Unternehmen hat einen eigenen offenen Auftrag auf derselben Route. Ein Unternehmen mit beiden Rollen darf keine Route fahren, die es selbst als Auftraggeber veröffentlicht hat.",
+    quoteOpenOffers: "Die Preisanfrage kann nicht veröffentlicht werden: Ihr Unternehmen hat offene Preisangebote auf Preisanfragen anderer Auftraggeber für dieselbe Route. Ziehen Sie diese zuerst zurück oder warten Sie, bis die Auftraggeber gewählt haben.",
     roleNotEnabled: "Ihr Unternehmen hat diese Rolle nicht. Die zweite Rolle wird von den RAHTIS-Administratoren freigeschaltet.",
     adminTitle: "Beide Rollen",
     adminIntro: "Die zweite Rolle wird erst freigeschaltet, wenn Fuhrpark, Lizenz und Versicherungen geprüft sind. Es gelten die üblichen Voraussetzungen für Frachtführer: gültige Lizenz und Versicherung sowie freigegebene Fahrzeuge, bevor das Unternehmen Transporte übernimmt. Das Unternehmen kann keine Angebote auf eigene Aufträge abgeben, keinen angenommenen Transport erneut veröffentlichen und eigene Preisanfragen nicht nutzen, um Preise der Wettbewerber zu erfahren.",

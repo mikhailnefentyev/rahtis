@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import { Card, CardBody } from '@/components/ui';
 import { requireRole } from '@/lib/auth/guard';
@@ -55,6 +56,10 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
 
   return (
     <main className="cab-page flex flex-col gap-4">
+      {/* Обратно в каталог (26.11.2026): ссылки назад у объявления не было. */}
+      <Link href={`/${locale}/carrier/installments?tab=catalog`} className="text-[13px] text-ink-muted hover:text-ink">
+        ‹ {ui.tabs.catalog}
+      </Link>
       <h1 className="page-title">{l.make}</h1>
       <Card>
         <CardBody className="grid gap-5 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">

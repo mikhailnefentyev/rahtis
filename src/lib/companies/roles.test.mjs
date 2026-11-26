@@ -50,3 +50,13 @@ test('коды правил двух ролей', () => {
   assert.equal(dualRoleGuardOf('55018'), null);
   assert.equal(dualRoleGuardOf(undefined), null);
 });
+
+test('случаи одного кода различает подсказка базы (hint)', () => {
+  assert.equal(dualRoleGuardOf('55022', 'own_route'), 'resaleOwnRoute');
+  assert.equal(dualRoleGuardOf('55023', 'open_quotes'), 'quoteOpenOffers');
+  /* Без подсказки или с чужой — прежний текст кода. */
+  assert.equal(dualRoleGuardOf('55022', null), 'resale');
+  assert.equal(dualRoleGuardOf('55022', 'open_quotes'), 'resale');
+  assert.equal(dualRoleGuardOf('55023', 'own_route'), 'quotePeek');
+  assert.equal(dualRoleGuardOf('55018', 'own_route'), null);
+});

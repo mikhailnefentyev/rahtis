@@ -3,12 +3,12 @@ import { isDowntimeConflict } from '@/lib/maintenance/conflict';
 import { explainDualRole } from '@/lib/companies/roles';
 
 /** Отказ базы → текст. */
-export function explainCapacityError(t: Dictionary, error: { code?: string; message?: string } | null): string {
+export function explainCapacityError(t: Dictionary, error: { code?: string; message?: string; hint?: string | null } | null): string {
   const c = t.capacity;
   /* Машина или прицеп рейса вне работы в дни заказа (обслуживание, дефект). */
   if (isDowntimeConflict(error)) return t.maintenance.downtime.orderConflict;
-  /* Место у самой себя (55021, 25.11.2026). */
-  const dual = explainDualRole(t, error?.code);
+  /* Место у самой себя (55021); свой заказ на этот маршрут (55022 own_route) — 25.11.2026. */
+  const dual = explainDualRole(t, error?.code, error?.hint);
   if (dual) return dual;
   switch (error?.code) {
     case '55000':

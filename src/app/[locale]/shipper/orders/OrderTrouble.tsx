@@ -39,6 +39,7 @@ export function OrderTrouble({
   currency,
   autoKm,
   started,
+  withdrawSignal = 0,
   className,
 }: {
   orderId: string;
@@ -50,14 +51,25 @@ export function OrderTrouble({
   autoKm: number | null;
   /** Первая точка пройдена: снять заказ база уже не даст, остаётся пересчёт. */
   started: boolean;
+  /**
+   * Растёт при нажатии «Peruuta kuljetus» в строке списка (26.11.2026):
+   * форма снятия раскрывается и карточка прокручивается к ней.
+   */
+  withdrawSignal?: number;
   className?: string;
 }) {
   const { t, m, f } = useI18n();
 
-  const [open, setOpen] = useState<'none' | 'reprice' | 'withdraw'>('none');
+  const [open, setOpen] = useState<'none' | 'reprice' | 'withdraw'>(withdrawSignal > 0 && !started ? 'withdraw' : 'none');
+  /* Новое нажатие раскрывает форму и у уже открытой карточки — подстройка при рендере, как в EditSection. */
+  const [seen, setSeen] = useState(withdrawSignal);
+  if (seen !== withdrawSignal) {
+    setSeen(withdrawSignal);
+    if (withdrawSignal > 0 && !started) setOpen('withdraw');
+  }
 
   return (
-    <div className={className}>
+    <div id={`order-withdraw-${orderId}`} tabIndex={-1} className={`scroll-mt-24 outline-none ${className ?? ''}`}>
       <div className="flex flex-wrap gap-2">
         <Button type="button" size="sm" onClick={() => setOpen(open === 'reprice' ? 'none' : 'reprice')}>
           {t.lifecycle.repriceOpen}

@@ -209,8 +209,13 @@ export function FleetView({
                 </div>
 
                 <div className="flex flex-col gap-2">
+                  {/*
+                    * Кнопка открывает форму правки машины (данные, водитель,
+                    * документы) — и называется «Muokkaa», а не «Lisätiedot»
+                    * (26.11.2026): под чужим именем правку не находили.
+                    */}
                   <Button size="sm" onClick={() => toggle(vehicle)} aria-expanded={isOpen(vehicle)}>
-                    {t.action.details}
+                    {isOpen(vehicle) ? t.action.collapse : t.orderEdit.button}
                   </Button>
 
                   {/*

@@ -3,7 +3,7 @@
 import { ForwarderPolicyNote, type ForwarderPolicyInfo } from '@/components/domain/ForwarderDirect';
 import { ShipperTrustBadge } from '@/components/domain/ShipperTrust';
 import type { ShipperTrust } from '@/lib/trust/model';
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { HaulBadge } from '@/components/domain/HaulBadge';
 import { OrderAmendments } from '@/components/domain/OrderAmendments';
 import { OrderRouteMap } from '@/components/domain/RouteMap';
@@ -48,6 +48,10 @@ type Assignment = Database['public']['Functions']['my_assignments']['Returns'][n
  */
 export type TripTrailerOption = { id: string; plate: string; kind: string; body_type: string | null; axles: number };
 
+/** Раздел карточки, к которому ведёт кнопка в строке рейса (26.11.2026). */
+export type TripSection = 'progress' | 'close' | 'edit' | 'abandon';
+export type TripJump = { section: TripSection; n: number };
+
 export function AssignmentCard({
   order,
   documentsByOrder,
@@ -61,7 +65,13 @@ export function AssignmentCard({
   changes,
   fleet,
   capacity,
+  jump,
 }: {
+  /**
+   * Кнопка в строке рейса («Merkitse tehdyksi», «Päätä kuljetus», «Muokkaa»,
+   * «En pysty ajamaan»): карточка прокручивается к нужному разделу.
+   */
+  jump?: TripJump;
   /** Догрузы: свободное место отрезка, где едет этот рейс. */
   capacity?: TripCapacity;
   /** Режим цены, пробег по маршруту, сообщения водителя. */
@@ -94,6 +104,15 @@ export function AssignmentCard({
   /* Прямое назначение знакомой машине: ждёт без срока, отказ отправляет заказ на стол. */
   const direct = waiting && !order.deadline_at;
   const amendments = amendmentsByOrder[order.id] ?? [];
+
+  useEffect(() => {
+    if (!jump) return;
+    const section = document.getElementById(`trip-${order.id}-${jump.section}`);
+    if (!section) return;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    section.focus({ preventScroll: true });
+  }, [jump, order.id]);
+  const sectionProps = (name: TripSection) => ({ id: `trip-${order.id}-${name}`, tabIndex: -1, className: 'scroll-mt-24 outline-none' });
 
   return (
         <Card
@@ -263,7 +282,9 @@ export function AssignmentCard({
                 )}
                 {/* Стройка ведётся экраном объекта у водителя — точки здесь не отмечаются. */}
                 {order.status === 'IN_PROGRESS' && order.haul_kind !== 'TIPPER' && (
-                  <TripPanel stops={stops} haulKind={order.haul_kind} />
+                  <div {...sectionProps('progress')}>
+                    <TripPanel stops={stops} haulKind={order.haul_kind} />
+                  </div>
                 )}
 
                 {/*
@@ -272,13 +293,15 @@ export function AssignmentCard({
                   * до закрытия.
                   */}
                 {(order.status === 'IN_PROGRESS' || order.status === 'AWAIT_DRIVER') && (
-                  <AmendPanel
-                    orderId={order.id}
-                    stops={stops}
-                    haulKind={order.haul_kind}
-                    pricingMode={changes?.pricing?.mode}
-                    className="mt-4"
-                  />
+                  <div {...sectionProps('edit')}>
+                    <AmendPanel
+                      orderId={order.id}
+                      stops={stops}
+                      haulKind={order.haul_kind}
+                      pricingMode={changes?.pricing?.mode}
+                      className="mt-4"
+                    />
+                  </div>
                 )}
                 {own && (
                   <OwnEditPanel
@@ -299,15 +322,20 @@ export function AssignmentCard({
                 {(order.status === 'IN_PROGRESS' || order.status === 'AWAIT_DRIVER') && order.haul_kind !== 'TRAILER' && order.haul_kind !== 'CONTAINER' && trailers.length > 0 && (
                   <TripTrailerPicker orderId={order.id} current={tripTrailerId} trailers={trailers} />
                 )}
-                {order.status === 'IN_PROGRESS' && order.haul_kind === 'TIPPER' && <TipperClosingPanel orderId={order.id} />}
-                {order.status === 'IN_PROGRESS' && order.haul_kind !== 'TIPPER' && (
-                  <ClosingPanel
-                    orderId={order.id}
-                    stops={stops}
-                    documents={documentsByOrder[order.id] ?? []}
-                    closed={false}
-                    own={own}
-                  />
+                {order.status === 'IN_PROGRESS' && (
+                  <div {...sectionProps('close')}>
+                    {order.haul_kind === 'TIPPER' ? (
+                      <TipperClosingPanel orderId={order.id} />
+                    ) : (
+                      <ClosingPanel
+                        orderId={order.id}
+                        stops={stops}
+                        documents={documentsByOrder[order.id] ?? []}
+                        closed={false}
+                        own={own}
+                      />
+                    )}
+                  </div>
                 )}
 
                 <WasteLink orderId={order.id} className="mt-3 inline-block" />
@@ -332,7 +360,13 @@ export function AssignmentCard({
                 /* После первой пройденной точки база отказ не примет — кнопку, которая всегда отвечает «нельзя», не показываем. */
                 <p className="mt-4 border-t border-line pt-4 text-xs text-ink-muted">{t.lifecycle.started}</p>
               ) : (
-                <AbandonPanel orderId={order.id} className="mt-4 border-t border-line pt-4" />
+                <div {...sectionProps('abandon')}>
+                  <AbandonPanel
+                    orderId={order.id}
+                    openSignal={jump?.section === 'abandon' ? jump.n : 0}
+                    className="mt-4 border-t border-line pt-4"
+                  />
+                </div>
               ))}
           </CardBody>
         </Card>

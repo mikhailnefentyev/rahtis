@@ -3,11 +3,11 @@
 import { useHashTarget } from '@/lib/useHashTarget';
 import { useMemo, useState } from 'react';
 import { HaulBadge } from '@/components/domain/HaulBadge';
-import { Badge, Card, CardBody, Mono, Plate } from '@/components/ui';
+import { Badge, Button, Card, CardBody, Mono, Plate } from '@/components/ui';
 import { orderStatusTone } from '@/components/ui/tone';
 import { useI18n } from '@/lib/i18n/provider';
 import { cityOfStop, routeEnds } from '@/lib/orders/route';
-import { AssignmentCard, type TripTrailerOption } from './AssignmentCard';
+import { AssignmentCard, type TripJump, type TripSection, type TripTrailerOption } from './AssignmentCard';
 import type { FleetOption, OrderChangesData } from '@/components/domain/OrderChanges';
 import type { ForwarderPolicyInfo } from '@/components/domain/ForwarderDirect';
 import type { ShipperTrust } from '@/lib/trust/model';
@@ -83,6 +83,16 @@ export function Assignments({
   /* Раскрыт один рейс за раз, как и у заказчика. */
   const [opened, setOpened] = useState<string | null>(null);
   useHashTarget('trip', setOpened);
+  /*
+   * Кнопки в строке идущего рейса (26.11.2026, правило владельца: каждое
+   * доступное действие — своей кнопкой на виду): раскрыть рейс и привести
+   * к нужному разделу карточки. Счётчик — второе нажатие тоже прокручивает.
+   */
+  const [jumps, setJumps] = useState<Record<string, TripJump>>({});
+  function jumpTo(orderId: string, section: TripSection) {
+    setOpened(orderId);
+    setJumps((prev) => ({ ...prev, [orderId]: { section, n: (prev[orderId]?.n ?? 0) + 1 } }));
+  }
 
   const bands = useMemo(() => {
     const confirm: Assignment[] = [];
@@ -119,6 +129,7 @@ export function Assignments({
         changes={changesByOrder[order.id]}
         fleet={fleet}
         capacity={capacityByOrder[order.id]}
+        jump={jumps[order.id]}
       />
     );
   }
@@ -147,6 +158,7 @@ export function Assignments({
               currency={currencyByOrder[order.id] ?? 'EUR'}
               open={opened === order.id}
               onToggle={() => setOpened(opened === order.id ? null : order.id)}
+              onJump={(section) => jumpTo(order.id, section)}
             >
               {card(order)}
             </TripRow>
@@ -184,12 +196,14 @@ function TripRow({
   currency,
   open,
   onToggle,
+  onJump,
   children,
 }: {
   order: Assignment;
   currency: string;
   open: boolean;
   onToggle: () => void;
+  onJump: (section: TripSection) => void;
   children: React.ReactNode;
 }) {
   const { t, f } = useI18n();
@@ -198,14 +212,21 @@ function TripRow({
   const { from, to } = routeEnds(stops);
   const next = [...stops].sort((a, b) => a.sequence - b.sequence).find((s) => !s.completed_at);
   const done = stops.filter((s) => s.completed_at).length;
+  const running = order.status === 'IN_PROGRESS';
+  /* Те же условия, что у разделов в AssignmentCard. */
+  const canMark = running && order.haul_kind !== 'TIPPER' && done < stops.length;
+  const canClose = running && (order.haul_kind === 'TIPPER' || (stops.length > 0 && done === stops.length));
+  const canEdit = (running || order.status === 'AWAIT_DRIVER') && stops.length > 0;
+  const canAbandon = running && done === 0;
 
   return (
     <div className="border-b border-line last:border-b-0">
+      <div className="flex flex-wrap items-center hover:bg-sunken">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left hover:bg-sunken"
+        className="flex min-w-0 flex-1 basis-[18rem] flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left"
       >
         <Badge tone={orderStatusTone[order.status]}>{t.orderStatus[order.status]}</Badge>
         <Mono className="text-xs text-ink-dim">{order.ref}</Mono>
@@ -244,6 +265,30 @@ function TripRow({
           {open ? '−' : '+'}
         </span>
       </button>
+      {/* Действия рейса — на виду в строке; на телефоне — под ней. */}
+      <div className="flex shrink-0 flex-wrap items-center gap-2 px-4 pb-3 sm:pb-0 sm:pl-0 sm:pr-3">
+        {canMark && (
+          <Button size="sm" variant="primary" onClick={() => onJump('progress')} aria-label={`${t.trip.markDone} ${order.ref}`}>
+            {t.trip.markDone}
+          </Button>
+        )}
+        {canClose && (
+          <Button size="sm" variant="primary" onClick={() => onJump('close')} aria-label={`${t.trip.close} ${order.ref}`}>
+            {t.trip.close}
+          </Button>
+        )}
+        {canEdit && (
+          <Button size="sm" onClick={() => onJump('edit')} aria-label={`${t.orderEdit.button} ${order.ref}`}>
+            {t.orderEdit.button}
+          </Button>
+        )}
+        {canAbandon && (
+          <Button size="sm" variant="danger" onClick={() => onJump('abandon')} aria-label={`${t.lifecycle.abandon} ${order.ref}`}>
+            {t.lifecycle.abandon}
+          </Button>
+        )}
+      </div>
+      </div>
 
       {open && <div className="px-4 pb-4">{children}</div>}
     </div>

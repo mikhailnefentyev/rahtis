@@ -51,6 +51,38 @@ export default async function NotificationsPage({
     .limit(100);
 
   const list = rows ?? [];
+
+  /*
+   * Ссылка к самому заказу (26.11.2026). Большая часть событий о заказах
+   * пишет в базу просто «/shipper/orders» или «/carrier/desk», и «Avaa»
+   * приводил в начало списка — заказ приходилось искать по номеру из
+   * текста. Номер лежит в подстановках (params.ref): по нему находим заказ,
+   * который видит компания (RLS), и ведём к его карточке — она раскрывается
+   * сама (useHashTarget). Не нашли — прежняя ссылка.
+   */
+  const refOf = (row: { params: unknown }) => {
+    const ref = (row.params as Record<string, unknown> | null)?.ref;
+    return typeof ref === 'string' && ref ? ref : null;
+  };
+  const listLinks = new Set(['/shipper/orders', '/carrier/desk']);
+  const refs = [...new Set(list.filter((row) => row.link && listLinks.has(row.link)).map(refOf).filter((r): r is string => r !== null))];
+  const { data: linked } = refs.length
+    ? await supabase.from('orders').select('id, ref, status').in('ref', refs)
+    : { data: [] as { id: string; ref: string; status: string }[] };
+  const orderByRef = new Map((linked ?? []).map((o) => [o.ref, o]));
+  const linkOf = (row: { link: string | null; params: unknown }): string | null => {
+    if (!row.link || !listLinks.has(row.link)) return row.link;
+    const ref = refOf(row);
+    const order = ref ? orderByRef.get(ref) : undefined;
+    if (!order) return row.link;
+    if (row.link === '/shipper/orders') {
+      return order.status === 'DONE' ? `/shipper/done#done-${order.id}` : `/shipper/orders#order-${order.id}`;
+    }
+    if (order.status === 'DONE') return `/carrier/done#done-${order.id}`;
+    if (order.status === 'AWAIT_DRIVER' || order.status === 'IN_PROGRESS') return `/carrier/desk#trip-${order.id}`;
+    if (order.status === 'OPEN' || order.status === 'REQUESTED') return `/carrier/desk#desk-${order.id}`;
+    return row.link;
+  };
   const unread = list.filter((row) => row.read_at === null).length;
   const back = viewer.status === 'ready' ? cabinetPath(locale, viewer.role) : noAccessPath(locale);
 
@@ -95,6 +127,7 @@ export default async function NotificationsPage({
         <ul className="mt-6 flex flex-col gap-2.5">
           {list.map((row) => {
             const { title, body } = text(row);
+            const link = linkOf(row);
             return (
             <li key={row.id}>
               {/* Непрочитанное отличается полосой, а не цветом текста: цвет уже занят статусами. */}
@@ -115,11 +148,11 @@ export default async function NotificationsPage({
                     * дальше, а не возвращается кнопкой «назад». Остальные
                     * ссылки ведут внутрь кабинета и вкладку не плодят.
                     */}
-                  {row.link && (
+                  {link && (
                     <Link
-                      href={`/${locale}${row.link}`}
-                      target={row.link.startsWith(`/${REPORTS_SEGMENT}/`) ? '_blank' : undefined}
-                      rel={row.link.startsWith(`/${REPORTS_SEGMENT}/`) ? 'noopener' : undefined}
+                      href={`/${locale}${link}`}
+                      target={link.startsWith(`/${REPORTS_SEGMENT}/`) ? '_blank' : undefined}
+                      rel={link.startsWith(`/${REPORTS_SEGMENT}/`) ? 'noopener' : undefined}
                       className="self-start text-[13px] font-semibold text-accent hover:underline"
                     >
                       {t.notify.open} →

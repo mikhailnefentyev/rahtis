@@ -5788,6 +5788,9 @@ export const fr = {
     ownOrder: "Vous ne pouvez pas faire d'offre sur votre propre commande ni la prendre.",
     resale: "Le transport ne peut pas être republié : l'itinéraire correspond à un transport que votre entreprise effectue en tant que transporteur. Un transport accepté en tant que transporteur ne peut pas être revendu.",
     quotePeek: "Vous ne pouvez pas proposer de prix : il y a moins de 48 heures, vous avez publié votre propre demande de prix pour le même itinéraire.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Impossible : l'entreprise qui effectue le transport a sa propre commande ouverte sur le même itinéraire. Une entreprise ayant les deux rôles ne peut pas effectuer un itinéraire qu'elle a elle-même publié en tant que donneur d'ordre.",
+    quoteOpenOffers: "La demande de prix ne peut pas être publiée : votre entreprise a des offres de prix ouvertes sur des demandes de prix d'autres donneurs d'ordre pour le même itinéraire. Retirez-les d'abord ou attendez que les donneurs d'ordre choisissent.",
     roleNotEnabled: "Votre entreprise n'a pas ce rôle. Le second rôle est activé par les administrateurs de RAHTIS.",
     adminTitle: "Deux rôles",
     adminIntro: "Le second rôle n'est activé qu'après vérification de la flotte, de la licence et des assurances. Les conditions habituelles du transporteur s'appliquent : licence et assurance valides et véhicules approuvés avant de pouvoir prendre des transports. L'entreprise ne peut pas faire d'offre sur ses propres commandes, republier un transport accepté ni utiliser ses propres demandes de prix pour connaître les prix de ses concurrents.",

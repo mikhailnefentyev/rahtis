@@ -54,7 +54,10 @@ export function OrderCard({
   documents,
   onRepeat,
   editRequest = 0,
+  withdrawRequest = 0,
 }: {
+  /** Растёт при нажатии «Peruuta kuljetus» в строке списка: прокрутка к форме снятия (26.11.2026). */
+  withdrawRequest?: number;
   /**
    * Растёт при нажатии «Muokkaa» в строке списка: карточка прокручивается
    * к разделу правки и раскрывает его (25.11.2026).
@@ -124,6 +127,13 @@ export function OrderCard({
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     section.focus({ preventScroll: true });
   }, [request, order.id]);
+  useEffect(() => {
+    if (withdrawRequest === 0) return;
+    const section = document.getElementById(`order-withdraw-${order.id}`);
+    if (!section) return;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    section.focus({ preventScroll: true });
+  }, [withdrawRequest, order.id]);
 
   return (
           <Card
@@ -378,6 +388,7 @@ export function OrderCard({
                   currency={order.currency}
                   autoKm={order.distance_auto_km}
                   started={stops.some((stop) => stop.completed_at)}
+                  withdrawSignal={withdrawRequest}
                   className="mt-4 border-t border-line pt-4"
                 />
               )}

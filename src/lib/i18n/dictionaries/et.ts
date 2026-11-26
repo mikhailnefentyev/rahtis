@@ -5588,6 +5588,9 @@ export const et = {
     ownOrder: "Oma tellimusele ei saa pakkumist teha ega seda vedamiseks võtta.",
     resale: "Vedu ei saa uuesti avaldada: marsruut on sama mis veol, mida teie ettevõte veab vedajana. Vedajana vastu võetud vedu ei tohi edasi müüa.",
     quotePeek: "Hinda ei saa pakkuda: avaldasite vähem kui 48 tundi tagasi samale marsruudile oma hinnapäringu.",
+    /* Свой заказ на маршрут у исполнителя (55022 own_route) и открытые свои предложения цены при публикации запроса цены (55023 open_quotes), 25.11.2026. */
+    resaleOwnRoute: "Ei ole võimalik: vedaval ettevõttel on samale marsruudile oma avatud tellimus. Mõlema rolliga ettevõte ei saa vedada marsruuti, mille ta on ise tellijana avaldanud.",
+    quoteOpenOffers: "Hinnapäringut ei saa avaldada: teie ettevõttel on samal marsruudil avatud hinnapakkumisi teiste tellijate hinnapäringutele. Võtke need esmalt tagasi või oodake, kuni tellijad valivad.",
     roleNotEnabled: "Teie ettevõttel seda rolli ei ole. Teise rolli lülitavad sisse RAHTISe haldurid.",
     adminTitle: "Mõlemad rollid",
     adminIntro: "Teine roll lülitatakse sisse alles pärast autopargi, tegevusloa ja kindlustuste kontrollimist. Kehtivad tavalised vedaja nõuded: enne vedude võtmist peavad tegevusluba ja kindlustus kehtima ning autod olema kinnitatud. Ettevõte ei saa teha pakkumisi oma tellimustele, avaldada uuesti vastu võetud vedu ega kasutada oma hinnapäringuid konkurentide hindade väljaselgitamiseks.",

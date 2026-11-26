@@ -22,6 +22,7 @@ import { OrderCard } from './OrderCard';
 import { PencilIcon } from './EditSection';
 import { orderEditStage } from '@/lib/orders/orderEdit';
 import { onBoard, pickupPassed } from '@/lib/orders/quote';
+import { publishDraftOrderAction } from '@/lib/orders/actions';
 import type { DirectCarrier } from './OffersPanel';
 
 /**
@@ -174,6 +175,16 @@ export function OrdersView({
     setOpened(orderId);
     setEditRequests((prev) => ({ ...prev, [orderId]: (prev[orderId] ?? 0) + 1 }));
   }
+  /*
+   * «Peruuta kuljetus» в строке (26.11.2026): каждое доступное действие —
+   * своей кнопкой на виду (правило владельца 25.11.2026), а не только
+   * внизу раскрытой карточки. Кнопка раскрывает карточку и форму снятия.
+   */
+  const [withdrawRequests, setWithdrawRequests] = useState<Record<string, number>>({});
+  function startWithdrawing(orderId: string) {
+    setOpened(orderId);
+    setWithdrawRequests((prev) => ({ ...prev, [orderId]: (prev[orderId] ?? 0) + 1 }));
+  }
   const [query, setQuery] = useState('');
   const [when, setWhen] = useState<When>('all');
 
@@ -294,6 +305,7 @@ export function OrdersView({
         documents={documentsByOrder[order.id] ?? []}
         onRepeat={() => startComposing({ order, stops: stopsByOrder[order.id] ?? [] })}
         editRequest={editRequests[order.id] ?? 0}
+        withdrawRequest={withdrawRequests[order.id] ?? 0}
       />
     );
   }
@@ -327,6 +339,14 @@ export function OrdersView({
                   }) !== null
                 }
                 onEdit={() => startEditing(order.id)}
+                /* Снять можно до первой пройденной точки — как в OrderTrouble и в базе. */
+                withdrawable={
+                  order.status !== 'DONE' &&
+                  order.status !== 'CANCELLED' &&
+                  !(stopsByOrder[order.id] ?? []).some((s) => s.completed_at)
+                }
+                onWithdraw={() => startWithdrawing(order.id)}
+                onRepeat={() => startComposing({ order, stops: stopsByOrder[order.id] ?? [] })}
               >
                 {card(order)}
               </Row>
@@ -451,6 +471,9 @@ function Row({
   onToggle,
   editable = false,
   onEdit,
+  withdrawable = false,
+  onWithdraw,
+  onRepeat,
   children,
 }: {
   order: ShipperOrder;
@@ -460,9 +483,21 @@ function Row({
   /** Заказ ещё можно править — в строке кнопка «Muokkaa» (25.11.2026). */
   editable?: boolean;
   onEdit?: () => void;
+  /** Заказ ещё можно снять — кнопка «Peruuta kuljetus» в строке (26.11.2026). */
+  withdrawable?: boolean;
+  onWithdraw?: () => void;
+  /** «Toista tämä kuljetus» — в строке, не только внизу раскрытой карточки. */
+  onRepeat?: () => void;
   children: React.ReactNode;
 }) {
-  const { t, f } = useI18n();
+  const { t, f, locale } = useI18n();
+  /*
+   * Черновик экспресса (запрос места отклонён или истёк) публикуется одной
+   * кнопкой — раньше она была только на «Vapaa tila» и в «Vaatii toimia»,
+   * а в списке заказов черновик стоял без действия (26.11.2026). Другие
+   * единицы база так не публикует (publish_draft_order).
+   */
+  const publishable = order.status === 'DRAFT' && ['VAN', 'TRUCK', 'SEMI'].includes(order.haul_kind);
 
   const { from, to } = routeEnds(stops);
   const pickup = stops.find((s) => s.role === 'PICKUP');
@@ -473,12 +508,12 @@ function Row({
         * Строка — кнопка раскрытия, а «Muokkaa» — соседняя кнопка, не
         * вложенная: кнопка в кнопке — неверная разметка и ломает клавиатуру.
         */}
-      <div className="flex items-center hover:bg-sunken">
+      <div className="flex flex-wrap items-center hover:bg-sunken">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1.5 py-3 pl-4 pr-2 text-left"
+        className="flex min-w-0 flex-1 basis-[18rem] flex-wrap items-center gap-x-3 gap-y-1.5 py-3 pl-4 pr-2 text-left"
       >
         <Badge tone={orderStatusTone[order.status]}>{t.orderStatus[order.status]}</Badge>
         <Mono className="text-xs text-ink-dim">{order.ref}</Mono>
@@ -516,12 +551,34 @@ function Row({
           {open ? '−' : '+'}
         </span>
       </button>
-      {editable && onEdit && (
-        <Button size="sm" onClick={onEdit} className="mr-3 shrink-0" aria-label={`${t.orderEdit.button} ${order.ref}`}>
-          <PencilIcon />
-          {t.orderEdit.button}
-        </Button>
-      )}
+      {/* Действия строки — каждое своей кнопкой на виду; на телефоне — под строкой. */}
+      <div className="flex shrink-0 flex-wrap items-center gap-2 px-4 pb-3 sm:pb-0 sm:pl-0 sm:pr-3">
+        {publishable && (
+          <form action={publishDraftOrderAction}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="order_id" value={order.id} />
+            <Button type="submit" size="sm" variant="primary" aria-label={`${t.inbox.publishDesk} ${order.ref}`}>
+              {t.inbox.publishDesk}
+            </Button>
+          </form>
+        )}
+        {editable && onEdit && (
+          <Button size="sm" onClick={onEdit} aria-label={`${t.orderEdit.button} ${order.ref}`}>
+            <PencilIcon />
+            {t.orderEdit.button}
+          </Button>
+        )}
+        {onRepeat && (
+          <Button size="sm" onClick={onRepeat} aria-label={`${t.orderForm.repeat} ${order.ref}`}>
+            {t.orderForm.repeat}
+          </Button>
+        )}
+        {withdrawable && onWithdraw && (
+          <Button size="sm" variant="danger" onClick={onWithdraw} aria-label={`${t.lifecycle.withdraw} ${order.ref}`}>
+            {t.lifecycle.withdraw}
+          </Button>
+        )}
+      </div>
       </div>
 
       {open && <div className="px-4 pb-4">{children}</div>}
