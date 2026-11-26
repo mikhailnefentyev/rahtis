@@ -152,14 +152,14 @@ export default async function AccountingPage({
                 <span className="text-[13px] font-semibold text-ink">
                   ↓ {d.title}
                 </span>
-                <span className="text-xs text-ink-muted">{d.hint}</span>
-                <span className={buttonClass({ variant: d.format === 'csv' ? 'primary' : 'default', size: 'sm', className: 'mt-1 self-start' })}>
+                <span className="mb-2 text-xs text-ink-muted">{d.hint}</span>
+                <span className={buttonClass({ variant: 'default', size: 'sm', className: 'mt-auto self-start' })}>
                   {a.download}
                 </span>
               </a>
             ))}
           </div>
-          <p className="max-w-3xl text-xs leading-relaxed text-ink-dim">{a.included}</p>
+          <p className="text-xs leading-relaxed text-ink-dim">{a.included}</p>
         </CardBody>
       </Card>
 

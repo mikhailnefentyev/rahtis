@@ -119,7 +119,7 @@ export async function CabinetOverview({
             {company ? m('overview.greeting', { name: company.name }) : t.role[role]}
           </h1>
         </div>
-        <div className="ml-auto flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto [&>a]:flex-1 sm:[&>a]:flex-none">
           {role === 'CARRIER' && (
             <Link href={`/${locale}/carrier/desk`} className={buttonClass({ variant: 'default', size: 'lg' })}>
               {t.overview.openDesk}
