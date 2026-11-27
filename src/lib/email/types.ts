@@ -27,6 +27,12 @@ export type EmailMessage = {
   attachments?: EmailAttachment[];
   /** Кому письмо относится. Нужно, чтобы журнал можно было читать по компании. */
   companyId?: string | null;
+  /**
+   * Строки, которые не сохраняются в журнале писем (27.11.2026): ссылка и код
+   * приглашения водителя дают вход в приложение, а журнал хранится год.
+   * Письмо уходит целиком, в email_outbox они заменяются на «[piilotettu]».
+   */
+  redact?: string[];
 };
 
 export type EmailResult = {

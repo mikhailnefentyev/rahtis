@@ -27,6 +27,14 @@ export async function recordEmail(
   provider: string,
 ): Promise<number | null> {
   const admin = createAdminClient();
+  const hide = (value: string | null | undefined): string | null => {
+    if (value == null) return null;
+    let out = value;
+    for (const secret of message.redact ?? []) {
+      if (secret) out = out.split(secret).join('[piilotettu]');
+    }
+    return out;
+  };
 
   const { data, error } = await admin
     .from('email_outbox')
@@ -38,8 +46,8 @@ export async function recordEmail(
       to_email: message.to,
       to_name: message.toName ?? null,
       subject: message.subject,
-      body_text: message.text,
-      body_html: message.html ?? null,
+      body_text: hide(message.text) ?? '',
+      body_html: hide(message.html),
       attachments: message.attachments ?? [],
       company_id: message.companyId ?? null,
       provider,

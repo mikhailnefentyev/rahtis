@@ -22,6 +22,7 @@ import {
   createInviteAction,
   detachLoginAction,
   saveDriverAction,
+  sendInviteEmailAction,
   type FormState,
   type InviteState,
 } from '@/lib/drivers/actions';
@@ -215,15 +216,6 @@ function PushReminder({ driver }: { driver: Driver }) {
       <div className="mt-2 flex flex-wrap gap-2">
         <Button
           size="sm"
-          variant="primary"
-          onClick={() => {
-            window.location.href = `sms:${driver.phone}?&body=${encodeURIComponent(text())}`;
-          }}
-        >
-          {t.drivers.pushRemindSms}
-        </Button>
-        <Button
-          size="sm"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(text());
@@ -235,7 +227,18 @@ function PushReminder({ driver }: { driver: Driver }) {
         >
           {copied ? t.drivers.pushCopied : t.drivers.pushCopy}
         </Button>
+        {/* sms: открывает сообщения на телефоне перевозчика; на компьютере с мышью ему нечего открыть. */}
+        <Button
+          size="sm"
+          className="pointer-fine:hidden"
+          onClick={() => {
+            window.location.href = `sms:${driver.phone}?&body=${encodeURIComponent(text())}`;
+          }}
+        >
+          {t.drivers.pushRemindSms}
+        </Button>
       </div>
+      <p className="mt-2 text-xs text-ink-faint">{t.drivers.pushSelfHint}</p>
     </div>
   );
 }
@@ -430,18 +433,30 @@ function DriverForm({ driver, onClose, phonePrefix }: { driver: Driver | null; o
 
 const noInvite: InviteState = { error: null, link: null, code: null };
 
+/** Одна форма, два исхода: письмо с платформы или ссылка, которую перевозчик отправит сам. */
+async function inviteAction(previous: InviteState, formData: FormData): Promise<InviteState> {
+  return formData.get('channel') === 'email'
+    ? sendInviteEmailAction(previous, formData)
+    : createInviteAction(previous, formData);
+}
+
 /**
  * Приглашение водителя в приложение.
  *
- * Ссылку отправляет перевозчик сам: «Lähetä tekstiviestinä» открывает SMS
- * на его телефоне с готовым текстом, платформа ничего не шлёт. Новая
- * ссылка после входа выводит прежний телефон водителя.
+ * Первым — письмо: его отправляет RAHTIS, и это работает с компьютера
+ * (27.11.2026: SMS со своего телефона у владельца не сработало). SMS и
+ * копия ссылки остаются запасными — их перевозчик отправляет сам, и
+ * подпись под кнопками говорит об этом прямо. Кнопка SMS видна только на
+ * сенсорных устройствах: на компьютере ссылке sms: открывать нечего.
+ * Новая ссылка (письмом или вручную) выводит прежний телефон водителя.
  */
 function InvitePanel({ driver }: { driver: Driver }) {
   const { t, m, locale } = useI18n();
-  const [state, action, pending] = useActionState(createInviteAction, noInvite);
+  const [state, action, pending] = useActionState(inviteAction, noInvite);
   const keepAction = useKeepOnError(state);
-  const [copied, setCopied] = useState(false);
+  /* Какую ссылку скопировали: новая ссылка снова показывает «Kopioi linkki». */
+  const [copiedLink, setCopiedLink] = useState<string | null>(null);
+  const copied = copiedLink !== null && copiedLink === state.link;
 
   const smsHref = state.link
     ? `sms:${driver.phone}?&body=${encodeURIComponent(state.sms ?? m('drivers.smsBody', { link: state.link, code: state.code ?? '' }))}`
@@ -449,27 +464,50 @@ function InvitePanel({ driver }: { driver: Driver }) {
 
   return (
     <div className="mt-3 flex flex-col gap-2">
-      <div className="flex flex-wrap gap-2">
-        <form {...keepAction} action={action}>
+      <form {...keepAction} action={action} className="flex flex-col gap-2">
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="driver_id" value={driver.id} />
+        <Field label={t.drivers.inviteEmail} hint={t.drivers.inviteEmailHint} className="max-w-sm">
+          {(props) => (
+            <Input
+              {...props}
+              type="email"
+              name="email"
+              autoComplete="off"
+              inputMode="email"
+              defaultValue={driver.email ?? ''}
+            />
+          )}
+        </Field>
+        {driver.auth_user_id && <p className="text-xs text-warn">{t.drivers.relinkWarning}</p>}
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" name="channel" value="email" size="sm" variant="primary" disabled={pending}>
+            {t.drivers.sendEmail}
+          </Button>
+          <Button type="submit" name="channel" value="link" size="sm" disabled={pending}>
+            {state.link ? t.drivers.inviteAgain : t.drivers.inviteLinkOnly}
+          </Button>
+        </div>
+      </form>
+      {driver.auth_user_id && (
+        <form action={detachLoginAction}>
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="driver_id" value={driver.id} />
-          <Button type="submit" size="sm" disabled={pending}>
-            {driver.auth_user_id || state.link ? t.drivers.inviteAgain : t.drivers.invite}
+          <Button type="submit" size="sm" variant="ghost">
+            {t.drivers.detach}
           </Button>
         </form>
-        {driver.auth_user_id && (
-          <form action={detachLoginAction}>
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="driver_id" value={driver.id} />
-            <Button type="submit" size="sm" variant="ghost">
-              {t.drivers.detach}
-            </Button>
-          </form>
-        )}
-      </div>
+      )}
+
+      {state.error && <p className="text-xs text-danger">{state.error}</p>}
 
       {state.link && (
         <div className="flex flex-col gap-2 rounded-control border border-accent-line bg-accent-wash p-3">
+          {state.sentTo && (
+            <p className="text-[13px] font-medium text-ok" role="status">
+              {m('drivers.emailSent', { email: state.sentTo })}
+            </p>
+          )}
           <p className="text-xs text-ink-muted">{t.drivers.inviteLink}</p>
           {state.code && (
             <p className="text-[13px]">
@@ -482,21 +520,25 @@ function InvitePanel({ driver }: { driver: Driver }) {
             <Button
               size="sm"
               onClick={async () => {
-                await navigator.clipboard.writeText(state.link!);
-                setCopied(true);
+                try {
+                  await navigator.clipboard.writeText(state.link!);
+                  setCopiedLink(state.link);
+                } catch {
+                  setCopiedLink(null);
+                }
               }}
             >
-              {copied ? t.drivers.copied : t.drivers.copy}
+              {copied ? t.drivers.copied : t.drivers.copyLink}
             </Button>
             {smsHref && (
-              <a href={smsHref} className={buttonClass({ size: 'sm', variant: 'primary' })}>
+              <a href={smsHref} className={`${buttonClass({ size: 'sm' })} pointer-fine:hidden`}>
                 {t.drivers.sms}
               </a>
             )}
           </div>
+          <p className="text-xs text-ink-faint">{t.drivers.sendersHint}</p>
         </div>
       )}
-      {state.error && <p className="text-xs text-danger">{state.error}</p>}
     </div>
   );
 }

@@ -10,6 +10,14 @@ import { siteUrl } from '@/lib/config';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { flashFailure } from '@/lib/forms/flash';
+import { sendEmail, operatorInbox } from '@/lib/email';
+import { driverInviteEmail } from '@/lib/email/templates/driverInvite';
+import {
+  DRIVER_INVITE_EMAIL_LIMITS,
+  driverInviteThrottleKeys,
+  isDriverEmail,
+} from '@/lib/email/templates/driverInviteText';
+import { throttleAllowed } from '@/lib/auth/throttle';
 import type { PayModel } from '@/types/db';
 import type { Json } from '@/types/database';
 
@@ -779,6 +787,8 @@ export type InviteState = {
   code: string | null;
   /** Готовый текст SMS — на языке водителя, а не перевозчика. */
   sms?: string | null;
+  /** Куда ушло письмо-приглашение (sendInviteEmailAction). */
+  sentTo?: string | null;
 };
 
 /*
@@ -828,6 +838,94 @@ export async function createInviteAction(
     code: invite.code,
     sms: m('drivers.smsBody', { link, code: invite.code ?? '' }),
   };
+}
+
+/**
+ * Приглашение письмом с платформы (27.11.2026): SMS со своего телефона
+ * перевозчику неудобно, а с компьютера не работает вовсе.
+ *
+ * Одно действие — новая ссылка и письмо. Ссылку из браузера сервер не
+ * принимает: иначе форму можно было бы использовать, чтобы рассылать от
+ * имени RAHTIS любые ссылки на любые адреса. Адрес — из карточки водителя
+ * или из поля формы; введённый сохраняется в карточку той же проверкой,
+ * что в форме водителя.
+ *
+ * Счётчик — до создания ссылки: новая ссылка гасит прежний вход водителя,
+ * и отказ по лимиту не должен его выводить.
+ */
+export async function sendInviteEmailAction(
+  _previous: InviteState,
+  formData: FormData,
+): Promise<InviteState> {
+  const locale = toLocale(formData.get('locale'));
+  const t = await getDictionary(locale);
+  const viewer = await requireCarrier(locale);
+  const company = viewer.company!;
+  const fail = (error: string): InviteState => ({ error, link: null, code: null });
+
+  const supabase = await createClient();
+  const driverId = str(formData, 'driver_id');
+  if (!UUID.test(driverId)) return fail(t.error.generic);
+
+  /* Чужого водителя RLS не отдаст; company_id — вторая проверка, не единственная. */
+  const { data: driver } = await supabase
+    .from('drivers')
+    .select('id, company_id, full_name, email, languages, status, auth_user_id')
+    .eq('id', driverId)
+    .maybeSingle();
+  if (!driver || driver.company_id !== company.id || driver.status !== 'ACTIVE') return fail(t.error.generic);
+
+  /* Поле в форме есть всегда; очищенное поле — «адреса нет», а не «возьми старый». */
+  const email = formData.has('email') ? str(formData, 'email').toLowerCase() : (driver.email ?? '');
+  if (!email) return fail(t.drivers.emailMissing);
+  if (!isDriverEmail(email)) return fail(t.validation.email);
+
+  const keys = driverInviteThrottleKeys(driver.id, company.id);
+  if (!(await throttleAllowed(keys.driver, DRIVER_INVITE_EMAIL_LIMITS.perDriver))) {
+    return fail(t.drivers.emailTooManyDriver);
+  }
+  if (!(await throttleAllowed(keys.company, DRIVER_INVITE_EMAIL_LIMITS.perCompany))) {
+    return fail(t.drivers.emailTooManyCompany);
+  }
+
+  if (email !== driver.email) {
+    const { error: saveError } = await supabase.from('drivers').update({ email }).eq('id', driver.id);
+    if (saveError) return fail(t.error.generic);
+  }
+
+  const { data, error } = await supabase.rpc('create_driver_invite', { p_driver_id: driver.id });
+  const invite = data?.[0];
+  if (error || !invite) return fail(t.error.generic);
+
+  const lang = inviteLocale(driver.languages, locale);
+  const link = `${siteUrl()}/${lang}/driver-invite/${invite.token}`;
+  const { m } = await getI18n(lang);
+  const sms = m('drivers.smsBody', { link, code: invite.code ?? '' });
+
+  const result = await sendEmail({
+    ...driverInviteEmail({
+      to: email,
+      toName: driver.full_name,
+      companyName: company.name,
+      companyId: company.id,
+      replyTo: company.contact_email || null,
+      link,
+      code: invite.code,
+      relinked: Boolean(driver.auth_user_id),
+      operatorEmail: operatorInbox(),
+      locale: lang,
+    }),
+    /* В журнале писем ссылки и кода не будет: по ним входят в приложение. */
+    redact: [invite.token, invite.code ?? ''].filter(Boolean),
+  });
+
+  revalidateDrivers(locale, driver.id);
+
+  /* Ссылка уже создана — отдаём её и при сбое почты: перевозчик скопирует сам. */
+  if (result.outboxId === null || result.error) {
+    return { error: t.drivers.emailFailed, link, code: invite.code, sms };
+  }
+  return { error: null, link, code: invite.code, sms, sentTo: email };
 }
 
 /**
