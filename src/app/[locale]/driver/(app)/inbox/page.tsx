@@ -77,7 +77,10 @@ export default async function DriverInbox({ params }: { params: Promise<{ locale
               ? `/${locale}/driver/task/${row.order_id}`
               : row.code.startsWith('certificate.')
                 ? `/${locale}/driver/profile`
-                : null;
+                : /* Решение по предложению места — на карту, там список своих предложений. */
+                  row.code.startsWith('place.')
+                  ? `/${locale}/driver/map`
+                  : null;
             return (
               <li key={row.id}>
                 {href ? (

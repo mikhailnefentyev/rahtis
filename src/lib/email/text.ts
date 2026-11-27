@@ -245,7 +245,7 @@ type Texts = {
 const fi: Texts = {
   signature: 'RAHTIS-tiimi',
   neverAsk: 'Emme koskaan kysy salasanaanne sähköpostitse emmekä puhelimitse.',
-  brandTagline: 'Kuljetusten hallinta ja rahtipörssi · Pohjois-Eurooppa',
+  brandTagline: 'Kuljetusten hallinta ja rahtipörssi · Eurooppa',
 
   greeting: 'Hei,',
 
@@ -310,7 +310,7 @@ const fi: Texts = {
     preheader: 'Kalusto, kuljettajat ja omat asiakkaat yhdessä paikassa — ja keikkoja tarjouspöydältä.',
     body: (carrier) => `${carrier} käyttää RAHTIS-palvelua ja kutsuu kuljetusliikkeenne mukaan.`,
     points: [
-      'Keikkoja tarjouspöydältä: perävaunujen vaihdot, kontit ja pikakuljetukset Suomessa, Pohjoismaissa, Baltiassa, Puolassa, Saksassa, Itävallassa, Belgiassa, Alankomaissa ja Luxemburgissa.',
+      'Keikkoja tarjouspöydältä: perävaunujen vaihdot, kontit ja pikakuljetukset kaikkialla Euroopassa.',
       'Kuljettajan sovellus 14 kielellä: saapumiset, kuvat ja rahtikirjat ilman paperia.',
       'Omat asiakkaat samaan paikkaan: ensimmäinen auto maksutta, jokainen seuraava ajossa ollut auto 14,90 € kuukaudessa. Ensimmäinen kuukausi maksutta.',
     ],
@@ -335,7 +335,7 @@ const fi: Texts = {
       subject: 'RAHTIS huolitsijoille — kuljetusliikkeet ja kuormat samassa järjestelmässä, maksuton',
       heading: 'Löydätte kuljetusliikkeen ja myytte kuorman yhdellä julkaisulla',
       preheader: 'Julkaisette kuljetuksen alueen hyväksytyille kuljetusliikkeille tai suoraan omille kumppaneillenne — tarjoukset, eteneminen, kuvat ja rahtikirja samassa näkymässä.',
-      body: 'RAHTIS on kuljetusten hallintajärjestelmä kuljetusliikkeille ja huolitsijoille Pohjoismaissa, Baltiassa, Puolassa, Saksassa, Itävallassa, Belgiassa, Alankomaissa ja Luxemburgissa. Huolitsijana julkaisette asiakkaidenne kuljetukset kerran: ne menevät alueen hyväksytyille kuljetusliikkeille tai suoraan omille kuljetuskumppaneillenne. Perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
+      body: 'RAHTIS on kuljetusten hallintajärjestelmä kuljetusliikkeille ja huolitsijoille kaikkialla Euroopassa. Huolitsijana julkaisette asiakkaidenne kuljetukset kerran: ne menevät alueen hyväksytyille kuljetusliikkeille tai suoraan omille kuljetuskumppaneillenne. Perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
       points: [
         'Asetatte kiinteän hinnan, jolloin tarjouksen tekee enintään kolme kuljetusliikettä, tai pyydätte hintaa, jolloin hintansa ilmoittaa enintään kymmenen — valitsette kaluston, arvioiden ja toteutuneiden keikkojen perusteella. Ei huutokauppaa: kuljetusliikkeet eivät näe toistensa hintoja.',
         'Vakituiset kumppanit: kun kuljetusliike on ajanut teille ja sallii suorat tilaukset, annatte keikat suoraan sen autoille.',
@@ -350,7 +350,7 @@ const fi: Texts = {
       subject: 'RAHTIS — kuljetusten hallinta ja rahtipörssi kuljetusliikkeelle, ensimmäinen kuukausi maksutta',
       heading: 'Kalusto hallintaan, vapaat autot ajoon',
       preheader: 'Kalusto, kuljettajat ja omat asiakkaat yhdessä paikassa — ja keikkoja tarjouspöydältä, kun auto on vapaana.',
-      body: 'RAHTIS on kuljetusten hallintajärjestelmä ja rahtipörssi, joka toimii Pohjoismaissa, Baltiassa, Puolassa, Saksassa, Itävallassa, Belgiassa, Alankomaissa ja Luxemburgissa. Hallitsette kalustoa, kuljettajia ja omia asiakkaitanne samassa paikassa ja saatte keikkoja tarjouspöydältä, kun auto on vapaana: perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
+      body: 'RAHTIS on kuljetusten hallintajärjestelmä ja rahtipörssi, joka toimii kaikkialla Euroopassa. Hallitsette kalustoa, kuljettajia ja omia asiakkaitanne samassa paikassa ja saatte keikkoja tarjouspöydältä, kun auto on vapaana: perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
       points: [
         'Omat asiakkaat ja omat keikat: asiakas tilaa suoraan autollenne ja saa seurantalinkin. Ensimmäinen auto maksutta, jokainen seuraava ajossa ollut auto 14,90 € kuukaudessa, ei prosenttia.',
         'Kuljettajan sovellus 14 kielellä: saapumiset, kuvat, työaika ja rahtikirja skannattuna PDF:ksi.',
@@ -515,7 +515,7 @@ const fi: Texts = {
 const en: Texts = {
   signature: 'The RAHTIS team',
   neverAsk: 'We never ask for your password by email or over the phone.',
-  brandTagline: 'Transport management and freight exchange · Northern Europe',
+  brandTagline: 'Transport management and freight exchange · Europe',
 
   greeting: 'Hello,',
 
@@ -579,7 +579,7 @@ const en: Texts = {
     preheader: 'Fleet, drivers and your own customers in one place — plus jobs from the load board.',
     body: (carrier) => `${carrier} uses RAHTIS and invites your haulage company to join.`,
     points: [
-      'Jobs from the load board: trailer swaps, containers and express runs in Finland, the Nordics, the Baltics, Poland, Germany, Austria, Belgium, the Netherlands and Luxembourg.',
+      'Jobs from the load board: trailer swaps, containers and express runs across Europe.',
       'A driver app in 14 languages: arrivals, photos and consignment notes, no paper.',
       'Your own customers in the same place: first truck free, each further truck on the road €14.90 a month. First month free.',
     ],
@@ -604,7 +604,7 @@ const en: Texts = {
       subject: 'RAHTIS for freight forwarders — carriers and loads in one system, free of charge',
       heading: 'Find carriers and sell your loads with one posting',
       preheader: 'Post a job to approved carriers in the area or straight to your own partners — offers, progress, photos and consignment note in one view.',
-      body: 'RAHTIS is a transport management system for carriers and freight forwarders in the Nordics, the Baltics, Poland, Germany, Austria, Belgium, the Netherlands and Luxembourg. As a forwarder you post your customers’ transports once: they go to approved carriers in the area or straight to your own transport partners. Trailer swaps, containers, and van and truck loads.',
+      body: 'RAHTIS is a transport management system for carriers and freight forwarders across Europe. As a forwarder you post your customers’ transports once: they go to approved carriers in the area or straight to your own transport partners. Trailer swaps, containers, and van and truck loads.',
       points: [
         'Set a fixed price and up to three carriers make an offer, or request a quote and up to ten state their price — you choose on equipment, ratings and track record. No auction: carriers do not see each other’s prices.',
         'Regular partners: once a carrier has driven for you and allows direct orders, you give jobs straight to its trucks.',
@@ -619,7 +619,7 @@ const en: Texts = {
       subject: 'RAHTIS — transport management and freight exchange for haulage companies, first month free',
       heading: 'Your fleet under control, idle trucks back on the road',
       preheader: 'Fleet, drivers and your own customers in one place — plus jobs from the load board when a truck is free.',
-      body: 'RAHTIS is a transport management system and freight exchange covering the Nordics, the Baltics, Poland, Germany, Austria, Belgium, the Netherlands and Luxembourg. You manage your fleet, drivers and customers in one place and pick up jobs from the load board when a truck is free: trailer swaps, containers, and van and truck loads.',
+      body: 'RAHTIS is a transport management system and freight exchange covering all of Europe. You manage your fleet, drivers and customers in one place and pick up jobs from the load board when a truck is free: trailer swaps, containers, and van and truck loads.',
       points: [
         'Your own customers and your own jobs: the customer books your truck directly and gets a tracking link. First truck free, each further truck on the road €14.90 a month, no percentage.',
         'A driver app in 14 languages: arrivals, photos, working hours and the consignment note scanned to PDF.',

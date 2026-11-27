@@ -1,0 +1,55 @@
+import { renderEmail, renderText } from '../layout';
+import type { EmailMessage } from '../types';
+import { countryWaitlistContent, countryWaitlistOperatorContent } from './countryWaitlistText';
+
+/** Имена шаблонов в email_outbox. */
+export const COUNTRY_WAITLIST_TEMPLATE = 'waitlist.confirmation';
+export const COUNTRY_WAITLIST_OPERATOR_TEMPLATE = 'waitlist.new_entry';
+
+/**
+ * Человеку: подтверждение записи в лист ожидания (27.11.2026).
+ *
+ * Reply-To — ящик оператора: «ответьте на письмо, и мы удалим данные»
+ * должно доходить до человека, а не до noreply.
+ */
+export function countryWaitlistEmail(input: {
+  to: string;
+  toName: string | null;
+  country: string;
+  companyName: string;
+  locale: string;
+  operatorEmail: string;
+}): EmailMessage {
+  const c = countryWaitlistContent(input.locale, input);
+  return {
+    template: COUNTRY_WAITLIST_TEMPLATE,
+    to: input.to,
+    toName: input.toName,
+    replyTo: input.operatorEmail,
+    subject: c.subject,
+    text: renderText({ heading: c.heading, blocks: c.blocks, operatorEmail: input.operatorEmail, signature: c.signature, neverAsk: c.neverAsk }),
+    html: renderEmail({
+      heading: c.heading,
+      preheader: c.preheader,
+      blocks: c.blocks,
+      operatorEmail: input.operatorEmail,
+      tagline: c.tagline,
+      neverAsk: c.neverAsk,
+    }),
+  };
+}
+
+/** Оператору: новая запись в листе ожидания. Reply-To — почта человека. */
+export function countryWaitlistOperatorEmail(
+  input: Parameters<typeof countryWaitlistOperatorContent>[0] & { operatorEmail: string },
+): EmailMessage {
+  const c = countryWaitlistOperatorContent(input);
+  return {
+    template: COUNTRY_WAITLIST_OPERATOR_TEMPLATE,
+    to: input.operatorEmail,
+    replyTo: input.email,
+    subject: c.subject,
+    text: renderText({ heading: c.heading, blocks: c.blocks, operatorEmail: input.operatorEmail, incoming: true }),
+    html: renderEmail({ heading: c.heading, preheader: c.preheader, blocks: c.blocks, operatorEmail: input.operatorEmail, incoming: true }),
+  };
+}

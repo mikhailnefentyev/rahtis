@@ -9,6 +9,8 @@ import { useI18n } from '@/lib/i18n/provider';
 import type { ApplyInvite } from '@/lib/partners/invites';
 import type { CompanyRole } from '@/types/db';
 import { useKeepOnError } from '@/lib/forms/keepOnError';
+import { NOT_LISTED } from '@/lib/waitlist/form';
+import { WaitlistForm } from './WaitlistForm';
 
 const initial: ApplyState = { error: null, done: false };
 
@@ -51,6 +53,11 @@ export function ApplyForm({
   const [vatNumber, setVatNumber] = useState('');
   const [email, setEmail] = useState(invite?.email ?? '');
   const [partnerCode, setPartnerCode] = useState(initialPartnerCode);
+  /*
+   * «Maani ei ole listalla» (27.11.2026): компания из страны без пакета
+   * вместо заявки встаёт в лист ожидания. Код партнёра переходит с ней.
+   */
+  const [waitlist, setWaitlist] = useState(false);
 
   /*
    * Название по Y-tunnus из YTJ. Подставляется, если поле пустое или в нём
@@ -83,6 +90,10 @@ export function ApplyForm({
     if (state.done) analytics.trackEvent('application_submitted', { kind, mode: kind === 'CARRIER' ? 'SUBSCRIBER' : null, country });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- одно событие на отправку
   }, [state.done]);
+
+  if (waitlist && !state.done) {
+    return <WaitlistForm partnerCode={partnerCode} onBack={() => setWaitlist(false)} />;
+  }
 
   if (state.done) {
     /*
@@ -222,12 +233,19 @@ export function ApplyForm({
 
           <Field label={t.company.country} required>
             {(p) => (
-              <Select {...p} name="country" value={country} onChange={(e) => setCountry(e.target.value as CountryCode)}>
+              <Select
+                {...p}
+                name="country"
+                value={country}
+                onChange={(e) => (e.target.value === NOT_LISTED ? setWaitlist(true) : setCountry(e.target.value as CountryCode))}
+              >
                 {enabledCountries().map((code) => (
                   <option key={code} value={code}>
                     {regionName.of(code) ?? code}
                   </option>
                 ))}
+                {/* Последним пунктом — для компаний из других стран: открывает лист ожидания. */}
+                <option value={NOT_LISTED}>{t.waitlist.notListed}</option>
               </Select>
             )}
           </Field>

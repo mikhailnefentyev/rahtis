@@ -673,6 +673,16 @@ export function countryPack(code: string | null | undefined): CountryPack {
 /** Страны, из которых принимаются заявки (адреса ищутся шире — ADDRESS_COUNTRIES). */
 export const enabledCountries = (): CountryCode[] => COUNTRY_CODES.filter((c) => COUNTRY_PACKS[c].enabled);
 
+/**
+ * Страны листа ожидания (27.11.2026): страны рейсов (ADDRESS_COUNTRIES)
+ * без стран, из которых уже принимаются заявки. Пункт «Maani ei ole
+ * listalla» в форме заявки открывает выбор из них.
+ */
+export const waitlistCountries = (): string[] => {
+  const enabled = new Set<string>(enabledCountries());
+  return ADDRESS_COUNTRIES.filter((c) => !enabled.has(c));
+};
+
 /** Страны, названные на витрине. */
 export const marketedCountries = (): CountryCode[] => COUNTRY_CODES.filter((c) => COUNTRY_PACKS[c].marketed);
 

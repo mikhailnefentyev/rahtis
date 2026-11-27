@@ -58,7 +58,7 @@ const LEGAL = 'Aivomaa Oy · Y-tunnus 3592993-6';
  */
 const SIGNATURE = 'RAHTIS-tiimi';
 /* Как brand.tagline в словаре: прежнее «Irtoperät ja kontit · Skandinavia» осталось в письмах без своего языка (16.11.2026). */
-const TAGLINE = 'Kuljetusten hallinta ja rahtipörssi · Pohjois-Eurooppa';
+const TAGLINE = 'Kuljetusten hallinta ja rahtipörssi · Eurooppa';
 const NEVER_ASK = 'Emme koskaan kysy salasanaanne sähköpostitse emmekä puhelimitse.';
 
 export type EmailBlock =

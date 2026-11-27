@@ -273,6 +273,8 @@ function navigation(
           { href: `/${locale}/admin/reconciliation`, label: t.reconciliation.nav, icon: 'economics' },
           /* Заявки на интеграцию с бухгалтерской программой (26.11.2026). */
           { href: `/${locale}/admin/integrations`, label: t.accounting.adminNav, icon: 'accounting' },
+          /* Лист ожидания стран (27.11.2026): компании из стран без пакета. */
+          { href: `/${locale}/admin/waitlist`, label: t.waitlist.adminNav, icon: 'clients' },
           { href: `/${locale}/admin/outbox`, label: t.outbox.title, icon: 'outbox' },
           { href: `/${locale}/admin/lanes`, label: t.backhaul.adminNav, icon: 'reports' },
           { href: `/${locale}/admin/incidents`, label: t.incidents.title, icon: 'incidents' },
@@ -285,6 +287,7 @@ function navigation(
           { href: `/${locale}/admin/legal`, label: t.legal.manage, icon: 'legal' },
           { href: `/${locale}/admin/training`, label: t.adminTraining.nav, icon: 'training' },
           { href: `/${locale}/admin/scale-sites`, label: t.scaleSites.nav, icon: 'sites' },
+          { href: `/${locale}/admin/places`, label: t.placesAdmin.nav, icon: 'sites' },
         ],
       },
     ],

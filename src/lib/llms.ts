@@ -30,7 +30,7 @@ const pct = (bps: number) => `${bps / 100} %`;
 const euroFi = (cents: number) => (cents / 100).toFixed(2).replace('.', ',');
 
 /* Бельгия и Нидерланды — с 25.11.2026 (решение владельца: объявить сразу). */
-const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Austria, Belgium, the Netherlands and Luxembourg';
+const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Romania, Belgium, the Netherlands, Austria and Luxembourg';
 /* Интеграции в пилоте (24.11.2026): ни одна не проверена на живом аккаунте клиента; ABAX ждёт регистрации приложения. */
 const GPS = 'Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara and Webfleet; ABAX coming soon';
 
@@ -57,7 +57,7 @@ function ladderLines(): string[] {
   });
 }
 
-const SUMMARY = `> RAHTIS (${SITE_URL}) is a transport management system (TMS) and freight exchange (load board) for road carriers and shippers in ${COUNTRIES}. Carriers run their fleet, drivers, fuel, working time, consignment notes (CMR) and their own customers in one place and fill empty trucks from the load board; shippers and freight forwarders publish trailer swaps, container haulage and express jobs once and follow them step by step. An earthworks module covers tipper trucks on construction sites. Operated by ${APP.operator.legalName}, Finland (business ID ${APP.operator.businessId}).`;
+const SUMMARY = `> RAHTIS (${SITE_URL}) is a transport management system (TMS) and freight exchange (load board) for road carriers and shippers across Europe. Companies registered in ${COUNTRIES} can sign up; companies from other countries can join a country waitlist on the application form. Transport routes and addresses can be anywhere in Europe, plus Turkey, Georgia, Azerbaijan and Kazakhstan. Carriers run their fleet, drivers, fuel, working time, consignment notes (CMR) and their own customers in one place and fill empty trucks from the load board; shippers and freight forwarders publish trailer swaps, container haulage and express jobs once and follow them step by step. An earthworks module covers tipper trucks on construction sites. Operated by ${APP.operator.legalName}, Finland (business ID ${APP.operator.businessId}).`;
 
 function pricing(): string {
   return `## Pricing (all prices excl. VAT)
@@ -121,7 +121,7 @@ const DRIVER = `## Driver app
 
 - Progressive web app in 14 languages: Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch, French.
 - Stops in order, navigation, arrival and completion with a tap, load and damage photos, signature, CMR scanned to PDF; works offline (ports, pits) and sends entries when back online.
-- Map of more than 6,000 truck parking and fuel places in thirteen countries from Finland to Austria and the Benelux; showers and workshops in the Nordics and Estonia.
+- Map of more than 14,000 truck parking, fuel, gas (LNG/CNG) and truck charging places in 25 European countries; showers and workshops mainly in the Nordics and Estonia.
 - Training (${SITE_URL}/en/driver/training): short quizzes in the driver app's language on the tachograph and driving and rest times, cargo securing, weights and dimensions, the daily vehicle check, ADR, occupational safety, first aid and road safety; beginner and experienced levels, a cheat sheet per topic and practice exercises (plan a shift, secure a load, axle loads, spot defects on a truck, ADR plates and equipment). Open without signing in; for a driver, progress is saved to the account.`;
 
 const EXCHANGE = `## Freight exchange (load board) and direct orders

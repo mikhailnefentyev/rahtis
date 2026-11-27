@@ -1,46 +1,35 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { cn } from '@/lib/cn';
 import { isMapConfigured, maptilerKey } from '@/lib/env';
 import { useI18n } from '@/lib/i18n/provider';
+import { fromWire, type Place, type WirePlace } from '@/lib/driverPlaces/wire';
+import { searchPlaces } from '@/lib/driverPlaces/search';
+import { locateAreaAction, placeCardAction, type PlaceCardData } from '@/lib/driverApp/placesActions';
+import { SuggestPlace, CorrectionButton, type MySuggestion, type PickedPoint } from './SuggestPlace';
 
-export type PlaceKind = 'FUEL' | 'PARKING' | 'SHOWER' | 'SERVICE';
+export type { Place };
 
-export type Place = {
-  id: string;
-  country: string;
-  kinds: string[];
-  name: string;
-  network: string | null;
-  address: string | null;
-  lat: number;
-  lon: number;
-  approx: boolean;
-  hours: string | null;
-  phone: string | null;
-  free: boolean;
-  secured: boolean;
-  sauna: boolean;
-  warning: boolean;
-  details: Array<{ k: string; text: string }>;
-};
+export type PlaceKind = 'FUEL' | 'GAS' | 'CHARGING' | 'PARKING' | 'SHOWER' | 'SERVICE';
 
-const KINDS: PlaceKind[] = ['FUEL', 'PARKING', 'SHOWER', 'SERVICE'];
+const KINDS: PlaceKind[] = ['PARKING', 'FUEL', 'GAS', 'CHARGING', 'SHOWER', 'SERVICE'];
 
 /*
- * Цвет точки по самому редкому из её видов: стоянок и душевых в разы
- * меньше, чем заправок, и среди синего моря заправок их надо видеть.
+ * Цвет точки по самому редкому из её видов: зарядок и газа единицы на
+ * тысячи стоянок, и среди моря стоянок их надо видеть.
  * Hex'ами — maplibre рисует на канве и переменные CSS не читает.
  */
 const COLOR: Record<PlaceKind, string> = {
+  CHARGING: '#c98a00',
+  GAS: '#a3307d',
   PARKING: '#4448cf',
   SHOWER: '#0e8a6a',
   SERVICE: '#8f5e0c',
   FUEL: '#0d647f',
 };
-const PRIORITY: PlaceKind[] = ['PARKING', 'SHOWER', 'SERVICE', 'FUEL'];
+const PRIORITY: PlaceKind[] = ['CHARGING', 'GAS', 'PARKING', 'SHOWER', 'SERVICE', 'FUEL'];
 const colorOf = (kinds: string[]) => COLOR[PRIORITY.find((k) => kinds.includes(k)) ?? 'FUEL'];
 
 /* Тот же приём, что в RouteMap: библиотека грузится из public мимо сборщика. */
@@ -74,35 +63,50 @@ type MapHandle = {
   remove: () => void;
 };
 
+/* Карточки, уже полученные с сервера: повторное нажатие — без запроса. */
+const cards = new Map<string, PlaceCardData>();
+
 /**
- * Карта точек для водителя: фильтры, карта, карточка выбранной точки и
- * ближайшие к водителю.
+ * Карта точек для водителя: поиск, фильтры, карта, карточка выбранной
+ * точки, предложение новой точки и ближайшие к водителю.
  *
- * Точки — один слой GeoJSON с кластерами: полтысячи маркеров DOM на
+ * Точки — один слой GeoJSON с кластерами: тысячи маркеров DOM на
  * телефоне тормозили бы, слой на канве — нет.
  */
-export function PlacesMap({ places }: { places: Place[] }) {
+export function PlacesMap({ rows, mine }: { rows: WirePlace[]; mine: MySuggestion[] }) {
   const { t, m, f } = useI18n();
+  const places = useMemo(() => rows.map(fromWire), [rows]);
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapHandle | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [kinds, setKinds] = useState<PlaceKind[]>(KINDS);
   const [onlyFree, setOnlyFree] = useState(false);
+  const [onlyPaid, setOnlyPaid] = useState(false);
   const [onlySecured, setOnlySecured] = useState(false);
+  const [onlyAdr, setOnlyAdr] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [me, setMe] = useState<LngLat | null>(null);
   const [locating, setLocating] = useState(false);
+  /* Режим «ткни в карту»: форма предложения ждёт точку. */
+  const [picking, setPicking] = useState(false);
+  const pickingRef = useRef(false);
+  const [picked, setPicked] = useState<PickedPoint | null>(null);
+  useEffect(() => {
+    pickingRef.current = picking;
+  }, [picking]);
 
   const visible = useMemo(
     () =>
       places.filter(
         (p) =>
           p.kinds.some((k) => kinds.includes(k as PlaceKind)) &&
-          (!onlyFree || p.free) &&
-          (!onlySecured || p.secured),
+          /* «Ilmainen» и «Maksullinen» вместе — любая из двух, а не обе сразу. */
+          (!(onlyFree || onlyPaid) || (onlyFree && p.free) || (onlyPaid && p.paid)) &&
+          (!onlySecured || p.secured) &&
+          (!onlyAdr || p.adr === 'ALLOWED'),
       ),
-    [places, kinds, onlyFree, onlySecured],
+    [places, kinds, onlyFree, onlyPaid, onlySecured, onlyAdr],
   );
 
   const geojson = useMemo(
@@ -148,8 +152,8 @@ export function PlacesMap({ places }: { places: Place[] }) {
         const map = new maplibre.Map({
           container: container.current,
           style: `https://api.maptiler.com/maps/streets-v2/style.json?key=${maptilerKey()}`,
-          center: [20, 62],
-          zoom: 3.6,
+          center: [16, 52],
+          zoom: 3.2,
           attributionControl: { compact: true },
         });
         mapRef.current = map as unknown as MapHandle;
@@ -199,13 +203,20 @@ export function PlacesMap({ places }: { places: Place[] }) {
             },
           });
 
+          map.on('click', (e) => {
+            if (!pickingRef.current) return;
+            setPicked({ lat: e.lngLat.lat, lon: e.lngLat.lng });
+            setPicking(false);
+          });
           map.on('click', 'clusters', (e) => {
+            if (pickingRef.current) return;
             const feature = e.features?.[0];
             if (!feature || feature.geometry.type !== 'Point') return;
             const [lon, lat] = feature.geometry.coordinates;
             map.easeTo({ center: [lon, lat], zoom: map.getZoom() + 2 });
           });
           map.on('click', 'points', (e) => {
+            if (pickingRef.current) return;
             const id = e.features?.[0]?.properties?.id;
             if (typeof id === 'string') setSelectedId(id);
           });
@@ -262,6 +273,12 @@ export function PlacesMap({ places }: { places: Place[] }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <PlaceSearch
+        places={places}
+        onPlace={focus}
+        onArea={(lat, lon) => mapRef.current?.flyTo({ center: [lon, lat], zoom: 10 })}
+      />
+
       <div className="flex flex-wrap gap-2">
         {KINDS.map((kind) => (
           <Chip key={kind} on={kinds.includes(kind)} color={COLOR[kind]} onClick={() => toggleKind(kind)}>
@@ -271,8 +288,14 @@ export function PlacesMap({ places }: { places: Place[] }) {
         <Chip on={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
           {t.places.free}
         </Chip>
+        <Chip on={onlyPaid} onClick={() => setOnlyPaid((v) => !v)}>
+          {t.places.paidFilter}
+        </Chip>
         <Chip on={onlySecured} onClick={() => setOnlySecured((v) => !v)}>
           {t.places.secured}
+        </Chip>
+        <Chip on={onlyAdr} onClick={() => setOnlyAdr((v) => !v)}>
+          {t.places.adrFilter}
         </Chip>
       </div>
 
@@ -282,9 +305,17 @@ export function PlacesMap({ places }: { places: Place[] }) {
             ref={container}
             role="application"
             aria-label={t.driverApp.map}
-            className="h-[55vh] min-h-72 w-full overflow-hidden rounded-card border border-line bg-sunken"
+            className={cn(
+              'h-[55vh] min-h-72 w-full overflow-hidden rounded-card border bg-sunken',
+              picking ? 'border-accent ring-2 ring-accent' : 'border-line',
+            )}
           />
           {!ready && <div aria-hidden className="shimmer pointer-events-none absolute inset-0 rounded-card bg-sunken" />}
+          {picking && (
+            <p className="pointer-events-none absolute inset-x-3 top-3 rounded-control bg-ink/85 px-3 py-2 text-center text-[14px] font-semibold text-surface">
+              {t.places.suggest.pickHint}
+            </p>
+          )}
         </div>
       ) : (
         <p className="rounded-card border border-line bg-surface px-4 py-3 text-[15px] text-ink-muted">
@@ -294,7 +325,24 @@ export function PlacesMap({ places }: { places: Place[] }) {
 
       <p className="text-[13px] text-ink-muted">{m('places.count', { count: visible.length })}</p>
 
-      {selected && <PlaceCard place={selected} distance={me ? km(me, selected) : null} onClose={() => setSelectedId(null)} />}
+      {selected && (
+        <PlaceCard
+          key={selected.id}
+          place={selected}
+          distance={me ? km(me, selected) : null}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
+
+      <SuggestPlace
+        me={me}
+        picked={picked}
+        canPick={drawable && !failed && ready}
+        picking={picking}
+        onPick={() => setPicking((v) => !v)}
+        onClearPicked={() => setPicked(null)}
+        mine={mine}
+      />
 
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
@@ -319,16 +367,7 @@ export function PlacesMap({ places }: { places: Place[] }) {
                   onClick={() => focus(place)}
                   className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
                 >
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-2">
-                      <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: colorOf(place.kinds) }} />
-                      <span className="truncate text-[16px] font-semibold">{place.name}</span>
-                    </span>
-                    <span className="block truncate text-[14px] text-ink-muted">
-                      {place.kinds.map((k) => t.places.kind[k as PlaceKind]).join(' · ')}
-                      {place.free && ` · ${t.places.free}`}
-                    </span>
-                  </span>
+                  <PlaceLine place={place} />
                   <span className="shrink-0 font-mono text-[15px]">{f.decimal(distance, distance < 10 ? 1 : 0)} km</span>
                 </button>
               </li>
@@ -338,6 +377,199 @@ export function PlacesMap({ places }: { places: Place[] }) {
           <p className="text-[14px] text-ink-muted">{t.places.locateHint}</p>
         )}
       </section>
+    </div>
+  );
+}
+
+/** Строка точки в списках: цвет, название, виды и метки. */
+function PlaceLine({ place }: { place: Place }) {
+  const { t } = useI18n();
+  return (
+    <span className="min-w-0">
+      <span className="flex items-center gap-2">
+        <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: colorOf(place.kinds) }} />
+        <span className="truncate text-[16px] font-semibold">{place.name}</span>
+      </span>
+      <span className="block truncate text-[14px] text-ink-muted">
+        {[place.address, place.kinds.map((k) => t.places.kind[k as PlaceKind]).join(' · ')].filter(Boolean).join(' · ')}
+        {place.free && ` · ${t.places.free}`}
+        {place.paid && ` · ${t.places.paid}`}
+        {place.adr === 'ALLOWED' && ` · ${t.places.adrOk}`}
+        {place.adr === 'NOT_ALLOWED' && ` · ${t.places.adrNo}`}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Поиск по всем точкам всех стран: название, сеть, адрес, ближайший пункт.
+ *
+ * Список ищется в браузере (работает и без связи). «Näytä kartalla» —
+ * город или местность через геокодер на сервере, только по нажатию: вызов
+ * платный.
+ */
+function PlaceSearch({
+  places,
+  onPlace,
+  onArea,
+}: {
+  places: Place[];
+  onPlace: (place: Place) => void;
+  onArea: (lat: number, lon: number) => void;
+}) {
+  const { t } = useI18n();
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [area, setArea] = useState<'idle' | 'busy' | 'missing'>('idle');
+
+  const results = useMemo(() => (query.trim().length >= 2 ? searchPlaces(places, query, 8) : []), [places, query]);
+  const offerArea = query.trim().length >= 2;
+  /* Пункты списка: точки, затем «Näytä kartalla». */
+  const total = results.length + (offerArea ? 1 : 0);
+
+  const clear = () => {
+    setQuery('');
+    setOpen(false);
+    setArea('idle');
+    input.current?.focus();
+  };
+
+  const choosePlace = (place: Place) => {
+    setOpen(false);
+    input.current?.blur();
+    onPlace(place);
+  };
+
+  const chooseArea = async () => {
+    setArea('busy');
+    const found = await locateAreaAction(query);
+    if (found.ok) {
+      setArea('idle');
+      setOpen(false);
+      input.current?.blur();
+      onArea(found.lat, found.lon);
+    } else setArea('missing');
+  };
+
+  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => (total ? (a + 1) % total : 0));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((a) => (total ? (a - 1 + total) % total : 0));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (active < results.length) {
+        const hit = results[active];
+        if (hit) choosePlace(hit);
+      } else if (offerArea) void chooseArea();
+    } else if (e.key === 'Escape') {
+      if (query) clear();
+      else setOpen(false);
+    }
+  };
+
+  const listId = `${id}-list`;
+  const optionId = (i: number) => `${id}-opt-${i}`;
+  const shown = open && offerArea;
+
+  return (
+    <div className="relative">
+      <label htmlFor={`${id}-q`} className="sr-only">
+        {t.places.search.label}
+      </label>
+      <div className="flex h-12 items-center rounded-control border border-line bg-surface focus-within:border-accent">
+        <span aria-hidden className="pl-3.5 text-ink-muted">
+          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="m13 13 4.5 4.5" strokeLinecap="round" />
+          </svg>
+        </span>
+        <input
+          ref={input}
+          id={`${id}-q`}
+          type="search"
+          role="combobox"
+          aria-expanded={shown}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={shown ? optionId(active) : undefined}
+          autoComplete="off"
+          enterKeyHint="search"
+          value={query}
+          placeholder={t.places.search.placeholder}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+            setActive(0);
+            setArea('idle');
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+          onKeyDown={onKey}
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+        {query && (
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={clear}
+            aria-label={t.places.search.clear}
+            className="flex size-12 shrink-0 items-center justify-center text-2xl text-ink-muted"
+          >
+            ×
+          </button>
+        )}
+      </div>
+
+      {shown && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-label={t.places.search.results}
+          className="absolute inset-x-0 top-full z-20 mt-1 max-h-[60vh] divide-y divide-line overflow-auto rounded-card border border-line bg-surface shadow-lg"
+        >
+          {results.map((place, i) => (
+            <li key={place.id} id={optionId(i)} role="option" aria-selected={active === i}>
+              <button
+                type="button"
+                tabIndex={-1}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => choosePlace(place)}
+                className={cn('flex w-full items-center gap-3 px-4 py-3 text-left', active === i && 'bg-sunken')}
+              >
+                <PlaceLine place={place} />
+              </button>
+            </li>
+          ))}
+          {results.length === 0 && (
+            <li className="px-4 py-2.5 text-[14px] text-ink-muted" aria-hidden>
+              {t.places.search.none}
+            </li>
+          )}
+          <li id={optionId(results.length)} role="option" aria-selected={active === results.length}>
+            <button
+              type="button"
+              tabIndex={-1}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => void chooseArea()}
+              disabled={area === 'busy'}
+              className={cn(
+                'flex w-full items-center gap-2 px-4 py-3 text-left text-[15px] font-semibold text-accent',
+                active === results.length && 'bg-sunken',
+              )}
+            >
+              {area === 'busy' ? t.places.search.looking : `${t.places.search.showOnMap}: ${query.trim()}`}
+            </button>
+            {area === 'missing' && <p className="px-4 pb-3 text-[14px] text-warn">{t.places.search.areaMissing}</p>}
+          </li>
+        </ul>
+      )}
     </div>
   );
 }
@@ -369,9 +601,43 @@ function Chip({
   );
 }
 
+const FUEL_LABEL: Record<string, string> = {
+  LNG: 'LNG',
+  BIO_LNG: 'bio-LNG',
+  CNG: 'CNG',
+  BIOGAS: 'CBG',
+  HVO100: 'HVO100',
+};
+
 function PlaceCard({ place, distance, onClose }: { place: Place; distance: number | null; onClose: () => void }) {
-  const { t, f } = useI18n();
+  const { t, f, locale } = useI18n();
   const label = (k: string) => (t.places.detail as Record<string, string>)[k] ?? null;
+  const [card, setCard] = useState<PlaceCardData | null>(() => cards.get(place.id) ?? null);
+  const [state, setState] = useState<'ok' | 'loading' | 'failed'>(cards.has(place.id) ? 'ok' : 'loading');
+
+  useEffect(() => {
+    if (cards.has(place.id)) return;
+    let live = true;
+    placeCardAction(place.id, locale)
+      .then((data) => {
+        if (!live) return;
+        if (data) {
+          cards.set(place.id, data);
+          setCard(data);
+          setState('ok');
+        } else setState('failed');
+      })
+      .catch(() => {
+        if (live) setState('failed');
+      });
+    return () => {
+      live = false;
+    };
+  }, [place.id, locale]);
+
+  /* Мощность и разъёмы — из полей, если строки в details нет. */
+  const hasChargingRow = card?.details.some((d) => d.k === 'charging');
+  const hasFuelsRow = card?.details.some((d) => d.k === 'fuels');
 
   return (
     <article className="overflow-hidden rounded-card border border-line bg-surface">
@@ -391,58 +657,101 @@ function PlaceCard({ place, distance, onClose }: { place: Place; distance: numbe
       <div className="flex flex-col gap-2 px-4 py-3">
         <div className="flex flex-wrap gap-1.5">
           {place.free && <Tag tone="ok">{t.places.free}</Tag>}
+          {place.paid && <Tag tone="info">{t.places.paid}</Tag>}
           {place.secured && <Tag tone="ok">{t.places.secured}</Tag>}
+          {place.adr === 'ALLOWED' && <Tag tone="ok">{t.places.adrOk}</Tag>}
+          {place.adr === 'NOT_ALLOWED' && <Tag tone="bad">{t.places.adrNo}</Tag>}
           {place.sauna && <Tag>{t.places.sauna}</Tag>}
           {place.warning && <Tag tone="warn">{t.places.warning}</Tag>}
         </div>
         {place.address && <p className="text-[15px]">{place.address}</p>}
         {place.approx && <p className="text-[13px] text-warn">{t.places.approx}</p>}
-        {place.hours && (
+        {place.adr && (
           <p className="text-[15px]">
-            <span className="text-ink-muted">{t.places.hours}: </span>
-            {place.hours}
+            <span className="text-ink-muted">{t.places.detail.adr}: </span>
+            {place.adr === 'ALLOWED' ? t.places.adrAllowedText : t.places.adrNotAllowedText}
           </p>
         )}
-        {place.details.map((d, i) => (
+        {state === 'loading' && <p className="text-[14px] text-ink-muted">{t.places.loading}</p>}
+        {state === 'failed' && <p className="text-[14px] text-warn">{t.places.loadFailed}</p>}
+        {card?.hours && (
+          <p className="text-[15px]">
+            <span className="text-ink-muted">{t.places.hours}: </span>
+            {card.hours}
+          </p>
+        )}
+        {card && card.fuels.length > 0 && !hasFuelsRow && (
+          <p className="text-[15px]">
+            <span className="text-ink-muted">{t.places.detail.fuels}: </span>
+            {card.fuels.map((x) => FUEL_LABEL[x] ?? x).join(', ')}
+          </p>
+        )}
+        {card && place.kinds.includes('CHARGING') && !hasChargingRow && (card.chargeKw || card.connectors.length > 0) && (
+          <p className="text-[15px]">
+            <span className="text-ink-muted">{t.places.detail.charging}: </span>
+            {[card.chargeKw ? `${card.chargeKw} kW` : null, card.connectors.join(', ') || null]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        )}
+        {card?.details.map((d, i) => (
           <p key={i} className="text-[15px] leading-relaxed">
             {label(d.k) && <span className="text-ink-muted">{label(d.k)}: </span>}
             {d.text}
           </p>
         ))}
+        {card?.website && (
+          <a href={card.website} target="_blank" rel="noreferrer" className="break-all text-[15px] font-semibold text-accent underline">
+            {t.places.detail.website}
+          </a>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-2 px-4 pb-4">
+        {card?.bookingUrl && (
+          <a
+            href={card.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="col-span-2 flex h-12 items-center justify-center rounded-control border border-accent text-[16px] font-semibold text-accent"
+          >
+            {card.provider ? `${t.places.book} · ${card.provider}` : t.places.book}
+          </a>
+        )}
         <a
           href={navigateUrl(place)}
           target="_blank"
           rel="noreferrer"
           className={cn(
             'flex h-12 items-center justify-center rounded-control bg-accent text-[16px] font-semibold text-accent-ink',
-            !place.phone && 'col-span-2',
+            !card?.phone && 'col-span-2',
           )}
         >
           {t.places.navigate}
         </a>
-        {place.phone && (
+        {card?.phone && (
           <a
-            href={`tel:${place.phone.replace(/\s+/g, '')}`}
+            href={`tel:${card.phone.replace(/\s+/g, '')}`}
             className="flex h-12 items-center justify-center rounded-control border border-line text-[16px] font-semibold"
           >
             {t.places.call}
           </a>
         )}
+        <CorrectionButton place={place} />
       </div>
     </article>
   );
 }
 
-function Tag({ tone, children }: { tone?: 'ok' | 'warn'; children: React.ReactNode }) {
+function Tag({ tone, children }: { tone?: 'ok' | 'warn' | 'bad' | 'info'; children: React.ReactNode }) {
   return (
     <span
       className={cn(
         'rounded-pill border px-2.5 py-0.5 text-[13px] font-semibold',
         tone === 'ok' && 'border-ok/40 bg-ok/10 text-ok',
         tone === 'warn' && 'border-warn/40 bg-warn/10 text-warn',
+        tone === 'bad' && 'border-danger/40 bg-danger/10 text-danger',
+        tone === 'info' && 'border-accent/40 bg-accent/10 text-accent',
         !tone && 'border-line text-ink-muted',
       )}
     >

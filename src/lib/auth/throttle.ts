@@ -21,7 +21,7 @@ export type ThrottleRule = { limit: number; seconds: number };
  * sha256 от почты перебирается по словарю адресов за минуты, с ключом —
  * не перебирается вовсе.
  */
-function fingerprint(value: string): string {
+export function fingerprint(value: string): string {
   return createHmac('sha256', supabaseSecretKey())
     .update(value.trim().toLowerCase())
     .digest('hex')

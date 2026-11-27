@@ -47,7 +47,7 @@ type Texts = {
 const fi: Texts = {
   signature: 'RAHTIS-tiimi',
   neverAsk: 'Emme koskaan kysy salasanaasi sähköpostitse emmekä puhelimitse.',
-  tagline: 'Kuljetusten hallinta ja rahtipörssi · Pohjois-Eurooppa',
+  tagline: 'Kuljetusten hallinta ja rahtipörssi · Eurooppa',
   greeting: 'Hei,',
   subject: (company) => `${company} kutsuu sinut RAHTIS-kuljettajasovellukseen`,
   heading: 'Kutsu RAHTIS-kuljettajasovellukseen',
@@ -67,7 +67,7 @@ const fi: Texts = {
 const en: Texts = {
   signature: 'The RAHTIS team',
   neverAsk: 'We never ask for your password by email or over the phone.',
-  tagline: 'Transport management and freight exchange · Northern Europe',
+  tagline: 'Transport management and freight exchange · Europe',
   greeting: 'Hello,',
   subject: (company) => `${company} invites you to the RAHTIS driver app`,
   heading: 'Invitation to the RAHTIS driver app',
@@ -87,7 +87,7 @@ const en: Texts = {
 const sv: Texts = {
   signature: 'RAHTIS-teamet',
   neverAsk: 'Vi frågar aldrig efter ditt lösenord via e-post eller telefon.',
-  tagline: 'Transportledning och lastbörs · Nordeuropa',
+  tagline: 'Transportledning och lastbörs · Europa',
   greeting: 'Hej,',
   subject: (company) => `${company} bjuder in dig till RAHTIS förarapp`,
   heading: 'Inbjudan till RAHTIS förarapp',
@@ -107,7 +107,7 @@ const sv: Texts = {
 const et: Texts = {
   signature: 'RAHTIS meeskond',
   neverAsk: 'Me ei küsi kunagi sinu parooli e-posti ega telefoni teel.',
-  tagline: 'Veokorraldus ja veobörs · Põhja-Euroopa',
+  tagline: 'Veokorraldus ja veobörs · Euroopa',
   greeting: 'Tere!',
   subject: (company) => `${company} kutsub sind RAHTISe juhi rakendusse`,
   heading: 'Kutse RAHTISe juhi rakendusse',
@@ -127,7 +127,7 @@ const et: Texts = {
 const ru: Texts = {
   signature: 'Команда RAHTIS',
   neverAsk: 'Мы никогда не спрашиваем ваш пароль по электронной почте или по телефону.',
-  tagline: 'Управление перевозками и биржа грузов · Северная Европа',
+  tagline: 'Управление перевозками и биржа грузов · Европа',
   greeting: 'Здравствуйте!',
   subject: (company) => `${company} приглашает вас в приложение водителя RAHTIS`,
   heading: 'Приглашение в приложение водителя RAHTIS',
@@ -147,7 +147,7 @@ const ru: Texts = {
 const de: Texts = {
   signature: 'Ihr RAHTIS-Team',
   neverAsk: 'Wir fragen Sie niemals per E-Mail oder Telefon nach Ihrem Passwort.',
-  tagline: 'Transportmanagement und Frachtenbörse · Nordeuropa',
+  tagline: 'Transportmanagement und Frachtenbörse · Europa',
   greeting: 'Guten Tag,',
   subject: (company) => `${company} lädt Sie zur RAHTIS Fahrer-App ein`,
   heading: 'Einladung zur RAHTIS Fahrer-App',
@@ -167,7 +167,7 @@ const de: Texts = {
 const pl: Texts = {
   signature: 'Zespół RAHTIS',
   neverAsk: 'Nigdy nie prosimy o hasło e-mailem ani telefonicznie.',
-  tagline: 'Zarządzanie transportem i giełda ładunków · Europa Północna',
+  tagline: 'Zarządzanie transportem i giełda ładunków · Europa',
   greeting: 'Dzień dobry,',
   subject: (company) => `${company} zaprasza Cię do aplikacji kierowcy RAHTIS`,
   heading: 'Zaproszenie do aplikacji kierowcy RAHTIS',
@@ -187,7 +187,7 @@ const pl: Texts = {
 const lt: Texts = {
   signature: 'RAHTIS komanda',
   neverAsk: 'Niekada neprašome tavo slaptažodžio el. paštu ar telefonu.',
-  tagline: 'Transporto valdymas ir krovinių birža · Šiaurės Europa',
+  tagline: 'Transporto valdymas ir krovinių birža · Europa',
   greeting: 'Sveiki,',
   subject: (company) => `${company} kviečia tave į RAHTIS vairuotojo programėlę`,
   heading: 'Kvietimas į RAHTIS vairuotojo programėlę',
@@ -207,7 +207,7 @@ const lt: Texts = {
 const lv: Texts = {
   signature: 'RAHTIS komanda',
   neverAsk: 'Mēs nekad neprasām Jūsu paroli e-pastā vai pa tālruni.',
-  tagline: 'Transporta vadība un kravu birža · Ziemeļeiropa',
+  tagline: 'Transporta vadība un kravu birža · Eiropa',
   greeting: 'Labdien!',
   subject: (company) => `${company} aicina Jūs uz RAHTIS vadītāja lietotni`,
   heading: 'Uzaicinājums uz RAHTIS vadītāja lietotni',
@@ -227,7 +227,7 @@ const lv: Texts = {
 const nl: Texts = {
   signature: 'Het RAHTIS-team',
   neverAsk: 'Wij vragen u nooit per e-mail of telefoon om uw wachtwoord.',
-  tagline: 'Transportbeheer en vrachtbeurs · Noord-Europa',
+  tagline: 'Transportbeheer en vrachtbeurs · Europa',
   greeting: 'Hallo,',
   subject: (company) => `${company} nodigt u uit voor de RAHTIS-chauffeursapp`,
   heading: 'Uitnodiging voor de RAHTIS-chauffeursapp',
@@ -247,7 +247,7 @@ const nl: Texts = {
 const fr: Texts = {
   signature: 'L’équipe RAHTIS',
   neverAsk: 'Nous ne vous demandons jamais votre mot de passe par e-mail ou par téléphone.',
-  tagline: 'Gestion des transports et bourse de fret · Europe du Nord',
+  tagline: 'Gestion des transports et bourse de fret · Europe',
   greeting: 'Bonjour,',
   subject: (company) => `${company} vous invite sur l’application chauffeur RAHTIS`,
   heading: 'Invitation à l’application chauffeur RAHTIS',
@@ -267,7 +267,7 @@ const fr: Texts = {
 const ro: Texts = {
   signature: 'Echipa RAHTIS',
   neverAsk: 'Nu vă cerem niciodată parola prin e-mail sau la telefon.',
-  tagline: 'Managementul transporturilor și bursă de mărfuri · Europa de Nord',
+  tagline: 'Managementul transporturilor și bursă de mărfuri · Europa',
   greeting: 'Bună ziua,',
   subject: (company) => `${company} vă invită în aplicația RAHTIS pentru șoferi`,
   heading: 'Invitație în aplicația RAHTIS pentru șoferi',

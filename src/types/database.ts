@@ -254,6 +254,66 @@ export type Database = {
           },
         ]
       }
+      country_waitlist: {
+        Row: {
+          id: string
+          country: string
+          company_name: string
+          contact_name: string | null
+          email: string
+          phone: string | null
+          role: string
+          vehicles: number | null
+          comment: string | null
+          partner_code: string | null
+          locale: string
+          consent_at: string
+          created_at: string
+          updated_at: string
+          notified_at: string | null
+          status: string
+          status_changed_at: string | null
+        }
+        Insert: {
+          id?: string
+          country: string
+          company_name: string
+          contact_name?: string | null
+          email: string
+          phone?: string | null
+          role: string
+          vehicles?: number | null
+          comment?: string | null
+          partner_code?: string | null
+          locale: string
+          consent_at: string
+          created_at?: string
+          updated_at?: string
+          notified_at?: string | null
+          status?: string
+          status_changed_at?: string | null
+        }
+        Update: {
+          id?: string
+          country?: string
+          company_name?: string
+          contact_name?: string | null
+          email?: string
+          phone?: string | null
+          role?: string
+          vehicles?: number | null
+          comment?: string | null
+          partner_code?: string | null
+          locale?: string
+          consent_at?: string
+          created_at?: string
+          updated_at?: string
+          notified_at?: string | null
+          status?: string
+          status_changed_at?: string | null
+        }
+        Relationships: []
+      }
       allowance_rates: {
         Row: {
           country: string
@@ -2605,13 +2665,78 @@ export type Database = {
           },
         ]
       }
+      driver_place_suggestions: {
+        Row: {
+          company_id: string | null
+          created_at: string
+          driver_id: string
+          duplicate_of: string | null
+          id: string
+          kind: string
+          lat: number
+          lon: number
+          operator_note: string | null
+          payload: Json
+          photo_path: string | null
+          place_id: string | null
+          published_place_id: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          company_id?: string | null
+          created_at?: string
+          driver_id: string
+          duplicate_of?: string | null
+          id?: string
+          kind: string
+          lat: number
+          lon: number
+          operator_note?: string | null
+          payload?: Json
+          photo_path?: string | null
+          place_id?: string | null
+          published_place_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string | null
+          created_at?: string
+          driver_id?: string
+          duplicate_of?: string | null
+          id?: string
+          kind?: string
+          lat?: number
+          lon?: number
+          operator_note?: string | null
+          payload?: Json
+          photo_path?: string | null
+          place_id?: string | null
+          published_place_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       driver_places: {
         Row: {
           address: string | null
+          adr: string | null
           approx: boolean
+          booking_url: string | null
+          charge_kw: number | null
+          connectors: string[]
           country: string
           details: Json
           free: boolean
+          fuels: string[]
           hours_en: string | null
           hours_fi: string | null
           id: string
@@ -2621,18 +2746,28 @@ export type Database = {
           name_en: string
           name_fi: string
           network: string | null
+          paid: boolean
           phone: string | null
+          provider: string | null
           sauna: boolean
           secured: boolean
+          source: string
+          truck_bays: number | null
           updated_at: string
           warning: boolean
+          website: string | null
         }
         Insert: {
           address?: string | null
+          adr?: string | null
           approx?: boolean
+          booking_url?: string | null
+          charge_kw?: number | null
+          connectors?: string[]
           country: string
           details?: Json
           free?: boolean
+          fuels?: string[]
           hours_en?: string | null
           hours_fi?: string | null
           id: string
@@ -2642,18 +2777,28 @@ export type Database = {
           name_en: string
           name_fi: string
           network?: string | null
+          paid?: boolean
           phone?: string | null
+          provider?: string | null
           sauna?: boolean
           secured?: boolean
+          source?: string
+          truck_bays?: number | null
           updated_at?: string
           warning?: boolean
+          website?: string | null
         }
         Update: {
           address?: string | null
+          adr?: string | null
           approx?: boolean
+          booking_url?: string | null
+          charge_kw?: number | null
+          connectors?: string[]
           country?: string
           details?: Json
           free?: boolean
+          fuels?: string[]
           hours_en?: string | null
           hours_fi?: string | null
           id?: string
@@ -2663,11 +2808,16 @@ export type Database = {
           name_en?: string
           name_fi?: string
           network?: string | null
+          paid?: boolean
           phone?: string | null
+          provider?: string | null
           sauna?: boolean
           secured?: boolean
+          source?: string
+          truck_bays?: number | null
           updated_at?: string
           warning?: boolean
+          website?: string | null
         }
         Relationships: []
       }
@@ -8216,6 +8366,25 @@ export type Database = {
         Args: { p_id: string; p_refunded_on: string | null }
         Returns: undefined
       }
+      admin_place_suggestion_publish: {
+        Args: { p_country?: string; p_id: string; p_name?: string }
+        Returns: string | null
+      }
+      admin_place_suggestion_decide: {
+        Args: { p_duplicate_of?: string; p_id: string; p_note?: string; p_status: string }
+        Returns: boolean
+      }
+      driver_place_suggest: {
+        Args: {
+          p_kind: string
+          p_lat?: number
+          p_lon?: number
+          p_payload: Json
+          p_photo_path?: string
+          p_place_id?: string
+        }
+        Returns: string
+      }
       admin_set_reconciled: {
         Args: { p_done: boolean; p_month: string; p_note?: string }
         Returns: undefined
@@ -8258,6 +8427,35 @@ export type Database = {
         }
         Returns: string
       }
+      join_country_waitlist: {
+        Args: {
+          p_comment: string
+          p_company_name: string
+          p_contact_name: string
+          p_country: string
+          p_email: string
+          p_email_hash: string
+          p_ip_hash: string
+          p_locale: string
+          p_partner_code: string
+          p_phone: string
+          p_role: string
+          p_vehicles: number | null
+        }
+        Returns: {
+          entry_id: string | null
+          outcome: string
+        }[]
+      }
+      admin_set_country_waitlist_status: {
+        Args: { p_id: string; p_status: string }
+        Returns: string | null
+      }
+      admin_remove_country_waitlist: {
+        Args: { p_id: string }
+        Returns: boolean
+      }
+      prune_country_waitlist: { Args: never; Returns: number }
       abandon_order: {
         Args: { p_order_id: string; p_reason?: string }
         Returns: {

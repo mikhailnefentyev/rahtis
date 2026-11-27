@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { planImport } from '../src/lib/driverPlaces/importPlan.ts';
 
 for (const file of ['.env.local', '.env']) {
   if (!fs.existsSync(file)) continue;
@@ -37,30 +38,56 @@ const { places } = JSON.parse(fs.readFileSync(file, 'utf8'));
 const { createClient } = await import('@supabase/supabase-js');
 const db = createClient(url, key, { auth: { persistSession: false } });
 
-const rows = places.map((p) => ({ ...p, updated_at: new Date().toISOString() }));
+/*
+ * Необязательные поля (газ, зарядка, ADR, партнёр) в файле есть не у
+ * всех точек: в пачке upsert у всех строк должны быть одни колонки,
+ * иначе пропущенное станет NULL вместо значения по умолчанию.
+ */
+const DEFAULTS = {
+  paid: false,
+  provider: null,
+  booking_url: null,
+  fuels: [],
+  charge_kw: null,
+  connectors: [],
+  truck_bays: null,
+  website: null,
+  adr: null,
+};
+const rows = places.map((p) => ({ ...DEFAULTS, ...p, updated_at: new Date().toISOString() }));
 
-for (let i = 0; i < rows.length; i += 200) {
-  const { error } = await db.from('driver_places').upsert(rows.slice(i, i + 200), { onConflict: 'id' });
+/*
+ * Только свои точки (source = DATASET): опубликованные из предложений
+ * водителей и партнёрские не перезаписываются и не удаляются.
+ */
+const existing = [];
+for (let from = 0; ; from += 1000) {
+  const { data, error } = await db.from('driver_places').select('id, source').order('id').range(from, from + 999);
+  if (error) {
+    console.error('Список точек не прочитан:', error.message);
+    process.exit(1);
+  }
+  existing.push(...data);
+  if (data.length < 1000) break;
+}
+const plan = planImport(rows, existing);
+
+for (let i = 0; i < plan.upsert.length; i += 200) {
+  const { error } = await db.from('driver_places').upsert(plan.upsert.slice(i, i + 200), { onConflict: 'id' });
   if (error) {
     console.error('Загрузка не прошла:', error.message);
     process.exit(1);
   }
 }
 
-/* Точки, которых больше нет в файле. */
-const { data: existing, error: listError } = await db.from('driver_places').select('id');
-if (listError) {
-  console.error('Список точек не прочитан:', listError.message);
-  process.exit(1);
-}
-const keep = new Set(rows.map((r) => r.id));
-const stale = (existing ?? []).map((r) => r.id).filter((id) => !keep.has(id));
-if (stale.length) {
-  const { error } = await db.from('driver_places').delete().in('id', stale);
+for (let i = 0; i < plan.remove.length; i += 200) {
+  const { error } = await db.from('driver_places').delete().eq('source', 'DATASET').in('id', plan.remove.slice(i, i + 200));
   if (error) {
     console.error('Лишние точки не удалены:', error.message);
     process.exit(1);
   }
 }
 
-console.log(`Точек загружено: ${rows.length}, удалено устаревших: ${stale.length}.`);
+console.log(
+  `Точек загружено: ${plan.upsert.length}, удалено устаревших: ${plan.remove.length}, пропущено (точки водителей и партнёров с тем же id): ${plan.skipped.length}.`,
+);

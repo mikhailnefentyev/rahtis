@@ -93,7 +93,7 @@ type NoticeTexts = {
 const fi: NoticeTexts = {
   signature: 'RAHTIS-tiimi',
   neverAsk: 'Emme koskaan kysy salasanaanne sähköpostitse emmekä puhelimitse.',
-  tagline: 'Kuljetusten hallinta ja rahtipörssi · Pohjois-Eurooppa',
+  tagline: 'Kuljetusten hallinta ja rahtipörssi · Eurooppa',
   greeting: 'Hei,',
   subject: 'RAHTIS · Alihankintamalli päättyy – keikoista ei enää peritä prosenttia',
   heading: 'Keikoista ei enää peritä prosenttia: alihankintamalli päättyy',
@@ -123,7 +123,7 @@ const fi: NoticeTexts = {
 const en: NoticeTexts = {
   signature: 'The RAHTIS team',
   neverAsk: 'We never ask for your password by email or over the phone.',
-  tagline: 'Transport management and freight exchange · Northern Europe',
+  tagline: 'Transport management and freight exchange · Europe',
   greeting: 'Hello,',
   subject: 'RAHTIS · The subcontract model is ending – no more commission on jobs',
   heading: 'No more commission on jobs: the subcontract model is ending',
@@ -153,7 +153,7 @@ const en: NoticeTexts = {
 const sv: NoticeTexts = {
   signature: 'RAHTIS-teamet',
   neverAsk: 'Vi frågar aldrig efter ert lösenord via e-post eller telefon.',
-  tagline: 'Transportledning och lastbörs · Nordeuropa',
+  tagline: 'Transportledning och lastbörs · Europa',
   greeting: 'Hej,',
   subject: 'RAHTIS · Underleverantörsmodellen upphör – ingen procentavgift på körningar',
   heading: 'Ingen procentavgift på körningar: underleverantörsmodellen upphör',
@@ -183,7 +183,7 @@ const sv: NoticeTexts = {
 const ru: NoticeTexts = {
   signature: 'Команда RAHTIS',
   neverAsk: 'Мы никогда не спрашиваем ваш пароль по электронной почте или по телефону.',
-  tagline: 'Управление перевозками и биржа грузов · Северная Европа',
+  tagline: 'Управление перевозками и биржа грузов · Европа',
   greeting: 'Здравствуйте!',
   subject: 'RAHTIS · Режим подряда прекращается – без процентов с рейсов',
   heading: 'Без процентов с рейсов: режим подряда прекращается',
@@ -213,7 +213,7 @@ const ru: NoticeTexts = {
 const pl: NoticeTexts = {
   signature: 'Zespół RAHTIS',
   neverAsk: 'Nigdy nie prosimy o hasło e-mailem ani telefonicznie.',
-  tagline: 'Zarządzanie transportem i giełda ładunków · Europa Północna',
+  tagline: 'Zarządzanie transportem i giełda ładunków · Europa',
   greeting: 'Dzień dobry,',
   subject: 'RAHTIS · Koniec modelu podwykonawstwa – bez prowizji od kursów',
   heading: 'Bez prowizji od kursów: wycofujemy model podwykonawstwa',
@@ -243,7 +243,7 @@ const pl: NoticeTexts = {
 const de: NoticeTexts = {
   signature: 'Ihr RAHTIS-Team',
   neverAsk: 'Wir fragen Sie niemals per E-Mail oder Telefon nach Ihrem Passwort.',
-  tagline: 'Transportmanagement und Frachtenbörse · Nordeuropa',
+  tagline: 'Transportmanagement und Frachtenbörse · Europa',
   greeting: 'Guten Tag,',
   subject: 'RAHTIS · Das Subunternehmer-Modell endet – keine Provision mehr auf Aufträge',
   heading: 'Keine Provision mehr auf Aufträge: Das Subunternehmer-Modell endet',
@@ -273,7 +273,7 @@ const de: NoticeTexts = {
 const et: NoticeTexts = {
   signature: 'RAHTIS meeskond',
   neverAsk: 'Me ei küsi kunagi teie parooli e-posti ega telefoni teel.',
-  tagline: 'Veokorraldus ja veobörs · Põhja-Euroopa',
+  tagline: 'Veokorraldus ja veobörs · Euroopa',
   greeting: 'Tere!',
   subject: 'RAHTIS · Alltöövõtumudel lõpeb – vedudelt enam protsenti ei võeta',
   heading: 'Vedudelt enam protsenti ei võeta: alltöövõtumudel lõpeb',
@@ -303,7 +303,7 @@ const et: NoticeTexts = {
 const lv: NoticeTexts = {
   signature: 'RAHTIS komanda',
   neverAsk: 'Mēs nekad neprasām Jūsu paroli e-pastā vai pa tālruni.',
-  tagline: 'Transporta vadība un kravu birža · Ziemeļeiropa',
+  tagline: 'Transporta vadība un kravu birža · Eiropa',
   greeting: 'Labdien!',
   subject: 'RAHTIS · Apakšuzņēmēja režīms beidzas – bez procentiem no pārvadājumiem',
   heading: 'Bez procentiem no pārvadājumiem: apakšuzņēmēja režīms beidzas',
@@ -333,7 +333,7 @@ const lv: NoticeTexts = {
 const lt: NoticeTexts = {
   signature: 'RAHTIS komanda',
   neverAsk: 'Niekada neprašome Jūsų slaptažodžio el. paštu ar telefonu.',
-  tagline: 'Transporto valdymas ir krovinių birža · Šiaurės Europa',
+  tagline: 'Transporto valdymas ir krovinių birža · Europa',
   greeting: 'Laba diena,',
   subject: 'RAHTIS · Subrangos režimas baigiasi – jokių procentų nuo pervežimų',
   heading: 'Jokių procentų nuo pervežimų: subrangos režimas baigiasi',
