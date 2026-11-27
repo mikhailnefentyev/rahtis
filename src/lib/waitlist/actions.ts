@@ -72,8 +72,12 @@ export async function joinWaitlistAction(_prev: WaitlistState, formData: FormDat
   }
   if (row.outcome === 'THROTTLED') return { error: w.tooMany, done: false };
 
-  /* Повтор с той же почтой и страной обновил строку — новых писем не шлём. */
-  if (row.outcome === 'CREATED') {
+  /*
+   * Повтор с той же почтой и страной (UPDATED) — новых писем не шлём.
+   * CREATED_QUIET — исчерпан общий потолок подтверждений (50 в час на
+   * сайт, миграция 20261208800000): оператору пишем, человеку — нет.
+   */
+  if (row.outcome === 'CREATED' || row.outcome === 'CREATED_QUIET') {
     const operator = operatorInbox();
     try {
       await sendEmail(
@@ -95,19 +99,13 @@ export async function joinWaitlistAction(_prev: WaitlistState, formData: FormDat
     } catch (cause) {
       console.error('waitlist: письмо оператору не ушло:', cause instanceof Error ? cause.message : cause);
     }
-    try {
-      await sendEmail(
-        countryWaitlistEmail({
-          to: v.email,
-          toName: v.contactName,
-          country: v.country,
-          companyName: v.companyName,
-          locale,
-          operatorEmail: operator,
-        }),
-      );
-    } catch (cause) {
-      console.error('waitlist: подтверждение не ушло:', cause instanceof Error ? cause.message : cause);
+    /* Адрес не проверен — в письме ни слова из формы, только страна из нашего списка. */
+    if (row.outcome === 'CREATED') {
+      try {
+        await sendEmail(countryWaitlistEmail({ to: v.email, country: v.country, locale, operatorEmail: operator }));
+      } catch (cause) {
+        console.error('waitlist: подтверждение не ушло:', cause instanceof Error ? cause.message : cause);
+      }
     }
   }
 

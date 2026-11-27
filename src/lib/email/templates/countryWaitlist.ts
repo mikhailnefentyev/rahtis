@@ -11,12 +11,15 @@ export const COUNTRY_WAITLIST_OPERATOR_TEMPLATE = 'waitlist.new_entry';
  *
  * Reply-To — ящик оператора: «ответьте на письмо, и мы удалим данные»
  * должно доходить до человека, а не до noreply.
+ *
+ * Адрес никто не проверял, поэтому в письме нет ничего из формы — ни
+ * компании, ни имени (даже в заголовке «Кому»), ни комментария: иначе
+ * форма становится способом отправить свой текст на чужой адрес от
+ * имени RAHTIS. Только наш текст и страна из нашего списка.
  */
 export function countryWaitlistEmail(input: {
   to: string;
-  toName: string | null;
   country: string;
-  companyName: string;
   locale: string;
   operatorEmail: string;
 }): EmailMessage {
@@ -24,7 +27,7 @@ export function countryWaitlistEmail(input: {
   return {
     template: COUNTRY_WAITLIST_TEMPLATE,
     to: input.to,
-    toName: input.toName,
+    toName: null,
     replyTo: input.operatorEmail,
     subject: c.subject,
     text: renderText({ heading: c.heading, blocks: c.blocks, operatorEmail: input.operatorEmail, signature: c.signature, neverAsk: c.neverAsk }),

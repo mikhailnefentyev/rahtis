@@ -32,7 +32,6 @@ type Texts = {
   promise: string;
   routes: string;
   country: string;
-  company: string;
   withdraw: string;
 };
 
@@ -49,7 +48,6 @@ const fi: Texts = {
   promise: 'Lähetämme tähän osoitteeseen viestin, kun RAHTIS avautuu maassanne.',
   routes: 'Maanne kautta kulkevia reittejä voi jo nyt käyttää tilauksissa: palvelun maissa toimivat yritykset voivat julkaista kuljetuksia, joiden nouto, toimitus tai kauttakulku on maassanne.',
   country: 'Maa',
-  company: 'Yritys',
   withdraw: 'Jos haluatte, että poistamme tietonne listalta, vastatkaa tähän viestiin. Muussa tapauksessa tiedot poistetaan 24 kuukauden kuluttua.',
 };
 
@@ -66,7 +64,6 @@ const en: Texts = {
   promise: 'We will email you at this address when RAHTIS opens in your country.',
   routes: 'Routes through your country can already be used in orders: companies in the countries where RAHTIS operates can publish transports with pickup, delivery or transit in your country.',
   country: 'Country',
-  company: 'Company',
   withdraw: 'If you would like us to remove your details from the list, just reply to this email. Otherwise they are deleted after 24 months.',
 };
 
@@ -83,7 +80,6 @@ const sv: Texts = {
   promise: 'Vi skickar ett meddelande till den här adressen när RAHTIS öppnar i ert land.',
   routes: 'Rutter genom ert land kan redan användas i beställningar: företag i länder där RAHTIS finns kan publicera transporter med upphämtning, leverans eller transit i ert land.',
   country: 'Land',
-  company: 'Företag',
   withdraw: 'Om ni vill att vi tar bort era uppgifter från listan räcker det att svara på det här meddelandet. Annars raderas de efter 24 månader.',
 };
 
@@ -100,7 +96,6 @@ const et: Texts = {
   promise: 'Saadame sellele aadressile kirja, kui RAHTIS teie riigis avatakse.',
   routes: 'Teie riiki läbivaid marsruute saab tellimustes juba kasutada: RAHTIS-e riikide ettevõtted saavad avaldada vedusid, mille pealelaadimine, mahalaadimine või transiit on teie riigis.',
   country: 'Riik',
-  company: 'Ettevõte',
   withdraw: 'Kui soovite, et eemaldaksime teie andmed nimekirjast, vastake sellele kirjale. Vastasel juhul kustutatakse andmed 24 kuu pärast.',
 };
 
@@ -117,7 +112,6 @@ const ru: Texts = {
   promise: 'Мы напишем на этот адрес, когда RAHTIS начнёт работать в вашей стране.',
   routes: 'Маршруты через вашу страну уже можно использовать в заказах: компании из стран, где работает RAHTIS, могут публиковать перевозки с погрузкой, выгрузкой или транзитом в вашей стране.',
   country: 'Страна',
-  company: 'Компания',
   withdraw: 'Если вы хотите, чтобы мы удалили ваши данные из списка, просто ответьте на это письмо. Иначе они будут удалены через 24 месяца.',
 };
 
@@ -134,7 +128,6 @@ const de: Texts = {
   promise: 'Wir schreiben Ihnen an diese Adresse, sobald RAHTIS in Ihrem Land startet.',
   routes: 'Strecken durch Ihr Land können schon jetzt in Aufträgen genutzt werden: Unternehmen aus den RAHTIS-Ländern können Transporte mit Abholung, Zustellung oder Transit in Ihrem Land veröffentlichen.',
   country: 'Land',
-  company: 'Unternehmen',
   withdraw: 'Wenn wir Ihre Daten von der Liste löschen sollen, antworten Sie einfach auf diese E-Mail. Andernfalls werden sie nach 24 Monaten gelöscht.',
 };
 
@@ -151,7 +144,6 @@ const pl: Texts = {
   promise: 'Napiszemy na ten adres, gdy RAHTIS zacznie działać w Państwa kraju.',
   routes: 'Trasy przez Państwa kraj można już wykorzystywać w zleceniach: firmy z krajów, w których działa RAHTIS, mogą publikować przewozy z załadunkiem, rozładunkiem lub tranzytem w Państwa kraju.',
   country: 'Kraj',
-  company: 'Firma',
   withdraw: 'Jeśli chcą Państwo, abyśmy usunęli dane z listy, wystarczy odpowiedzieć na tę wiadomość. W przeciwnym razie zostaną usunięte po 24 miesiącach.',
 };
 
@@ -168,7 +160,6 @@ const lt: Texts = {
   promise: 'Parašysime šiuo adresu, kai RAHTIS pradės veikti jūsų šalyje.',
   routes: 'Maršrutus per jūsų šalį jau galima naudoti užsakymuose: įmonės iš šalių, kuriose veikia RAHTIS, gali skelbti pervežimus su pakrovimu, iškrovimu ar tranzitu jūsų šalyje.',
   country: 'Šalis',
-  company: 'Įmonė',
   withdraw: 'Jei norite, kad pašalintume jūsų duomenis iš sąrašo, tiesiog atsakykite į šį laišką. Kitu atveju jie bus ištrinti po 24 mėnesių.',
 };
 
@@ -185,7 +176,6 @@ const lv: Texts = {
   promise: 'Mēs rakstīsim uz šo adresi, kad RAHTIS sāks darboties Jūsu valstī.',
   routes: 'Maršrutus caur Jūsu valsti jau tagad var izmantot pasūtījumos: uzņēmumi no valstīm, kurās darbojas RAHTIS, var publicēt pārvadājumus ar iekraušanu, izkraušanu vai tranzītu Jūsu valstī.',
   country: 'Valsts',
-  company: 'Uzņēmums',
   withdraw: 'Ja vēlaties, lai mēs dzēstu Jūsu datus no saraksta, vienkārši atbildiet uz šo e-pastu. Pretējā gadījumā tie tiks dzēsti pēc 24 mēnešiem.',
 };
 
@@ -202,7 +192,6 @@ const nl: Texts = {
   promise: 'We sturen een bericht naar dit adres zodra RAHTIS in uw land beschikbaar is.',
   routes: 'Routes door uw land kunnen nu al in opdrachten worden gebruikt: bedrijven uit landen waar RAHTIS actief is, kunnen transporten publiceren met laden, lossen of doorvoer in uw land.',
   country: 'Land',
-  company: 'Bedrijf',
   withdraw: 'Wilt u dat we uw gegevens van de lijst verwijderen? Beantwoord dan gewoon deze e-mail. Anders worden ze na 24 maanden verwijderd.',
 };
 
@@ -219,7 +208,6 @@ const fr: Texts = {
   promise: 'Nous vous écrirons à cette adresse dès que RAHTIS sera disponible dans votre pays.',
   routes: 'Les itinéraires passant par votre pays peuvent déjà être utilisés dans les commandes : les entreprises des pays où RAHTIS est présent peuvent publier des transports avec chargement, livraison ou transit dans votre pays.',
   country: 'Pays',
-  company: 'Entreprise',
   withdraw: 'Si vous souhaitez que nous retirions vos données de la liste, il vous suffit de répondre à cet e-mail. À défaut, elles sont supprimées au bout de 24 mois.',
 };
 
@@ -236,7 +224,6 @@ const ro: Texts = {
   promise: 'Vă vom scrie la această adresă când RAHTIS devine disponibil în țara dumneavoastră.',
   routes: 'Rutele prin țara dumneavoastră pot fi folosite deja în comenzi: companiile din țările în care funcționează RAHTIS pot publica transporturi cu încărcare, descărcare sau tranzit în țara dumneavoastră.',
   country: 'Țara',
-  company: 'Compania',
   withdraw: 'Dacă doriți să vă ștergem datele din listă, este suficient să răspundeți la acest e-mail. În caz contrar, ele sunt șterse după 24 de luni.',
 };
 
@@ -261,8 +248,11 @@ export function waitlistCountryName(locale: string, code: string): string {
   }
 }
 
-/** Содержание письма-подтверждения на языке сайта; незнакомый язык — английский. */
-export function countryWaitlistContent(locale: string, input: { country: string; companyName: string }): CountryWaitlistContent {
+/**
+ * Содержание письма-подтверждения на языке сайта; незнакомый язык — английский.
+ * Только наш текст и страна: адрес не проверен, текста из формы в письме нет.
+ */
+export function countryWaitlistContent(locale: string, input: { country: string }): CountryWaitlistContent {
   const known = Object.prototype.hasOwnProperty.call(TEXTS, locale);
   const t = known ? TEXTS[locale as Locale] : TEXTS.en;
   const lang = known ? locale : 'en';
@@ -272,10 +262,7 @@ export function countryWaitlistContent(locale: string, input: { country: string;
     { kind: 'text', value: t.thanks },
     {
       kind: 'facts',
-      rows: [
-        [t.country, waitlistCountryName(lang, input.country)],
-        [t.company, input.companyName.trim()],
-      ],
+      rows: [[t.country, waitlistCountryName(lang, input.country)]],
     },
     { kind: 'text', value: t.notYet },
     { kind: 'text', value: t.promise },

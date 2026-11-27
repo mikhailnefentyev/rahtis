@@ -1,10 +1,10 @@
 /*
  * Письма листа ожидания стран. Запуск: npm test.
  *
- * На каждом из двенадцати языков: своя тема, страна и компания в
- * фактах, честное «пока не работаем», обещание письма, маршруты через
- * страну и как отозвать согласие; незнакомый язык — английский;
- * компания экранируется в HTML. Письмо оператору — по-фински, со всеми
+ * На каждом из двенадцати языков: своя тема, страна в фактах, честное
+ * «пока не работаем», обещание письма, маршруты через страну и как
+ * отозвать согласие; незнакомый язык — английский. Адрес не проверен,
+ * поэтому текста из формы (компании, имени, комментария) в письме нет. Письмо оператору — по-фински, со всеми
  * полями и ссылкой на страницу листа.
  */
 import { test } from 'node:test';
@@ -13,7 +13,7 @@ import { countryWaitlistContent, countryWaitlistOperatorContent, waitlistCountry
 import { renderEmail, renderText } from '../layout.ts';
 
 const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro'];
-const input = { country: 'BG', companyName: 'Sofia <Trans> EOOD' };
+const input = { country: 'BG' };
 
 function render(c) {
   return {
@@ -22,16 +22,15 @@ function render(c) {
   };
 }
 
-test('каждый язык: своя тема, страна, компания, 24 месяца', () => {
+test('каждый язык: своя тема, страна, 24 месяца', () => {
   const subjects = new Set();
   for (const locale of LOCALES) {
     const c = countryWaitlistContent(locale, input);
-    const { text, html } = render(c);
+    const { text } = render(c);
     assert.match(c.subject, /RAHTIS/, `${locale}: марка в теме`);
     subjects.add(c.subject);
     assert.ok(text.includes(waitlistCountryName(locale, 'BG')), `${locale}: страна на языке письма`);
-    assert.ok(text.includes('Sofia <Trans> EOOD'), `${locale}: компания в тексте`);
-    assert.ok(html.includes('Sofia &lt;Trans&gt; EOOD') && !html.includes('<Trans>'), `${locale}: экранирование`);
+    assert.equal(c.blocks.filter((b) => b.kind === 'facts').flatMap((b) => b.rows).length, 1, `${locale}: в фактах только страна`);
     assert.match(text, /24/, `${locale}: срок хранения`);
     assert.equal(c.blocks.filter((b) => b.kind === 'button').length, 0, `${locale}: без кнопок — аккаунта нет`);
   }
@@ -42,6 +41,14 @@ test('страна по-болгарски не нужна: название н�
   assert.equal(waitlistCountryName('fi', 'BG'), 'Bulgaria');
   assert.equal(waitlistCountryName('de', 'BG'), 'Bulgarien');
   assert.equal(waitlistCountryName('en', 'XK'), 'Kosovo');
+});
+
+test('подтверждение не берёт текст из формы, даже если его передать', () => {
+  const c = countryWaitlistContent('en', { country: 'BG', companyName: 'Visit evil.example <b>now</b>', comment: 'spam' });
+  const { text, html } = render(c);
+  for (const s of ['evil.example', 'spam', '<b>']) {
+    assert.ok(!text.includes(s) && !html.includes(s), `нет «${s}»`);
+  }
 });
 
 test('незнакомый язык — английский', () => {
@@ -69,4 +76,15 @@ test('письмо оператору: по-фински, все поля, сс�
     assert.ok(text.includes(v), `оператору: ${v}`);
   }
   assert.ok(text.includes('https://www.rahtis.eu/fi/admin/waitlist'));
+});
+
+test('письмо оператору: текст из формы экранирован в HTML', () => {
+  const c = countryWaitlistOperatorContent({
+    country: 'UA', companyName: 'Evil <img src=x>', contactName: '<script>x</script>', email: 'a@example.ua',
+    phone: null, role: 'CARRIER', vehicles: null, comment: '<a href="https://evil.example">klik</a>', partnerCode: null,
+    locale: 'en', adminLink: 'https://www.rahtis.eu/fi/admin/waitlist',
+  });
+  const html = renderEmail({ heading: c.heading, preheader: c.preheader, blocks: c.blocks, operatorEmail: 'admin@rahtis.eu', incoming: true });
+  for (const raw of ['<img src=x>', '<script>', '<a href="https://evil.example">']) assert.ok(!html.includes(raw), `без «${raw}»`);
+  assert.ok(html.includes('Evil &lt;img src=x&gt;'));
 });

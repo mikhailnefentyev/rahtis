@@ -80,3 +80,60 @@ export function correctionIsEmpty(p: CorrectionPayload): boolean {
 export function pointOk(lat: number, lon: number): boolean {
   return Number.isFinite(lat) && Number.isFinite(lon) && lat >= 34 && lat <= 72 && lon >= -11 && lon <= 34;
 }
+
+/*
+ * Зеркало проверки в базе (public.driver_place_suggest, миграция
+ * 20261208800100): функция выдана водителю и зовётся мимо сервера,
+ * поэтому сама отвергает всё, чего не собрали бы cleanNew и
+ * cleanCorrection. Правила здесь и там должны совпадать — тесты
+ * проверяют, что очищенный payload всегда проходит.
+ */
+
+const NEW_KEYS = ['type', 'name', 'price', 'price_text', 'adr', 'secured', 'facilities', 'capacity', 'comment'];
+const CORRECTION_KEYS = ['price', 'price_text', 'adr', 'closed', 'comment'];
+const TEXT_MAX: Record<string, number> = { name: 120, price_text: 200, comment: 1000 };
+const CONTROL = /[\u0001-\u001f\u007f]/;
+
+const inList = (list: readonly string[], v: unknown) => typeof v === 'string' && list.includes(v);
+
+/** Примет ли база такой payload для этого вида предложения. */
+export function payloadAccepted(kind: string, payload: unknown): boolean {
+  if (kind !== 'NEW' && kind !== 'CORRECTION') return false;
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return false;
+  if (JSON.stringify(payload).length > 4000) return false;
+  const allowed = kind === 'NEW' ? NEW_KEYS : CORRECTION_KEYS;
+  for (const [key, value] of Object.entries(payload as Record<string, unknown>)) {
+    if (!allowed.includes(key)) return false;
+    if (key in TEXT_MAX) {
+      if (value === null) continue;
+      if (typeof value !== 'string') return false;
+      const length = [...value].length;
+      if (length < 1 || length > TEXT_MAX[key] || CONTROL.test(value)) return false;
+    } else if (key === 'secured' || key === 'closed') {
+      if (typeof value !== 'boolean') return false;
+    } else if (key === 'type') {
+      if (!inList(SUGGEST_TYPES, value)) return false;
+    } else if (key === 'price') {
+      if (!inList(PRICE_STATES, value)) return false;
+    } else if (key === 'adr') {
+      if (!inList(ADR_STATES, value)) return false;
+    } else if (key === 'facilities') {
+      if (!Array.isArray(value) || value.length > FACILITIES.length) return false;
+      if (!value.every((f) => inList(FACILITIES, f)) || new Set(value).size !== value.length) return false;
+    } else if (key === 'capacity') {
+      if (value !== null && !(typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 9999)) return false;
+    }
+  }
+  if (kind === 'CORRECTION') {
+    const p = payload as Record<string, unknown>;
+    const empty =
+      (p.price ?? 'UNKNOWN') === 'UNKNOWN' && (p.adr ?? 'UNKNOWN') === 'UNKNOWN' && p.price_text == null && p.comment == null && p.closed !== true;
+    if (empty) return false;
+  }
+  return true;
+}
+
+/** Путь фото, который примет база: <id водителя>/<uuid>.<jpg|jpeg|png|webp>. */
+export function photoPathOk(driverId: string, path: string): boolean {
+  return /^[0-9a-f-]{36}$/.test(driverId) && new RegExp(`^${driverId}/[0-9a-f-]{36}\.(jpg|jpeg|png|webp)$`).test(path);
+}

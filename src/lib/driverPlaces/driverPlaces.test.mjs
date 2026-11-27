@@ -21,7 +21,7 @@ import {
 } from './build.ts';
 import { fromWire, toWire } from './wire.ts';
 import { planImport } from './importPlan.ts';
-import { cleanCorrection, cleanNew, correctionIsEmpty, pointOk } from './suggestion.ts';
+import { cleanCorrection, cleanNew, correctionIsEmpty, payloadAccepted, photoPathOk, pointOk } from './suggestion.ts';
 
 /* ── Поиск ───────────────────────────────────────────────────────── */
 
@@ -267,4 +267,44 @@ test('исправление без изменений не отправляет
   assert.equal(pointOk(60.2, 24.9), true);
   assert.equal(pointOk(30, 24.9), false);
   assert.equal(pointOk(Number.NaN, 24.9), false);
+});
+
+test('база примет очищенный payload и отвергнет всё прочее', () => {
+  const dirty = {
+    type: 'GAS', name: '  LNG\u0000 Vaasa  ', price: 'PAID', price_text: '20 €', adr: 'MAYBE', secured: 'yes',
+    facilities: ['SHOWER', 'SHOWER', 'POOL'], capacity: '40', comment: 'x'.repeat(2000), extra: 'drop',
+  };
+  assert.equal(payloadAccepted('NEW', cleanNew(dirty)), true);
+  assert.equal(payloadAccepted('NEW', cleanNew({})), true);
+  assert.equal(payloadAccepted('CORRECTION', cleanCorrection({ closed: true })), true);
+  assert.equal(payloadAccepted('NEW', JSON.parse(JSON.stringify(cleanNew(dirty)))), true, 'после JSON');
+
+  const ok = cleanNew({ type: 'FUEL' });
+  assert.equal(payloadAccepted('NEW', { ...ok, extra: 1 }), false, 'лишний ключ');
+  assert.equal(payloadAccepted('NEW', { ...ok, secured: 'true' }), false, 'признак строкой');
+  assert.equal(payloadAccepted('NEW', { ...ok, type: 'HOTEL' }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, price: 'MAYBE' }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, adr: 1 }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, name: 'x'.repeat(121) }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, comment: 'a\nb' }), false, 'управляющие знаки');
+  assert.equal(payloadAccepted('NEW', { ...ok, facilities: ['WIFI', 'WIFI'] }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, facilities: ['POOL'] }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, capacity: 0 }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, capacity: 10000 }), false);
+  assert.equal(payloadAccepted('NEW', { ...ok, capacity: 2.5 }), false);
+  assert.equal(payloadAccepted('NEW', []), false);
+  assert.equal(payloadAccepted('CORRECTION', { ...cleanCorrection({ closed: true }), type: 'FUEL' }), false, 'type только у NEW');
+  assert.equal(payloadAccepted('CORRECTION', cleanCorrection({})), false, 'пустое исправление');
+  assert.equal(payloadAccepted('DELETE', {}), false);
+});
+
+test('путь фото: только своя папка, uuid и расширение картинки', () => {
+  const driver = '0b5c1e9a-1234-4cde-8f00-123456789abc';
+  const file = '9f1d2c3b-aaaa-4bbb-8ccc-0123456789ab';
+  assert.equal(photoPathOk(driver, `${driver}/${file}.jpg`), true);
+  assert.equal(photoPathOk(driver, `${driver}/${file}.webp`), true);
+  assert.equal(photoPathOk(driver, `${driver}/../other/${file}.jpg`), false);
+  assert.equal(photoPathOk(driver, `${driver}/${file}.svg`), false);
+  assert.equal(photoPathOk(driver, `${driver}/x.jpg`), false);
+  assert.equal(photoPathOk(driver, `${file}/${file}.jpg`), false, 'чужая папка');
 });
