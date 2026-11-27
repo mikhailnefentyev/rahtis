@@ -5986,7 +5986,8 @@
    "id": "fi-abc-amiraali-kotka",
    "country": "FI",
    "kinds": [
-    "FUEL"
+    "FUEL",
+    "PARKING"
    ],
    "name_fi": "ABC Amiraali Kotka",
    "name_en": "ABC Amiraali Kotka",
@@ -5998,12 +5999,29 @@
    "hours_fi": "24/7",
    "hours_en": "24/7",
    "phone": "+358 10 7635801",
-   "free": false,
+   "free": true,
    "paid": false,
    "secured": false,
    "sauna": false,
    "warning": false,
-   "details": []
+   "details": [
+    {
+     "k": "price",
+     "fi": "Ilmainen pysäköinti",
+     "en": "Free parking"
+    },
+    {
+     "k": "facilities",
+     "fi": "WC, kauppa, ravintola, Wi-Fi",
+     "en": "Toilet, shop, restaurant, Wi-Fi"
+    },
+    {
+     "k": "notes",
+     "fi": "ADR-kuljetukset sallittu. Kuljettajan ilmoitus 27.11.2026",
+     "en": "ADR transports allowed. Driver report 27.11.2026"
+    }
+   ],
+   "adr": "ALLOWED"
   },
   {
    "id": "fi-neste-truck-kotka-mussalo",

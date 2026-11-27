@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Badge, Button, Card, CardBody, EmptyState, Input, Select } from '@/components/ui';
 import { requireRole } from '@/lib/auth/guard';
 import { distM } from '@/lib/driverPlaces/build';
-import { isMapConfigured, maptilerKey } from '@/lib/env';
+import { SuggestionMap, type SuggestionMapPoint } from './SuggestionMap';
 import { getI18n, isLocale } from '@/lib/i18n';
 import { decideSuggestionAction, publishSelectedAction, publishSuggestionAction } from '@/lib/places/adminActions';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -85,15 +85,16 @@ export default async function PlacesAdminPage({ params }: { params: Promise<{ lo
     .in('id', [...new Set(queue.map((x) => x.company_id).filter((id): id is string => Boolean(id)))]);
   const companyName = new Map((companies ?? []).map((c) => [c.id, c.name]));
 
-  const mapKey = isMapConfigured() ? maptilerKey() : null;
-  const staticMap = (lat: number, lon: number, near: Nearby[]) => {
-    if (!mapKey) return null;
-    const markers = [
-      `${lon},${lat},#c2410c`,
-      ...near.map((p) => `${p.lon},${p.lat},${p.m <= DUPLICATE_M ? '#b91c1c' : '#4448cf'}`),
-    ].join('|');
-    return `https://api.maptiler.com/maps/streets-v2/static/${lon},${lat},15/480x260.png?key=${mapKey}&markers=${encodeURIComponent(markers)}`;
-  };
+  /* Мини-карта: предложенная точка и соседние места (дубли ближе 150 м — красным). */
+  const mapPoints = (lat: number, lon: number, near: Nearby[], title: string): SuggestionMapPoint[] => [
+    { lat, lon, tone: 'new', label: title },
+    ...near.map((p) => ({
+      lat: p.lat,
+      lon: p.lon,
+      tone: p.m <= DUPLICATE_M ? ('duplicate' as const) : ('near' as const),
+      label: `${p.name_fi} · ${p.m} m`,
+    })),
+  ];
 
   const label = (key: string, value: unknown): string => {
     if (value == null || value === '' || (Array.isArray(value) && value.length === 0)) return '';
@@ -135,7 +136,6 @@ export default async function PlacesAdminPage({ params }: { params: Promise<{ lo
             const near = nearby.get(x.id) ?? [];
             const dup = near.filter((p) => p.m <= DUPLICATE_M);
             const target = x.place_id ? near.find((p) => p.id === x.place_id) : null;
-            const img = staticMap(x.lat, x.lon, near);
             const photo = x.photo_path ? photoUrl.get(x.photo_path) : null;
             return (
               <Card key={x.id}>
@@ -161,10 +161,10 @@ export default async function PlacesAdminPage({ params }: { params: Promise<{ lo
 
                   <div className="grid gap-3 md:grid-cols-[480px_1fr]">
                     <div className="flex flex-col gap-2">
-                      {img && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt={s.mapAlt} width={480} height={260} className="w-full rounded-card border border-line" />
-                      )}
+                      <SuggestionMap
+                        label={s.mapAlt}
+                        points={mapPoints(x.lat, x.lon, near, x.kind === 'CORRECTION' ? s.kindCorrection : s.kindNew)}
+                      />
                       {photo && (
                         <a href={photo} target="_blank" rel="noopener">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
