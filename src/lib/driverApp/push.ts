@@ -5,6 +5,7 @@ import { createI18n, locales } from '@/lib/i18n';
 import { DRIVER_LOCALES, driverDictionary } from '@/lib/i18n/driver';
 import { eventValues, firstKnown, routeLocale } from './notice';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { fcmConfigured, sendFcm } from './fcm';
 
 /**
  * Отправка push-уведомления водителю.
@@ -20,6 +21,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 
 let configured: boolean | null = null;
 
+/* Веб-push: ключи VAPID. */
 function configure(): boolean {
   if (configured !== null) return configured;
 
@@ -35,7 +37,9 @@ function configure(): boolean {
 export type PushResult = { sent: number; removed: number; skipped?: string };
 
 export async function sendDriverPush(notificationId: number): Promise<PushResult> {
-  if (!configure()) return { sent: 0, removed: 0, skipped: 'VAPID keys are not set' };
+  const web = configure();
+  const native = fcmConfigured();
+  if (!web && !native) return { sent: 0, removed: 0, skipped: 'VAPID keys and FCM_SERVICE_ACCOUNT are not set' };
 
   const admin = createAdminClient();
 
@@ -46,10 +50,15 @@ export async function sendDriverPush(notificationId: number): Promise<PushResult
     .maybeSingle();
   if (!note) return { sent: 0, removed: 0, skipped: 'notification not found' };
 
-  const { data: subscriptions } = await admin
-    .from('driver_push_subscriptions')
-    .select('id, endpoint, p256dh, auth, locale')
-    .eq('driver_id', note.driver_id);
+  const [{ data: subscriptions }, { data: tokens }] = await Promise.all([
+    web
+      ? admin.from('driver_push_subscriptions').select('id, endpoint, p256dh, auth, locale').eq('driver_id', note.driver_id)
+      : Promise.resolve({ data: [] }),
+    /* Приложение из App Store и Google Play (миграция 20261209100000). */
+    native
+      ? admin.from('driver_native_push_tokens').select('id, token, locale').eq('driver_id', note.driver_id)
+      : Promise.resolve({ data: [] }),
+  ]);
 
   /*
    * Язык текста — выбор водителя в профиле (app_language), а не адрес
@@ -66,8 +75,9 @@ export async function sendDriverPush(notificationId: number): Promise<PushResult
   let sent = 0;
   let removed = 0;
 
-  for (const sub of subscriptions ?? []) {
-    const own = firstKnown([driver?.app_language, sub.locale], DRIVER_LOCALES, 'fi');
+  /* Текст и адрес по нажатию — на языке водителя (см. выше), одинаковые для обоих каналов. */
+  async function messageFor(subscriptionLocale: string) {
+    const own = firstKnown([driver?.app_language, subscriptionLocale], DRIVER_LOCALES, 'fi');
     const site = routeLocale(own, locales, 'en');
     const { t, m, f } = createI18n(site, await driverDictionary(site, own));
 
@@ -75,19 +85,34 @@ export async function sendDriverPush(notificationId: number): Promise<PushResult
     try {
       /* Даты в подстановках лежат как YYYY-MM-DD — в тексте они датой на языке водителя. */
       body = m(
-        `driverEvent.${note.code}` as Parameters<typeof m>[0],
-        eventValues(note.params, (day) => f.date(`${day}T12:00:00Z`)),
+        `driverEvent.${note!.code}` as Parameters<typeof m>[0],
+        eventValues(note!.params, (day) => f.date(`${day}T12:00:00Z`)),
       );
     } catch {
-      body = note.code;
+      body = note!.code;
     }
 
-    const payload = JSON.stringify({
+    return {
       title: t.driverApp.title,
       body,
-      url: note.order_id ? `/${site}/driver/task/${note.order_id}` : `/${site}/driver/inbox`,
-      tag: note.order_id ?? `note-${note.id}`,
-    });
+      url: note!.order_id ? `/${site}/driver/task/${note!.order_id}` : `/${site}/driver/inbox`,
+      tag: note!.order_id ?? `note-${note!.id}`,
+    };
+  }
+
+  for (const row of tokens ?? []) {
+    const result = await sendFcm(row.token, await messageFor(row.locale));
+    if (result === 'sent') {
+      sent += 1;
+      await admin.from('driver_native_push_tokens').update({ last_sent_at: new Date().toISOString() }).eq('id', row.id);
+    } else if (result === 'gone') {
+      await admin.from('driver_native_push_tokens').delete().eq('id', row.id);
+      removed += 1;
+    }
+  }
+
+  for (const sub of subscriptions ?? []) {
+    const payload = JSON.stringify(await messageFor(sub.locale));
 
     try {
       await webpush.sendNotification(

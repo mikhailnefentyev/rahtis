@@ -1,0 +1,8 @@
+node_modules/
+# Ключи проекта Firebase: кладутся вручную, в git не попадают.
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist
+# Ключ подписи Android.
+*.jks
+*.keystore
+keystore.properties

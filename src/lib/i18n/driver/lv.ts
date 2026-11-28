@@ -231,6 +231,13 @@ export const lv = {
     pushDenied: 'Paziņojumi ir bloķēti. Atļauj tos šai lietotnei tālruņa iestatījumos.',
     pushUnsupported:
       'Šis pārlūks neatbalsta paziņojumus. iPhone vispirms instalē lietotni sākuma ekrānā un atver to no turienes.',
+    accountTitle: 'Konta dzēšana',
+    accountHint: 'Tavs konts lietotnē tiek dzēsts, un paziņojumi vairs nepienāks. Reisi un darba stundas paliek pārvadātājam, jo tie ir daļa no tā uzskaites. Ja vēlāk gribi atkal lietot lietotni, palūdz pārvadātājam jaunu ielūgumu.',
+    accountDelete: 'Dzēst manu kontu',
+    accountConfirm: 'Dzēst kontu? To nevar atsaukt.',
+    accountConfirmYes: 'Jā, dzēst',
+    accountCancel: 'Atcelt',
+    accountDeleted: 'Tavs konts ir dzēsts.',
     offline: 'Nav savienojuma. Pārbaudi tīklu un mēģini vēlreiz.',
     routeNotice: 'Adrešu izmaiņas nāk caur lietotni un tiek reģistrētas. Ja kāds tev zvana ar jaunu adresi, palūdz to pievienot RAHTIS vai pasaki savam dispečeram.',
     routeChangedTitle: 'Maršruts mainīts',

@@ -720,6 +720,81 @@ export async function pushUnsubscribeAction(formData: FormData): Promise<void> {
   await supabase.rpc('driver_push_unsubscribe', { p_endpoint: str(formData, 'endpoint') });
 }
 
+/* ── Приложение из App Store и Google Play (9.12.2026) ─────────────── */
+
+/**
+ * Токен FCM этого телефона. Выдаёт его оболочка приложения (NativeBridge),
+ * сохранение — «вставь или обнови», как у веб-push: токен переходит к
+ * тому, кто вошёл на телефоне последним.
+ */
+export async function nativePushSubscribeAction(formData: FormData): Promise<{ ok: boolean }> {
+  const platform = str(formData, 'platform');
+  if (platform !== 'ios' && platform !== 'android') return { ok: false };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('driver_native_push_subscribe', {
+    p_token: str(formData, 'token'),
+    p_platform: platform,
+    p_locale: await driverLocaleOf(toLocale(formData.get('locale'))),
+  });
+  return { ok: !error };
+}
+
+export async function nativePushUnsubscribeAction(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  await supabase.rpc('driver_native_push_unsubscribe', { p_token: str(formData, 'token') });
+}
+
+/**
+ * «Удалить мой вход» (требование App Store: удаление аккаунта в самом
+ * приложении).
+ *
+ * Вход водителя — служебный пользователь на одного водителя (signInDriver:
+ * почта …@driver.rahtis.eu, в app_metadata driver_id), кабинета у него
+ * нет. Удаляются он и все подписки на push этого водителя; строка
+ * drivers с рейсами и часами остаётся у перевозчика — это его учёт
+ * работы, о чём водителю сказано до нажатия. Перевозчик видит водителя
+ * «не вошёл в приложение» и может пригласить снова.
+ *
+ * Пользователя без driver_id в app_metadata не удаляем никогда: это
+ * не вход водителя.
+ */
+export async function deleteDriverAccountAction(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get('locale'));
+  if (str(formData, 'confirm') !== 'yes') redirect(`/${locale}/driver/profile`);
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const driverId = user?.app_metadata?.driver_id;
+  if (!user || typeof driverId !== 'string') redirect(`/${locale}/driver`);
+
+  const admin = createAdminClient();
+  const { data: driver } = await admin
+    .from('drivers')
+    .select('id')
+    .eq('id', driverId)
+    .eq('auth_user_id', user.id)
+    .maybeSingle();
+
+  if (driver) {
+    await Promise.all([
+      admin.from('driver_push_subscriptions').delete().eq('driver_id', driver.id),
+      admin.from('driver_native_push_tokens').delete().eq('driver_id', driver.id),
+    ]);
+  }
+
+  const { error } = await admin.auth.admin.deleteUser(user.id);
+  if (error) {
+    console.error('Вход водителя не удалён:', error.message);
+    await flashError((await getDriverI18n(locale)).t.driverApp.failed);
+    redirect(`/${locale}/driver/profile`);
+  }
+
+  await supabase.auth.signOut().catch(() => {});
+  redirect(`/${locale}/driver?deleted=1`);
+}
+
 /* ── Правки маршрута глазами водителя (6.11.2026) ───────────────── */
 
 /** «Видел»: водитель отметил правки маршрута своего рейса — время видят обе стороны. */

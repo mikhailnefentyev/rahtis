@@ -231,6 +231,13 @@ export const et = {
     pushDenied: 'Teavitused on blokeeritud. Luba need telefoni seadetes selle rakenduse jaoks.',
     pushUnsupported:
       'See brauser ei toeta teavitusi. iPhone’is lisa rakendus kõigepealt avakuvale ja ava see sealt.',
+    accountTitle: 'Konto kustutamine',
+    accountHint: 'Sinu konto rakenduses kustutatakse ja teavitusi enam ei tule. Veod ja töötunnid jäävad vedajale, sest need on osa tema arvestusest. Kui soovid rakendust hiljem uuesti kasutada, küsi vedajalt uus kutse.',
+    accountDelete: 'Kustuta minu konto',
+    accountConfirm: 'Kas kustutada konto? Seda ei saa tagasi võtta.',
+    accountConfirmYes: 'Jah, kustuta',
+    accountCancel: 'Loobu',
+    accountDeleted: 'Sinu konto on kustutatud.',
     offline: 'Ühendus puudub. Kontrolli võrku ja proovi uuesti.',
     routeNotice: 'Aadressi muudatused tulevad rakenduse kaudu ja need logitakse. Kui keegi helistab sulle uue aadressiga, palu tal lisada see RAHTISesse või teata oma dispetšerile.',
     routeChangedTitle: 'Marsruut muutus',

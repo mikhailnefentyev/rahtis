@@ -3806,6 +3806,13 @@ export const lt = {
     pushDenied: 'Pranešimai užblokuoti. Leisk juos šiai programėlei telefono nustatymuose.',
     pushUnsupported:
       'Ši naršyklė nepalaiko pranešimų. iPhone telefone pirma įdiek programėlę į pradžios ekraną ir atidaryk ją iš ten.',
+    accountTitle: 'Paskyros ištrynimas',
+    accountHint: 'Tavo paskyra programėlėje ištrinama, pranešimai nebeateis. Reisai ir darbo valandos lieka vežėjui, nes tai jo apskaita. Jei vėliau norėsi vėl naudotis programėle, paprašyk vežėjo naujo kvietimo.',
+    accountDelete: 'Ištrinti mano paskyrą',
+    accountConfirm: 'Ištrinti paskyrą? Šio veiksmo atšaukti negalima.',
+    accountConfirmYes: 'Taip, ištrinti',
+    accountCancel: 'Atšaukti',
+    accountDeleted: 'Tavo paskyra ištrinta.',
     offline: 'Nėra ryšio. Patikrink tinklą ir bandyk dar kartą.',
     routeNotice: 'Adresų pakeitimai ateina per programėlę ir yra registruojami. Jei kas nors tau skambina ir nurodo naują adresą, paprašyk jį įvesti RAHTIS arba pranešk savo dispečeriui.',
     routeChangedTitle: 'Maršrutas pakeistas',

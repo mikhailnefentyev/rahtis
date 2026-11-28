@@ -9,6 +9,8 @@ import { todayInHelsinki } from '@/lib/dates';
 import { DriverCertificates } from '@/components/domain/DriverCertificates';
 import { PushSetup } from '../PushSetup';
 import { SignOut } from './SignOut';
+import { DeleteAccount } from './DeleteAccount';
+import { WebOnly } from '../../WebOnly';
 
 /**
  * Профиль водителя: кто он, чей, на какой машине, язык, установка и выход.
@@ -78,17 +80,21 @@ export default async function DriverProfile({ params }: { params: Promise<{ loca
         * Установка на экран «Домой» — часть первого входа, а не совет в
         * подвале: на iPhone без неё не будет push-уведомлений.
         */}
-      <section className="rounded-card border border-line bg-surface px-4 py-3.5">
-        <p className="text-[16px] font-semibold">{t.driverApp.install}</p>
-        <p className="mt-1 text-[15px] text-ink-muted">{t.driverApp.installIos}</p>
-        <p className="text-[15px] text-ink-muted">{t.driverApp.installAndroid}</p>
-      </section>
+      <WebOnly>
+        <section className="rounded-card border border-line bg-surface px-4 py-3.5">
+          <p className="text-[16px] font-semibold">{t.driverApp.install}</p>
+          <p className="mt-1 text-[15px] text-ink-muted">{t.driverApp.installIos}</p>
+          <p className="text-[15px] text-ink-muted">{t.driverApp.installAndroid}</p>
+        </section>
+      </WebOnly>
 
       <Link href={`/${locale}/tietosuoja`} className="px-1 text-[15px] text-accent underline">
         {t.driverApp.privacy}
       </Link>
 
       <SignOut />
+
+      <DeleteAccount />
     </main>
   );
 }

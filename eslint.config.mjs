@@ -47,6 +47,8 @@ const eslintConfig = defineConfig([
     'rahti.jsx',
     // Копия воркера maplibre: чужой собранный код, кладётся скриптом.
     'public/maplibre/**',
+    // Оболочка приложения из магазинов (Capacitor): свой package.json и сборка.
+    'mobile/**',
   ]),
 
   {

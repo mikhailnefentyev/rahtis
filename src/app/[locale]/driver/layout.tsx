@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { isLocale } from '@/lib/i18n';
 import { getDriverI18n } from '@/lib/driverApp/i18n';
 import { I18nProvider, TimeZoneProvider } from '@/lib/i18n/provider';
+import { NativeBridge } from './NativeBridge';
 import { ServiceWorker } from './ServiceWorker';
 
 export async function generateMetadata({
@@ -86,6 +87,7 @@ export default async function DriverShell({
             <img src="/splash/mark-dark.png" alt="" width={512} height={521} />
           </div>
           <ServiceWorker />
+          <NativeBridge />
           {children}
         </div>
       </TimeZoneProvider>

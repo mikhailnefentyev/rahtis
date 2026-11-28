@@ -231,6 +231,13 @@ export const da = {
     pushDenied: 'Notifikationer er blokeret. Slå dem til for appen i telefonens indstillinger.',
     pushUnsupported:
       'Denne browser understøtter ikke notifikationer. På iPhone skal du først installere appen på hjemmeskærmen og åbne den derfra.',
+    accountTitle: 'Slet konto',
+    accountHint: 'Din konto i appen slettes, og notifikationerne stopper. Ture og arbejdstimer bliver hos vognmanden, fordi de indgår i vognmandens registrering. Vil du bruge appen igen senere, så bed vognmanden om en ny invitation.',
+    accountDelete: 'Slet min konto',
+    accountConfirm: 'Slet kontoen? Det kan ikke fortrydes.',
+    accountConfirmYes: 'Ja, slet',
+    accountCancel: 'Annuller',
+    accountDeleted: 'Din konto er slettet.',
     offline: 'Ingen forbindelse. Tjek netværket, og prøv igen.',
     routeNotice: 'Adresseændringer kommer via appen og bliver registreret. Hvis nogen ringer til dig med en ny adresse, så bed dem lægge den ind i RAHTIS, eller sig det til din disponent.',
     routeChangedTitle: 'Ruten er ændret',

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAHTIS</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050b16; color: #e8eef5; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px 24px; box-sizing: border-box; text-align: center; }
+  h1 { font-size: 22px; margin: 0; }
+  p { margin: 0; color: #9fb0c3; max-width: 26em; }
+  button { margin-top: 10px; height: 56px; width: 100%; max-width: 320px; border: 0; border-radius: 14px; background: #0d647f; color: #fff; font: 600 17px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Ei yhteyttä</h1>
+  <p id="h">Tarkista verkko ja yritä uudelleen.</p>
+  <button id="b" type="button">Yritä uudelleen</button>
+</main>
+<script>
+  /* Первый запуск без сети: сайт ещё не сохранён на телефоне. Текст — на языке телефона. */
+  var L = {
+    fi: ['Ei yhteyttä', 'Tarkista verkko ja yritä uudelleen.', 'Yritä uudelleen'],
+    en: ['No connection', 'Check the network and try again.', 'Try again'],
+    ru: ['Нет связи', 'Проверьте сеть и попробуйте снова.', 'Попробовать снова'],
+    et: ['Ühendus puudub', 'Kontrolli võrku ja proovi uuesti.', 'Proovi uuesti'],
+    sv: ['Ingen anslutning', 'Kontrollera nätverket och försök igen.', 'Försök igen'],
+    lv: ['Nav savienojuma', 'Pārbaudi tīklu un mēģini vēlreiz.', 'Mēģināt vēlreiz'],
+    lt: ['Nėra ryšio', 'Patikrink tinklą ir bandyk dar kartą.', 'Bandyti dar kartą'],
+    pl: ['Brak połączenia', 'Sprawdź sieć i spróbuj ponownie.', 'Spróbuj ponownie'],
+    nb: ['Ingen forbindelse', 'Sjekk nettet og prøv igjen.', 'Prøv igjen'],
+    da: ['Ingen forbindelse', 'Tjek netværket, og prøv igen.', 'Prøv igen'],
+    ro: ['Fără conexiune', 'Verificați rețeaua și încercați din nou.', 'Încercați din nou'],
+    de: ['Keine Verbindung', 'Prüfen Sie das Netz und versuchen Sie es erneut.', 'Erneut versuchen'],
+    nl: ['Geen verbinding', 'Controleer het netwerk en probeer het opnieuw.', 'Opnieuw proberen'],
+    fr: ['Pas de connexion', 'Vérifiez le réseau et réessayez.', 'Réessayer']
+  };
+  var lang = (navigator.language || 'fi').toLowerCase().split('-')[0];
+  if (lang === 'no' || lang === 'nn') lang = 'nb';
+  var s = L[lang] || L.fi;
+  document.documentElement.lang = lang in L ? lang : 'fi';
+  document.getElementById('t').textContent = s[0];
+  document.getElementById('h').textContent = s[1];
+  document.getElementById('b').textContent = s[2];
+  document.getElementById('b').onclick = function () { location.href = 'https://www.rahtis.eu/driver'; };
+</script>
+</body>
+</html>

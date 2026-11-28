@@ -231,6 +231,13 @@ export const pl = {
     pushDenied: 'Powiadomienia są zablokowane. Zezwól na nie tej aplikacji w ustawieniach telefonu.',
     pushUnsupported:
       'Ta przeglądarka nie obsługuje powiadomień. Na iPhonie najpierw zainstaluj aplikację na ekranie głównym i otwórz ją stamtąd.',
+    accountTitle: 'Usuwanie konta',
+    accountHint: 'Twoje konto w aplikacji zostanie usunięte, a powiadomienia przestaną przychodzić. Kursy i godziny pracy zostają u przewoźnika, bo są częścią jego ewidencji. Aby później znów korzystać z aplikacji, poproś przewoźnika o nowe zaproszenie.',
+    accountDelete: 'Usuń moje konto',
+    accountConfirm: 'Usunąć konto? Tego nie da się cofnąć.',
+    accountConfirmYes: 'Tak, usuń',
+    accountCancel: 'Anuluj',
+    accountDeleted: 'Twoje konto zostało usunięte.',
     offline: 'Brak połączenia. Sprawdź sieć i spróbuj ponownie.',
     routeNotice: 'Zmiany adresów przychodzą przez aplikację i są zapisywane. Jeśli ktoś dzwoni i podaje nowy adres, poproś o wpisanie go w RAHTIS albo powiadom swojego dyspozytora.',
     routeChangedTitle: 'Trasa zmieniona',

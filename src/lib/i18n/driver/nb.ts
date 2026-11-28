@@ -231,6 +231,13 @@ export const nb = {
     pushDenied: 'Varsler er blokkert. Slå dem på for appen i innstillingene på telefonen.',
     pushUnsupported:
       'Denne nettleseren støtter ikke varsler. På iPhone må du først installere appen på hjemskjermen og åpne den derfra.',
+    accountTitle: 'Slett konto',
+    accountHint: 'Kontoen din i appen slettes, og varslene stopper. Turer og arbeidstimer blir værende hos transportøren, fordi de er en del av regnskapet deres. Vil du bruke appen igjen senere, be transportøren om en ny invitasjon.',
+    accountDelete: 'Slett kontoen min',
+    accountConfirm: 'Slette kontoen? Dette kan ikke angres.',
+    accountConfirmYes: 'Ja, slett',
+    accountCancel: 'Avbryt',
+    accountDeleted: 'Kontoen din er slettet.',
     offline: 'Ingen forbindelse. Sjekk nettet og prøv igjen.',
     routeNotice: 'Adresseendringer kommer via appen og blir registrert. Hvis noen ringer deg med en ny adresse, be dem legge den inn i RAHTIS, eller si fra til disponenten din.',
     routeChangedTitle: 'Ruten er endret',

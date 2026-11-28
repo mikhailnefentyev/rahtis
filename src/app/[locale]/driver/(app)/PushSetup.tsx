@@ -1,7 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { pushSubscribeAction, pushUnsubscribeAction } from '@/lib/driverApp/actions';
+import {
+  nativePushSubscribeAction,
+  nativePushUnsubscribeAction,
+  pushSubscribeAction,
+  pushUnsubscribeAction,
+} from '@/lib/driverApp/actions';
+import {
+  ensureAndroidChannel,
+  FirebaseMessaging,
+  nativePlatform,
+  rememberNativeToken,
+  rememberedNativeToken,
+} from '@/lib/driverApp/native';
 import { useI18n } from '@/lib/i18n/provider';
 
 type State = 'loading' | 'unsupported' | 'denied' | 'off' | 'on';
@@ -63,6 +75,37 @@ async function syncSubscription(subscription: PushSubscription, locale: string):
   return false;
 }
 
+/*
+ * Приложение из магазинов (9.12.2026): push через FCM, а не веб-push.
+ * Разрешение спрашивает сам телефон, токен выдаёт оболочка; сервер хранит
+ * его в driver_native_push_tokens. Сверка с сервером — как у веб-push:
+ * токен отправляется ещё раз, сохранение «вставь или обнови».
+ */
+async function saveNativeToken(token: string, platform: 'ios' | 'android', locale: string): Promise<boolean> {
+  const form = new FormData();
+  form.set('token', token);
+  form.set('platform', platform);
+  form.set('locale', locale);
+  const { ok } = await nativePushSubscribeAction(form);
+  rememberNativeToken(ok ? token : null);
+  return ok;
+}
+
+async function nativeState(platform: 'ios' | 'android', locale: string): Promise<State> {
+  const { receive } = await FirebaseMessaging.checkPermissions();
+  if (receive === 'denied') return 'denied';
+  if (receive !== 'granted' || !rememberedNativeToken()) return 'off';
+  if (Date.now() - syncedAt < SYNC_EVERY_MS) return 'on';
+  try {
+    const { token } = await FirebaseMessaging.getToken();
+    if (!(await saveNativeToken(token, platform, locale))) return 'off';
+    syncedAt = Date.now();
+  } catch {
+    /* Нет сети — сверим в следующий раз. */
+  }
+  return 'on';
+}
+
 /**
  * Включить push-уведомления на этом телефоне.
  *
@@ -83,6 +126,12 @@ export function PushSetup({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     let active = true;
     (async () => {
+      const platform = nativePlatform();
+      if (platform) {
+        const next = await nativeState(platform, locale);
+        if (active) setState(next);
+        return;
+      }
       const supported =
         'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
       let next: State;
@@ -102,6 +151,26 @@ export function PushSetup({ compact = false }: { compact?: boolean }) {
 
   async function enable() {
     setBusy(true);
+    const platform = nativePlatform();
+    if (platform) {
+      try {
+        const { receive } = await FirebaseMessaging.requestPermissions();
+        if (receive !== 'granted') {
+          setState(receive === 'denied' ? 'denied' : 'off');
+          return;
+        }
+        await ensureAndroidChannel(t.driverApp.pushTitle);
+        const { token } = await FirebaseMessaging.getToken();
+        const ok = await saveNativeToken(token, platform, locale);
+        if (ok) syncedAt = Date.now();
+        setState(ok ? 'on' : 'off');
+      } catch {
+        setState('off');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
@@ -132,6 +201,23 @@ export function PushSetup({ compact = false }: { compact?: boolean }) {
 
   async function disable() {
     setBusy(true);
+    if (nativePlatform()) {
+      try {
+        const token = rememberedNativeToken();
+        if (token) {
+          const form = new FormData();
+          form.set('token', token);
+          await nativePushUnsubscribeAction(form);
+        }
+        await FirebaseMessaging.deleteToken().catch(() => {});
+        rememberNativeToken(null);
+        syncedAt = 0;
+        setState('off');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     try {
       const registration = await navigator.serviceWorker.getRegistration();
       const subscription = await registration?.pushManager.getSubscription();

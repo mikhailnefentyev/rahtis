@@ -3805,6 +3805,13 @@ export const sv = {
     pushDenied: 'Aviseringarna är blockerade. Tillåt dem för appen i telefonens inställningar.',
     pushUnsupported:
       'Den här webbläsaren stöder inte aviseringar. På iPhone: installera appen på hemskärmen först och öppna den därifrån.',
+    accountTitle: 'Radera konto',
+    accountHint: 'Ditt konto i appen raderas och aviseringarna upphör. Körningar och arbetstimmar finns kvar hos åkeriet, eftersom de ingår i dess bokföring. Vill du använda appen igen senare, be åkeriet om en ny inbjudan.',
+    accountDelete: 'Radera mitt konto',
+    accountConfirm: 'Radera kontot? Det går inte att ångra.',
+    accountConfirmYes: 'Ja, radera',
+    accountCancel: 'Avbryt',
+    accountDeleted: 'Ditt konto har raderats.',
     offline: 'Ingen anslutning. Kontrollera nätet och försök igen.',
     routeNotice: 'Adressändringar kommer via appen och registreras. Om någon ringer dig med en ny adress, be dem lägga in den i RAHTIS eller säg till din trafikledare.',
     routeChangedTitle: 'Rutten har ändrats',

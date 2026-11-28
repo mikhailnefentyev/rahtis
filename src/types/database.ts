@@ -2821,6 +2821,44 @@ export type Database = {
         }
         Relationships: []
       }
+      driver_native_push_tokens: {
+        Row: {
+          created_at: string
+          driver_id: string
+          id: string
+          last_sent_at: string | null
+          locale: string
+          platform: string
+          token: string
+        }
+        Insert: {
+          created_at?: string
+          driver_id: string
+          id?: string
+          last_sent_at?: string | null
+          locale?: string
+          platform: string
+          token: string
+        }
+        Update: {
+          created_at?: string
+          driver_id?: string
+          id?: string
+          last_sent_at?: string | null
+          locale?: string
+          platform?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_native_push_tokens_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       driver_push_subscriptions: {
         Row: {
           auth: string
@@ -10365,6 +10403,14 @@ export type Database = {
       }
       driver_maintenance_state: { Args: never; Returns: Json }
       driver_me: { Args: never; Returns: Json }
+      driver_native_push_subscribe: {
+        Args: { p_locale?: string; p_platform: string; p_token: string }
+        Returns: undefined
+      }
+      driver_native_push_unsubscribe: {
+        Args: { p_token: string }
+        Returns: undefined
+      }
       driver_push_subscribe: {
         Args: {
           p_auth: string

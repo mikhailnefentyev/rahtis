@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import { driverSignOutAction, pushUnsubscribeAction } from '@/lib/driverApp/actions';
-import { clearEvents } from '@/lib/driverApp/outbox';
+import { driverSignOutAction } from '@/lib/driverApp/actions';
 import { useI18n } from '@/lib/i18n/provider';
 import { useOutbox } from '../../OutboxProvider';
+import { cleanupDevice } from './deviceCleanup';
 
 /**
  * Выход из приложения.
@@ -17,6 +17,7 @@ import { useOutbox } from '../../OutboxProvider';
  * Подписка на push снимается тоже (22.11.2026): на сервере — пока вход ещё
  * есть, в браузере — в любом случае. Иначе уведомления вышедшего водителя
  * приходили бы на этот телефон, а следующему экран говорил бы «включены».
+ * Сама чистка — cleanupDevice, общая с «Удалить аккаунт».
  */
 export function SignOut() {
   const { t, m, locale } = useI18n();
@@ -24,29 +25,7 @@ export function SignOut() {
   const form = useRef<HTMLFormElement>(null);
 
   async function signOut() {
-    try {
-      if ('serviceWorker' in navigator) {
-        const registration = await navigator.serviceWorker.getRegistration();
-        const subscription = await registration?.pushManager?.getSubscription();
-        if (subscription) {
-          const body = new FormData();
-          body.set('endpoint', subscription.endpoint);
-          /* Нет сети — сервер узнает сам: служба push ответит, что подписки больше нет, и строка удалится. */
-          await pushUnsubscribeAction(body).catch(() => {});
-          await subscription.unsubscribe();
-        }
-      }
-    } catch {
-      /* Как и чистка ниже — забота, а не условие выхода. */
-    }
-    try {
-      await clearEvents();
-      if ('caches' in window) {
-        for (const key of await caches.keys()) await caches.delete(key);
-      }
-    } catch {
-      /* Чистка — забота, а не условие выхода. */
-    }
+    await cleanupDevice();
     form.current?.requestSubmit();
   }
 
