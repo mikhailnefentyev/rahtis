@@ -707,8 +707,9 @@ Rahtis-Event: order.stop_arrived`}</code>
         * разработчиков · документы.
         */}
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto grid w-full max-w-6xl gap-x-8 gap-y-10 px-5 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.15fr_1fr_1fr]">
-          <div className="max-w-[34ch] sm:col-span-2 lg:col-span-1">
+        {/* На телефоне ссылки — в две колонки (28.11.2026): в одну подвал был длиной в три экрана. */}
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-5 gap-y-9 px-5 pt-12 pb-8 sm:gap-x-8 sm:gap-y-10 sm:pt-14 sm:pb-10 lg:grid-cols-[1.4fr_1fr_1.15fr_1fr_1fr]">
+          <div className="col-span-2 max-w-[34ch] lg:col-span-1">
             {/* Та же марка, что в шапке: подвал и шапка — одна витрина. */}
             <Registered className="text-ink">
               <Image src="/logo-header.png" alt={t.brand.name} width={954} height={240} sizes="88px" className="h-[22px] w-auto" />
@@ -782,7 +783,7 @@ Rahtis-Event: order.stop_arrived`}</code>
               },
             ],
           ].map((groups) => (
-            <div key={groups[0].title} className="flex flex-col gap-8">
+            <div key={groups[0].title} className="flex min-w-0 flex-col gap-8">
               {groups.map((column) => (
                 <nav key={column.title} aria-label={column.title}>
                   <p className="label-micro">{column.title}</p>
@@ -790,11 +791,11 @@ Rahtis-Event: order.stop_arrived`}</code>
                     {column.links.map((link) => (
                       <li key={link.label}>
                         {link.href.startsWith('/') ? (
-                          <Link href={link.href} className="text-[14px] text-ink-muted transition-colors hover:text-ink">
+                          <Link href={link.href} className="inline-block text-[14px] leading-snug text-ink-muted transition-colors hover:text-ink">
                             {link.label}
                           </Link>
                         ) : (
-                          <a href={link.href} className="text-[14px] text-ink-muted transition-colors hover:text-ink">
+                          <a href={link.href} className="inline-block text-[14px] leading-snug text-ink-muted transition-colors hover:text-ink">
                             {link.label}
                           </a>
                         )}
