@@ -279,25 +279,25 @@ export function PlacesMap({ rows, mine }: { rows: WirePlace[]; mine: MySuggestio
         onArea={(lat, lon) => mapRef.current?.flyTo({ center: [lon, lat], zoom: 10 })}
       />
 
-      <div className="flex flex-wrap gap-2">
-        {KINDS.map((kind) => (
-          <Chip key={kind} on={kinds.includes(kind)} color={COLOR[kind]} onClick={() => toggleKind(kind)}>
-            {t.places.kind[kind]}
-          </Chip>
-        ))}
-        <Chip on={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
-          {t.places.free}
-        </Chip>
-        <Chip on={onlyPaid} onClick={() => setOnlyPaid((v) => !v)}>
-          {t.places.paidFilter}
-        </Chip>
-        <Chip on={onlySecured} onClick={() => setOnlySecured((v) => !v)}>
-          {t.places.secured}
-        </Chip>
-        <Chip on={onlyAdr} onClick={() => setOnlyAdr((v) => !v)}>
-          {t.places.adrFilter}
-        </Chip>
-      </div>
+      <FilterMenu
+        places={places}
+        kinds={kinds}
+        onKind={toggleKind}
+        onAllKinds={() => setKinds(KINDS)}
+        features={[
+          { label: t.places.free, on: onlyFree, toggle: () => setOnlyFree((v) => !v) },
+          { label: t.places.paidFilter, on: onlyPaid, toggle: () => setOnlyPaid((v) => !v) },
+          { label: t.places.secured, on: onlySecured, toggle: () => setOnlySecured((v) => !v) },
+          { label: t.places.adrFilter, on: onlyAdr, toggle: () => setOnlyAdr((v) => !v) },
+        ]}
+        onReset={() => {
+          setKinds(KINDS);
+          setOnlyFree(false);
+          setOnlyPaid(false);
+          setOnlySecured(false);
+          setOnlyAdr(false);
+        }}
+      />
 
       {drawable && !failed ? (
         <div className="relative">
@@ -570,6 +570,160 @@ function PlaceSearch({
           </li>
         </ul>
       )}
+    </div>
+  );
+}
+
+type Feature = { label: string; on: boolean; toggle: () => void };
+
+/**
+ * Фильтры карты в выдвижной панели (28.11.2026): раньше десять кнопок шли
+ * одним сплошным рядом. Свёрнутая панель — одна заметная кнопка со сводкой
+ * выбранного и числом активных фильтров; внутри две группы: что показать
+ * (виды мест, с цветом точки и числом мест) и свойства (бесплатно, охрана, ADR).
+ */
+function FilterMenu({
+  places,
+  kinds,
+  onKind,
+  onAllKinds,
+  features,
+  onReset,
+}: {
+  places: Place[];
+  kinds: PlaceKind[];
+  onKind: (kind: PlaceKind) => void;
+  onAllKinds: () => void;
+  features: Feature[];
+  onReset: () => void;
+}) {
+  const { t, f } = useI18n();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const allKinds = kinds.length === KINDS.length;
+  const activeFeatures = features.filter((x) => x.on);
+  const badge = activeFeatures.length + (allKinds ? 0 : 1);
+  const counts = useMemo(() => {
+    const c = Object.fromEntries(KINDS.map((k) => [k, 0])) as Record<PlaceKind, number>;
+    for (const p of places) for (const k of p.kinds) if (k in c) c[k as PlaceKind]++;
+    return c;
+  }, [places]);
+  const summary = [
+    allKinds
+      ? t.places.filtersAllPlaces
+      : /* Выключено меньше половины — короче назвать выключенное: «Все места − Душ». */
+        kinds.length > KINDS.length / 2
+        ? `${t.places.filtersAllPlaces} − ${KINDS.filter((k) => !kinds.includes(k)).map((k) => t.places.kind[k]).join(', ')}`
+        : KINDS.filter((k) => kinds.includes(k)).map((k) => t.places.kind[k]).join(', '),
+    ...activeFeatures.map((x) => x.label),
+  ].join(' · ');
+
+  return (
+    <div className="overflow-hidden rounded-card border border-line bg-surface shadow-[0_1px_2px_rgba(14,22,25,.06),0_6px_18px_-10px_rgba(14,22,25,.25)]">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-left"
+      >
+        <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M4 6h16M7 12h10M10 18h4" />
+        </svg>
+        {/* contain: длинная сводка в одну строку не должна растягивать страницу шире экрана. */}
+        <span className="min-w-0 flex-1 [contain:inline-size]">
+          <span className="block text-[15px] font-semibold">{t.places.filters}</span>
+          <span className="block truncate text-[13px] text-ink-muted">{summary}</span>
+        </span>
+        {badge > 0 && (
+          <span className="grid h-6 min-w-6 place-items-center rounded-pill bg-accent px-1.5 text-[12px] font-bold text-surface">{badge}</span>
+        )}
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          className={cn('size-5 shrink-0 text-ink-muted transition-transform duration-300', open && 'rotate-180')}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <div
+        id={panelId}
+        inert={!open}
+        className={cn('grid transition-[grid-template-rows] duration-300 ease-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex flex-col gap-4 border-t border-line px-4 pb-4 pt-3">
+            <section className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="label-micro">{t.places.filtersShow}</h3>
+                {!allKinds && (
+                  <button type="button" onClick={onAllKinds} className="h-9 px-1 text-[14px] font-semibold text-accent">
+                    {t.places.filtersAll}
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+                {KINDS.map((kind) => {
+                  const on = kinds.includes(kind);
+                  return (
+                    <button
+                      key={kind}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => onKind(kind)}
+                      className={cn(
+                        'flex min-h-12 items-center gap-2.5 rounded-control border px-3 py-2 text-left text-[14px] font-semibold transition-colors',
+                        on ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-muted',
+                      )}
+                    >
+                      <span aria-hidden className="size-3 shrink-0 rounded-full ring-2 ring-surface" style={{ background: COLOR[kind] }} />
+                      <span className="min-w-0 flex-1 leading-tight">{t.places.kind[kind]}</span>
+                      <span className={cn('shrink-0 font-mono text-[12px]', on ? 'text-surface/70' : 'text-ink-dim')}>
+                        {f.decimal(counts[kind], 0)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="flex flex-col gap-2">
+              <h3 className="label-micro">{t.places.filtersFeatures}</h3>
+              <div className="flex flex-wrap gap-2">
+                {features.map((x) => (
+                  <Chip key={x.label} on={x.on} onClick={x.toggle}>
+                    {x.label}
+                  </Chip>
+                ))}
+              </div>
+            </section>
+
+            <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+              <button
+                type="button"
+                onClick={onReset}
+                disabled={badge === 0}
+                className="h-11 px-1 text-[15px] font-semibold text-accent disabled:text-ink-dim"
+              >
+                {t.places.filtersReset}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="h-11 rounded-control bg-accent px-5 text-[15px] font-semibold text-surface"
+              >
+                {t.places.filtersDone}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
