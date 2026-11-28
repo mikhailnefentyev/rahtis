@@ -11,9 +11,9 @@
 --
 -- Отдельная таблица, а не строка в driver_push_subscriptions: у той
 -- адрес https://, ключи шифрования и уникальность по адресу, у токена
--- FCM ничего этого нет. Правила те же: пишут только функции под входом
--- водителя, читает сайт служебным ключом, токен переходит к тому, кто
--- вошёл на этом телефоне последним.
+-- FCM ничего этого нет. Пишут только функции под входом водителя, читает
+-- сайт служебным ключом. Токен чужого водителя не переписывается: при
+-- выходе токен снимается, а без выхода приложение берёт новый.
 -- ═══════════════════════════════════════════════════════════════════
 
 create table public.driver_native_push_tokens (
@@ -72,9 +72,18 @@ begin
     end
   )
   on conflict (token) do update
-    set driver_id = excluded.driver_id,
-        platform = excluded.platform,
-        locale = excluded.locale;
+    set platform = excluded.platform,
+        locale = excluded.locale
+    /*
+     * Чужой токен не перехватывается: зная токен другого водителя, нельзя
+     * забрать его уведомления себе. Телефон, сменивший хозяина без выхода,
+     * получает отказ, и приложение берёт у Firebase новый токен (PushSetup).
+     */
+    where public.driver_native_push_tokens.driver_id = excluded.driver_id;
+
+  if not found then
+    raise exception 'Токен принадлежит другому водителю.' using errcode = '42501';
+  end if;
 end;
 $$;
 

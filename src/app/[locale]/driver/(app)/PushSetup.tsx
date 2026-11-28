@@ -91,14 +91,26 @@ async function saveNativeToken(token: string, platform: 'ios' | 'android', local
   return ok;
 }
 
+/*
+ * Токен телефона — из Firebase. Сервер отказал (токен числится за другим
+ * водителем: телефон сменил хозяина без выхода) — прежний токен гасится,
+ * и один раз сохраняется новый.
+ */
+async function registerNativeToken(platform: 'ios' | 'android', locale: string): Promise<boolean> {
+  const { token } = await FirebaseMessaging.getToken();
+  if (await saveNativeToken(token, platform, locale)) return true;
+  await FirebaseMessaging.deleteToken();
+  const { token: fresh } = await FirebaseMessaging.getToken();
+  return fresh !== token && saveNativeToken(fresh, platform, locale);
+}
+
 async function nativeState(platform: 'ios' | 'android', locale: string): Promise<State> {
   const { receive } = await FirebaseMessaging.checkPermissions();
   if (receive === 'denied') return 'denied';
   if (receive !== 'granted' || !rememberedNativeToken()) return 'off';
   if (Date.now() - syncedAt < SYNC_EVERY_MS) return 'on';
   try {
-    const { token } = await FirebaseMessaging.getToken();
-    if (!(await saveNativeToken(token, platform, locale))) return 'off';
+    if (!(await registerNativeToken(platform, locale))) return 'off';
     syncedAt = Date.now();
   } catch {
     /* Нет сети — сверим в следующий раз. */
@@ -160,8 +172,7 @@ export function PushSetup({ compact = false }: { compact?: boolean }) {
           return;
         }
         await ensureAndroidChannel(t.driverApp.pushTitle);
-        const { token } = await FirebaseMessaging.getToken();
-        const ok = await saveNativeToken(token, platform, locale);
+        const ok = await registerNativeToken(platform, locale);
         if (ok) syncedAt = Date.now();
         setState(ok ? 'on' : 'off');
       } catch {
