@@ -1382,6 +1382,8 @@ export const de = {
     footerService: 'Service',
     footerStart: 'Loslegen',
     footerDocuments: 'Dokumente',
+    footerSolutions: 'Lösungen',
+    footerDevelopers: 'Für Entwickler',
     finalEyebrow: 'So geht es los',
     finalTitle: 'Erzählen Sie uns von Ihrem Unternehmen — den Rest erledigen wir',
     finalLede: 'Wir brauchen den Firmennamen, die Unternehmenskennung (in Deutschland die USt-IdNr.) und eine E-Mail-Adresse; von Transportunternehmen zusätzlich Güterkraftverkehrserlaubnis und Versicherung.',

@@ -1515,6 +1515,8 @@ export const fi = {
     footerService: 'Palvelu',
     footerStart: 'Aloita',
     footerDocuments: 'Asiakirjat',
+    footerSolutions: 'Ratkaisut',
+    footerDevelopers: 'Kehittäjille',
     finalEyebrow: 'Näin pääset alkuun',
     finalTitle: 'Kerro yrityksestäsi – me hoidamme loput',
     finalLede: 'Tarvitsemme yrityksen nimen, yritystunnuksen ja sähköpostin, kuljetusliikkeiltä myös liikenneluvan ja vakuutuksen.',

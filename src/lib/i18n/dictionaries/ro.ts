@@ -1442,6 +1442,8 @@ export const ro = {
     footerService: 'Serviciul',
     footerStart: 'Începeți',
     footerDocuments: 'Documente',
+    footerSolutions: 'Soluții',
+    footerDevelopers: 'Pentru dezvoltatori',
     finalEyebrow: 'Primii pași',
     finalTitle: 'Spuneți-ne despre firma dumneavoastră — de restul ne ocupăm noi',
     finalLede: 'Avem nevoie de numele firmei, codul de identificare fiscală și o adresă de e-mail, iar de la transportatori și licența de transport și asigurarea.',

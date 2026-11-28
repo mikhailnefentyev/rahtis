@@ -1382,6 +1382,8 @@ export const et = {
     footerService: 'Teenus',
     footerStart: 'Alusta',
     footerDocuments: 'Dokumendid',
+    footerSolutions: 'Lahendused',
+    footerDevelopers: 'Arendajatele',
     finalEyebrow: 'Nii saad alustada',
     finalTitle: 'Räägi oma ettevõttest — ülejäänu teeme meie',
     finalLede: 'Vajame ettevõtte nime, registrikoodi ja e-posti, vedajatelt ka tegevusluba ja kindlustust.',

@@ -1382,6 +1382,8 @@ export const lv = {
     footerService: 'Pakalpojums',
     footerStart: 'Sākt darbu',
     footerDocuments: 'Dokumenti',
+    footerSolutions: 'Risinājumi',
+    footerDevelopers: 'Izstrādātājiem',
     finalEyebrow: 'Kā sākt',
     finalTitle: 'Pastāstiet par savu uzņēmumu — pārējo mēs nokārtosim',
     finalLede: 'Mums vajag uzņēmuma nosaukumu, reģistrācijas numuru un e-pasta adresi; no pārvadātājiem arī pārvadājumu licenci un apdrošināšanu.',

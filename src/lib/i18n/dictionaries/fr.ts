@@ -1444,6 +1444,8 @@ export const fr = {
     footerService: 'Service',
     footerStart: 'Commencer',
     footerDocuments: 'Documents',
+    footerSolutions: 'Solutions',
+    footerDevelopers: 'Développeurs',
     finalEyebrow: 'Pour commencer',
     finalTitle: 'Présentez-nous votre entreprise — nous nous occupons du reste',
     finalLede: 'Il nous faut le nom de l’entreprise, le numéro d’entreprise et une adresse e-mail ; pour les transporteurs aussi la licence de transport et l’assurance.',

@@ -1382,6 +1382,8 @@ export const pl = {
     footerService: 'Usługa',
     footerStart: 'Zacznij',
     footerDocuments: 'Dokumenty',
+    footerSolutions: 'Rozwiązania',
+    footerDevelopers: 'Dla programistów',
     finalEyebrow: 'Na start',
     finalTitle: 'Opowiedz nam o swojej firmie — resztą zajmiemy się my',
     finalLede: 'Potrzebujemy nazwy firmy, jej numeru identyfikacyjnego (w Polsce NIP) i adresu e-mail; od przewoźników także licencji transportowej i ubezpieczenia.',

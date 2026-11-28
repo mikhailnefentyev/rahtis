@@ -1382,6 +1382,8 @@ export const ru = {
     footerService: 'Сервис',
     footerStart: 'Начать',
     footerDocuments: 'Документы',
+    footerSolutions: 'Решения',
+    footerDevelopers: 'Разработчикам',
     finalEyebrow: 'Как начать',
     finalTitle: 'Расскажите о своей компании — остальное сделаем мы',
     finalLede: 'Нужны название компании, её регистрационный номер и эл. почта, а от перевозчиков — ещё лицензия на перевозки и страховка.',

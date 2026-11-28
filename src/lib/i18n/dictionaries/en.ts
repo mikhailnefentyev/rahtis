@@ -1447,6 +1447,8 @@ export const en = {
     footerService: 'Service',
     footerStart: 'Get started',
     footerDocuments: 'Documents',
+    footerSolutions: 'Solutions',
+    footerDevelopers: 'Developers',
     finalEyebrow: 'Getting started',
     finalTitle: 'Tell us about your company — we’ll handle the rest',
     finalLede: 'We need the company name, the business ID and an email address; from carriers also the operating licence and insurance.',

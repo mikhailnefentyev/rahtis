@@ -1382,6 +1382,8 @@ export const sv = {
     footerService: 'Tjänsten',
     footerStart: 'Kom igång',
     footerDocuments: 'Dokument',
+    footerSolutions: 'Lösningar',
+    footerDevelopers: 'För utvecklare',
     finalEyebrow: 'Kom igång',
     finalTitle: 'Berätta om ditt företag – vi sköter resten',
     finalLede: 'Vi behöver företagets namn, organisationsnummer och en e-postadress; av åkerier även trafiktillstånd och försäkring.',

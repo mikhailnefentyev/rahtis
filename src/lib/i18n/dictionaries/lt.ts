@@ -1382,6 +1382,8 @@ export const lt = {
     footerService: 'Paslauga',
     footerStart: 'Pradžia',
     footerDocuments: 'Dokumentai',
+    footerSolutions: 'Sprendimai',
+    footerDevelopers: 'Kūrėjams',
     finalEyebrow: 'Pradžia',
     finalTitle: 'Papasakokite apie savo įmonę – likusiu pasirūpinsime mes',
     finalLede: 'Mums reikia įmonės pavadinimo, įmonės kodo ir el. pašto, o iš vežėjų – dar transporto licencijos ir draudimo.',

@@ -697,15 +697,18 @@ Rahtis-Event: order.stop_arrived`}</code>
       {/* ── Подвал ─────────────────────────────────────────────── */}
       {/*
         * Подвал — последнее, что видит дочитавший, и место, куда ищут
-        * «кто это» и «где условия». Была одна строка мелкого серого текста:
-        * реквизиты, почта и две ссылки подряд читались как служебная
-        * сноска. Теперь четыре колонки: кто мы (юрлицо с Y-tunnus и
-        * адресом — по закону должно быть видно, с кем человек имеет дело),
-        * разделы страницы, с чего начать и документы. Внизу — год и язык.
+        * «кто это» и «где условия». Слева — кто мы (юрлицо с Y-tunnus и
+        * адресом: по закону должно быть видно, с кем человек имеет дело).
+        *
+        * 28.11.2026 разложено по смыслу: раньше «Aloita» собирала заявки,
+        * вход, документацию API и пять отдельных страниц подряд, а API был
+        * в трёх колонках. Теперь: разделы этой страницы · отдельные
+        * страницы под задачу (Ratkaisut) · начать работу и, под ним, всё для
+        * разработчиков · документы.
         */}
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="max-w-[34ch]">
+        <div className="mx-auto grid w-full max-w-6xl gap-x-8 gap-y-10 px-5 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.15fr_1fr_1fr]">
+          <div className="max-w-[34ch] sm:col-span-2 lg:col-span-1">
             {/* Та же марка, что в шапке: подвал и шапка — одна витрина. */}
             <Registered className="text-ink">
               <Image src="/logo-header.png" alt={t.brand.name} width={954} height={240} sizes="88px" className="h-[22px] w-auto" />
@@ -725,78 +728,102 @@ Rahtis-Event: order.stop_arrived`}</code>
           </div>
 
           {[
-            {
-              title: l.footerService,
-              links: [
-                { href: '#service', label: l.menuService },
-                { href: '#roles', label: l.menuRoles },
-                { href: '#fleet', label: l.menuFleet },
-                { href: '#pricing', label: l.menuPricing },
-                { href: '#steps', label: l.menuSteps },
-                { href: '#assistant', label: l.menuAssistant },
-                { href: '#api', label: l.footerApi },
-              ],
-            },
-            {
-              title: l.footerStart,
-              links: [
-                { href: `/${locale}/apply`, label: l.applyShipper },
-                { href: `/${locale}/apply`, label: l.applyCarrier },
-                { href: signInPath(locale), label: l.menuSignIn },
-                { href: `/${locale}/api-docs`, label: l.footerApiDocs },
-                { href: forwardersPath(locale), label: fw.footerLink },
-                { href: trailerSwapPath(locale), label: ts.footerLink },
-                { href: earthworksPath(locale), label: ew.footerLink },
-                /* Открытая страница объявлений о технике в рассрочку (23.11.2026). */
-                { href: `/${locale}${equipmentSalePath(locale)}`, label: equipmentSaleCopy(locale).linkLabel },
-                ...(showBlog ? [{ href: blogPath(locale), label: t.site.blog }] : []),
-              ],
-            },
-            {
-              title: l.footerDocuments,
-              links: [
-                { href: `/${locale}/${locale === 'fi' ? 'kayttoehdot' : 'terms'}`, label: t.legal.TERMS },
-                { href: `/${locale}/${locale === 'fi' ? 'tietosuoja' : 'privacy'}`, label: t.legal.PRIVACY },
-                { href: `/${locale}/rules`, label: t.trustWins.rulesLink },
-                { href: '/api/v1/openapi.json', label: 'OpenAPI' },
-              ],
-            },
-          ].map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <p className="label-micro">{column.title}</p>
-              <ul className="mt-4 flex flex-col gap-2.5">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    {link.href.startsWith('/') ? (
-                      <Link href={link.href} className="text-[14px] text-ink-muted transition-colors hover:text-ink">
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <a href={link.href} className="text-[14px] text-ink-muted transition-colors hover:text-ink">
-                        {link.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            [
+              {
+                title: l.footerService,
+                links: [
+                  { href: '#roles', label: l.menuRoles },
+                  { href: '#fleet', label: l.menuFleet },
+                  { href: '#pricing', label: l.menuPricing },
+                  { href: '#steps', label: l.menuSteps },
+                  { href: '#assistant', label: l.menuAssistant },
+                ],
+              },
+            ],
+            [
+              {
+                title: l.footerSolutions,
+                links: [
+                  { href: forwardersPath(locale), label: fw.footerLink },
+                  { href: trailerSwapPath(locale), label: ts.footerLink },
+                  { href: earthworksPath(locale), label: ew.footerLink },
+                  /* Открытая страница объявлений о технике в рассрочку (23.11.2026). */
+                  { href: `/${locale}${equipmentSalePath(locale)}`, label: equipmentSaleCopy(locale).linkLabel },
+                  ...(showBlog ? [{ href: blogPath(locale), label: t.site.blog }] : []),
+                ],
+              },
+            ],
+            [
+              {
+                title: l.footerStart,
+                links: [
+                  { href: `/${locale}/apply`, label: l.applyShipper },
+                  { href: `/${locale}/apply`, label: l.applyCarrier },
+                  { href: signInPath(locale), label: l.menuSignIn },
+                ],
+              },
+              {
+                title: l.footerDevelopers,
+                links: [
+                  { href: '#api', label: l.footerApi },
+                  { href: `/${locale}/api-docs`, label: l.footerApiDocs },
+                  { href: '/api/v1/openapi.json', label: 'OpenAPI' },
+                ],
+              },
+            ],
+            [
+              {
+                title: l.footerDocuments,
+                links: [
+                  { href: `/${locale}/${locale === 'fi' ? 'kayttoehdot' : 'terms'}`, label: t.legal.TERMS },
+                  { href: `/${locale}/${locale === 'fi' ? 'tietosuoja' : 'privacy'}`, label: t.legal.PRIVACY },
+                  { href: `/${locale}/rules`, label: t.trustWins.rulesLink },
+                ],
+              },
+            ],
+          ].map((groups) => (
+            <div key={groups[0].title} className="flex flex-col gap-8">
+              {groups.map((column) => (
+                <nav key={column.title} aria-label={column.title}>
+                  <p className="label-micro">{column.title}</p>
+                  <ul className="mt-4 flex flex-col gap-2.5">
+                    {column.links.map((link) => (
+                      <li key={link.label}>
+                        {link.href.startsWith('/') ? (
+                          <Link href={link.href} className="text-[14px] text-ink-muted transition-colors hover:text-ink">
+                            {link.label}
+                          </Link>
+                        ) : (
+                          <a href={link.href} className="text-[14px] text-ink-muted transition-colors hover:text-ink">
+                            {link.label}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
           ))}
         </div>
 
         <div className="border-t border-line">
-          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-[12px] text-ink-faint">
-            <span>
-              © {new Date().getFullYear()} {t.brand.legalEntity} · {l.footerCountry} ·{' '}
-              <ConsentSettingsLink className="inline-block py-2 hover:text-ink" />
-            </span>
-            <SocialLinks />
-            <span className="flex flex-wrap gap-x-4 gap-y-0" aria-label="Language">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-5 text-[12px] text-ink-faint">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>
+                © {new Date().getFullYear()} {t.brand.legalEntity} · {l.footerCountry} ·{' '}
+                <ConsentSettingsLink className="inline-block py-2 hover:text-ink" />
+              </span>
+              <SocialLinks />
+            </div>
+            {/* Языки — своей строкой: двенадцать названий в общей строке рвали её посередине. */}
+            <nav aria-label="Language" className="flex flex-wrap gap-x-4 gap-y-0 border-t border-line/60 pt-2">
               {locales.map((l) => (
                 <Link key={l} href={`/${l}`} lang={l} hrefLang={l} className={locale === l ? 'inline-block py-2 font-semibold text-ink' : 'inline-block py-2 hover:text-ink'}>
                   {LOCALE_NAMES[l]}
                 </Link>
               ))}
-            </span>
+            </nav>
           </div>
         </div>
       </footer>

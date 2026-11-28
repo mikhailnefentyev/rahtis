@@ -1443,6 +1443,8 @@ export const nl = {
     footerService: 'Dienst',
     footerStart: 'Aan de slag',
     footerDocuments: 'Documenten',
+    footerSolutions: 'Oplossingen',
+    footerDevelopers: 'Voor ontwikkelaars',
     finalEyebrow: 'Aan de slag',
     finalTitle: 'Vertel ons over je bedrijf — wij doen de rest',
     finalLede: 'We hebben de bedrijfsnaam, het ondernemingsnummer en een e-mailadres nodig; van vervoerders ook de vergunning en verzekering.',
