@@ -1786,6 +1786,63 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_activities: {
+        Row: {
+          channel: string
+          contact_person: string | null
+          created_at: string
+          created_by: string | null
+          fleet_size: number | null
+          happened_on: string
+          id: string
+          kind: string
+          next_step: string | null
+          next_step_on: string | null
+          notes: string | null
+          outcome: string
+          partner_id: string
+          prospect_country: string | null
+          prospect_name: string
+          updated_at: string
+        }
+        Insert: {
+          channel: string
+          contact_person?: string | null
+          created_at?: string
+          created_by?: string | null
+          fleet_size?: number | null
+          happened_on: string
+          id?: string
+          kind: string
+          next_step?: string | null
+          next_step_on?: string | null
+          notes?: string | null
+          outcome: string
+          partner_id: string
+          prospect_country?: string | null
+          prospect_name: string
+          updated_at?: string
+        }
+        Update: {
+          channel?: string
+          contact_person?: string | null
+          created_at?: string
+          created_by?: string | null
+          fleet_size?: number | null
+          happened_on?: string
+          id?: string
+          kind?: string
+          next_step?: string | null
+          next_step_on?: string | null
+          notes?: string | null
+          outcome?: string
+          partner_id?: string
+          prospect_country?: string | null
+          prospect_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       partner_applications: {
         Row: {
           about: string
@@ -1879,6 +1936,10 @@ export type Database = {
           legal_name: string
           notes: string | null
           phone: string | null
+          target_companies: number | null
+          target_meetings: number | null
+          target_offers: number | null
+          target_vehicles: number | null
           updated_at: string
           vat_number: string | null
         }
@@ -1902,6 +1963,10 @@ export type Database = {
           legal_name: string
           notes?: string | null
           phone?: string | null
+          target_companies?: number | null
+          target_meetings?: number | null
+          target_offers?: number | null
+          target_vehicles?: number | null
           updated_at?: string
           vat_number?: string | null
         }
@@ -1925,6 +1990,10 @@ export type Database = {
           legal_name?: string
           notes?: string | null
           phone?: string | null
+          target_companies?: number | null
+          target_meetings?: number | null
+          target_offers?: number | null
+          target_vehicles?: number | null
           updated_at?: string
           vat_number?: string | null
         }
@@ -12150,7 +12219,27 @@ export type Database = {
           vat_number: string | null
         }[]
       }
+      partner_activities_list: { Args: { p_partner_id?: string }; Returns: Database["public"]["Tables"]["partner_activities"]["Row"][]; SetofOptions: { from: "*"; to: "partner_activities"; isOneToOne: false; isSetofReturn: true } }
       partner_applications_pending: { Args: never; Returns: number }
+      partner_delete_activity: { Args: { p_id: string }; Returns: undefined }
+      partner_month_kpis: { Args: { p_months?: number; p_partner_id?: string }; Returns: Json }
+      partner_save_activity: {
+        Args: {
+          p_channel: string
+          p_contact_person: string | null
+          p_fleet_size: number | null
+          p_happened_on: string
+          p_id: string | null
+          p_kind: string
+          p_next_step: string | null
+          p_next_step_on: string | null
+          p_notes: string | null
+          p_outcome: string
+          p_prospect_country: string | null
+          p_prospect_name: string
+        }
+        Returns: string
+      }
       partner_clients: {
         Args: { p_partner_id?: string }
         Returns: {
@@ -12196,6 +12285,16 @@ export type Database = {
           p_note?: string
         }
         Returns: string
+      }
+      admin_set_partner_targets: {
+        Args: {
+          p_companies: number | null
+          p_meetings: number | null
+          p_offers: number | null
+          p_partner_id: string
+          p_vehicles: number | null
+        }
+        Returns: undefined
       }
       admin_save_partner: {
         Args: {

@@ -4,6 +4,7 @@ import { Badge, EmptyState, Mono, Table, TableFrame, Td, Th, Tr } from '@/compon
 import { requireRole } from '@/lib/auth/guard';
 import { getI18n, isLocale } from '@/lib/i18n';
 import { loadPartnerData } from '@/lib/partnerProgram/load';
+import { KPI_KEYS, loadPartnerWork } from '@/lib/partnerProgram/work';
 import { createClient } from '@/lib/supabase/server';
 import { PartnerApplications } from './Applications';
 import { PartnerForm } from './PartnerForm';
@@ -28,7 +29,12 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
   ]);
   const rows = partners ?? [];
   /* Партнёров единицы — баланс каждого тем же расчётом, что у него в кабинете. */
-  const totals = await Promise.all(rows.map((row) => loadPartnerData(supabase, row.id)));
+  const [totals, works] = await Promise.all([
+    Promise.all(rows.map((row) => loadPartnerData(supabase, row.id))),
+    /* Выполнение плана этого месяца (30.11.2026). */
+    Promise.all(rows.map((row) => loadPartnerWork(supabase, row.id, 1))),
+  ]);
+  const w = t.partnerWork;
   const region = new Intl.DisplayNames([t.meta.intl], { type: 'region' });
 
   return (
@@ -61,6 +67,7 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
                 <Th numeric>{p.colClients}</Th>
                 <Th numeric>{p.statAccrued}</Th>
                 <Th numeric>{p.statBalance}</Th>
+                <Th>{w.colThisMonth}</Th>
                 <Th>{p.colStatus}</Th>
                 <Th />
               </tr>
@@ -84,6 +91,22 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
                     <Td numeric>{f.eur(data?.balance.accrued_cents ?? 0)}</Td>
                     <Td numeric className="font-semibold">
                       {f.eur(data?.balance.balance_cents ?? 0)}
+                    </Td>
+                    <Td>
+                      {/* Предложения · встречи · компании · машины: факт / план; не дотянул — красным. */}
+                      <span className="flex flex-wrap gap-x-2 text-[12px] tabular-nums">
+                        {KPI_KEYS.map((key) => {
+                          const work = works[index];
+                          const done = work?.months[0]?.[key] ?? 0;
+                          const goal = work?.targets[key] ?? null;
+                          return (
+                            <span key={key} title={{ offers: w.kpiOffers, meetings: w.kpiMeetings, companies: w.kpiCompanies, vehicles: w.kpiVehicles }[key]} className={goal !== null && done < goal ? 'text-danger' : undefined}>
+                              {done}
+                              {goal !== null ? `/${goal}` : ''}
+                            </span>
+                          );
+                        })}
+                      </span>
                     </Td>
                     <Td>
                       <Badge tone={row.active ? 'live' : 'neutral'}>{row.active ? p.active : p.inactiveBadge}</Badge>

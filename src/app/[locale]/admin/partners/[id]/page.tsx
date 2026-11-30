@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Badge, Button, buttonClass, Card, CardBody, EmptyState, Mono, Table, TableFrame, Td, Th, Tr } from '@/components/ui';
 import { PartnerHowItWorks, PartnerStatement } from '@/components/domain/PartnerStatement';
+import { PartnerWork } from '@/components/domain/PartnerWork';
 import { requireRole } from '@/lib/auth/guard';
 import { getI18n, isLocale } from '@/lib/i18n';
 import {
@@ -12,6 +13,8 @@ import {
   setCompanyPartnerAction,
 } from '@/lib/partnerProgram/actions';
 import { loadPartnerData } from '@/lib/partnerProgram/load';
+import { loadPartnerWork } from '@/lib/partnerProgram/work';
+import { setPartnerTargetsAction } from '@/lib/partnerProgram/workActions';
 import { createClient } from '@/lib/supabase/server';
 import { PartnerForm } from '../PartnerForm';
 
@@ -34,7 +37,7 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
   const { data: partner } = await supabase.from('partners').select('*').eq('id', id).maybeSingle();
   if (!partner) notFound();
 
-  const [data, { data: members }, { data: payoutRows }, { data: candidates }, { data: history }] = await Promise.all([
+  const [data, { data: members }, { data: payoutRows }, { data: candidates }, { data: history }, work] = await Promise.all([
     loadPartnerData(supabase, id),
     supabase.from('partner_members').select('user_id, email, invited_at').eq('partner_id', id).order('invited_at'),
     supabase
@@ -59,7 +62,10 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
       .or(`partner_id.eq.${id},previous_partner_id.eq.${id}`)
       .order('changed_at', { ascending: false })
       .limit(30),
+    /* Журнал работы и выполнение плана (30.11.2026). */
+    loadPartnerWork(supabase, id),
   ]);
+  const w = t.partnerWork;
 
   const attributed = (data?.clients ?? []).filter((c) => c.attributed_at);
   const names = new Map((data?.clients ?? []).map((c) => [c.company_id, c.name]));
@@ -81,6 +87,36 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
           {p.exportCsv}
         </a>
       </header>
+
+      {/* План на месяц и журнал работы партнёра (30.11.2026). */}
+      <Card>
+        <CardBody>
+          <h2 className="text-[15px] font-semibold tracking-tight">{w.targetsTitle}</h2>
+          <p className="mt-1 text-[13px] text-ink-muted">{w.targetsHint}</p>
+          <form action={setPartnerTargetsAction} className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="partner_id" value={partner.id} />
+            {(
+              [
+                ['target_offers', w.kpiOffers, partner.target_offers],
+                ['target_meetings', w.kpiMeetings, partner.target_meetings],
+                ['target_companies', w.kpiCompanies, partner.target_companies],
+                ['target_vehicles', w.kpiVehicles, partner.target_vehicles],
+              ] as const
+            ).map(([name, text, value]) => (
+              <label key={name} className="flex flex-col gap-1 text-[13px]">
+                <span className="label-micro">{text}</span>
+                <input name={name} inputMode="numeric" pattern="[0-9]*" maxLength={6} defaultValue={value ?? ''} className={input} />
+              </label>
+            ))}
+            <Button type="submit" variant="primary" size="sm" className="self-end">
+              {w.targetsSave}
+            </Button>
+          </form>
+        </CardBody>
+      </Card>
+
+      {work && <PartnerWork i18n={i18n} work={work} editable={false} />}
 
       <section>
         <h2 className="label-micro mb-3">{p.adminTerms}</h2>

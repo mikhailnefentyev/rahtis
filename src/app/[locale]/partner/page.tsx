@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation';
 import { buttonClass, Card, CardBody, Kv, Mono } from '@/components/ui';
 import { PartnerHowItWorks, PartnerStatement } from '@/components/domain/PartnerStatement';
+import { PartnerWork } from '@/components/domain/PartnerWork';
 import { requirePartner } from '@/lib/auth/guard';
 import { APP, siteUrl } from '@/lib/config';
 import { getI18n, isLocale } from '@/lib/i18n';
 import { loadPartnerData, partnerLink } from '@/lib/partnerProgram/load';
+import { loadPartnerWork } from '@/lib/partnerProgram/work';
 import { createClient } from '@/lib/supabase/server';
 import { CopyValue } from './CopyValue';
 
@@ -14,8 +16,15 @@ import { CopyValue } from './CopyValue';
  * платежи, выплаты, баланс и выгрузка CSV. Всё читает база функциями
  * public.partner_* — только своего партнёра.
  */
-export default async function PartnerPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function PartnerPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ edit?: string }>;
+}) {
   const { locale } = await params;
+  const { edit } = await searchParams;
   if (!isLocale(locale)) notFound();
 
   await requirePartner(locale);
@@ -23,7 +32,8 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
   const { t, m, f } = i18n;
   const p = t.partnerProgram;
 
-  const data = await loadPartnerData(supabase, null);
+  /* Журнал работы и план на месяц (30.11.2026). */
+  const [data, work] = await Promise.all([loadPartnerData(supabase, null), loadPartnerWork(supabase, null)]);
   if (!data) {
     return (
       <Card stripe="danger">
@@ -72,6 +82,8 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
 
         <PartnerHowItWorks i18n={i18n} bps={partner.commission_bps} months={partner.commission_months} />
       </div>
+
+      {work && <PartnerWork i18n={i18n} work={work} editable editId={typeof edit === 'string' ? edit : null} />}
 
       <Card>
         <CardBody className="flex flex-col gap-3">
