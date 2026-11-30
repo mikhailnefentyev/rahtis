@@ -107,7 +107,7 @@ export function PartnerApplyForm({
               </>
             ) : (
               <Field label={p.fieldInvoicing} required hint={p.fieldInvoicingHint} className="sm:col-span-2">
-                {(f) => <Input {...f} name="invoicing_service" required minLength={2} maxLength={120} placeholder="UKKO.fi" />}
+                {(f) => <Input {...f} name="invoicing_service" required minLength={2} maxLength={120} />}
               </Field>
             )}
 
