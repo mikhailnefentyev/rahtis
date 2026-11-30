@@ -201,6 +201,15 @@ export const et = {
     sending: 'Saadan märkeid…',
     queuedBadge: 'ootel',
     pushWhy: 'Ilma teavitusteta näed otsetellimust alles siis, kui rakenduse avad.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Sõnumid tööandjaga',
+      note: 'Neid sõnumeid näed ainult sina ja sinu ettevõte. Tellija neid ei näe.',
+      empty: 'Sõnumeid veel pole. Tööandjale võid kirjutada ka siis, kui sul vedu pole.',
+      employer: 'Tööandja',
+      toAll: 'Kõigile juhtidele',
+      seen: 'Loetud',
+    },
     chatTitle: 'Sõnumid',
     chatEmpty: 'Sõnumeid veel pole. Kirjuta selle veo kohta tellijale, vedajale või juhile.',
     chatYou: 'Sina',
@@ -647,6 +656,7 @@ export const et = {
     'driverEvent.order.amended': 'Veo {ref} marsruut muutus — kontrolli peatusi',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Ametikoolitus (kood 95)} ADR_BASIC {ADR-tunnistus} ADR_TANK {ADR-tunnistus (paak)} ADR_CLASS1 {ADR-tunnistus (klass 1)} ADR_CLASS7 {ADR-tunnistus (klass 7)} TYOTURVA {Työturvallisuuskortti} EA1 {Esmaabikaart EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Juhikaart} other {Tunnistus}} aegub {date}',
+    'driverEvent.employer.message': 'Uus sõnum tööandjalt',
     'driverEvent.chat.message': 'Uus sõnum veo {ref} kohta',
     'driverEvent.cmr.missing': 'Veo {ref} veoseleht puudub — skaneeri see rakenduses.',
     ...trainingEt.msg,

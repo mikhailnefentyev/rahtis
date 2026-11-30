@@ -201,6 +201,15 @@ export const pl = {
     sending: 'Wysyłanie wpisów…',
     queuedBadge: 'w kolejce',
     pushWhy: 'Bez powiadomień zlecenie bezpośrednie zobaczysz dopiero po otwarciu aplikacji.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Wiadomości z pracodawcą',
+      note: 'Te wiadomości widzisz tylko Ty i Twoja firma. Zleceniodawca ich nie widzi.',
+      empty: 'Brak wiadomości. Do pracodawcy możesz pisać także wtedy, gdy nie masz zlecenia.',
+      employer: 'Pracodawca',
+      toAll: 'Do wszystkich kierowców',
+      seen: 'Przeczytane',
+    },
     chatTitle: 'Wiadomości',
     chatEmpty: 'Brak wiadomości. Napisz do zleceniodawcy, przewoźnika lub kierowcy w sprawie tego zlecenia.',
     chatYou: 'Ty',
@@ -647,6 +656,7 @@ export const pl = {
     'driverEvent.order.amended': 'Trasa zlecenia {ref} została zmieniona — sprawdź punkty',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Kwalifikacja zawodowa (kod 95)} ADR_BASIC {Zaświadczenie ADR} ADR_TANK {Zaświadczenie ADR (cysterny)} ADR_CLASS1 {Zaświadczenie ADR (klasa 1)} ADR_CLASS7 {Zaświadczenie ADR (klasa 7)} TYOTURVA {Karta bezpieczeństwa pracy} EA1 {Karta pierwszej pomocy EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Karta kierowcy} other {Uprawnienie}} wygasa {date}',
+    'driverEvent.employer.message': 'Nowa wiadomość od pracodawcy',
     'driverEvent.chat.message': 'Nowa wiadomość w zleceniu {ref}',
     'driverEvent.cmr.missing': 'Zlecenie {ref} nie ma listu przewozowego — zeskanuj go w aplikacji.',
     ...trainingPl.msg,

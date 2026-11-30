@@ -78,6 +78,12 @@ export default async function DriversPage({ params }: { params: Promise<{ locale
         <h1 className="page-title">{t.drivers.title}</h1>
         <div className="flex flex-wrap gap-2">
           <Link
+            href={`/${locale}/carrier/messages`}
+            className={buttonClass({ variant: 'primary', size: 'sm' })}
+          >
+            {t.driverChat.title}
+          </Link>
+          <Link
             href={`/${locale}/carrier/drivers/report`}
             className={buttonClass({ variant: 'default', size: 'sm' })}
           >

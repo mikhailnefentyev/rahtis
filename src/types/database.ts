@@ -2821,6 +2821,69 @@ export type Database = {
         }
         Relationships: []
       }
+      driver_messages: {
+        Row: {
+          author_name: string | null
+          author_role: string
+          author_user_id: string | null
+          body: string
+          broadcast: boolean
+          company_id: string
+          created_at: string
+          driver_id: string
+          id: number
+          quick_code: string | null
+          read_at: string | null
+          source_lang: string | null
+          translations: Json
+        }
+        Insert: {
+          author_name?: string | null
+          author_role: string
+          author_user_id?: string | null
+          body: string
+          broadcast?: boolean
+          company_id: string
+          created_at?: string
+          driver_id: string
+          id?: never
+          quick_code?: string | null
+          read_at?: string | null
+          source_lang?: string | null
+          translations?: Json
+        }
+        Update: {
+          author_name?: string | null
+          author_role?: string
+          author_user_id?: string | null
+          body?: string
+          broadcast?: boolean
+          company_id?: string
+          created_at?: string
+          driver_id?: string
+          id?: never
+          quick_code?: string | null
+          read_at?: string | null
+          source_lang?: string | null
+          translations?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_messages_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_messages_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       driver_native_push_tokens: {
         Row: {
           created_at: string
@@ -10402,6 +10465,9 @@ export type Database = {
         }[]
       }
       driver_maintenance_state: { Args: never; Returns: Json }
+      driver_chat: { Args: { p_driver_id?: string }; Returns: Json }
+      driver_chat_threads: { Args: never; Returns: Json }
+      driver_chat_unread: { Args: never; Returns: number }
       driver_me: { Args: never; Returns: Json }
       driver_native_push_subscribe: {
         Args: { p_locale?: string; p_platform: string; p_token: string }
@@ -11088,12 +11154,20 @@ export type Database = {
           vehicle_id: string
         }[]
       }
+      mark_driver_chat_read: {
+        Args: { p_driver_id?: string }
+        Returns: undefined
+      }
       mark_freight_invoice_paid: {
         Args: { p_invoice_id: string; p_paid_on: string }
         Returns: undefined
       }
       mark_site_invoice_paid: {
         Args: { p_invoice_id: string; p_paid_on: string }
+        Returns: undefined
+      }
+      merge_driver_message_translation: {
+        Args: { p_id: number; p_lang: string; p_source: string; p_text: string }
         Returns: undefined
       }
       merge_message_translation: {
@@ -11471,6 +11545,11 @@ export type Database = {
           p_user_id: string
         }
         Returns: number
+      }
+      post_driver_broadcast: { Args: { p_body: string }; Returns: Json }
+      post_driver_message: {
+        Args: { p_body: string; p_driver_id: string | null; p_quick?: string }
+        Returns: Json
       }
       post_order_message: {
         Args: { p_body: string; p_order_id: string; p_quick?: string }

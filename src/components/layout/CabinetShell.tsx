@@ -41,15 +41,19 @@ export async function CabinetShell({
   company: Company | null;
   children: React.ReactNode;
 }) {
-  const [{ t }, { data: unread }, pending] = await Promise.all([
+  const [{ t }, { data: unread }, pending, { data: driverUnread }] = await Promise.all([
     getViewerI18n(locale),
     createClient().then((supabase) => supabase.rpc('unread_notifications')),
     /* Счётчик «Требует действия»: итог обзора не старше минуты, а не полный расчёт на каждой странице. */
     inboxBadgeCount(locale, role),
+    /* Непрочитанные от водителей — счётчик у «Сообщений водителям» (30.11.2026). */
+    role === 'CARRIER'
+      ? createClient().then((supabase) => supabase.rpc('driver_chat_unread'))
+      : Promise.resolve({ data: 0 }),
   ]);
 
   const home = cabinetPath(locale, role);
-  const { groups, primary } = navigation(locale, role, home, t, pending, installmentsAvailable(company?.country));
+  const { groups, primary } = navigation(locale, role, home, t, pending, installmentsAvailable(company?.country), typeof driverUnread === 'number' ? driverUnread : 0);
   const count = typeof unread === 'number' ? unread : 0;
 
   const signOut = (
@@ -165,6 +169,7 @@ function navigation(
   t: Dictionary,
   actions = 0,
   installments = false,
+  driverMessages = 0,
 ): { groups: NavGroup[]; primary: NavItem[] } {
   const overview: NavItem = { href: home, label: t.nav.overview, short: t.nav.overviewShort, icon: 'home', count: actions };
 
@@ -191,6 +196,7 @@ function navigation(
           items: [
             { href: `/${locale}/carrier/fleet`, label: t.fleet.title, icon: 'fleet' },
             { href: `/${locale}/carrier/drivers`, label: t.drivers.title, icon: 'drivers' },
+            { href: `/${locale}/carrier/messages`, label: t.driverChat.nav, icon: 'messages', count: driverMessages },
             { href: `/${locale}/carrier/gps`, label: t.gps.nav, icon: 'gps' },
             { href: `/${locale}/carrier/maintenance`, label: t.maintenance.nav, icon: 'maintenance' },
             { href: `/${locale}/carrier/fuel`, label: t.fuel.nav, icon: 'fuel' },

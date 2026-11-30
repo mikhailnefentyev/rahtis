@@ -201,6 +201,15 @@ export const sv = {
     sending: 'Skickar noteringar…',
     queuedBadge: 'i kö',
     pushWhy: 'Utan aviseringar ser du ett direktuppdrag först när du öppnar appen.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Meddelanden med arbetsgivaren',
+      note: 'Bara du och ditt företag ser de här meddelandena. Beställaren ser dem inte.',
+      empty: 'Inga meddelanden ännu. Du kan skriva till din arbetsgivare även när du inte har någon körning.',
+      employer: 'Arbetsgivare',
+      toAll: 'Till alla förare',
+      seen: 'Läst',
+    },
     chatTitle: 'Meddelanden',
     chatEmpty: 'Inga meddelanden ännu. Skriv till beställaren, åkeriet eller föraren om den här körningen.',
     chatYou: 'Du',
@@ -647,6 +656,7 @@ export const sv = {
     'driverEvent.order.amended': 'Rutten för körning {ref} har ändrats – kontrollera stoppen',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Yrkeskompetens (kod 95)} ADR_BASIC {ADR-intyg} ADR_TANK {ADR-intyg (tank)} ADR_CLASS1 {ADR-intyg (klass 1)} ADR_CLASS7 {ADR-intyg (klass 7)} TYOTURVA {Arbetarskyddskort} EA1 {Första hjälpen-kort EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Förarkort} other {Behörighet}} går ut {date}',
+    'driverEvent.employer.message': 'Nytt meddelande från arbetsgivaren',
     'driverEvent.chat.message': 'Nytt meddelande i körning {ref}',
     'driverEvent.cmr.missing': 'Körning {ref} saknar fraktsedel – skanna den i appen.',
     ...trainingSv.msg,

@@ -201,6 +201,15 @@ export const da = {
     sending: 'Sender registreringer…',
     queuedBadge: 'i kø',
     pushWhy: 'Uden notifikationer ser du først en direkte opgave, når du åbner appen.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Beskeder med arbejdsgiveren',
+      note: 'Kun du og din virksomhed kan se disse beskeder. Ordregiveren kan ikke.',
+      empty: 'Ingen beskeder endnu. Du kan skrive til din arbejdsgiver, også når du ikke har en opgave.',
+      employer: 'Arbejdsgiver',
+      toAll: 'Til alle chauffører',
+      seen: 'Læst',
+    },
     chatTitle: 'Beskeder',
     chatEmpty: 'Ingen beskeder endnu. Skriv til ordregiveren, vognmanden eller chaufføren om denne opgave.',
     chatYou: 'Dig',
@@ -647,6 +656,7 @@ export const da = {
     'driverEvent.order.amended': 'Ruten for opgave {ref} er ændret — tjek stoppene',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Kvalifikationsbevis (kode 95)} ADR_BASIC {ADR-bevis} ADR_TANK {ADR-bevis (tank)} ADR_CLASS1 {ADR-bevis (klasse 1)} ADR_CLASS7 {ADR-bevis (klasse 7)} TYOTURVA {Työturvallisuuskortti (arbejdssikkerhedskort)} EA1 {Førstehjælpsbevis EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Førerkort} other {Bevis}} udløber {date}',
+    'driverEvent.employer.message': 'Ny besked fra arbejdsgiveren',
     'driverEvent.chat.message': 'Ny besked i opgave {ref}',
     'driverEvent.cmr.missing': 'Opgave {ref} mangler fragtbrev — scan det i appen.',
     ...trainingDa.msg,

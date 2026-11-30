@@ -28,6 +28,46 @@ export type ChatMessage = {
 
 export type Chat = { ref: string; role: ChatRole; open: boolean; messages: ChatMessage[] };
 
+/** Переписка перевозчика со своим водителем, вне рейсов (driver_chat). */
+export type DriverChatMessage = {
+  id: number;
+  author_role: 'CARRIER' | 'DRIVER';
+  author_name: string | null;
+  body: string;
+  quick_code: string | null;
+  source_lang: string | null;
+  translations: Record<string, string>;
+  /** Из рассылки «всем водителям». */
+  broadcast: boolean;
+  /** Когда прочитал получатель. */
+  read_at: string | null;
+  created_at: string;
+  mine: boolean;
+};
+
+export type DriverChat = {
+  driver_id: string;
+  driver_name: string;
+  company_name: string;
+  role: 'CARRIER' | 'DRIVER';
+  /** Водитель действующий — писать можно; архивный — только история. */
+  open: boolean;
+  messages: DriverChatMessage[];
+};
+
+/** Строка списка переписок в кабинете (driver_chat_threads). */
+export type DriverChatThread = {
+  driver_id: string;
+  name: string;
+  active: boolean;
+  has_app: boolean;
+  unread: number;
+  last_body: string | null;
+  last_quick: string | null;
+  last_role: 'CARRIER' | 'DRIVER' | null;
+  last_at: string | null;
+};
+
 /**
  * Что показать читателю: быстрый ответ — на его языке, свободный текст —
  * перевод, если язык другой и перевод есть, иначе оригинал.

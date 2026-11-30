@@ -1,13 +1,17 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { DriverChatBox } from '@/components/domain/DriverChatBox';
 import { markReadAction } from '@/lib/driverApp/actions';
 import { isLocale } from '@/lib/i18n';
-import { getDriverI18n } from '@/lib/driverApp/i18n';
+import { driverLocaleOf, getDriverI18n } from '@/lib/driverApp/i18n';
 import { eventValues } from '@/lib/driverApp/notice';
 import { createClient } from '@/lib/supabase/server';
 
 /**
  * Входящие водителя: новое задание, отмена, возврат на стол.
+ *
+ * Сверху — переписка с работодателем вне рейсов (30.11.2026): сюда же
+ * ведёт push «Новое сообщение от работодателя».
  *
  * Текст подбирается здесь по коду события, на языке приложения, — в базе
  * лежат только код и подстановки, как у уведомлений кабинета.
@@ -16,7 +20,7 @@ export default async function DriverInbox({ params }: { params: Promise<{ locale
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const [{ t, m, f }, supabase] = await Promise.all([getDriverI18n(locale), createClient()]);
+  const [{ t, m, f }, supabase, lang] = await Promise.all([getDriverI18n(locale), createClient(), driverLocaleOf(locale)]);
 
   const { data: rows } = await supabase
     .from('driver_notifications')
@@ -58,9 +62,10 @@ export default async function DriverInbox({ params }: { params: Promise<{ locale
         )}
       </header>
 
-      {(rows ?? []).length === 0 ? (
-        <p className="py-12 text-center text-[17px] text-ink-muted">{t.driverApp.inboxEmpty}</p>
-      ) : (
+      <DriverChatBox driverId={null} lang={lang} variant="driver" />
+
+      {/* Пустые уведомления не подписываются: выше переписка, и «Сообщений нет» под ней путало бы. */}
+      {(rows ?? []).length === 0 ? null : (
         <ul className="flex flex-col gap-2">
           {(rows ?? []).map((row) => {
             const body = (

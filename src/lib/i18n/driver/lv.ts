@@ -201,6 +201,15 @@ export const lv = {
     sending: 'Nosūta atzīmes…',
     queuedBadge: 'rindā',
     pushWhy: 'Bez paziņojumiem tiešo pasūtījumu redzēsi tikai tad, kad atvērsi lietotni.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Ziņas ar darba devēju',
+      note: 'Šīs ziņas redzi tikai tu un tavs uzņēmums. Pasūtītājs tās neredz.',
+      empty: 'Ziņu vēl nav. Darba devējam vari rakstīt arī tad, kad tev nav reisa.',
+      employer: 'Darba devējs',
+      toAll: 'Visiem vadītājiem',
+      seen: 'Izlasīts',
+    },
     chatTitle: 'Ziņas',
     chatEmpty: 'Ziņu vēl nav. Raksti par šo reisu pasūtītājam, pārvadātājam vai vadītājam.',
     chatYou: 'Tu',
@@ -647,6 +656,7 @@ export const lv = {
     'driverEvent.order.amended': 'Reisa {ref} maršruts ir mainīts — pārbaudi punktus',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Profesionālā kvalifikācija (kods 95)} ADR_BASIC {ADR apliecība} ADR_TANK {ADR apliecība (cisternas)} ADR_CLASS1 {ADR apliecība (1. klase)} ADR_CLASS7 {ADR apliecība (7. klase)} TYOTURVA {Darba drošības karte} EA1 {Pirmās palīdzības karte EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Vadītāja karte} other {Apliecība}} beidzas {date}',
+    'driverEvent.employer.message': 'Jauna ziņa no darba devēja',
     'driverEvent.chat.message': 'Jauns ziņojums reisā {ref}',
     'driverEvent.cmr.missing': 'Reisam {ref} nav pavadzīmes — noskenē to lietotnē.',
     ...trainingLv.msg,

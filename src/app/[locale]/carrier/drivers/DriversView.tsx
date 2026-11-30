@@ -183,6 +183,13 @@ function DriverCard({
           >
             {t.drivers.open}
           </Link>
+          {/* Переписка с водителем вне рейсов (30.11.2026). */}
+          <Link
+            href={`/${locale}/carrier/messages?driver=${driver.id}`}
+            className={buttonClass({ variant: 'default', size: 'sm' })}
+          >
+            {t.driverChat.write}
+          </Link>
           <Button size="sm" onClick={onEdit}>
             {t.drivers.edit}
           </Button>

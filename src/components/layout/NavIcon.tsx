@@ -4,6 +4,7 @@
  */
 export type NavIconName =
   | 'home'
+  | 'messages'
   | 'desk'
   | 'own'
   | 'sites'
@@ -196,6 +197,13 @@ const PATHS: Record<NavIconName, React.ReactNode> = {
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  /* Переписка с водителями: облачко с тремя точками. */
+  messages: (
+    <>
+      <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
+      <path d="M8 11h.01M12 11h.01M16 11h.01" />
+    </>
+  ),
   bell: (
     <>
       <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" />

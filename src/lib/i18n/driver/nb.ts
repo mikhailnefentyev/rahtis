@@ -201,6 +201,15 @@ export const nb = {
     sending: 'Sender registreringer…',
     queuedBadge: 'i kø',
     pushWhy: 'Uten varsler ser du et direkteoppdrag først når du åpner appen.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Meldinger med arbeidsgiver',
+      note: 'Bare du og firmaet ditt ser disse meldingene. Oppdragsgiveren ser dem ikke.',
+      empty: 'Ingen meldinger ennå. Du kan skrive til arbeidsgiveren din også når du ikke har noe oppdrag.',
+      employer: 'Arbeidsgiver',
+      toAll: 'Til alle sjåfører',
+      seen: 'Lest',
+    },
     chatTitle: 'Meldinger',
     chatEmpty: 'Ingen meldinger ennå. Skriv til oppdragsgiveren, transportøren eller sjåføren om dette oppdraget.',
     chatYou: 'Du',
@@ -647,6 +656,7 @@ export const nb = {
     'driverEvent.order.amended': 'Ruten for oppdrag {ref} er endret — sjekk stoppene',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Yrkessjåførkompetanse (kode 95)} ADR_BASIC {ADR-bevis} ADR_TANK {ADR-bevis (tank)} ADR_CLASS1 {ADR-bevis (klasse 1)} ADR_CLASS7 {ADR-bevis (klasse 7)} TYOTURVA {Työturvallisuuskortti (arbeidssikkerhetskort)} EA1 {Førstehjelpskort EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Sjåførkort} other {Bevis}} utløper {date}',
+    'driverEvent.employer.message': 'Ny melding fra arbeidsgiveren',
     'driverEvent.chat.message': 'Ny melding i oppdrag {ref}',
     'driverEvent.cmr.missing': 'Oppdrag {ref} mangler fraktbrev — skann det i appen.',
     ...trainingNb.msg,

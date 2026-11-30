@@ -201,6 +201,15 @@ export const lt = {
     sending: 'Siunčiami įrašai…',
     queuedBadge: 'eilėje',
     pushWhy: 'Be pranešimų tiesioginį užsakymą pamatysi tik atidaręs programėlę.',
+    /* Переписка с работодателем вне рейсов (30.11.2026). */
+    employerChat: {
+      title: 'Žinutės su darbdaviu',
+      note: 'Šias žinutes matai tik tu ir tavo įmonė. Užsakovas jų nemato.',
+      empty: 'Žinučių dar nėra. Darbdaviui gali rašyti ir tada, kai neturi reiso.',
+      employer: 'Darbdavys',
+      toAll: 'Visiems vairuotojams',
+      seen: 'Perskaityta',
+    },
     chatTitle: 'Žinutės',
     chatEmpty: 'Žinučių dar nėra. Rašyk apie šį reisą užsakovui, vežėjui ar vairuotojui.',
     chatYou: 'Tu',
@@ -647,6 +656,7 @@ export const lt = {
     'driverEvent.order.amended': 'Pasikeitė reiso {ref} maršrutas — patikrink taškus',
     'driverEvent.certificate.expiring':
       '{type, select, CODE95 {Profesinė kvalifikacija (kodas 95)} ADR_BASIC {ADR pažymėjimas} ADR_TANK {ADR pažymėjimas (cisternos)} ADR_CLASS1 {ADR pažymėjimas (1 klasė)} ADR_CLASS7 {ADR pažymėjimas (7 klasė)} TYOTURVA {Työturvallisuuskortti} EA1 {Pirmosios pagalbos kortelė EA 1} TIETURVA1 {Tieturva 1} TACHO_CARD {Vairuotojo kortelė} other {Pažymėjimas}} baigiasi {date}',
+    'driverEvent.employer.message': 'Nauja žinutė nuo darbdavio',
     'driverEvent.chat.message': 'Nauja žinutė reise {ref}',
     'driverEvent.cmr.missing': 'Reisui {ref} trūksta važtaraščio — nuskenuok jį programėlėje.',
     ...trainingLt.msg,
