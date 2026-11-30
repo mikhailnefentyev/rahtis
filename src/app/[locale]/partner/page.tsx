@@ -51,7 +51,8 @@ export default async function PartnerPage({
   const due = Math.max(data.balance.balance_cents, 0);
 
   return (
-    <div className="flex flex-col gap-6">
+    /* cab-page — отступы от краёв, как у остальных разделов (проверка вёрстки 30.11.2026). */
+    <main className="cab-page cab-page--wide flex flex-col gap-6">
       <header>
         <p className="label-micro">{p.roleLabel}</p>
         <h1 className="mt-1 text-xl font-semibold tracking-tight">{partner.legal_name}</h1>
@@ -123,6 +124,6 @@ export default async function PartnerPage({
       </Card>
 
       <PartnerStatement i18n={i18n} data={data} />
-    </div>
+    </main>
   );
 }

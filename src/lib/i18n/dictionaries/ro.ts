@@ -6176,7 +6176,7 @@ export const ro = {
     colSince: "Din",
     via: "prin subagentul {name}",
     applyRefLabel: "Codul partenerului care v-a recomandat",
-    applyRefHint: "Opțional. Dacă ați venit prin linkul unui reprezentant, codul este deja completat.",
+    applyRefHint: "Dacă ați venit prin linkul unui reprezentant, codul este deja completat.",
     applyRefUnknown: "Codul de recomandare nu a fost găsit. Verificați codul sau lăsați câmpul gol.",
     adminParentTitle: "Reprezentant principal",
     adminParentHint: "Reprezentantul principal primește o parte din plățile clienților acestui partener. Un singur nivel.",

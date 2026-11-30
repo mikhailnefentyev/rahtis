@@ -6021,7 +6021,7 @@ export const lv = {
     colSince: "Kopš",
     via: "ar apakšaģenta {name} starpniecību",
     applyRefLabel: "Ieteicēja partnera kods",
-    applyRefHint: "Nav obligāti. Ja atnācāt ar pārstāvja saiti, kods jau ir aizpildīts.",
+    applyRefHint: "Ja atnācāt ar pārstāvja saiti, kods jau ir aizpildīts.",
     applyRefUnknown: "Ieteicēja kods nav atrasts. Pārbaudiet kodu vai atstājiet lauku tukšu.",
     adminParentTitle: "Galvenais pārstāvis",
     adminParentHint: "Galvenais pārstāvis saņem daļu no šī partnera klientu maksājumiem. Tikai viens līmenis.",

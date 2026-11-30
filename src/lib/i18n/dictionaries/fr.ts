@@ -6181,7 +6181,7 @@ export const fr = {
     colSince: "Depuis",
     via: "via le sous-agent {name}",
     applyRefLabel: "Code partenaire du parrain",
-    applyRefHint: "Facultatif. Si vous venez du lien d’un représentant, le code est déjà rempli.",
+    applyRefHint: "Si vous venez du lien d’un représentant, le code est déjà rempli.",
     applyRefUnknown: "Code du parrain introuvable. Vérifiez le code ou laissez le champ vide.",
     adminParentTitle: "Représentant principal",
     adminParentHint: "Le représentant principal reçoit une part des paiements des clients de ce partenaire. Un seul niveau.",

@@ -129,7 +129,7 @@ export function PartnerApplyForm({
             </Field>
           </div>
 
-          <Field label={sub.applyRefLabel} hint={sub.applyRefHint}>
+          <Field label={optional(sub.applyRefLabel)} hint={sub.applyRefHint}>
             {(f) => <InputMono {...f} name="parent_code" maxLength={20} defaultValue={refCode} className="uppercase" />}
           </Field>
 

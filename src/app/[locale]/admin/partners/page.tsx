@@ -39,7 +39,8 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
   const region = new Intl.DisplayNames([t.meta.intl], { type: 'region' });
 
   return (
-    <div className="flex flex-col gap-6">
+    /* cab-page — отступы от краёв, как у остальных разделов (проверка вёрстки 30.11.2026). */
+    <main className="cab-page cab-page--wide flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">{p.adminTitle}</h1>
@@ -132,6 +133,6 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
         <h2 className="label-micro mb-3">{p.adminNew}</h2>
         <PartnerForm i18n={i18n} />
       </section>
-    </div>
+    </main>
   );
 }

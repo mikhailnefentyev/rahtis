@@ -74,7 +74,8 @@ export function PartnerCalculator({ mode }: { mode: 'admin' | 'public' }) {
 
         <div className={admin ? 'grid gap-3 sm:grid-cols-3 lg:grid-cols-4' : 'grid gap-3 sm:grid-cols-3'}>
           {fields.map((field) => (
-            <label key={field.key} className="flex flex-col gap-1 text-[13px]">
+            /* Поле прижато книзу: подписи переносятся по-разному, поля стоят в ряд (проверка 30.11.2026). */
+            <label key={field.key} className="flex flex-col justify-end gap-1 text-[13px]">
               <span className="label-micro">{field.label}</span>
               <input
                 type="number"
@@ -103,7 +104,7 @@ export function PartnerCalculator({ mode }: { mode: 'admin' | 'public' }) {
                 <tr key={row.label} className="border-t border-line">
                   <td className={`py-1.5 pr-4 ${row.strong ? 'font-semibold' : ''}`}>{row.label}</td>
                   {result.years.map((y, index) => (
-                    <td key={index} className={`py-1.5 pr-4 text-right tabular-nums ${row.strong ? 'font-semibold' : ''}`}>
+                    <td key={index} className={`py-1.5 text-right tabular-nums ${index === 0 ? 'pr-4' : ''} ${row.strong ? 'font-semibold' : ''}`}>
                       {f.eur(row.pick(y))}
                       {row.label === c.rowPartner && (
                         <span className="block text-[11px] font-normal text-ink-muted">

@@ -6023,7 +6023,7 @@ export const lt = {
     colSince: "Nuo",
     via: "per subagentą {name}",
     applyRefLabel: "Rekomendavusio partnerio kodas",
-    applyRefHint: "Neprivaloma. Jei atėjote per atstovo nuorodą, kodas jau įrašytas.",
+    applyRefHint: "Jei atėjote per atstovo nuorodą, kodas jau įrašytas.",
     applyRefUnknown: "Rekomendavusio kodas nerastas. Patikrinkite kodą arba palikite lauką tuščią.",
     adminParentTitle: "Pagrindinis atstovas",
     adminParentHint: "Pagrindinis atstovas gauna dalį šio partnerio klientų mokėjimų. Tik vienas lygis.",

@@ -6184,7 +6184,7 @@ export const en = {
     colSince: "Since",
     via: "via sub-agent {name}",
     applyRefLabel: "Referrer’s partner code",
-    applyRefHint: "Optional. If you came via a representative’s link, the code is already filled in.",
+    applyRefHint: "If you came via a representative’s link, the code is already filled in.",
     applyRefUnknown: "The referrer’s code was not found. Check the code or leave the field empty.",
     adminParentTitle: "Main representative",
     adminParentHint: "The main representative receives a share of this partner’s customer payments. One level only.",

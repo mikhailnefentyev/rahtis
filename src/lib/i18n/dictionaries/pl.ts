@@ -6020,7 +6020,7 @@ export const pl = {
     colSince: "Od",
     via: "przez podagenta {name}",
     applyRefLabel: "Kod partnera polecającego",
-    applyRefHint: "Opcjonalnie. Jeśli przyszedłeś z linku przedstawiciela, kod jest już wpisany.",
+    applyRefHint: "Jeśli przyszedłeś z linku przedstawiciela, kod jest już wpisany.",
     applyRefUnknown: "Nie znaleziono kodu polecającego. Sprawdź kod lub zostaw pole puste.",
     adminParentTitle: "Główny przedstawiciel",
     adminParentHint: "Główny przedstawiciel otrzymuje udział w płatnościach klientów tego partnera. Tylko jeden poziom.",

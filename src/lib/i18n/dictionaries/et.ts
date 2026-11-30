@@ -5981,7 +5981,7 @@ export const et = {
     colSince: "Alates",
     via: "alamagendi {name} kaudu",
     applyRefLabel: "Soovitaja partnerikood",
-    applyRefHint: "Valikuline. Kui tulid esindaja lingi kaudu, on kood juba täidetud.",
+    applyRefHint: "Kui tulid esindaja lingi kaudu, on kood juba täidetud.",
     applyRefUnknown: "Soovitaja koodi ei leitud. Kontrolli koodi või jäta väli tühjaks.",
     adminParentTitle: "Peaesindaja",
     adminParentHint: "Peaesindaja saab osa selle partneri klientide maksetest. Ainult üks tase.",

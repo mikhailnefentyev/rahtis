@@ -6021,7 +6021,7 @@ export const de = {
     colSince: "Seit",
     via: "über Unteragent {name}",
     applyRefLabel: "Partnercode des Empfehlenden",
-    applyRefHint: "Optional. Wenn Sie über den Link eines Vertreters gekommen sind, ist der Code bereits eingetragen.",
+    applyRefHint: "Wenn Sie über den Link eines Vertreters gekommen sind, ist der Code bereits eingetragen.",
     applyRefUnknown: "Der Code des Empfehlenden wurde nicht gefunden. Prüfen Sie den Code oder lassen Sie das Feld leer.",
     adminParentTitle: "Hauptvertreter",
     adminParentHint: "Der Hauptvertreter erhält einen Anteil an den Kundenzahlungen dieses Partners. Nur eine Ebene.",

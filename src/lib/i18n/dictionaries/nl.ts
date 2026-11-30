@@ -6180,7 +6180,7 @@ export const nl = {
     colSince: "Sinds",
     via: "via subagent {name}",
     applyRefLabel: "Partnercode van de aanbrenger",
-    applyRefHint: "Optioneel. Als je via de link van een vertegenwoordiger kwam, is de code al ingevuld.",
+    applyRefHint: "Als je via de link van een vertegenwoordiger kwam, is de code al ingevuld.",
     applyRefUnknown: "De code van de aanbrenger is niet gevonden. Controleer de code of laat het veld leeg.",
     adminParentTitle: "Hoofdvertegenwoordiger",
     adminParentHint: "De hoofdvertegenwoordiger ontvangt een aandeel van de klantbetalingen van deze partner. Slechts één niveau.",

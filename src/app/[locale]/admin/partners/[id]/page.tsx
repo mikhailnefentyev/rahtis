@@ -77,7 +77,8 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
   const names = new Map((data?.clients ?? []).map((c) => [c.company_id, c.name]));
 
   return (
-    <div className="flex flex-col gap-8">
+    /* cab-page — отступы от краёв, как у остальных разделов (проверка вёрстки 30.11.2026). */
+    <main className="cab-page cab-page--wide flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href={`/${locale}/admin/partners`} className="text-[13px] text-accent hover:underline">
@@ -391,6 +392,6 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
           )}
         </div>
       </section>
-    </div>
+    </main>
   );
 }

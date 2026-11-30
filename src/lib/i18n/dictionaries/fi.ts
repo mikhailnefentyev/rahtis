@@ -6308,7 +6308,7 @@ export const fi = {
     colSince: "Alkaen",
     via: "alaedustajan {name} kautta",
     applyRefLabel: "Suosittelijan kumppanikoodi",
-    applyRefHint: "Vapaaehtoinen. Jos tulit edustajan linkillä, koodi on jo valmiina.",
+    applyRefHint: "Jos tulit edustajan linkillä, koodi on jo valmiina.",
     applyRefUnknown: "Suosittelijan koodia ei löydy. Tarkista koodi tai jätä kenttä tyhjäksi.",
     adminParentTitle: "Pääedustaja",
     adminParentHint: "Pääedustaja saa osuuden tämän kumppanin asiakkaiden maksuista. Vain yksi taso.",

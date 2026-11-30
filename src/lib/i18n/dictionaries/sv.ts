@@ -5995,7 +5995,7 @@ export const sv = {
     colSince: "Sedan",
     via: "via underagenten {name}",
     applyRefLabel: "Rekommendatörens partnerkod",
-    applyRefHint: "Frivilligt. Om du kom via en representants länk är koden redan ifylld.",
+    applyRefHint: "Om du kom via en representants länk är koden redan ifylld.",
     applyRefUnknown: "Rekommendatörens kod hittades inte. Kontrollera koden eller lämna fältet tomt.",
     adminParentTitle: "Huvudrepresentant",
     adminParentHint: "Huvudrepresentanten får en andel av den här partnerns kundbetalningar. Endast en nivå.",
