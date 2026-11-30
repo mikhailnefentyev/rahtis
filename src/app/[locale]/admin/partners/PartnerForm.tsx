@@ -35,6 +35,8 @@ export function PartnerForm({ i18n, partner }: { i18n: I18n; partner?: Partner }
         <form action={savePartnerAction} className="flex flex-col gap-4">
           <input type="hidden" name="locale" value={locale} />
           {partner && <input type="hidden" name="partner_id" value={partner.id} />}
+          {/* Физлицо через сервис laskutus (заявка 30.11.2026): номера компании нет. */}
+          <input type="hidden" name="kind" value={partner?.kind ?? 'COMPANY'} />
 
           <div className="grid gap-3 sm:grid-cols-2">
             {field(p.fieldLegalName, <input name="legal_name" required minLength={2} maxLength={200} defaultValue={partner?.legal_name} placeholder="Interaktiv, UAB" className={input} />)}
@@ -48,7 +50,9 @@ export function PartnerForm({ i18n, partner }: { i18n: I18n; partner?: Partner }
                 ))}
               </select>,
             )}
-            {field(p.fieldBusinessId, <input name="business_id" required minLength={2} maxLength={40} defaultValue={partner?.business_id} className={`${input} font-mono`} />)}
+            {partner?.kind === 'INDIVIDUAL'
+              ? field(p.fieldInvoicing, <input value={partner.invoicing_service ?? ''} readOnly className={input} />, p.appsKindIndividual)
+              : field(p.fieldBusinessId, <input name="business_id" required minLength={2} maxLength={40} defaultValue={partner?.business_id ?? ''} className={`${input} font-mono`} />)}
             {field(p.fieldVatNumber, <input name="vat_number" maxLength={20} defaultValue={partner?.vat_number ?? ''} placeholder="LT100012345678" className={`${input} font-mono`} />)}
             {field(p.fieldBillingEmail, <input name="billing_email" type="email" required defaultValue={partner?.billing_email} className={input} />)}
             {field(

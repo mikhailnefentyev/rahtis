@@ -5,6 +5,7 @@ import { requireRole } from '@/lib/auth/guard';
 import { getI18n, isLocale } from '@/lib/i18n';
 import { loadPartnerData } from '@/lib/partnerProgram/load';
 import { createClient } from '@/lib/supabase/server';
+import { PartnerApplications } from './Applications';
 import { PartnerForm } from './PartnerForm';
 
 /**
@@ -20,7 +21,11 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
   const { t, f } = i18n;
   const p = t.partnerProgram;
 
-  const { data: partners } = await supabase.from('partners').select('*').order('legal_name');
+  const [{ data: partners }, { data: applications }] = await Promise.all([
+    supabase.from('partners').select('*').order('legal_name'),
+    /* Заявки в программу (30.11.2026): новые и последние решённые. */
+    supabase.from('partner_applications').select('*').order('created_at', { ascending: false }).limit(100),
+  ]);
   const rows = partners ?? [];
   /* Партнёров единицы — баланс каждого тем же расчётом, что у него в кабинете. */
   const totals = await Promise.all(rows.map((row) => loadPartnerData(supabase, row.id)));
@@ -37,6 +42,8 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
           + {p.adminNew}
         </a>
       </header>
+
+      <PartnerApplications i18n={i18n} applications={applications ?? []} />
 
       <TableFrame caption={p.adminTitle}>
         {rows.length === 0 ? (

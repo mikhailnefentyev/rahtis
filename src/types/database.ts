@@ -1786,11 +1786,85 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_applications: {
+        Row: {
+          about: string
+          business_id: string | null
+          contact_name: string
+          country: string
+          created_at: string
+          email: string
+          id: string
+          invoicing_service: string | null
+          kind: string
+          legal_name: string
+          locale: string
+          markets: string
+          offer: string
+          partner_id: string | null
+          phone: string | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          vat_number: string | null
+          website: string | null
+        }
+        Insert: {
+          about: string
+          business_id?: string | null
+          contact_name: string
+          country: string
+          created_at?: string
+          email: string
+          id?: string
+          invoicing_service?: string | null
+          kind: string
+          legal_name: string
+          locale?: string
+          markets: string
+          offer: string
+          partner_id?: string | null
+          phone?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          vat_number?: string | null
+          website?: string | null
+        }
+        Update: {
+          about?: string
+          business_id?: string | null
+          contact_name?: string
+          country?: string
+          created_at?: string
+          email?: string
+          id?: string
+          invoicing_service?: string | null
+          kind?: string
+          legal_name?: string
+          locale?: string
+          markets?: string
+          offer?: string
+          partner_id?: string | null
+          phone?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          vat_number?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
       partners: {
         Row: {
           active: boolean
           billing_email: string
-          business_id: string
+          application_id: string | null
+          business_id: string | null
+          contact_name: string | null
           code: string
           commission_bps: number
           commission_months: number
@@ -1800,15 +1874,20 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          invoicing_service: string | null
+          kind: string
           legal_name: string
           notes: string | null
+          phone: string | null
           updated_at: string
           vat_number: string | null
         }
         Insert: {
           active?: boolean
           billing_email: string
-          business_id: string
+          application_id?: string | null
+          business_id?: string | null
+          contact_name?: string | null
           code: string
           commission_bps?: number
           commission_months?: number
@@ -1818,15 +1897,20 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          invoicing_service?: string | null
+          kind?: string
           legal_name: string
           notes?: string | null
+          phone?: string | null
           updated_at?: string
           vat_number?: string | null
         }
         Update: {
           active?: boolean
           billing_email?: string
-          business_id?: string
+          application_id?: string | null
+          business_id?: string | null
+          contact_name?: string | null
           code?: string
           commission_bps?: number
           commission_months?: number
@@ -1836,8 +1920,11 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          invoicing_service?: string | null
+          kind?: string
           legal_name?: string
           notes?: string | null
+          phone?: string | null
           updated_at?: string
           vat_number?: string | null
         }
@@ -12063,6 +12150,7 @@ export type Database = {
           vat_number: string | null
         }[]
       }
+      partner_applications_pending: { Args: never; Returns: number }
       partner_clients: {
         Args: { p_partner_id?: string }
         Returns: {
@@ -12097,6 +12185,17 @@ export type Database = {
           paid_on: string
           partner_invoice_number: string
         }[]
+      }
+      admin_review_partner_application: {
+        Args: {
+          p_approve: boolean
+          p_code?: string
+          p_commission_bps?: number
+          p_commission_months?: number
+          p_id: string
+          p_note?: string
+        }
+        Returns: string
       }
       admin_save_partner: {
         Args: {

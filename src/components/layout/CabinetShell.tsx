@@ -41,7 +41,7 @@ export async function CabinetShell({
   company: Company | null;
   children: React.ReactNode;
 }) {
-  const [{ t }, { data: unread }, pending, { data: driverUnread }] = await Promise.all([
+  const [{ t }, { data: unread }, pending, { data: sectionUnread }] = await Promise.all([
     getViewerI18n(locale),
     createClient().then((supabase) => supabase.rpc('unread_notifications')),
     /* Счётчик «Требует действия»: итог обзора не старше минуты, а не полный расчёт на каждой странице. */
@@ -49,11 +49,14 @@ export async function CabinetShell({
     /* Непрочитанные от водителей — счётчик у «Сообщений водителям» (30.11.2026). */
     role === 'CARRIER'
       ? createClient().then((supabase) => supabase.rpc('driver_chat_unread'))
-      : Promise.resolve({ data: 0 }),
+      : role === 'ADMIN'
+        ? /* У оператора — новые заявки в партнёрскую программу (30.11.2026). */
+          createClient().then((supabase) => supabase.rpc('partner_applications_pending'))
+        : Promise.resolve({ data: 0 }),
   ]);
 
   const home = cabinetPath(locale, role);
-  const { groups, primary } = navigation(locale, role, home, t, pending, installmentsAvailable(company?.country), typeof driverUnread === 'number' ? driverUnread : 0);
+  const { groups, primary } = navigation(locale, role, home, t, pending, installmentsAvailable(company?.country), typeof sectionUnread === 'number' ? sectionUnread : 0);
   const count = typeof unread === 'number' ? unread : 0;
 
   const signOut = (
@@ -169,7 +172,7 @@ function navigation(
   t: Dictionary,
   actions = 0,
   installments = false,
-  driverMessages = 0,
+  sectionCount = 0,
 ): { groups: NavGroup[]; primary: NavItem[] } {
   const overview: NavItem = { href: home, label: t.nav.overview, short: t.nav.overviewShort, icon: 'home', count: actions };
 
@@ -196,7 +199,7 @@ function navigation(
           items: [
             { href: `/${locale}/carrier/fleet`, label: t.fleet.title, icon: 'fleet' },
             { href: `/${locale}/carrier/drivers`, label: t.drivers.title, icon: 'drivers' },
-            { href: `/${locale}/carrier/messages`, label: t.driverChat.nav, icon: 'messages', count: driverMessages },
+            { href: `/${locale}/carrier/messages`, label: t.driverChat.nav, icon: 'messages', count: sectionCount },
             { href: `/${locale}/carrier/gps`, label: t.gps.nav, icon: 'gps' },
             { href: `/${locale}/carrier/maintenance`, label: t.maintenance.nav, icon: 'maintenance' },
             { href: `/${locale}/carrier/fuel`, label: t.fuel.nav, icon: 'fuel' },
@@ -266,6 +269,7 @@ function navigation(
   const onboarding: NavItem = { href: `/${locale}/admin/onboarding`, label: t.onboardingAdmin.nav, icon: 'onboarding' };
   const billing: NavItem = { href: `/${locale}/admin/billing`, label: t.done.titleAdmin, icon: 'billing' };
   const claims: NavItem = { href: `/${locale}/admin/claims`, label: t.claims.title, icon: 'claims' };
+  const partners: NavItem = { href: `/${locale}/admin/partners`, label: t.partnerProgram.adminNav, icon: 'clients', count: sectionCount };
   return {
     groups: [
       { label: t.nav.groupWork, items: [overview, onboarding, billing, claims] },
@@ -273,8 +277,8 @@ function navigation(
         label: t.nav.groupPlatform,
         items: [
           { href: `/${locale}/admin/reports`, label: t.periodReport.title, icon: 'reports' },
-          /* Партнёры-реселлеры (26.11.2026). */
-          { href: `/${locale}/admin/partners`, label: t.partnerProgram.adminNav, icon: 'clients' },
+          /* Партнёры-реселлеры (26.11.2026); с 30.11 — и в нижнем меню телефона, со счётчиком заявок. */
+          partners,
           /* Kuukauden täsmäytys (26.11.2026): сверка месяца, напоминание 5-го. */
           { href: `/${locale}/admin/reconciliation`, label: t.reconciliation.nav, icon: 'economics' },
           /* Заявки на интеграцию с бухгалтерской программой (26.11.2026). */
@@ -297,6 +301,6 @@ function navigation(
         ],
       },
     ],
-    primary: [overview, onboarding, billing, claims],
+    primary: [overview, onboarding, billing, claims, partners],
   };
 }

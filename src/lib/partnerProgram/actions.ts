@@ -2,17 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { confirmLink } from '@/lib/auth/links';
 import { requireRole } from '@/lib/auth/guard';
-import { siteUrl } from '@/lib/config';
-import { operatorInbox, sendEmail } from '@/lib/email';
-import { partnerInviteEmail } from '@/lib/email/templates/partnerInvite';
-import { emailLocaleOf } from '@/lib/email/text';
 import { flashError, flashFailure } from '@/lib/forms/flash';
 import { defaultLocale, getDictionary, isLocale, type Locale } from '@/lib/i18n';
-import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { isPartnerCode, normalizePartnerCode } from './commission';
+import { sendPartnerInvite } from './invite';
 
 /**
  * Оператор и партнёры-реселлеры (26.11.2026): карточка партнёра, входы,
@@ -70,7 +65,8 @@ export async function savePartnerAction(formData: FormData): Promise<void> {
 
   const invalid =
     text(formData, 'legal_name').length < 2 ||
-    text(formData, 'business_id').length < 2 ||
+    /* У партнёра-физлица (через сервис laskutus) номера компании нет. */
+    (text(formData, 'kind') !== 'INDIVIDUAL' && text(formData, 'business_id').length < 2) ||
     !/^[A-Z]{2}$/.test(country) ||
     !EMAIL.test(email) ||
     !isPartnerCode(code) ||
@@ -110,13 +106,7 @@ export async function savePartnerAction(formData: FormData): Promise<void> {
   redirect(adminPath(locale, data));
 }
 
-/**
- * Вход партнёра по почте: та же одноразовая ссылка установки пароля,
- * что у приглашения компании (generateLink + своё письмо). Роли в
- * app_metadata нет — профиль не создаётся, вход ведёт в /partner.
- * Почта, уже занятая пользователем компании, не подходит (55030).
- * Повторное приглашение уже заведённому — ссылка восстановления пароля.
- */
+/** Вход партнёра по почте — общий модуль invite.ts (его же зовёт одобрение заявки). */
 export async function invitePartnerMemberAction(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get('locale'));
   await requireRole(locale, 'ADMIN');
@@ -130,63 +120,10 @@ export async function invitePartnerMemberAction(formData: FormData): Promise<voi
     redirect(back);
   }
 
-  const supabase = await createClient();
-  const { data: partner } = await supabase
-    .from('partners')
-    .select('id, legal_name, country')
-    .eq('id', partnerId)
-    .maybeSingle();
-  if (!partner) redirect(adminPath(locale));
-
-  const admin = createAdminClient();
-  const site = siteUrl();
-  /* Страница пароля — на языке страны партнёра, если такой язык есть, иначе по-английски. */
-  const own = partner.country.toLowerCase();
-  const linkLocale: Locale = isLocale(own) ? own : 'en';
-
-  let result = await admin.auth.admin.generateLink({ type: 'invite', email });
-  let type: 'invite' | 'recovery' = 'invite';
-  if (result.error && (result.error.code === 'email_exists' || result.error.status === 422)) {
-    result = await admin.auth.admin.generateLink({ type: 'recovery', email });
-    type = 'recovery';
-  }
-
-  const user = result.data?.user;
-  const hashedToken = result.data?.properties?.hashed_token;
-  if (result.error || !user || !hashedToken) {
-    console.error('Ссылка для партнёра не создана:', result.error?.code);
-    await flashError(t.adminInviteFailed);
-    redirect(back);
-  }
-
-  /* Сначала членство: пользователя компании база партнёром не сделает. */
-  const { error: memberError } = await supabase.rpc('admin_add_partner_member', {
-    p_partner_id: partner.id,
-    p_user_id: user.id,
-    p_email: email,
-  });
-  if (memberError) {
-    console.error('Вход партнёра не выдан:', memberError.code);
-    await flashFailure(locale, memberError, { '55030': t.adminMemberHasCompany });
-    redirect(back);
-  }
-
-  const { error: metaError } = await admin.auth.admin.updateUserById(user.id, {
-    app_metadata: { partner_id: partner.id },
-  });
-  if (metaError) console.error('app_metadata партнёра не записано:', metaError.message);
-
-  const link = confirmLink({ site, locale: linkLocale, hashedToken, type, next: '/set-password' });
-  const sent = await sendEmail(
-    partnerInviteEmail({
-      to: email,
-      partnerName: partner.legal_name,
-      link,
-      operatorEmail: operatorInbox(),
-      locale: emailLocaleOf(linkLocale),
-    }),
-  );
-  if (sent.outboxId === null) await flashError(t.adminInviteFailed);
+  const result = await sendPartnerInvite(partnerId, email);
+  if (result === 'notFound') redirect(adminPath(locale));
+  if (result === 'hasCompany') await flashError(t.adminMemberHasCompany);
+  else if (result === 'failed') await flashError(t.adminInviteFailed);
 
   revalidatePath(back);
   redirect(back);
@@ -270,4 +207,63 @@ export async function deletePartnerPayoutAction(formData: FormData): Promise<voi
   const { error } = await supabase.rpc('admin_delete_partner_payout', { p_payout_id: text(formData, 'payout_id') });
   await flashFailure(locale, error);
   revalidatePath(adminPath(locale, partnerId));
+}
+
+/**
+ * Решение по заявке в партнёрскую программу (30.11.2026). Одобрение
+ * создаёт партнёра из заявки с кодом и условиями оператора и сразу
+ * высылает вход на почту заявки; отклонение закрывает заявку.
+ */
+export async function reviewPartnerApplicationAction(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get('locale'));
+  await requireRole(locale, 'ADMIN');
+  const t = (await getDictionary(locale)).partnerProgram;
+  const back = `${adminPath(locale)}#applications`;
+
+  const id = text(formData, 'application_id');
+  const approve = formData.get('decision') === 'approve';
+  const note = text(formData, 'note') || null;
+  const supabase = await createClient();
+
+  if (!approve) {
+    const { error } = await supabase.rpc('admin_review_partner_application', { p_id: id, p_approve: false, p_note: note ?? undefined });
+    if (error) await flashFailure(locale, error, { '55000': t.appsAlreadyDecided });
+    revalidatePath(adminPath(locale));
+    redirect(back);
+  }
+
+  const code = normalizePartnerCode(text(formData, 'code'));
+  const bps = percentToBps(text(formData, 'commission_percent'));
+  const months = Number(text(formData, 'commission_months'));
+  if (!isPartnerCode(code) || bps === null || !Number.isInteger(months) || months < 1 || months > 120) {
+    await flashError(t.adminInvalid);
+    redirect(back);
+  }
+
+  const { data: application } = await supabase
+    .from('partner_applications')
+    .select('email, locale')
+    .eq('id', id)
+    .maybeSingle();
+
+  const { data: partnerId, error } = await supabase.rpc('admin_review_partner_application', {
+    p_id: id,
+    p_approve: true,
+    p_code: code,
+    p_commission_bps: bps,
+    p_commission_months: months,
+    p_note: note ?? undefined,
+  });
+  if (error || !partnerId || !application) {
+    console.error('Заявка партнёра не одобрена:', error?.code);
+    await flashFailure(locale, error ?? {}, { '23505': t.adminCodeTaken, '55000': t.appsAlreadyDecided, '23514': t.adminInvalid });
+    redirect(back);
+  }
+
+  const invite = await sendPartnerInvite(partnerId, application.email, application.locale);
+  if (invite === 'hasCompany') await flashError(t.adminMemberHasCompany);
+  else if (invite !== 'sent') await flashError(t.adminInviteFailed);
+
+  revalidatePath(adminPath(locale));
+  redirect(adminPath(locale, partnerId));
 }

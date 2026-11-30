@@ -761,6 +761,8 @@ Rahtis-Event: order.stop_arrived`}</code>
                   { href: `/${locale}/apply`, label: l.applyShipper },
                   { href: `/${locale}/apply`, label: l.applyCarrier },
                   { href: signInPath(locale), label: l.menuSignIn },
+                  /* Партнёрская программа: представители регистрируются сами, оператор одобряет (30.11.2026). */
+                  { href: `/${locale}/partner-program`, label: t.partnerProgram.footerLink },
                 ],
               },
               {
