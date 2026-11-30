@@ -267,3 +267,23 @@ export async function reviewPartnerApplicationAction(formData: FormData): Promis
   revalidatePath(adminPath(locale));
   redirect(adminPath(locale, partnerId));
 }
+
+/** Главный представитель и его доля с клиентов этого партнёра (30.11.2026). */
+export async function setPartnerParentAction(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get('locale'));
+  await requireRole(locale, 'ADMIN');
+  const t = (await getDictionary(locale)).partnerProgram;
+  const partnerId = text(formData, 'partner_id');
+  const parentId = text(formData, 'parent_id') || null;
+  const bps = percentToBps(text(formData, 'override_percent'));
+  const back = adminPath(locale, partnerId);
+  if (bps === null || bps > 5000 || (parentId !== null && !/^[0-9a-f-]{36}$/.test(parentId))) {
+    await flashError(t.adminInvalid);
+    redirect(back);
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('admin_set_partner_parent', { p_partner_id: partnerId, p_parent_id: parentId, p_override_bps: bps });
+  if (error) await flashFailure(locale, error, { '23514': t.adminInvalid });
+  revalidatePath(adminPath(locale));
+  redirect(back);
+}

@@ -6,6 +6,7 @@ import { getI18n, isLocale } from '@/lib/i18n';
 import { loadPartnerData } from '@/lib/partnerProgram/load';
 import { KPI_KEYS, loadPartnerWork } from '@/lib/partnerProgram/work';
 import { createClient } from '@/lib/supabase/server';
+import { PartnerCalculator } from '@/components/domain/PartnerCalculator';
 import { PartnerApplications } from './Applications';
 import { PartnerForm } from './PartnerForm';
 
@@ -123,6 +124,9 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
           </Table>
         )}
       </TableFrame>
+
+      {/* Калькулятор для переговоров с представителями (30.11.2026). */}
+      <PartnerCalculator mode="admin" />
 
       <section id="new" className="scroll-mt-24">
         <h2 className="label-micro mb-3">{p.adminNew}</h2>

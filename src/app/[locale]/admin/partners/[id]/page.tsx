@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Badge, Button, buttonClass, Card, CardBody, EmptyState, Mono, Table, TableFrame, Td, Th, Tr } from '@/components/ui';
 import { PartnerHowItWorks, PartnerStatement } from '@/components/domain/PartnerStatement';
+import { PartnerSubAgents } from '@/components/domain/PartnerSubAgents';
 import { PartnerWork } from '@/components/domain/PartnerWork';
 import { requireRole } from '@/lib/auth/guard';
 import { getI18n, isLocale } from '@/lib/i18n';
@@ -11,6 +12,7 @@ import {
   recordPartnerPayoutAction,
   removePartnerMemberAction,
   setCompanyPartnerAction,
+  setPartnerParentAction,
 } from '@/lib/partnerProgram/actions';
 import { loadPartnerData } from '@/lib/partnerProgram/load';
 import { loadPartnerWork } from '@/lib/partnerProgram/work';
@@ -65,6 +67,10 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
     /* Журнал работы и выполнение плана (30.11.2026). */
     loadPartnerWork(supabase, id),
   ]);
+  /* Кандидаты в главные представители: все, кроме самого партнёра и его подагентов. */
+  const { data: others } = await supabase.from('partners').select('id, legal_name, code, parent_partner_id').neq('id', id).order('legal_name');
+  const parents = (others ?? []).filter((o) => o.parent_partner_id !== id);
+  const s = t.partnerSub;
   const w = t.partnerWork;
 
   const attributed = (data?.clients ?? []).filter((c) => c.attributed_at);
@@ -117,6 +123,38 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ l
       </Card>
 
       {work && <PartnerWork i18n={i18n} work={work} editable={false} />}
+
+      {/* Главный представитель и подагенты (30.11.2026). */}
+      <Card>
+        <CardBody>
+          <h2 className="text-[15px] font-semibold tracking-tight">{s.adminParentTitle}</h2>
+          <p className="mt-1 text-[13px] text-ink-muted">{s.adminParentHint}</p>
+          <form action={setPartnerParentAction} className="mt-3 grid gap-3 sm:grid-cols-[2fr_1fr_auto]">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="partner_id" value={partner.id} />
+            <label className="flex flex-col gap-1 text-[13px]">
+              <span className="label-micro">{s.adminParentTitle}</span>
+              <select name="parent_id" defaultValue={partner.parent_partner_id ?? ''} className={input}>
+                <option value="">{s.adminParentNone}</option>
+                {parents.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.legal_name} · {o.code}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-[13px]">
+              <span className="label-micro">{s.adminOverride}</span>
+              <input name="override_percent" inputMode="decimal" defaultValue={String(partner.override_bps / 100)} className={input} />
+            </label>
+            <Button type="submit" variant="primary" size="sm" className="self-end">
+              {s.adminParentSave}
+            </Button>
+          </form>
+        </CardBody>
+      </Card>
+
+      {data && <PartnerSubAgents i18n={i18n} subs={data.subPartners} />}
 
       <section>
         <h2 className="label-micro mb-3">{p.adminTerms}</h2>

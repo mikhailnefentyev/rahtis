@@ -86,6 +86,7 @@ export function PartnerApplications({ i18n, applications }: { i18n: I18n; applic
                       </a>,
                     )}
                   {fact(p.fieldMarkets, a.markets)}
+                  {a.parent_code && fact(t.partnerSub.appsParent, <span className="font-mono">{a.parent_code}</span>)}
                 </dl>
                 <div className="mt-3 flex flex-col gap-3">
                   {fact(p.fieldAbout, <span className="whitespace-pre-wrap">{a.about}</span>)}

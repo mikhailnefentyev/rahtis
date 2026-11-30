@@ -33,7 +33,9 @@ export function PartnerStatement({
   const { t, f } = i18n;
   const p = t.partnerProgram;
   const region = new Intl.DisplayNames([t.meta.intl], { type: 'region' });
-  const names = new Map(data.clients.map((c) => [c.company_id, c.name]));
+  /* Свои клиенты и клиенты подагентов (доля главного, 30.11.2026). */
+  const names = data.names;
+  const sub = t.partnerSub;
   const due = Math.max(data.balance.balance_cents, 0);
   const statusLabel = (status: string) => p.status[status as keyof typeof p.status] ?? status;
 
@@ -199,7 +201,10 @@ export function PartnerStatement({
                 {[...data.lines].reverse().map((line) => (
                   <Tr key={line.fee_id}>
                     <Td mono>{f.date(line.paid_on)}</Td>
-                    <Td>{names.get(line.company_id) ?? '—'}</Td>
+                    <Td>
+                      {names.get(line.company_id) ?? '—'}
+                      {line.via && <span className="block text-[11px] text-ink-muted">{sub.via.replace('{name}', line.via)}</span>}
+                    </Td>
                     <Td mono>{line.month.slice(0, 7)}</Td>
                     <Td>
                       {line.kind === 'ANNUAL' ? p.kindAnnual : p.kindMonth}

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { LocaleSwitch } from '@/components/layout/LocaleSwitch';
 import { OrganisationLd } from '@/components/layout/OrganisationLd';
 import { Registered } from '@/components/layout/Registered';
+import { PartnerCalculator } from '@/components/domain/PartnerCalculator';
 import { COUNTRY_CODES } from '@/lib/country';
 import { getI18n, isLocale } from '@/lib/i18n';
 import { pageMetadata, samePath } from '@/lib/seo';
@@ -24,8 +25,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Партнёр — компания или физлицо через сервис laskutus; заявку решает
  * оператор в «Kumppanit», одобренному приходит вход в кабинет /partner.
  */
-export default async function PartnerProgramPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function PartnerProgramPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ ref?: string }>;
+}) {
   const { locale } = await params;
+  /* Ссылка главного представителя ?ref=КОД (30.11.2026): только подставляется в видимое поле. */
+  const { ref } = await searchParams;
+  const refCode = typeof ref === 'string' ? ref.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) : '';
   if (!isLocale(locale)) notFound();
   const { t } = await getI18n(locale);
   const p = t.partnerProgram;
@@ -65,7 +75,11 @@ export default async function PartnerProgramPage({ params }: { params: Promise<{
           ))}
         </ul>
 
-        <PartnerApplyForm countries={countries} privacyHref={privacyHref} />
+        <div className="mt-8">
+          <PartnerCalculator mode="public" />
+        </div>
+
+        <PartnerApplyForm countries={countries} privacyHref={privacyHref} refCode={refCode} />
       </div>
     </main>
   );

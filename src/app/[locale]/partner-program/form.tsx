@@ -19,12 +19,16 @@ const LOCALE_COUNTRY: Record<string, string> = {
 export function PartnerApplyForm({
   countries,
   privacyHref,
+  refCode,
 }: {
   countries: Array<{ code: string; name: string }>;
   privacyHref: string;
+  /** Код главного представителя из ссылки ?ref= (30.11.2026). */
+  refCode: string;
 }) {
   const { t, locale } = useI18n();
   const p = t.partnerProgram;
+  const sub = t.partnerSub;
   const [state, action, pending] = useActionState<PartnerApplyState, FormData>(submitPartnerApplicationAction, {
     error: null,
     done: false,
@@ -124,6 +128,10 @@ export function PartnerApplyForm({
               {(f) => <Input {...f} name="markets" required minLength={2} maxLength={300} />}
             </Field>
           </div>
+
+          <Field label={sub.applyRefLabel} hint={sub.applyRefHint}>
+            {(f) => <InputMono {...f} name="parent_code" maxLength={20} defaultValue={refCode} className="uppercase" />}
+          </Field>
 
           <Field label={p.fieldAbout} required hint={p.fieldAboutHint}>
             {(f) => <Textarea {...f} name="about" required minLength={20} maxLength={3000} rows={5} />}

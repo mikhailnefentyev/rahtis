@@ -1845,6 +1845,7 @@ export type Database = {
       }
       partner_applications: {
         Row: {
+          parent_code: string | null
           about: string
           business_id: string | null
           contact_name: string
@@ -1868,6 +1869,7 @@ export type Database = {
           website: string | null
         }
         Insert: {
+          parent_code?: string | null
           about: string
           business_id?: string | null
           contact_name: string
@@ -1891,6 +1893,7 @@ export type Database = {
           website?: string | null
         }
         Update: {
+          parent_code?: string | null
           about?: string
           business_id?: string | null
           contact_name?: string
@@ -1917,6 +1920,8 @@ export type Database = {
       }
       partners: {
         Row: {
+          parent_partner_id: string | null
+          override_bps: number
           active: boolean
           billing_email: string
           application_id: string | null
@@ -1944,6 +1949,8 @@ export type Database = {
           vat_number: string | null
         }
         Insert: {
+          parent_partner_id?: string | null
+          override_bps?: number
           active?: boolean
           billing_email: string
           application_id?: string | null
@@ -1971,6 +1978,8 @@ export type Database = {
           vat_number?: string | null
         }
         Update: {
+          parent_partner_id?: string | null
+          override_bps?: number
           active?: boolean
           billing_email?: string
           application_id?: string | null
@@ -12219,6 +12228,47 @@ export type Database = {
           vat_number: string | null
         }[]
       }
+      partner_override_fee_lines: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          active_vehicles: number
+          commission_bps: number
+          commission_months: number
+          company_id: string
+          company_name: string
+          fee_id: string
+          kind: string
+          month: string
+          net_cents: number
+          paid_on: string
+          sub_partner: string
+        }[]
+      }
+      partner_override_refund_lines: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          company_id: string
+          credit_note_id: string
+          fee_id: string
+          kind: string
+          month: string
+          net_cents: number
+          recorded_on: string
+        }[]
+      }
+      partner_sub_partners: {
+        Args: { p_partner_id?: string }
+        Returns: {
+          active: boolean
+          clients: number
+          code: string
+          country: string
+          created_on: string
+          legal_name: string
+          override_bps: number
+          partner_id: string
+        }[]
+      }
       partner_activities_list: { Args: { p_partner_id?: string }; Returns: Database["public"]["Tables"]["partner_activities"]["Row"][]; SetofOptions: { from: "*"; to: "partner_activities"; isOneToOne: false; isSetofReturn: true } }
       partner_applications_pending: { Args: never; Returns: number }
       partner_delete_activity: { Args: { p_id: string }; Returns: undefined }
@@ -12285,6 +12335,10 @@ export type Database = {
           p_note?: string
         }
         Returns: string
+      }
+      admin_set_partner_parent: {
+        Args: { p_override_bps: number; p_parent_id: string | null; p_partner_id: string }
+        Returns: undefined
       }
       admin_set_partner_targets: {
         Args: {

@@ -35,7 +35,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ loca
 
   const { t } = await getI18n(locale);
   const p = t.partnerProgram;
-  const names = new Map(data.clients.map((c) => [c.company_id, c.name]));
+  const names = data.names;
   const quarter = (date: string) => `${date.slice(0, 4)} Q${Math.floor((Number(date.slice(5, 7)) - 1) / 3) + 1}`;
 
   const lines: string[][] = [
@@ -43,7 +43,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ loca
     ...data.lines.map((line) => [
       csvText(line.paid_on),
       csvText(quarter(line.paid_on)),
-      csvText(names.get(line.company_id) ?? ''),
+      csvText(`${names.get(line.company_id) ?? ''}${line.via ? ` (${t.partnerSub.via.replace('{name}', line.via)})` : ''}`),
       csvText(line.month.slice(0, 7)),
       csvText(`${line.kind === 'ANNUAL' ? p.kindAnnual : p.kindMonth}${line.refund_of ? ` · ${p.kindRefund}` : ''}`),
       csvNumber(line.active_vehicles),

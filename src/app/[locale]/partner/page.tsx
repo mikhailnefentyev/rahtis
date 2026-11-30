@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { buttonClass, Card, CardBody, Kv, Mono } from '@/components/ui';
 import { PartnerHowItWorks, PartnerStatement } from '@/components/domain/PartnerStatement';
+import { PartnerSubAgents } from '@/components/domain/PartnerSubAgents';
 import { PartnerWork } from '@/components/domain/PartnerWork';
 import { requirePartner } from '@/lib/auth/guard';
 import { APP, siteUrl } from '@/lib/config';
@@ -84,6 +85,19 @@ export default async function PartnerPage({
       </div>
 
       {work && <PartnerWork i18n={i18n} work={work} editable editId={typeof edit === 'string' ? edit : null} />}
+
+      {/* Подагенты и ссылка для их набора (30.11.2026). */}
+      <PartnerSubAgents
+        i18n={i18n}
+        subs={data.subPartners}
+        link={
+          <CopyValue
+            value={`${siteUrl().replace(/\/$/, '')}/${locale}/partner-program?ref=${encodeURIComponent(partner.code)}`}
+            copyLabel={p.copyLink}
+            copiedLabel={p.copied}
+          />
+        }
+      />
 
       <Card>
         <CardBody className="flex flex-col gap-3">

@@ -53,6 +53,8 @@ export type CommissionLine = FeeLine & {
   commission_cents: number;
   /** Строка кредит-ноты: fee_id — id кредит-ноты, refund_of — исходный сбор, суммы отрицательные. */
   refund_of?: string | null;
+  /** Доля главного с клиента подагента (30.11.2026): название подагента. */
+  via?: string | null;
 };
 
 /** Кредит-нота по сбору приведённой компании (public.partner_refund_lines). */

@@ -53,6 +53,7 @@ export async function submitPartnerApplicationAction(
   const markets = field(formData, 'markets', 300);
   const about = field(formData, 'about', 3000);
   const offer = field(formData, 'offer', 3000);
+  const parentCode = field(formData, 'parent_code', 20).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
   const invalid =
     legalName.length < 2 ||
@@ -71,6 +72,14 @@ export async function submitPartnerApplicationAction(
     formData.get('consent') !== 'on';
   if (invalid) return { error: t.invalid, done: false };
 
+  /* Код главного представителя: неизвестный или неактивный — понятный отказ, а не потерянная привязка. */
+  if (parentCode) {
+    const { data: parent } = /^[A-Z0-9]{3,20}$/.test(parentCode)
+      ? await createAdminClient().from('partners').select('id').eq('code', parentCode).eq('active', true).maybeSingle()
+      : { data: null };
+    if (!parent) return { error: (await getDictionary(locale)).partnerSub.applyRefUnknown, done: false };
+  }
+
   const { data: row, error } = await createAdminClient()
     .from('partner_applications')
     .insert({
@@ -88,6 +97,7 @@ export async function submitPartnerApplicationAction(
       about,
       offer,
       locale,
+      parent_code: parentCode || null,
     })
     .select('id')
     .single();
@@ -110,6 +120,7 @@ export async function submitPartnerApplicationAction(
           ...(invoicing ? ([[fi.fieldInvoicing, invoicing]] as Array<[string, string]>) : []),
           [fi.fieldContact, `${contact} · ${email}${phone ? ` · ${phone}` : ''}`],
           [fi.fieldMarkets, markets],
+          ...(parentCode ? ([[(await getDictionary('fi')).partnerSub.appsParent, parentCode]] as Array<[string, string]>) : []),
         ],
       },
       { kind: 'text', value: `${fi.fieldAbout}: ${about}` },
