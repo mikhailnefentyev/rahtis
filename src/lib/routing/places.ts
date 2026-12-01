@@ -684,11 +684,11 @@ export const PLACES: CuratedPlace[] = [
   {
     id: 'hamburg-cta',
     name: 'Hamburg · Container Terminal Altenwerder',
-    address: 'Altenwerder, 21129 Hamburg',
+    address: 'Am Ballinkai 1, 21129 Hamburg',
     city: 'Hamburg',
     country: 'DE',
     position: { lat: 53.504636, lon: 9.932809 },
-    terms: ['гамбург', 'hamburg', 'altenwerder', 'cta', 'hhla', 'контейнер', 'container', 'terminal', 'hafen', 'порт', 'port', 'terminaali', 'satama', 'ferry', 'prom'],
+    terms: ['гамбург', 'hamburg', 'altenwerder', 'ballinkai', 'cta', 'hhla', 'контейнер', 'container', 'terminal', 'hafen', 'порт', 'port', 'terminaali', 'satama', 'ferry', 'prom'],
   },
   {
     id: 'bremerhaven-eurogate',

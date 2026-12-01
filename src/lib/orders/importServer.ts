@@ -9,6 +9,7 @@ import { PLACES } from '@/lib/routing/places';
 import type { Database } from '@/types/database';
 import { draftIsEmpty, normalizeDraft, type DraftStop, type OrderDraft } from './importDraft';
 import { parseOrderDocument, type ParseInput } from './importParse';
+import { streetMatches } from './streetMatch';
 
 /*
  * Общее для «из текста или PDF» (importActions) и заказа из письма
@@ -105,6 +106,7 @@ export async function locateDraft(draft: OrderDraft, locale: string): Promise<Or
       if (!stop.address.street) return false;
       if (stop.address.postalCode && s.postalCode && s.postalCode.replace(/\s/g, '') !== stop.address.postalCode.replace(/\s/g, '')) return false;
       if (stop.address.city && !(fold(s.city ?? '') === fold(stop.address.city) || fold(s.label).includes(fold(stop.address.city)))) return false;
+      if (!streetMatches(stop.address.street, s.label)) return false;
       if (stop.address.country && s.country && s.country !== stop.address.country) return false;
       return true;
     });
