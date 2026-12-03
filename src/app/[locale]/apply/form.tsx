@@ -279,7 +279,7 @@ export function ApplyForm({
                 name="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Nieminen Kuljetus Oy"
+                placeholder={pack.sample.company}
                 required
               />
             )}
@@ -308,7 +308,7 @@ export function ApplyForm({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="ops@company.fi"
+                placeholder={`ops@${pack.sample.email.split('@')[1]}`}
                 required
               />
             )}

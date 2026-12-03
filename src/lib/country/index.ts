@@ -76,7 +76,7 @@ export type CountryPack = {
    * Польский диспетчер видел «HKO-441», «Helsinki» и «Antti Nieminen» —
    * пример должен выглядеть как то, что он сам впишет (прогон 21.10.2026).
    */
-  sample: { plate: string; city: string; address: string; place: string; person: string; email: string };
+  sample: { plate: string; city: string; address: string; place: string; person: string; email: string; company: string };
 };
 
 const digits = (s: string) => s.replace(/\D/g, '');
@@ -285,7 +285,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'FI',
-    sample: { plate: 'HKO-441', city: 'Helsinki', address: 'Satamakatu 1, 10900 Hanko', place: 'Hanko Port, Terminal 2', person: 'Antti Nieminen', email: 'antti@esimerkki.fi' },
+    sample: { plate: 'HKO-441', city: 'Helsinki', address: 'Satamakatu 1, 10900 Hanko', place: 'Hanko Port, Terminal 2', person: 'Antti Nieminen', email: 'antti@esimerkki.fi', company: 'Nieminen Kuljetus Oy' },
   },
   SE: {
     code: 'SE',
@@ -310,7 +310,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'SV',
-    sample: { plate: 'ABC 123', city: 'Göteborg', address: 'Skandiahamnen, 418 34 Göteborg', place: 'Göteborgs hamn, Skandiaterminalen', person: 'Erik Lindqvist', email: 'erik@exempel.se' },
+    sample: { plate: 'ABC 123', city: 'Göteborg', address: 'Skandiahamnen, 418 34 Göteborg', place: 'Göteborgs hamn, Skandiaterminalen', person: 'Erik Lindqvist', email: 'erik@exempel.se', company: 'Andersson Åkeri AB' },
   },
   NO: {
     code: 'NO',
@@ -333,7 +333,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'NO',
-    sample: { plate: 'EL 12345', city: 'Oslo', address: 'Sydhavna, 0194 Oslo', place: 'Oslo havn, Sydhavna', person: 'Ola Nordmann', email: 'ola@eksempel.no' },
+    sample: { plate: 'EL 12345', city: 'Oslo', address: 'Sydhavna, 0194 Oslo', place: 'Oslo havn, Sydhavna', person: 'Ola Nordmann', email: 'ola@eksempel.no', company: 'Hansen Transport AS' },
   },
   DK: {
     code: 'DK',
@@ -355,7 +355,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'DA',
-    sample: { plate: 'AB 12 345', city: 'Aarhus', address: 'Hveensvej 1, 8000 Aarhus', place: 'Aarhus Havn, Containerterminal', person: 'Lars Jensen', email: 'lars@eksempel.dk' },
+    sample: { plate: 'AB 12 345', city: 'Aarhus', address: 'Hveensvej 1, 8000 Aarhus', place: 'Aarhus Havn, Containerterminal', person: 'Lars Jensen', email: 'lars@eksempel.dk', company: 'Jensen Vognmandsforretning ApS' },
   },
   EE: {
     code: 'EE',
@@ -378,7 +378,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'ET',
-    sample: { plate: '123 ABC', city: 'Tallinn', address: 'Lootsi 13, 10151 Tallinn', place: 'Tallinna Vanasadam, D-terminal', person: 'Jaan Tamm', email: 'jaan@naide.ee' },
+    sample: { plate: '123 ABC', city: 'Tallinn', address: 'Lootsi 13, 10151 Tallinn', place: 'Tallinna Vanasadam, D-terminal', person: 'Jaan Tamm', email: 'jaan@naide.ee', company: 'Tamm Transport OÜ' },
   },
   LV: {
     code: 'LV',
@@ -401,7 +401,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'LV',
-    sample: { plate: 'AB-1234', city: 'Rīga', address: 'Eksporta iela 3A, LV-1010 Rīga', place: 'Rīgas prāmju terminālis', person: 'Jānis Bērziņš', email: 'janis@piemers.lv' },
+    sample: { plate: 'AB-1234', city: 'Rīga', address: 'Eksporta iela 3A, LV-1010 Rīga', place: 'Rīgas prāmju terminālis', person: 'Jānis Bērziņš', email: 'janis@piemers.lv', company: 'Bērziņš Transports SIA' },
   },
   LT: {
     code: 'LT',
@@ -424,7 +424,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'LT',
-    sample: { plate: 'ABC 123', city: 'Klaipėda', address: 'Perkėlos g. 10, 93264 Klaipėda', place: 'Klaipėda, Centrinis terminalas', person: 'Jonas Kazlauskas', email: 'jonas@pavyzdys.lt' },
+    sample: { plate: 'ABC 123', city: 'Klaipėda', address: 'Perkėlos g. 10, 93264 Klaipėda', place: 'Klaipėda, Centrinis terminalas', person: 'Jonas Kazlauskas', email: 'jonas@pavyzdys.lt', company: 'UAB Kazlausko transportas' },
   },
   PL: {
     code: 'PL',
@@ -446,7 +446,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'PL',
-    sample: { plate: 'GD 12345', city: 'Gdynia', address: 'ul. Kwiatkowskiego 60, 81-127 Gdynia', place: 'Gdynia, Terminal Promowy', person: 'Jan Kowalski', email: 'jan@przyklad.pl' },
+    sample: { plate: 'GD 12345', city: 'Gdynia', address: 'ul. Kwiatkowskiego 60, 81-127 Gdynia', place: 'Gdynia, Terminal Promowy', person: 'Jan Kowalski', email: 'jan@przyklad.pl', company: 'Kowalski Transport Sp. z o.o.' },
   },
   DE: {
     code: 'DE',
@@ -474,7 +474,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'DE',
-    sample: { plate: 'HH-AB 1234', city: 'Hamburg', address: 'Waltershofer Damm, 21129 Hamburg', place: 'Hamburg, Burchardkai', person: 'Max Mustermann', email: 'max@beispiel.de' },
+    sample: { plate: 'HH-AB 1234', city: 'Hamburg', address: 'Waltershofer Damm, 21129 Hamburg', place: 'Hamburg, Burchardkai', person: 'Max Mustermann', email: 'max@beispiel.de', company: 'Müller Spedition GmbH' },
   },
   /*
    * Румыния (16.11.2026): первый клиент оттуда попросил регистрацию.
@@ -504,7 +504,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: false,
     driverLanguage: 'RO',
-    sample: { plate: 'B 123 ABC', city: 'Constanța', address: 'Incinta Port, 900900 Constanța', place: 'Port Constanța, Terminal Sud', person: 'Andrei Popescu', email: 'andrei@exemplu.ro' },
+    sample: { plate: 'B 123 ABC', city: 'Constanța', address: 'Incinta Port, 900900 Constanța', place: 'Port Constanța, Terminal Sud', person: 'Andrei Popescu', email: 'andrei@exemplu.ro', company: 'Popescu Transport SRL' },
   },
   /*
    * Бельгия и Нидерланды (25.11.2026): решение владельца — включить и
@@ -543,7 +543,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
      * французский водителю в профиле, водитель — сам в приложении.
      */
     driverLanguage: 'NL',
-    sample: { plate: '1-ABC-123', city: 'Antwerpen', address: 'Scheldelaan 450, 2040 Antwerpen', place: 'Port of Antwerp-Bruges, Deurganckdok', person: 'Jan Peeters', email: 'jan@voorbeeld.be' },
+    sample: { plate: '1-ABC-123', city: 'Antwerpen', address: 'Scheldelaan 450, 2040 Antwerpen', place: 'Port of Antwerp-Bruges, Deurganckdok', person: 'Jan Peeters', email: 'jan@voorbeeld.be', company: 'Peeters Transport BV' },
   },
   NL: {
     code: 'NL',
@@ -568,7 +568,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'NL',
-    sample: { plate: '12-BBB-3', city: 'Rotterdam', address: 'Europaweg 875, 3199 LD Maasvlakte Rotterdam', place: 'Rotterdam, Maasvlakte II', person: 'Jan de Vries', email: 'jan@voorbeeld.nl' },
+    sample: { plate: '12-BBB-3', city: 'Rotterdam', address: 'Europaweg 875, 3199 LD Maasvlakte Rotterdam', place: 'Rotterdam, Maasvlakte II', person: 'Jan de Vries', email: 'jan@voorbeeld.nl', company: 'De Vries Transport B.V.' },
   },
   /*
    * Австрия и Люксембург (26.11.2026): решение владельца — включить и назвать
@@ -600,7 +600,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'DE',
-    sample: { plate: 'W-12345X', city: 'Wien', address: 'Seitenhafenstraße 15, 1020 Wien', place: 'Wien, Hafen Freudenau (WienCont)', person: 'Josef Huber', email: 'josef@beispiel.at' },
+    sample: { plate: 'W-12345X', city: 'Wien', address: 'Seitenhafenstraße 15, 1020 Wien', place: 'Wien, Hafen Freudenau (WienCont)', person: 'Josef Huber', email: 'josef@beispiel.at', company: 'Huber Transporte GmbH' },
   },
   LU: {
     code: 'LU',
@@ -631,7 +631,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     marketed: true,
     /* Французский: язык Code de la route, CCT и судов; водители — в основном фронтальеры из FR и BE. Немецкий — по выбору. */
     driverLanguage: 'FR',
-    sample: { plate: 'AB 1234', city: 'Bettembourg', address: '4, place de l’Europe, L-1499 Luxembourg', place: 'Bettembourg, terminal multimodal CFL', person: 'Marc Weber', email: 'marc@exemple.lu' },
+    sample: { plate: 'AB 1234', city: 'Bettembourg', address: '4, place de l’Europe, L-1499 Luxembourg', place: 'Bettembourg, terminal multimodal CFL', person: 'Marc Weber', email: 'marc@exemple.lu', company: 'Weber Transports S.à r.l.' },
   },
   /*
    * Чехия (03.12.2026): страна и чешский язык платформы вместе.
@@ -665,7 +665,7 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     enabled: true,
     marketed: true,
     driverLanguage: 'CS',
-    sample: { plate: '1AB 2345', city: 'Praha', address: 'Kolbenova 882/5a, 190 00 Praha 9', place: 'Praha, terminál Uhříněves (Metrans)', person: 'Jan Novák', email: 'jan@priklad.cz' },
+    sample: { plate: '1AB 2345', city: 'Praha', address: 'Kolbenova 882/5a, 190 00 Praha 9', place: 'Praha, terminál Uhříněves (Metrans)', person: 'Jan Novák', email: 'jan@priklad.cz', company: 'Novák Doprava s.r.o.' },
   },
 };
 
