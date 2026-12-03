@@ -482,4 +482,42 @@ export const LU_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS nu calculează decontul și nici TVA la reluarea vehiculului. Potrivit pct. 9.5, valoarea vehiculului restituit (convenită sau stabilită de un expert) se impută asupra creanței vânzătorului; surplusul se plătește cumpărătorului în 15 zile. TVA: vânzătorul emite o notă de credit, iar ambele părți regularizează taxa și deducerea – confirmați procedura cu un contabil local (expert-comptable) înainte de a acționa. Litigiile sunt soluționate de instanțe.',
   },
+  cs: {
+    intro:
+      'Prodejte vlastní vozidlo na splátky ověřenému dopravci, nebo si vozidlo na splátky kupte. RAHTIS připraví kupní smlouvu s výhradou vlastnického práva podle lucemburského práva (vente à tempérament avec réserve de propriété) ve francouzštině, splátkový kalendář a faktury a platební výzvy jménem prodávajícího; kupující platí přímo na účet prodávajícího. Lucembursko nemá zvláštní zákon o prodeji na splátky mezi podnikateli: výchozí limity jsou smluvní podmínky.',
+    introSeller:
+      'Prodejte vozidlo na splátky ověřenému dopravci. Přidejte vozidlo, které chcete prodat; zkontrolujeme jeho údaje a po schválení můžete zveřejnit inzerát. RAHTIS připraví smlouvu podle lucemburského práva (réserve de propriété), splátkový kalendář a faktury jménem prodávajícího. Faktura v PDF je platná se souhlasem kupujícího (čl. 4.2 smlouvy). Výchozí limity jsou smluvní podmínky, nikoli zákon.',
+    notAllowed:
+      'Vozidla na splátky může prodávat každá ověřená lucemburská firma registrovaná v RAHTIS; kupujícím je vždy ověřený lucemburský dopravce s licencí Společenství (licence communautaire). Prodej provádí hlavní uživatel firmy.',
+    contract: 'Kupní smlouva s výhradou vlastnického práva (PDF, ve francouzštině)',
+    nextSteps:
+      'Před předáním: smlouvu s ujednáním o výhradě vlastnického práva podepíší obě strany písemně před předáním (jinak ujednání nezavazuje konkurzní podstatu, obchodní zákoník – Code de commerce – čl. 567-1) a okamžik předání se zaznamená v předávacím protokolu (procès-verbal de livraison); první faktura je zaplacena (akontace a 17% DPH z celé kupní ceny); kupující zaregistruje vozidlo u SNCA na své jméno jako provozovatel (détenteur); povinné ručení kupujícího (RC) a havarijní pojištění s prodávajícím jako vlastníkem a oprávněnou osobou jsou platné; ve vozidle je uložena ověřená kopie licence Společenství (licence communautaire).',
+    invoiceNote:
+      'RAHTIS připraví fakturu na celou kupní cenu se 17% DPH (TVA) jménem prodávajícího. Faktura v PDF je platná pouze se souhlasem kupujícího, uděleným v čl. 4.2 smlouvy; elektronická fakturace přes Peppol mezi podnikateli zatím v Lucembursku povinná není. Měsíční doklady jsou platební výzvy (demande de paiement), nikoli faktury, a DPH neuvádějí; úrok je na samostatném řádku jako úvěr osvobozený od daně (zákon o DPH, čl. 44 – nepotvrzeno; ověřte u účetního). Úrok z prodlení běží bez upomínky ode dne následujícího po splatnosti v zákonné sazbě pro obchodní transakce (zákon z 18. dubna 2004) a k tomu paušálních 40 €.',
+    thresholdsText:
+      'Podle čl. 9.1 smlouvy (smluvní podmínka – lucemburské právo žádný limit nestanoví) může prodávající jednat, jen pokud jsou zcela nebo zčásti nezaplaceny alespoň dvě splátky (nemusí jít po sobě) a dlužná částka dosahuje alespoň {tenth} (10 % celkové ceny včetně DPH; 5 %, je-li doba splácení delší než tři roky), nebo pokud je nezaplacena poslední splátka či celý zbytek. V tomto obchodě je potřeba splátek v prodlení: {needed}. Prodávající pak musí zaslat písemnou výzvu (mise en demeure) s lhůtou k zaplacení alespoň 15 dnů.',
+    thresholdTitle: 'Dosažen smluvní limit prodlení: {plate}',
+    threshold:
+      'Splátky v prodlení dosahují limitu podle čl. 9.1 smlouvy. Ten umožňuje pouze další krok: zaslat kupujícímu doporučeným dopisem nebo e-mailem s potvrzením o přijetí písemnou výzvu (mise en demeure, občanský zákoník čl. 1139 a 1146) s lhůtou k zaplacení alespoň 15 dnů a s upozorněním, že poté smlouvu ukončíte nebo budete požadovat celý zbytek. Teprve pokud lhůta marně uplyne, můžete požadovat zbytek, nebo smlouvu ukončit písemným oznámením podle výslovného rozvazovacího ujednání (clause résolutoire, občanský zákoník čl. 1184) a požadovat vrácení vozidla. Vozidlo se vrací jen dobrovolně, nebo na základě soudního rozhodnutí, které vykoná soudní exekutor (huissier de justice). Nepřebírejte vozidlo svépomocí a neblokujte ho na dálku.',
+    checkBefore: [
+      'Smlouvu s ujednáním o výhradě vlastnického práva (čl. 5.1) podepsaly obě strany písemně před předáním – ujednání sjednané později nezavazuje konkurzní podstatu kupujícího (Code de commerce čl. 567-1, zákon z 31. března 2000).',
+    ],
+    checkRegister:
+      'Vozidlo je registrováno u SNCA (Société nationale de circulation automobile) na jméno kupujícího jako provozovatele (détenteur) s registračními značkami kupujícího. Prodávající se nezapisuje; vlastnictví vyplývá ze smlouvy. Do úplného zaplacení si prodávající ponechá doklady, které nejsou potřeba k registraci a provozu (např. prohlášení o shodě – postup SNCA není potvrzen). Ve vozidle je uložena ověřená kopie licence Společenství a kopie smlouvy.',
+    checkInsurance:
+      'Kupující uzavřel povinné ručení (assurance RC, zákon z 16. dubna 2003) a havarijní pojištění s prodávajícím jako vlastníkem a oprávněnou osobou; pojistitel písemně potvrdil, že pojistné plnění vyplácí prodávajícímu a že ho bude informovat o nezaplaceném pojistném.',
+    rateHint:
+      '0 = bez úroku. Úrok sjednaný zvlášť jako roční sazba a fakturovaný na samostatném řádku je úvěr osvobozený od daně (zákon o DPH, čl. 44 – nepotvrzeno; ověřte u svého účetního, expert-comptable). Úrok zahrnutý do ceny podléhá 17% DPH.',
+    legalNoticeExtra:
+      'Vzor připravila platforma a lucemburský advokát (avocat) ho nekontroloval. DPH při odebrání vozidla je věcí účetního prodávajícího (expert-comptable).',
+    listingNote:
+      'Lucembursko: RAHTIS nepočítá DPH při vrácení vozidla – obraťte se na místního účetního (expert-comptable). Smlouvu s ujednáním o výhradě vlastnického práva je nutné podepsat před předáním.',
+    afterPaid:
+      'Vlastnické právo přešlo na kupujícího automaticky ve chvíli, kdy poslední platba dorazila na účet prodávajícího; do 7 dnů to prodávající písemně potvrdí a předá doklady, které si ponechal. Registrace u SNCA se nemění – kupující je již provozovatelem.',
+    terminationHint:
+      'Zaznamenejte ukončení poté, co jste smlouvu ukončili a vozidlo vám bylo vráceno (dobrovolně nebo prostřednictvím soudního exekutora), nebo pokud jste se s kupujícím dohodli na ukončení prodeje. Ještě 15 dnů po vrácení si kupující může vozidlo ponechat nebo ho vykoupit zpět (čl. 9.7). Platební výzvy a upomínky se zastaví. Tento krok nelze vrátit.',
+    reasonRepossessed: 'Prodávající vzal vozidlo po ukončení smlouvy zpět (revendication)',
+    settlement:
+      'RAHTIS nepočítá vypořádání ani DPH při odebrání vozidla. Podle čl. 9.5 se hodnota vráceného vozidla (dohodnutá nebo stanovená znalcem) započte proti pohledávce prodávajícího; případný přebytek se kupujícímu vyplatí do 15 dnů. DPH: prodávající vystaví dobropis a obě strany opraví DPH a odpočet – postup si před dalším krokem nechte potvrdit místním účetním (expert-comptable). Spory rozhodují soudy.',
+  },
 };

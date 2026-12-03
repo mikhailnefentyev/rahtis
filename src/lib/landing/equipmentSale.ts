@@ -537,7 +537,47 @@ const fr: EquipmentSaleCopy = {
   linkLabel: 'Camions à vendre à tempérament',
 };
 
-export const EQUIPMENT_SALE: Record<Locale, EquipmentSaleCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr };
+const cs: EquipmentSaleCopy = {
+  metaTitle: 'Nákladní vozidla a technika na splátky',
+  metaDescription:
+    'Nákladní vozidla, tahače a dodávky na splátky od ověřených firem: cena, akontace a doba splácení. Nabídku podáte po přihlášení do RAHTIS.',
+  eyebrow: 'Technika na splátky',
+  title: 'Nákladní vozidla na prodej na splátky',
+  lede: 'Nákladní vozidla, tahače, dodávky a sklápěče od ověřených firem. Cenu, akontaci a počet splátek vidíte hned – nabídku podáte po přihlášení.',
+  ctaOffer: 'Přihlásit se a podat nabídku',
+  listTitle: 'Právě v prodeji',
+  filterCountry: 'Země',
+  filterClass: 'Typ vozidla',
+  filterAll: 'Vše',
+  priceNote: 'bez DPH',
+  emptyTitle: 'Momentálně nejsou v prodeji žádná vozidla',
+  emptyText: 'Máte na prodej nákladní vozidlo nebo jinou techniku? Zaregistrujte se, přidejte vozidlo a zveřejněte inzerát – objeví se na této stránce a uvidí ho ověření dopravci.',
+  emptyFiltered: 'Těmto filtrům neodpovídá žádné vozidlo.',
+  showAll: 'Zobrazit vše',
+  howTitle: 'Jak prodej probíhá',
+  how: [
+    {
+      title: 'Prodávající zveřejní inzerát',
+      text: 'Každá ověřená firma registrovaná v RAHTIS může prodat své vozidlo na splátky. Údaje o vozidle se před zveřejněním inzerátu kontrolují.',
+    },
+    {
+      title: 'Kupující podá nabídku',
+      text: 'Kupujícím je ověřený dopravce s platnou licencí pro silniční dopravu a pojištěním. Cena, akontace a doba splácení se domlouvají přímo ve službě.',
+    },
+    {
+      title: 'Smlouva, doklady a připomínky',
+      text: 'RAHTIS připraví smlouvu, splátkový kalendář a faktury jménem prodávajícího a připomíná splátky. Kupující platí přímo na účet prodávajícího. V Polsku a Rumunsku vystavuje faktury sám prodávající v systému KSeF nebo RO e-Factura a RAHTIS posílá upozornění na platby.',
+    },
+  ],
+  calcLink: 'Spočítejte si prodej ve splátkové kalkulačce',
+  notParty: 'RAHTIS není stranou obchodu: prodej se uzavírá mezi prodávajícím a kupujícím a RAHTIS žádné platby nepřijímá.',
+  sameCountry: 'Prodej se vždy uzavírá mezi firmami ze stejné země. Ceny jsou uvedeny v měně inzerátu bez DPH.',
+  finalTitle: 'Máte vozidlo na prodej?',
+  finalText: 'Zaregistrujte se, přidejte vozidlo a zveřejněte inzerát. Smlouvu, doklady a připomínky vyřídíte v RAHTIS.',
+  linkLabel: 'Nákladní vozidla na splátky',
+};
+
+export const EQUIPMENT_SALE: Record<Locale, EquipmentSaleCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr, cs };
 
 export function equipmentSaleCopy(locale: Locale | string): EquipmentSaleCopy {
   return EQUIPMENT_SALE[locale as Locale] ?? en;

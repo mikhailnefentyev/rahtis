@@ -22,7 +22,8 @@ export type AllowanceRule =
   | 'LT_ABROAD'
   | 'GENERIC'
   | 'BE_SEJOUR'
-  | 'NL_CAO_HOURLY';
+  | 'NL_CAO_HOURLY'
+  | 'CZ_ZP';
 
 /** Правила, которым нужно время выезда и возврата, а не страна дня (BE, NL — 25.11.2026). */
 export const TIME_BASED_RULES: readonly AllowanceRule[] = ['BE_SEJOUR', 'NL_CAO_HOURLY'];
@@ -131,6 +132,29 @@ function plThirdsFraction(span: number): number {
 }
 
 /** Вычет за бесплатное питание (PL § 7): завтрак 25 %, обед 50 %, ужин 25 %. */
+/**
+ * Чехия (03.12.2026), zákoník práce § 163 и § 170: доля дня по
+ * продолжительности. За границей — по времени вне ČR в календарный день:
+ * > 18 ч — вся ставка, > 12 ч — 2/3, от 1 ч — 1/3 (§ 170 odst. 3). Время
+ * вне страны здесь — продолжительность смены дня (точного времени
+ * пересечения границы нет), поэтому сумма — оценка.
+ */
+function czAbroadFraction(span: number): number {
+  if (span > 1080) return 1;
+  if (span > 720) return 2 / 3;
+  return span >= 60 ? 1 / 3 : 0;
+}
+
+/** Полоса туземного стравного: 5–12 ч — 0, > 12 до 18 ч — 1, > 18 ч — 2; короче 5 ч — −1 (не положено). */
+function czDomesticBand(span: number): number {
+  if (span > 1080) return 2;
+  if (span > 720) return 1;
+  return span >= 300 ? 0 : -1;
+}
+
+/** Число бесплатных приёмов пищи (B, L, D). */
+const mealCount = (meals: string | null | undefined) => ['B', 'L', 'D'].filter((m) => (meals ?? '').toUpperCase().includes(m)).length;
+
 function mealCut(meals: string | null | undefined): number {
   const m = (meals ?? '').toUpperCase();
   return (m.includes('B') ? 0.25 : 0) + (m.includes('L') ? 0.5 : 0) + (m.includes('D') ? 0.25 : 0);
@@ -448,6 +472,34 @@ export function computeAllowances(input: {
         else eeLater += 1;
         const amount = first ? num(p.first_cents, 7500) : num(p.later_cents, 4000);
         Object.assign(base, { fraction: 1, allowanceCents: amount, taxFreeCents: amount });
+        break;
+      }
+
+      case 'CZ_ZP': {
+        /*
+         * Сокращение за каждое бесплатное питание — 70 / 35 / 25 % по
+         * полосе (§ 163 odst. 2, § 170 odst. 5): от суммы, положенной за день.
+         */
+        const cuts = Array.isArray(p.meal_cut_bps) ? (p.meal_cut_bps as unknown[]).map((v) => num(v, 0)) : [7000, 3500, 2500];
+        const cutOf = (band: number) => Math.min(1, (mealCount(d.meals) * (cuts[band] ?? 0)) / 10_000);
+        if (!abroad) {
+          const band = czDomesticBand(d.spanMinutes);
+          if (band < 0) break;
+          const bands = Array.isArray(p.domestic_cents) ? (p.domestic_cents as unknown[]).map((v) => num(v, 0)) : [15500, 23600, 37000];
+          const amount = Math.round((bands[band] ?? 0) * (1 - cutOf(band)));
+          Object.assign(base, { fraction: band === 2 ? 1 : band === 1 ? 2 / 3 : 1 / 3, allowanceCents: amount, taxFreeCents: amount });
+          break;
+        }
+        const fraction = czAbroadFraction(d.spanMinutes);
+        if (fraction === 0) break;
+        const rate = rateOf(country);
+        if (!rate) {
+          missingRates.add(country);
+          break;
+        }
+        const band = fraction === 1 ? 2 : fraction > 0.5 ? 1 : 0;
+        const amount = Math.round(rate.dayCents * fraction * (1 - cutOf(band)));
+        Object.assign(base, { fraction, allowanceCents: amount, currency: rate.currency, taxFreeCents: amount });
         break;
       }
 

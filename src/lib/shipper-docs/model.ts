@@ -76,6 +76,12 @@ export const DOC_NAMES: Record<string, Partial<Record<ShipperDocKind, string>>> 
     TAX_DEBT_CERTIFICATE: 'Certificat de situation fiscale (Administration des contributions directes)',
     VAT_CERTIFICATE: 'Attestation d’immatriculation à la TVA (Administration de l’enregistrement, des domaines et de la TVA)',
   },
+  /* CZ — 03.12.2026; названия по первоисточнику не подтверждены. */
+  CZ: {
+    REGISTER_EXTRACT: 'Výpis z obchodního rejstříku (justice.cz) nebo z živnostenského rejstříku',
+    TAX_DEBT_CERTIFICATE: 'Potvrzení o bezdlužnosti (finanční úřad)',
+    VAT_CERTIFICATE: 'Výpis z registru plátců DPH (ADIS) nebo osvědčení o registraci k DPH',
+  },
   DE: {
     REGISTER_EXTRACT: 'Handelsregisterauszug oder Gewerbeanmeldung',
     TAX_DEBT_CERTIFICATE: 'Unbedenklichkeitsbescheinigung des Finanzamts',

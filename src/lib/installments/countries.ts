@@ -328,6 +328,8 @@ export const INSTALLMENT_COUNTRIES: Record<CountryCode, InstallmentCountryEntry>
    */
   /* 26.11.2026 владелец: страна включена, рассрочка закрыта, пока договор не проверит местный юрист (шаблон готов). */
   LU: { open: false, rules: 'LU_CC1184', contract: 'LU_VENTE_TEMPERAMENT', contractLanguage: 'fr', vatOnFirstInvoice: true, repossessionVatAuto: false },
+  /* 03.12.2026: Чехия — страна платформы; рассрочка закрыта: шаблона договора по чешскому праву (koupě na splátky, výhrada vlastnického práva, OZ § 2132 и сл.) ещё нет. */
+  CZ: CLOSED,
 };
 
 /**

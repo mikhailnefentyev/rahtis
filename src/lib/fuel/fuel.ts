@@ -544,7 +544,7 @@ export function parseTime(value: unknown): string | null {
 }
 
 /* Валюты сумм — как CURRENCIES в src/lib/money/currency.ts (и домен currency_code в базе). */
-const REPORT_CURRENCIES: readonly string[] = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON'];
+const REPORT_CURRENCIES: readonly string[] = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK'];
 
 /** Валюта строки отчёта: код ISO из разбора; пусто или незнакомо — валюта компании. */
 export function reportCurrency(value: unknown, fallback: string): string {

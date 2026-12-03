@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { countryWaitlistContent, countryWaitlistOperatorContent, waitlistCountryName } from './countryWaitlistText.ts';
 import { renderEmail, renderText } from '../layout.ts';
 
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro'];
+const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro', 'cs'];
 const input = { country: 'BG' };
 
 function render(c) {

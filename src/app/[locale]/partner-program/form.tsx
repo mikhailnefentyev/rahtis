@@ -8,7 +8,7 @@ import { useI18n } from '@/lib/i18n/provider';
 import { submitPartnerApplicationAction, type PartnerApplyState } from '@/lib/partnerProgram/applyActions';
 
 const LOCALE_COUNTRY: Record<string, string> = {
-  fi: 'FI', sv: 'SE', et: 'EE', lv: 'LV', lt: 'LT', pl: 'PL', ro: 'RO', nl: 'NL', fr: 'BE', de: 'DE', en: 'FI', ru: 'FI',
+  fi: 'FI', sv: 'SE', et: 'EE', lv: 'LV', lt: 'LT', pl: 'PL', ro: 'RO', cs: 'CZ', nl: 'NL', fr: 'BE', de: 'DE', en: 'FI', ru: 'FI',
 };
 
 /**

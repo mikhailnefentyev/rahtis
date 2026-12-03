@@ -9,6 +9,7 @@ import { calc as ru } from './installmentI18n/ru';
 import { calc as ro } from './installmentI18n/ro';
 import { calc as nl } from './installmentI18n/nl';
 import { calc as fr } from './installmentI18n/fr';
+import { calc as cs } from './installmentI18n/cs';
 
 /**
  * Открытая страница «Kuorma-auton osamaksukauppa» с калькулятором
@@ -359,7 +360,7 @@ const en: InstallmentCopy = {
   finalText: 'RAHTIS is a transport management system and freight exchange. Fleet, maintenance, drivers, fuel and truck profitability in one place.',
 };
 
-const BY_LOCALE: Record<Locale, InstallmentCopy> = { fi, en, sv, et, lv, lt, pl, de, nl, fr, ru, ro };
+const BY_LOCALE: Record<Locale, InstallmentCopy> = { fi, en, sv, et, lv, lt, pl, de, nl, fr, ru, ro, cs };
 
 export function installmentCopy(locale: Locale): InstallmentCopy {
   return BY_LOCALE[locale] ?? en;

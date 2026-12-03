@@ -38,6 +38,7 @@ const loaders: Record<Locale, () => Promise<Dictionary>> = {
   fr: () => import('./fr').then((m) => m.fr),
   ru: () => import('./ru').then((m) => m.ru),
   ro: () => import('./ro').then((m) => m.ro),
+  cs: () => import('./cs').then((m) => m.cs),
 };
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {

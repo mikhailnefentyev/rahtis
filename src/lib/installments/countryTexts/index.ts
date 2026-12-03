@@ -126,6 +126,12 @@ export const COMMON_TEXTS: Record<Locale, InstallmentCommonCopy> = {
     paidOn: 'Entièrement payé le {date}.',
     allPaid: 'Toutes les échéances sont payées.',
   },
+  cs: {
+    payoff: 'Částka k úplnému doplacení ke dnešnímu dni: {sum} (čl. 4.6 smlouvy).',
+    rateHint: '0 = bez úroku. Úrok se fakturuje na samostatném řádku, odděleně od kupní ceny; jeho zacházení z hlediska DPH si ověřte u svého účetního.',
+    paidOn: 'Splaceno {date}.',
+    allPaid: 'Všechny splátky jsou zaplaceny.',
+  },
 };
 
 /*
@@ -147,6 +153,7 @@ export const LEGAL_NOTICE: Record<Locale, string> = {
   ro: 'Textul contractului este întocmit de platformă pe baza legii țării vânzătorului ({country}). RAHTIS nu este parte la vânzare și nu oferă consultanță juridică – înainte de semnare, dați contractul spre verificare propriului avocat.',
   nl: 'De contracttekst is door het platform opgesteld op basis van het recht van het land van de verkoper ({country}). RAHTIS is geen partij bij de verkoop en geeft geen juridisch advies – laat het contract vóór ondertekening door je eigen jurist controleren.',
   fr: 'Le texte du contrat est préparé par la plateforme sur la base du droit du pays du vendeur ({country}). RAHTIS n’est pas partie à la vente et ne donne pas de conseil juridique – faites vérifier le contrat par votre propre avocat avant de le signer.',
+  cs: 'Text smlouvy připravila platforma na základě práva země prodávajícího ({country}). RAHTIS není stranou prodeje a neposkytuje právní poradenství – před podpisem si nechte smlouvu zkontrolovat vlastním advokátem.',
 };
 
 /** Страна со своими текстами кабинета; null — Финляндия и страны без текстов (им показывается основной текст). */

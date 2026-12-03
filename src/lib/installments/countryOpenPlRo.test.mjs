@@ -86,7 +86,7 @@ test('реестр: Польша и Румыния открыты, свои пр
 });
 
 test('каждая открытая страна: правила, договор, тексты документов и кабинета на всех двенадцати языках', () => {
-  assert.equal(locales.length, 12); // + nl, fr (25.11.2026)
+  assert.equal(locales.length, 13); // + nl, fr (25.11.2026), cs (03.12.2026)
   for (const code of openInstallmentCountries()) {
     const c = installmentCountry(code);
     assert.ok(INSTALLMENT_RULES[c.rules], code);

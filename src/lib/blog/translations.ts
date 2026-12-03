@@ -35,6 +35,8 @@ const LOADERS: Record<Locale, () => Promise<{ default: Table }>> = {
   /* Нидерландские и французские переводы есть у всех статей (26.11.2026); новая статья HeyCatch без перевода видна только на своём языке. */
   nl: () => import('./i18n/nl.json'),
   fr: () => import('./i18n/fr.json'),
+  /* Чешский (03.12.2026): переводов статей пока нет — на /cs/blog видны только статьи, написанные по-чешски. */
+  cs: () => import('./i18n/cs.json'),
 };
 
 async function table(locale: Locale): Promise<Table> {

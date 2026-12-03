@@ -210,6 +210,7 @@ const RULES = new Set([
   'GENERIC',
   'BE_SEJOUR',
   'NL_CAO_HOURLY',
+  'CZ_ZP',
 ]);
 
 const emptyAllowanceTotals = (currency: string): AllowanceSummary['totals'] => ({

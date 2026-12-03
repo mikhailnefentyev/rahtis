@@ -600,6 +600,7 @@ const ALLOWANCE_RULES = [
   'GENERIC',
   'BE_SEJOUR',
   'NL_CAO_HOURLY',
+  'CZ_ZP',
 ] as const;
 type AllowanceRuleCode = (typeof ALLOWANCE_RULES)[number];
 
@@ -643,6 +644,8 @@ function allowanceParams(rule: AllowanceRuleCode, form: FormData): Record<string
       break;
     /* NL: суммы CAO ст. 40 — из шаблона, формой не правятся (параметры сохраняются при правке набора). */
     case 'NL_CAO_HOURLY':
+    /* CZ: полосы туземного стравного и сокращения за питание — из шаблона (zákoník práce § 163, § 170). */
+    case 'CZ_ZP':
     case 'GENERIC':
       break;
   }

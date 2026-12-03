@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validAtUid, validLuVat, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
+import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validAtUid, validCzIco, validCzVat, validLuVat, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
 
 const REAL = {
   FI: ['3592993-6', '0112038-9'], // Aivomaa Oy, Nokia Oyj
@@ -25,6 +25,7 @@ const REAL = {
   AT: ['ATU43143200', 'U43143200', 'ATU 431 432 00'], // ASFINAG (VIES valid 26.11.2026)
   /* Номер RCS — вид, не контрольная (её нет); настоящий номер не сверялся с LBR. */
   LU: ['B12345', 'R.C.S. Luxembourg B 12345', 'b 123 456'],
+  CZ: ['45274649', 'IČO: 452 74 649', '00177041', '177041'], // ČEZ, Škoda Auto (семизначный — с нулём слева)
 };
 
 /*
@@ -104,7 +105,7 @@ test('часовой пояс точки: по стране, пустая и н�
 });
 
 test('индекс в адресе распознаётся по стране', () => {
-  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht', AT: 'Schnirchgasse 17, 1030 Wien', LU: '4, place de l’Europe, L-1499 Luxembourg' };
+  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht', AT: 'Schnirchgasse 17, 1030 Wien', LU: '4, place de l’Europe, L-1499 Luxembourg', CZ: 'Kolbenova 882/5a, 190 00 Praha 9' };
   for (const [country, address] of Object.entries(cases)) assert.match(address, COUNTRY_PACKS[country].postcode, country);
 });
 
@@ -223,4 +224,24 @@ test('Люксембург: RCS — буква и цифры, TVA спрашив
   assert.equal(countryPack('LU').driverLanguage, 'FR');
   /* У люксембургских номеров нет национального «0» — номер не портится. */
   assert.equal(normalizeIntlPhone('+352 621 123 456'), '+352621123456');
+});
+
+test('Чехия: IČO mod 11, DIČ отдельно (у OSVČ — rodné číslo), крона, +420', () => {
+  assert.equal(validCzIco('45274649'), true);
+  assert.equal(validCzIco('45274648'), false);
+  assert.equal(checkBusinessId('CZ', 'IČ 177041').normalized, '00177041');
+  assert.equal(validCzVat('CZ45274649'), true);
+  assert.equal(validCzVat('CZ45274648'), false);
+  assert.equal(validCzVat('CZ7103192745'), true); // rodné číslo, делится на 11
+  assert.equal(validCzVat('CZ7103192746'), false);
+  assert.equal(vatNumberFor('CZ', '45274649', 'cz 45274649'), 'CZ45274649');
+  assert.equal(vatNumberFor('CZ', '45274649', null), null);
+  assert.equal(countryPack('CZ').vatStandardBps, 2100);
+  assert.equal(countryPack('CZ').currency, 'CZK');
+  assert.equal(countryPack('CZ').driverLanguage, 'CS');
+  assert.equal(phonePrefixForLocale('cs'), '+420');
+  assert.equal(stopTimeZone('CZ'), 'Europe/Prague');
+  assert.equal(normalizeIntlPhone('+420 601 112 233'), '+420601112233');
+  /* Номер дома без названия места после — не индекс. */
+  assert.doesNotMatch('Na Příkopě 12345', COUNTRY_PACKS.CZ.postcode);
 });

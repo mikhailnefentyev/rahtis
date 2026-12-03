@@ -19,12 +19,12 @@ import {
 
 /* Страны карты (ограничение driver_places_country_check). */
 export const MAP_COUNTRIES = new Set([
-  'FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL', 'AT', 'LU',
+  'FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ',
   'FR', 'ES', 'IT', 'GR', 'BG', 'HR', 'SI', 'HU', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK',
 ]);
 
 /* Соседи, чтобы точку у границы не приписать стране карты по ошибке. */
-const NEIGHBOURS = new Set(['CH', 'CZ', 'SK', 'UA', 'MD', 'TR', 'BY', 'RU', 'GB', 'IE', 'PT', 'AD', 'MC', 'SM', 'LI', 'VA', 'GI', 'CY', 'IS']);
+const NEIGHBOURS = new Set(['CH', 'SK', 'UA', 'MD', 'TR', 'BY', 'RU', 'GB', 'IE', 'PT', 'AD', 'MC', 'SM', 'LI', 'VA', 'GI', 'CY', 'IS']);
 
 function townIndex(file) {
   const grid = new Map();

@@ -440,4 +440,38 @@ export const DK_TEXTS: Record<Locale, InstallmentLawCopy> = {
     rateHint:
       '0 = pas d’intérêts. Les intérêts sont facturés sur une ligne distincte afin que leur montant soit visible à chaque paiement ; ce n’est qu’ainsi qu’ils sont exclus de la base de TVA (momsloven § 27, stk. 3, nr. 4). Une vente sans intérêts reste soumise au kreditaftaleloven.',
   },
+  cs: {
+    intro:
+      'Prodejte vlastní vozidlo na splátky ověřenému dopravci, nebo si vozidlo na splátky kupte. RAHTIS připraví smlouvu podle dánského práva (koupě na úvěr s výhradou vlastnického práva – køb med ejendomsforbehold, kreditaftaleloven), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na účet prodávajícího. Částky jsou v dánských korunách. Výhrada vlastnického práva chrání prodávajícího před věřiteli kupujícího až po zápisu do rejstříku zajištění k motorovým vozidlům (Bilbogen).',
+    introSeller:
+      'Prodejte vozidlo na splátky ověřenému dopravci. Přidejte vozidlo, které chcete prodat; zkontrolujeme jeho údaje a po schválení můžete zveřejnit inzerát. RAHTIS připraví smlouvu podle dánského práva (koupě na úvěr s výhradou vlastnického práva – køb med ejendomsforbehold, kreditaftaleloven), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na váš účet. Částky jsou v dánských korunách. Výhrada vlastnického práva vás chrání před věřiteli kupujícího až po zápisu do rejstříku zajištění k motorovým vozidlům (Bilbogen).',
+    notAllowed:
+      'Vozidla na splátky může prodávat každá ověřená dánská firma registrovaná v RAHTIS; kupujícím je vždy ověřený dánský dopravce. Prodej provádí hlavní uživatel firmy.',
+    contract: 'Kupní smlouva s výhradou vlastnického práva (PDF, v dánštině)',
+    nextSteps:
+      'Před předáním: smlouvu podepsaly obě strany a kupující obdržel její vyhotovení (genpart) – výhrada vlastnického práva sjednaná po předání je neplatná; první faktura je zaplacena; prodávající podal návrh na zápis výhrady vlastnického práva (tinglysning) do Bilbogen – poplatek 1 850 kr plus 1,5 % zajištěné částky hradí prodávající, pokud smlouva nestanoví jinak (letošní sazby nebyly ověřeny). Bez zápisu platí výhrada jen mezi stranami: pokud kupující zbankrotuje, vozidlo je zabaveno nebo ho kupující prodá někomu v dobré víře, prodávající o vozidlo přijde. Nejbezpečnější je počkat na dokončení zápisu; zápis zaniká po 10 letech, není-li obnoven. Kupující je zapsán jako uživatel (bruger) v registru vozidel (Køretøjsregisteret, Motorstyrelsen) a licence kupujícího k silniční nákladní dopravě (godskørselstilladelse) je zapsána k vozidlu. Která strana má být při výhradě vlastnického práva zapsána jako vlastník (ejer), není potvrzeno – bod 5.3 smlouvy ponechává vlastníkem prodávajícího; před předáním si to ověřte u Motorstyrelsen nebo u svého advokáta. Povinné ručení (ansvarsforsikring) platí od předání a právo prodávajícího je vyznačeno v pojistné smlouvě havarijního pojištění (kasko).',
+    invoiceNote:
+      'Faktury se zasílají v PDF v dánských korunách (kr.). Průzkum platformy nepotvrdil, zda dánské předpisy vyžadují mezi firmami strukturovanou elektronickou fakturu – ověřte si to u svého účetního; RAHTIS elektronické faktury nevytváří. Úrok je na každé faktuře uveden na samostatném řádku i s částkou: jen tehdy nespadá do základu DPH (momsloven § 27, stk. 3, nr. 4). Platební referencí je mezinárodní reference RF: faktury nenesou finský platební řádek (+71), protože ten vyžaduje vlastní smlouvu prodávajícího s bankou – kupující platí na účet prodávajícího (IBAN) a uvádí referenci.',
+    thresholdsText:
+      'Podle § 29 dánského zákona o úvěrových smlouvách (kreditaftaleloven) může prodávající požadovat zbytek ceny nebo si vozidlo vzít zpět, jen pokud je platba 30 dnů po splatnosti a v prodlení je alespoň {tenth} (jedna splátka) nebo alespoň {twentieth} (více splátek), případně celý zbytek. Limity činí 1/10 a 1/20 celkové splatné částky: kupní cena s DPH včetně akontace a všech úroků. V tomto obchodě je potřeba splátek v prodlení: {needed}. Základ výpočtu nepotvrdil dánský advokát.',
+    thresholdTitle: 'Dosažen limit podle zákona o úvěrových smlouvách: {plate}',
+    threshold:
+      'Splátky v prodlení dosahují limitu podle kreditaftaleloven § 29 (bod 9.1 smlouvy): 30 dnů prodlení a alespoň 1/10 (u více splátek 1/20) celkové splatné částky, nebo celý zbytek. Nyní můžete písemně požadovat celý zbytek ceny, nebo si vozidlo vzít zpět. Pokud kupující zaplatí dlužnou částku s úroky a vašimi náklady dříve, než je vozidlo odebráno, zpravidla nemůžete ani jedno (§ 37). Odebrání vozidla (tilbagetagelse) probíhá jen prostřednictvím exekučního soudu (fogedretten), pokud kupující vozidlo nepředá dobrovolně; soud ho může odložit až o 4 měsíce a kupující může vozidlo do 14 dnů po odebrání vyplatit (indløsning, § 43). Neodvážejte si vozidlo sami a neimobilizujte ho: fogedretten by pak další výkon odmítl. Při odebrání se provádí vypořádání (opgørelse).',
+    checkBefore: [
+      'Návrh na zápis výhrady vlastnického práva (ejendomsforbehold) do Bilbogen (tinglysning) byl podán před předáním – bez něj právo prodávajícího neobstojí vůči věřitelům kupujícího ani vůči nabyvateli v dobré víře.',
+    ],
+    checkRegister:
+      'Kupující je zapsán jako uživatel (bruger) v registru vozidel (Køretøjsregisteret) a jeho licence k silniční nákladní dopravě je zapsána k vozidlu; zápis vlastníka (ejer) se provádí podle bodu 5.3 smlouvy (platforma nepotvrdila, která strana má být zapsána jako vlastník).',
+    checkInsurance:
+      'Povinné ručení (ansvarsforsikring) platí od předání a pojišťovna písemně potvrdila, že výhrada vlastnického práva prodávajícího je vyznačena v pojistné smlouvě havarijního pojištění (kasko).',
+    afterPaid:
+      'Vlastnické právo přešlo na kupujícího v den, kdy poslední platba dorazila na účet prodávajícího. Prodávající bez odkladu podá návrh na výmaz (aflysning) výhrady vlastnického práva v Bilbogen; je-li prodávající v registru vozidel zapsán jako vlastník (ejer), kupující se do 4 pracovních dnů zapíše jako vlastník.',
+    terminationHint:
+      'Zaznamenejte ukončení, když bylo vozidlo odebráno (kupující ho předal dobrovolně nebo prostřednictvím fogedretten), nebo pokud jste se s kupujícím dohodli na ukončení prodeje. Ještě 14 dnů může kupující vozidlo vyplatit zaplacením vypořádané pohledávky. Faktury za splátky a upomínky se zastaví. Tento krok nelze vrátit.',
+    reasonRepossessed: 'Prodávající vozidlo odebral (tilbagetagelse)',
+    settlement:
+      'RAHTIS vypořádání nepočítá ani neprovádí. Vypořádání (opgørelse) podle bodu 9.6 smlouvy a kreditaftaleloven §§ 38–40 probíhá mezi stranami; nedohodnou-li se na hodnotě, určí ji fogedretten. Je-li vozidlo cennější než pohledávka, prodávající při odebrání vyplatí kupujícímu rozdíl; je-li méně cenné, může prodávající rozdíl požadovat. Zacházení s DPH při vrácení nebylo potvrzeno – dohodněte ho s účetním. Prodávající podá návrh na výmaz výhrady vlastnického práva v Bilbogen.',
+    rateHint:
+      '0 = bez úroku. Úrok se fakturuje na samostatném řádku, aby byla jeho částka vidět u každé platby; jen tehdy nespadá do základu DPH (momsloven § 27, stk. 3, nr. 4). I bezúročný prodej spadá pod kreditaftaleloven.',
+  },
 };

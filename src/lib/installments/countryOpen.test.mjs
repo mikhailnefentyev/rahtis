@@ -64,7 +64,7 @@ const createFormat = (intl) => ({
 });
 
 test('у каждой открытой страны есть правила, договор, тексты счетов и тексты кабинета на всех двенадцати языках', () => {
-  assert.equal(locales.length, 12); // + nl, fr (25.11.2026)
+  assert.equal(locales.length, 13); // + nl, fr (25.11.2026), cs (03.12.2026)
   for (const code of openInstallmentCountries()) {
     const c = installmentCountry(code);
     assert.ok(INSTALLMENT_RULES[c.rules], `${code}: нет правил ${c.rules}`);

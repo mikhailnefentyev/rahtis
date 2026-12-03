@@ -269,6 +269,24 @@ const LABELS = {
     takeaways: 'L’essentiel',
     faq: 'Questions fréquentes',
   },
+  cs: {
+    title: 'Blog RAHTIS: řízení dopravy a burza nákladů',
+    description: 'Praktické články pro dopravce a objednatele: nákladní listy CMR, pracovní doba, zpětné náklady, nabídky, fakturace a zemní práce.',
+    intro: 'Praktické návody pro dopravce a objednatele – od nákladních listů a pracovní doby po fakturaci a zpětné náklady.',
+    heading: 'Návody pro dopravní obor',
+    signIn: 'Přihlásit se',
+    read: 'Číst',
+    all: 'Všechny články',
+    min: 'min čtení',
+    toc: 'Obsah',
+    blog: 'Blog',
+    empty: 'Zatím žádné články.',
+    chart: 'Graf k tabulce níže',
+    join: 'Přidat se k RAHTIS',
+    privacy: 'Zásady ochrany osobních údajů',
+    takeaways: 'Hlavní body',
+    faq: 'Časté otázky',
+  },
 } as const;
 
 export type BlogLabels = (typeof LABELS)[keyof typeof LABELS];

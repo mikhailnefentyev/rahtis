@@ -39,3 +39,11 @@ test('AT и LU (26.11.2026): свои проверки; HFU-лист — тол�
   assert.deepEqual(lu.map((c) => c.id), ['LU_RCS', 'LU_VIES', 'LU_LICENCE', 'LU_POSTING']);
   assert.ok(lu.every((c) => !c.earthworks));
 });
+
+test('CZ: ARES по IČO с нулями слева, реестр DPH (§ 109), ISIR, RPSD, IMI', () => {
+  assert.equal(chainCountry('CZ'), 'CZ');
+  const cz = chainChecksFor('CZ', '177041');
+  assert.deepEqual(cz.map((c) => c.id), ['CZ_ARES', 'CZ_VAT', 'CZ_INSOLVENCY', 'CZ_LICENCE', 'CZ_POSTING']);
+  assert.equal(cz[0].url, 'https://ares.gov.cz/ekonomicke-subjekty?ico=00177041');
+  assert.equal(chainChecksFor('CZ', null)[0].url, 'https://ares.gov.cz');
+});

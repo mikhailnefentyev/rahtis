@@ -463,4 +463,39 @@ export const DEFAULT_STEPS_TEXTS: Record<Locale, DefaultStepsCopy> = {
     error: 'L’étape n’a pas pu être enregistrée. Actualisez la page et réessayez.',
     confirmNeeded: 'Confirmez que vous voulez enregistrer l’étape maintenant.',
   },
+  cs: {
+    title: 'Kroky po dosažení limitu plateb',
+    intro:
+      'Jde pouze o záznamy a upozornění: nepřevádějí peníze ani vozidlo. Prodávající zaznamená každý krok po odeslání dopisu kupujícímu a kupující dostane v RAHTIS oznámení. Ukončení prodeje se zaznamenává níže, jakmile je vozidlo vráceno nebo jste se dohodli.',
+    sendHint:
+      'RAHTIS připraví dopis v jazyce smlouvy; prodávající jej podepíše a odešle tak, jak vyžaduje čl. 11.2 smlouvy. Dopis se považuje za doručený první pracovní den po odeslání.',
+    holidayHint: 'Víkendy se zohledňují, státní svátky ne – datum zkontrolujte.',
+    grace: { PERIOD: 'Dodatečná lhůta k zaplacení', WARNING: 'Písemná výzva s lhůtou k zaplacení' },
+    final: { WITHDRAWAL: 'Odstoupení od smlouvy', TERMINATION: 'Výpověď smlouvy', REPOSSESSION: 'Oznámení o vzetí vozidla zpět' },
+    graceRule: 'Nejméně {days} dní od doručení dopisu ({term}, {law}; čl. {clause} smlouvy).',
+    finalRule: '{term}, {law}; čl. {clause} smlouvy.',
+    noGrace:
+      'Právo dané země dodatečnou lhůtu nevyžaduje: po dosažení limitu může prodávající ihned zaslat písemné oznámení. Kupující si přesto může vozidlo ponechat, pokud dlužnou částku zaplatí dříve, než je vozidlo odebráno.',
+    graceDone: 'Dopis ze dne {date}; poslední den k zaplacení {deadline}.',
+    finalDone: 'Prohlášeno dne {date}.',
+    notYet: 'Nezaznamenáno.',
+    sentOn: 'Datum odeslání dopisu',
+    deadline: 'Poslední den k zaplacení: {deadline}',
+    record: 'Zaznamenat',
+    letter: 'Dopis (PDF)',
+    warnGraceRunning: 'Předchozí lhůta běží do {deadline}.',
+    warnDeadline:
+      'Dodatečná lhůta běží do {deadline}. V některých zemích lze odstoupení prohlásit předem, ale před takovým krokem se poraďte se svým advokátem.',
+    warnNoThreshold: 'Podle plateb zaznamenaných v RAHTIS nebyl smluvní limit dosažen. Platby provedené mimo RAHTIS se zde nezobrazují.',
+    confirm: 'Rozumím a chci krok zaznamenat nyní',
+    needGrace: 'Nejprve zaznamenejte dodatečnou lhůtu.',
+    stopped: 'Krok zaznamenán: RAHTIS u tohoto obchodu již neposílá upomínky ani nové doklady ke splátkám.',
+    buyerHint: 'Prodávající zaznamenal níže uvedené kroky. Zaplaťte dlužnou částku do posledního dne lhůty, nebo se obraťte na prodávajícího.',
+    notifyGraceBody:
+      'Prodávající stanovil lhůtu k zaplacení dlužné částky {amount}: {deadline} ({term}). Pokud nebude zaplaceno, může prodávající přistoupit k dalšímu kroku podle smlouvy. Podrobnosti najdete na stránce obchodu.',
+    notifyFinalBody:
+      'Prodávající zaznamenal: {step} ({term}) dne {date}. Vrácení vozidla a vypořádání se řídí smlouvou; prodávající si vozidlo nesmí vzít bez vašeho souhlasu nebo rozhodnutí příslušného orgánu. Podrobnosti najdete na stránce obchodu.',
+    error: 'Krok se nepodařilo zaznamenat. Obnovte stránku a zkuste to znovu.',
+    confirmNeeded: 'Potvrďte, že chcete krok zaznamenat nyní.',
+  },
 };

@@ -89,6 +89,16 @@ export const PROGRAM_GROUPS: readonly ProgramGroup[] = [
       { code: 'MONEYBIRD', name: 'Moneybird' },
     ],
   },
+  /* Чехия (03.12.2026, docs/countries/cz.md § 8): POHODA и Money S3 — XML-импорт задокументирован. */
+  {
+    countries: ['CZ'],
+    programs: [
+      { code: 'POHODA', name: 'POHODA' },
+      { code: 'MONEY_S3', name: 'Money S3' },
+      { code: 'ABRA_FLEXI', name: 'ABRA Flexi' },
+      { code: 'HELIOS', name: 'Helios' },
+    ],
+  },
   {
     countries: ['BE', 'LU'],
     programs: [

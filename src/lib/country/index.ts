@@ -18,7 +18,7 @@
  * только справочно).
  */
 
-export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
+export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ';
 
 export type RegistryKind =
   /** Финский PRH/YTJ: открытые данные, название, ALV, ennakkoperintä. */
@@ -37,7 +37,7 @@ export type CountryPack = {
   /** Часовой пояс точек маршрута в этой стране (простой, опоздания, «сегодня» у точки). */
   timeZone: string;
   /** Местная валюта — справочно: деньги на платформе в евро. */
-  currency: 'EUR' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'RON';
+  currency: 'EUR' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'RON' | 'CZK';
   /** Обычная ставка НДС страны, базисные пункты — справочно, для подсказок и отчётов. */
   vatStandardBps: number;
   /** Номер компании, по которому она уникальна на платформе. */
@@ -230,6 +230,35 @@ export function validLuVat(vat: string): boolean {
   const m = /^LU(\d{8})$/.exec(vat);
   if (!m) return false;
   return String(Number(m[1].slice(0, 6)) % 89).padStart(2, '0') === m[1].slice(6);
+}
+
+/**
+ * Чешское IČO (identifikační číslo osoby): 8 цифр; контрольная — веса
+ * 8…2 на первые семь, (11 − сумма mod 11) mod 10. Старые семизначные
+ * номера дополняются нулём слева (ARES показывает их восьмизначными).
+ * Сверено: ČEZ 45274649, Škoda Auto 00177041 (docs/countries/cz.md).
+ */
+export function validCzIco(s: string): boolean {
+  if (!/^\d{8}$/.test(s)) return false;
+  return (11 - (weighted(s, [8, 7, 6, 5, 4, 3, 2]) % 11)) % 10 === Number(s[7]);
+}
+
+/**
+ * Чешское DIČ: CZ + IČO у юрлиц (8 цифр, контрольная IČO); у
+ * предпринимателя-физлица (OSVČ) — CZ + rodné číslo: 10 цифр, делящихся
+ * на 11 (или остаток 10 и последняя 0 — номера до 1985 г.), либо 9 цифр
+ * (родившиеся до 1954 г. и особые номера, начинающиеся с 6). Последнее
+ * слово — за VIES.
+ */
+export function validCzVat(vat: string): boolean {
+  const m = /^CZ(\d{8,10})$/.exec(vat);
+  if (!m) return false;
+  const d = m[1];
+  if (d.length === 8) return validCzIco(d);
+  if (d.length === 9) return true;
+  /* Остаток по 11 по цифрам: десятизначное число укладывается в double без потерь. */
+  const n = Number(d);
+  return n % 11 === 0 || (Number(d.slice(0, 9)) % 11 === 10 && d[9] === '0');
 }
 
 export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
@@ -603,6 +632,40 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     /* Французский: язык Code de la route, CCT и судов; водители — в основном фронтальеры из FR и BE. Немецкий — по выбору. */
     driverLanguage: 'FR',
     sample: { plate: 'AB 1234', city: 'Bettembourg', address: '4, place de l’Europe, L-1499 Luxembourg', place: 'Bettembourg, terminal multimodal CFL', person: 'Marc Weber', email: 'marc@exemple.lu' },
+  },
+  /*
+   * Чехия (03.12.2026): страна и чешский язык платформы вместе.
+   * Исследование — docs/countries/cz.md. Номер компании — IČO (ARES,
+   * открытый реестр); DIČ спрашивается в заявке: у OSVČ это не IČO, а
+   * rodné číslo, и из IČO он не выводится.
+   */
+  CZ: {
+    code: 'CZ',
+    eu: true,
+    timeZone: 'Europe/Prague',
+    currency: 'CZK',
+    vatStandardBps: 2100,
+    businessId: {
+      label: 'IČO',
+      example: '45274649',
+      isValid: validCzIco,
+      /* «IČO: 452 74 649», «IČ 45274649», семизначные старые — с нулём слева. */
+      normalize: (raw) => {
+        const d = digits(raw.replace(/^\s*I[ČC]O?\s*:?/i, ''));
+        return d.length > 0 && d.length < 8 ? d.padStart(8, '0') : d;
+      },
+    },
+    vatFromBusinessId: null,
+    vatIsValid: validCzVat,
+    registry: 'VIES',
+    registryUrl: (id) => `https://ares.gov.cz/ekonomicke-subjekty?ico=${encodeURIComponent(id)}`,
+    phonePrefix: '+420',
+    /* «110 00 Praha 1», «69002 Břeclav»: индексы 1xx–7xx, за ними — название места. */
+    postcode: /[1-7]\d{2}\s?\d{2}(?=\s+[A-Za-zÀ-ž])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'CS',
+    sample: { plate: '1AB 2345', city: 'Praha', address: 'Kolbenova 882/5a, 190 00 Praha 9', place: 'Praha, terminál Uhříněves (Metrans)', person: 'Jan Novák', email: 'jan@priklad.cz' },
   },
 };
 

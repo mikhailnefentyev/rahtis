@@ -347,4 +347,31 @@ export const LV_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS ne calcule ni n’effectue le décompte. Le décompte réciproque (savstarpējais norēķins) prévu par le Civillikums 2070. p. est obligatoire : le vendeur a droit à une indemnité pour l’usage et pour les dommages, tous les paiements de l’acheteur sont pris en compte et tout excédent est restitué à l’acheteur. Les parties l’établissent entre elles ; un litige est tranché par un tribunal. Les documents de TVA relatifs à la restitution sont préparés avec un comptable. Après la restitution, le vendeur demande à la CSDD de radier l’inscription du détenteur.',
   },
+  cs: {
+    intro:
+      'Prodejte vlastní vozidlo na splátky ověřenému dopravci, nebo si vozidlo na splátky kupte. RAHTIS připraví smlouvu o koupi na splátky podle lotyšského práva (nomaksas pirkums, Civillikums 2069.–2071. p.), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na účet prodávajícího.',
+    introSeller:
+      'Prodejte vozidlo na splátky ověřenému dopravci. Přidejte vozidlo, které chcete prodat; zkontrolujeme jeho údaje a po schválení můžete zveřejnit inzerát. RAHTIS připraví smlouvu o koupi na splátky podle lotyšského práva (nomaksas pirkums, Civillikums 2069.–2071. p.), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na váš účet.',
+    notAllowed:
+      'Vozidla na splátky může prodávat každá ověřená lotyšská firma registrovaná v RAHTIS; kupujícím je vždy ověřený lotyšský dopravce. Prodej provádí hlavní uživatel firmy.',
+    contract: 'Smlouva o koupi na splátky (PDF, v lotyštině)',
+    nextSteps:
+      'Před předáním: podepsaná smlouva, zaplacená první faktura, kupující zapsaný u CSDD jako provozovatel (turētājs), zatímco vlastníkem (īpašnieks) zůstává prodávající – žádost podává prodávající a kupující se dostaví osobně nebo udělí písemnou plnou moc (změna se zapíše do 5 dnů); povinné ručení (OCTA) platné ode dne předání (kdo ho uzavírá, určuje čl. 7.1 smlouvy; bez pojistné smlouvy zůstává povinnost ze zákona na vlastníkovi) a prodávající uvedený v pojistné smlouvě KASKO jako příjemce pojistného plnění. Před zahájením komerční přepravy si kupující pro vozidlo opatří kopii licence Společenství nebo licenční kartu (licences kartīte).',
+    invoiceNote:
+      'Faktury se zasílají v PDF; to funguje, dokud kupující elektronické faktury přijímá. Od 1. ledna 2028 musí být faktury mezi lotyšskými firmami strukturované elektronické faktury: od tohoto data RAHTIS zasílá pouze platební oznámení a faktury vystavuje prodávající ze svého účetního systému.',
+    thresholdsText:
+      'Podle lotyšského práva (Civillikums 2070. p.) může prodávající žádat zrušení smlouvy a vrácení vozidla, jen pokud uplynuly dva termíny splátek a obě splátky jsou stále nezaplaceny; smlouva pak vyžaduje písemné upozornění s lhůtou k zaplacení alespoň 14 dnů. Jedna zmeškaná splátka – i vysoká poslední – dává pouze právo vymáhat dlužnou částku.',
+    thresholdTitle: 'Dvě splátky v prodlení: {plate}',
+    threshold:
+      'Uplynuly dva termíny splátek a obě splátky jsou nezaplaceny (Civillikums 2070. p., čl. 9.1 smlouvy). Dalším krokem je písemné upozornění, které kupujícímu dává alespoň 14 dnů na zaplacení. Teprve poté můžete žádat zrušení smlouvy a vrácení vozidla. Vozidlo si nesmíte vzít svépomocí: vrací se dobrovolně podle předávacího protokolu, nebo prostřednictvím soudu a soudního exekutora (zvērināts tiesu izpildītājs). Imobilizér se k vymáhání plateb nepoužívá.',
+    checkRegister: 'Kupující je u CSDD zapsán jako provozovatel (turētājs); vlastníkem (īpašnieks) zůstává prodávající.',
+    checkInsurance: 'Povinné ručení (OCTA) platí ode dne předání a prodávající je v pojistné smlouvě KASKO uveden jako příjemce pojistného plnění.',
+    afterPaid:
+      'Vlastnické právo přešlo na kupujícího dnem poslední platby. Do 5 dnů vydá prodávající kupujícímu písemné potvrzení a učiní vše potřebné, aby CSDD zapsal změnu vlastníka.',
+    terminationHint:
+      'Zaznamenejte ukončení, pokud byla smlouva zrušena a vozidlo vám bylo vráceno (dobrovolně nebo prostřednictvím soudu a soudního exekutora), nebo pokud jste se s kupujícím dohodli na ukončení prodeje. Faktury za splátky a upomínky se zastaví. Tento krok nelze vrátit.',
+    reasonRepossessed: 'Smlouva byla zrušena a vozidlo vráceno prodávajícímu',
+    settlement:
+      'RAHTIS vypořádání nepočítá ani neprovádí. Vzájemné vypořádání (savstarpējais norēķins) podle Civillikums 2070. p. je povinné: prodávajícímu náleží náhrada za užívání a za škody, započítávají se všechny platby kupujícího a případný přebytek se kupujícímu vrací. Strany ho provádějí mezi sebou; spor rozhoduje soud. Doklady k DPH při vrácení se připravují s účetním. Po vrácení podá prodávající u CSDD žádost o výmaz zápisu provozovatele.',
+  },
 };

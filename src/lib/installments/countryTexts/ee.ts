@@ -341,4 +341,31 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS ne calcule ni n’effectue le décompte. Le décompte final (lõpparveldus) prévu à l’article 9.6 du contrat est établi entre les parties ; un litige est tranché par un tribunal. Le traitement de la TVA lors de la restitution (facture d’avoir ou revente) se décide avec un comptable. L’acheteur demande, dans les 5 jours ouvrables suivant la restitution, sa radiation du registre de la circulation en tant qu’utilisateur responsable.',
   },
+  cs: {
+    intro:
+      'Prodejte vlastní vozidlo na splátky ověřenému dopravci, nebo si vozidlo na splátky kupte. RAHTIS připraví smlouvu podle estonského práva (koupě s výhradou vlastnického práva, võlaõigusseadus § 233), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na účet prodávajícího.',
+    introSeller:
+      'Prodejte vozidlo na splátky ověřenému dopravci. Přidejte vozidlo, které chcete prodat; zkontrolujeme jeho údaje a po schválení můžete zveřejnit inzerát. RAHTIS připraví smlouvu podle estonského práva (koupě s výhradou vlastnického práva, võlaõigusseadus § 233), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na váš účet.',
+    notAllowed:
+      'Vozidla na splátky může prodávat každá ověřená estonská firma registrovaná v RAHTIS; kupujícím je vždy ověřený estonský dopravce. Prodej provádí hlavní uživatel firmy.',
+    contract: 'Smlouva o prodeji na splátky (PDF, v estonštině)',
+    nextSteps:
+      'Před předáním: podepsaná smlouva, zaplacená první faktura, kupující zapsaný v estonském registru vozidel (liiklusregister, Transpordiamet) jako odpovědný uživatel (vastutav kasutaja), přičemž vlastníkem zůstává prodávající – žádost podává prodávající s písemným souhlasem kupujícího do 5 pracovních dnů od změny; povinné ručení (liikluskindlustus) sjednané kupujícím ode dne předání a prodávající uvedený jako oprávněná osoba v havarijním pojištění (kasko). Před zahájením přepravy zboží za úplatu si kupující opatří pro vozidlo opis licence (tegevusloa ärakiri).',
+    invoiceNote:
+      'Faktury se zasílají ve formátu PDF. Je-li kupující v obchodním rejstříku (äriregister) zapsán jako příjemce elektronických faktur a e-fakturu (e-arve) požaduje, musí mu ji prodávající zaslat ve strojově čitelné podobě ze svého účetního programu – RAHTIS e-faktury nevytváří.',
+    thresholdsText:
+      'Estonské právo žádné výchozí limity nestanoví; vyplývají ze smlouvy (čl. 9.1). Prodávající může začít s ukončením prodeje až poté, co je platba v prodlení nejméně 14 dní a v prodlení je nejméně {tenth} (jedna splátka) nebo {twentieth} (dvě a více splátek) – v tomto obchodě je potřebný počet splátek v prodlení: {needed}. Prodávající pak musí písemně poskytnout dodatečnou lhůtu nejméně 14 dní; teprve po jejím uplynutí může od smlouvy odstoupit a požadovat vrácení vozidla.',
+    thresholdTitle: 'Dosažen smluvní limit: {plate}',
+    threshold:
+      'Splátky v prodlení dosahují limitu podle čl. 9.1 smlouvy. Dalším krokem je písemná dodatečná lhůta k zaplacení v délce nejméně 14 dní (täiendav tähtaeg, VÕS § 114). Teprve pokud marně uplyne, můžete požadovat celý zbytek kupní ceny, nebo od smlouvy odstoupit a požadovat vrácení vozidla. Vozidlo si nesmíte vzít sami: vrací se dobrovolně na základě protokolu o vrácení, nebo prostřednictvím soudu a soudního exekutora (kohtutäitur). Imobilizér se k vymáhání plateb nepoužívá.',
+    checkRegister: 'Kupující je zapsán v registru vozidel (Transpordiamet) jako odpovědný uživatel (vastutav kasutaja); vlastníkem zůstává prodávající.',
+    checkInsurance: 'Povinné ručení (liikluskindlustus) sjednané kupujícím platí ode dne předání a prodávající je uveden jako oprávněná osoba v havarijním pojištění (kasko).',
+    afterPaid:
+      'Vlastnické právo přešlo na kupujícího dnem poslední platby. Do 5 pracovních dnů podají strany u Transpordiametu společnou žádost o zápis kupujícího jako vlastníka, nebo prodávající oznámí převod a kupující požádá o zápis změny.',
+    terminationHint:
+      'Zaznamenejte ukončení, pokud jste od smlouvy odstoupili a vozidlo vám bylo vráceno (dobrovolně nebo prostřednictvím soudu a soudního exekutora), nebo pokud jste se s kupujícím dohodli na ukončení prodeje. Faktury za splátky a upomínky se zastaví. Tento krok nelze vrátit.',
+    reasonRepossessed: 'Prodávající odstoupil od smlouvy a vozidlo bylo vráceno',
+    settlement:
+      'RAHTIS vypořádání nepočítá ani neprovádí. Konečné vypořádání (lõpparveldus) podle čl. 9.6 smlouvy probíhá mezi stranami; spor rozhoduje soud. Jak naložit s DPH při vrácení vozidla (opravný daňový doklad, nebo další prodej), dohodněte s účetním. Kupující do 5 pracovních dnů od vrácení požádá o výmaz z registru vozidel jako odpovědný uživatel.',
+  },
 };

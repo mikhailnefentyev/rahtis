@@ -284,7 +284,27 @@ const ro: Texts = {
   ignore: 'Dacă nu vă așteptați la acest mesaj, îl puteți ignora. Un răspuns la acest mesaj ajunge la transportatorul care a trimis invitația.',
 };
 
-const TEXTS: Record<DriverInviteLocale, Texts> = { fi, en, sv, et, ru, de, pl, lt, lv, nl, fr, ro };
+const cs: Texts = {
+  signature: 'Tým RAHTIS',
+  neverAsk: 'Nikdy po vás nebudeme chtít heslo e-mailem ani po telefonu.',
+  tagline: 'Řízení dopravy a burza nákladů · Evropa',
+  greeting: 'Dobrý den,',
+  subject: (company) => `${company} vás zve do aplikace RAHTIS pro řidiče`,
+  heading: 'Pozvánka do aplikace RAHTIS pro řidiče',
+  preheader: 'Otevřete odkaz v telefonu. Pozvánka platí 24 hodin.',
+  intro: (company) => `${company} vás zve k používání aplikace RAHTIS pro řidiče.`,
+  what: 'V aplikaci vidíte své jízdy a trasy, potvrzujete nakládky a vykládky a zapisujete své směny. Aplikace běží v prohlížeči telefonu – z obchodu s aplikacemi nemusíte nic stahovat.',
+  button: 'Otevřít aplikaci pro řidiče',
+  codeIntro: 'Pokud už aplikaci v telefonu máte, můžete se v ní přihlásit také telefonním číslem a tímto kódem:',
+  code: 'Kód',
+  valid: 'Platnost',
+  validValue: '24 hodin, jednorázově',
+  relink: 'Pokud jste už do aplikace přihlášeni na jiném telefonu, nová pozvánka tento telefon odhlásí.',
+  secret: 'Odkaz ani kód nikomu nedávejte: slouží k přihlášení do aplikace vaším jménem.',
+  ignore: 'Pokud jste tuto zprávu nečekali, můžete ji ignorovat. Odpověď na tuto zprávu půjde dopravci, který pozvánku poslal.',
+};
+
+const TEXTS: Record<DriverInviteLocale, Texts> = { fi, en, sv, et, ru, de, pl, lt, lv, nl, fr, ro, cs };
 
 export type DriverInviteContent = {
   subject: string;

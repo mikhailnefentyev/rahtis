@@ -6,6 +6,7 @@ import { operatorInbox, sendEmail } from '@/lib/email';
 import { partnerInviteEmail } from '@/lib/email/templates/partnerInvite';
 import { emailLocaleOf } from '@/lib/email/text';
 import { isLocale, type Locale } from '@/lib/i18n';
+import { countryPack } from '@/lib/country';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 
@@ -33,8 +34,12 @@ export async function sendPartnerInvite(partnerId: string, rawEmail: string, pre
   if (!partner) return 'notFound';
 
   const admin = createAdminClient();
-  /* Страница пароля — на языке заявки, иначе страны партнёра, если такой язык есть, иначе по-английски. */
-  const own = partner.country.toLowerCase();
+  /*
+   * Страница пароля — на языке заявки, иначе на языке страны партнёра, если он
+   * есть на сайте (SE → sv, EE → et, CZ → cs: код страны — не код языка), иначе по-английски.
+   */
+  const pack = countryPack(partner.country);
+  const own = pack.code === partner.country.toUpperCase() ? pack.driverLanguage.toLowerCase() : '';
   const linkLocale: Locale = preferred && isLocale(preferred) ? preferred : isLocale(own) ? own : 'en';
 
   let result = await admin.auth.admin.generateLink({ type: 'invite', email });

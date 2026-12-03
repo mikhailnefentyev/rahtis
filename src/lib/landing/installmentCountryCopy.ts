@@ -459,7 +459,42 @@ const fr: InstallmentCountryLandingCopy = {
   disclaimer: 'Le calculateur est indicatif et ne remplace pas un conseil fiscal ou juridique.',
 };
 
-export const INSTALLMENT_COUNTRY_LANDING: Record<Locale, InstallmentCountryLandingCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr };
+/* Čeština (vykání), 03.12.2026: překlad z angličtiny. */
+const cs: InstallmentCountryLandingCopy = {
+  countryLabel: 'Země prodeje',
+  countryApply: 'Zobrazit',
+  lede:
+    'Dopravce, který končí s podnikáním, dostane za vozidlo férovou cenu a nová dopravní firma může začít bez banky. Kalkulačka ukáže splátky, částku splatnou před předáním vč. DPH, limity prodlení v zemi prodávajícího a co se stane, když platby ustanou.',
+  thresholdsTitle: 'Limity prodlení ({country})',
+  firstInvoiceHint: 'Akontace {down} + částka ve výši DPH z celé ceny {vat}. Vozidlo se předá po jejím zaplacení.',
+  scenarioText:
+    'Kupující zaplatí první měsíce a pak přestane. Tabulka je jen ilustrace: prodávající si vozidlo vezme zpět, jakmile je limit splněn, a hodnota vozidla se započte ve prospěch kupujícího. Kdy smí prodávající jednat – po splnění limitu ze zákona nebo ze smlouvy a tam, kde to země vyžaduje, po písemné dodatečné lhůtě – a jak proběhne vyrovnání, se řídí právem země prodávajícího a smlouvou.',
+  taxNote:
+    'Daň prodávajícího z prodeje závisí na zemi a právní formě firmy a kalkulačka ji nepočítá. Než se dohodnete, nechte si daň potvrdit od svého účetního.',
+  rateMax: 'Úrok 0–{max} ročně.',
+  how: {
+    contract:
+      'Smlouva se uzavírá písemně podle práva země prodávajícího a podepisuje se před předáním vozidla. Prodávající zůstává vlastníkem, dokud není zaplacena celá cena.',
+    first:
+      'Akontace a částka ve výši DPH z celé ceny se platí před předáním. Jaký doklad na ně prodávající vystaví, závisí na zemi – viz otázky níže.',
+    register: 'Registrace, pojištění a licence pro silniční dopravu se řídí pravidly země prodávajícího – viz otázky níže.',
+    final: 'Po úplném zaplacení přechází vlastnictví na kupujícího a registr se aktualizuje podle pravidel dané země – viz otázky níže.',
+  },
+  faq: {
+    lawQ: 'Právo které země platí a co RAHTIS připraví?',
+    thresholdQ: 'Kdy může prodávající od prodeje odstoupit nebo si vozidlo vzít zpět?',
+    thresholdA:
+      'Jen když je splněn limit prodlení ze zákona nebo ze smlouvy – kalkulačka výše ho pro tento obchod ukazuje – a tam, kde to země vyžaduje, po písemné dodatečné lhůtě. Vyrovnání provádějí strany mezi sebou podle práva země a smlouvy; RAHTIS ho neprovádí.',
+    beforeQ: 'Co je třeba udělat před předáním?',
+    invoicesQ: 'Jak se vystavují faktury?',
+    afterQ: 'Co se stane po úplném zaplacení?',
+    taxQ: 'Odkládají splátky daň prodávajícího?',
+    taxA: 'Záleží na zemi a právní formě firmy. Zeptejte se svého účetního, ve kterém roce se cena zdaňuje a jak se zachází s odpisy vozidla.',
+  },
+  disclaimer: 'Kalkulačka je orientační a nenahrazuje daňové ani právní poradenství.',
+};
+
+export const INSTALLMENT_COUNTRY_LANDING: Record<Locale, InstallmentCountryLandingCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr, cs };
 
 export function installmentCountryLandingCopy(locale: string): InstallmentCountryLandingCopy {
   return INSTALLMENT_COUNTRY_LANDING[locale as Locale] ?? en;

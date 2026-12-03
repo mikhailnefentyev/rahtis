@@ -8,10 +8,10 @@ import { LOCALE_COUNTRY, defaultInstallmentCountry, pickInstallmentCountry } fro
 import { openInstallmentCountries } from '../installments/countries.ts';
 
 const OPEN = ['FI', 'EE', 'LV', 'SE', 'DK', 'LT', 'DE', 'PL', 'RO', 'BE', 'NL'];
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro', 'nl', 'fr'];
+const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro', 'nl', 'fr', 'cs'];
 
 test('по умолчанию — страна языка страницы, у ru и en — Финляндия; nl — Нидерланды, fr — Бельгия (25.11.2026)', () => {
-  const expected = { fi: 'FI', sv: 'SE', et: 'EE', lv: 'LV', lt: 'LT', pl: 'PL', de: 'DE', ro: 'RO', ru: 'FI', en: 'FI', nl: 'NL', fr: 'BE' };
+  const expected = { fi: 'FI', sv: 'SE', et: 'EE', lv: 'LV', lt: 'LT', pl: 'PL', de: 'DE', ro: 'RO', ru: 'FI', en: 'FI', nl: 'NL', fr: 'BE', cs: 'FI' /* CZ закрыта (03.12.2026) */ };
   for (const l of LOCALES) assert.equal(defaultInstallmentCountry(l, OPEN), expected[l], l);
   assert.deepEqual(Object.keys(LOCALE_COUNTRY).sort(), [...LOCALES].sort());
 });

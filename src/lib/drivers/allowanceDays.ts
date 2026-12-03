@@ -141,6 +141,8 @@ const NEIGHBOURS: Record<string, string[]> = {
   /* Австрия и Люксембург (26.11.2026). */
   AT: ['DE', 'IT', 'SI', 'HU', 'SK', 'CZ', 'CH'],
   LU: ['BE', 'FR', 'DE'],
+  /* Чехия (03.12.2026): границы с DE, SK, PL, AT; HU — частый транзит через SK. */
+  CZ: ['DE', 'SK', 'PL', 'AT', 'HU'],
 };
 
 /** ЕС и ЕЭЗ. */

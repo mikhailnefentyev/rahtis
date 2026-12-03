@@ -11,7 +11,7 @@
  * (таблица fx_rates). Модуль общий для сервера и браузера.
  */
 
-export const CURRENCIES = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON'] as const;
+export const CURRENCIES = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK'] as const;
 
 export type Currency = (typeof CURRENCIES)[number];
 
@@ -38,6 +38,8 @@ export function countryCurrency(country: string | null | undefined): Currency {
       return 'PLN';
     case 'RO':
       return 'RON';
+    case 'CZ':
+      return 'CZK';
     default:
       return 'EUR';
   }

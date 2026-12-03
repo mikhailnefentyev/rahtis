@@ -227,7 +227,23 @@ const ro: Texts = {
   withdraw: 'Dacă doriți să vă ștergem datele din listă, este suficient să răspundeți la acest e-mail. În caz contrar, ele sunt șterse după 24 de luni.',
 };
 
-const TEXTS: Record<Locale, Texts> = { fi, en, sv, et, ru, de, pl, lt, lv, nl, fr, ro };
+const cs: Texts = {
+  signature: 'Tým RAHTIS',
+  neverAsk: 'Nikdy po vás nebudeme chtít heslo e-mailem ani po telefonu.',
+  tagline: 'Řízení dopravy a burza nákladů · Evropa',
+  greeting: 'Dobrý den,',
+  subject: 'RAHTIS: jste na čekací listině',
+  heading: 'Jste na čekací listině RAHTIS',
+  preheader: 'Až RAHTIS spustíme ve vaší zemi, dáme vám vědět e-mailem.',
+  thanks: 'Děkujeme za váš zájem o RAHTIS.',
+  notYet: 'RAHTIS ve vaší zemi zatím nefunguje, proto nebyl vytvořen firemní účet a žádost nebude zpracována.',
+  promise: 'Až RAHTIS ve vaší zemi spustíme, napíšeme vám na tuto adresu.',
+  routes: 'Trasy přes vaši zemi lze v zakázkách používat už teď: firmy ze zemí, kde RAHTIS funguje, mohou zveřejňovat přepravy s nakládkou, vykládkou nebo tranzitem ve vaší zemi.',
+  country: 'Země',
+  withdraw: 'Pokud chcete, abychom vaše údaje ze seznamu odstranili, stačí odpovědět na tento e-mail. Jinak se smažou po 24 měsících.',
+};
+
+const TEXTS: Record<Locale, Texts> = { fi, en, sv, et, ru, de, pl, lt, lv, nl, fr, ro, cs };
 
 export type CountryWaitlistContent = {
   subject: string;

@@ -115,7 +115,7 @@ test('база: срок страны в днях тот же, что graceDays 
 });
 
 test('тексты шагов: все поля на всех двенадцати языках, подстановки на месте', () => {
-  assert.equal(locales.length, 12); // + nl, fr (25.11.2026)
+  assert.equal(locales.length, 13); // + nl, fr (25.11.2026), cs (03.12.2026)
   const keys = Object.keys(DEFAULT_STEPS_TEXTS.en);
   for (const l of locales) {
     const t = DEFAULT_STEPS_TEXTS[l];

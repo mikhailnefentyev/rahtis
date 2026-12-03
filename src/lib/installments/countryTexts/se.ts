@@ -404,4 +404,35 @@ export const SE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     rateHint:
       'En Suède, RAHTIS ne propose pas d’intérêts pour l’instant : le traitement TVA des intérêts d’un achat à tempérament n’est pas clair (les sources de l’administration fiscale suédoise divergent) et n’a pas été confirmé par un comptable. Le taux est fixé à 0.',
   },
+  cs: {
+    intro:
+      'Prodejte vlastní vozidlo na splátky ověřenému dopravci, nebo si vozidlo na splátky kupte. RAHTIS připraví smlouvu podle švédského práva (koupě na splátky s výhradou práva vzít věc zpět – förbehåll om återtaganderätt, zákon 1978:599), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na účet prodávajícího. Částky jsou ve švédských korunách.',
+    introSeller:
+      'Prodejte vozidlo na splátky ověřenému dopravci. Přidejte vozidlo, které chcete prodat; zkontrolujeme jeho údaje a po schválení můžete zveřejnit inzerát. RAHTIS připraví smlouvu podle švédského práva (koupě na splátky s výhradou práva vzít věc zpět – förbehåll om återtaganderätt, zákon 1978:599), splátkový kalendář a faktury jménem prodávajícího; kupující platí přímo na váš účet. Částky jsou ve švédských korunách.',
+    notAllowed:
+      'Vozidla na splátky může prodávat každá ověřená švédská firma registrovaná v RAHTIS; kupujícím je vždy ověřený švédský dopravce. Prodej provádí hlavní uživatel firmy.',
+    contract: 'Smlouva o koupi na splátky (PDF, ve švédštině)',
+    nextSteps:
+      'Před předáním: smlouva je podepsána – kupující podepisuje vlastnoručně nebo alespoň zaručeným elektronickým podpisem, jinak smlouvu nelze použít k žádosti o součinnost úřadu Kronofogden (handräckning); první faktura je zaplacena; obě strany podepsaly oznámení o změně vlastníka pro Transportstyrelsen s uvedením, že vozidlo je prodáno na úvěr s výhradou práva vzít věc zpět (kreditköp med förbehåll om återtaganderätt), a s datem skončení výhrady – oznámení musí dojít do 10 dnů od změny. V registru se vlastníkem (ägare) stává kupující; prodávající je uveden pouze jako poskytovatel úvěru (kreditgivare) a tento záznam kupujícímu nebrání vozidlo dále prodat. Zda Transportstyrelsen záznam přijme od prodávajícího, který není prodejcem vozidel ani finanční společností, není potvrzeno – před předáním se na to Transportstyrelsen zeptejte. Povinné ručení (trafikförsäkring) a silniční daň ze zákona nese kupující; pojistitel písemně potvrdí, že havarijní pojištění (vagnskadeförsäkring) je sjednáno ve prospěch prodávajícího. Před použitím vozidla v obchodní dopravě ho kupující nahlásí Transportstyrelsen v rámci své licence (yrkestrafiktillstånd).',
+    invoiceNote:
+      'Faktury se zasílají ve formátu PDF ve švédských korunách (kr); faktura v PDF je ve Švédsku platná, pokud příjemce elektronické faktury přijímá. Platební reference je mezinárodní reference RF: faktury neobsahují číslo OCR ani bankgiro, protože ty vyžadují vlastní smlouvu prodávajícího s bankou – kupující platí na účet prodávajícího (IBAN) a referenci uvede jako zprávu pro příjemce.',
+    thresholdsText:
+      'Podle § 7 švédského zákona (1978:599) může prodávající požadovat zbytek kupní ceny nebo si vozidlo vzít zpět, jen pokud je platba v prodlení déle než 14 dní a v prodlení je více než {tenth} (jedna splátka) nebo více než {twentieth} (dvě a více splátek splatných v různých dnech), nebo celý zbytek. Limity činí 1/10 a 1/20 úvěrové pohledávky (kreditfordran: úvěrovaná část ceny včetně všech úroků), nikoli kupní ceny. V tomto obchodě je potřebný počet splátek v prodlení: {needed}. Základ výpočtu nebyl potvrzen švédským advokátem.',
+    thresholdTitle: 'Překročen limit zákona o koupi na splátky: {plate}',
+    threshold:
+      'Splátky v prodlení překračují limit podle § 7 zákona (1978:599) (čl. 9.1 smlouvy): prodlení delší než 14 dní a více než 1/10 (při dvou a více splátkách 1/20) úvěrové pohledávky (kreditfordran), nebo celý zbytek. Nyní můžete písemně požadovat celý zbytek kupní ceny, nebo si vozidlo vzít zpět. Zaplatí-li kupující dlužnou částku s úrokem z prodlení (dröjsmålsränta) a vašimi náklady dříve, než je vozidlo skutečně vráceno, nesmíte si ho vzít zpět ani požadovat předčasné zaplacení (§ 8). Při vzetí zpět je vypořádání (avräkning) povinné. Vozidlo si nesmíte vzít sami: pokud ho kupující dobrovolně nevydá, požádejte úřad Kronofogden o součinnost (handräckning); ta se poskytuje, jen je-li vaše právo zjevné. Imobilizér se k vymáhání plateb nepoužívá.',
+    checkRegister:
+      'Oznámení o změně vlastníka pro Transportstyrelsen je podepsáno oběma stranami a uvádí koupi na úvěr s výhradou práva vzít věc zpět a datum jejího skončení; kupující je zapsán jako vlastník (ägare), prodávající jako poskytovatel úvěru (kreditgivare).',
+    checkInsurance:
+      'Povinné ručení (trafikförsäkring) sjednané kupujícím platí ode dne předání a pojistitel písemně potvrdil, že havarijní pojištění (vagnskadeförsäkring) je sjednáno ve prospěch prodávajícího.',
+    afterPaid:
+      'Vlastnické právo přešlo na kupujícího dnem, kdy byla poslední platba připsána na účet prodávajícího. Kupující je již zapsaným vlastníkem: prodávající musí neprodleně oznámit Transportstyrelsen, že výhrada práva vzít věc zpět zanikla, a písemně to kupujícímu potvrdit.',
+    terminationHint:
+      'Zaznamenejte ukončení, pokud jste si vozidlo vzali zpět (kupující ho vydal dobrovolně nebo prostřednictvím úřadu Kronofogden), nebo pokud jste se s kupujícím dohodli na zrušení prodeje. Faktury za splátky a upomínky se zastaví. Tento krok nelze vrátit.',
+    reasonRepossessed: 'Prodávající si vozidlo vzal zpět (återtagande)',
+    settlement:
+      'RAHTIS vypořádání nepočítá ani neprovádí. Vypořádání (avräkning) podle čl. 9.5 smlouvy a § 9–10 zákona (1978:599) probíhá mezi stranami; v řízení o součinnosti oceňuje vozidlo úřad Kronofogden. Podle průzkumu platformy se vozidlo oceňuje bez DPH a kupující za vrácení nevystavuje fakturu, pokud měl nárok na odpočet DPH z koupě – to nebylo potvrzeno účetním, proto si postup ověřte u svého. Nového vlastníka nahlásí Transportstyrelsen prodávající.',
+    rateHint:
+      'Ve Švédsku RAHTIS zatím úrok nenabízí: zacházení s úrokem z koupě na splátky z hlediska DPH je nejasné (zdroje švédské daňové správy se liší) a nebylo potvrzeno účetním. Úroková sazba je pevně 0.',
+  },
 };

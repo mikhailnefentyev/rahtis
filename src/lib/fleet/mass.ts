@@ -94,8 +94,8 @@
  *   PL, LT, LV, EE — пока по директиве; национальные исключения не проверены.
  */
 
-export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
-export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU'];
+export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ';
+export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ'];
 
 /**
  * Класс дороги там, где он меняет предел: SE BK1/BK4, NO сеть 50/60 т, DK обычная/модульная;
@@ -252,6 +252,13 @@ const AT_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
 /* Code de la route art. 12 п. 3: 19 / 26 / 32 т; сцепка — 44 т. */
 const LU_RIGID: Record<number, number> = { 2: 19_000, 3: 26_000, 4: 32_000 };
 const LU_CAP = 44_000;
+
+/* ── Чехия (03.12.2026) ── */
+
+/* Vyhláška 209/2018 Sb. § 5 odst. 2: 2 оси 18 т; 3 оси 25 т, 26 т при сдвоенных колёсах и пневмоподвеске; 4+ оси 32 т. */
+const CZ_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/* § 5 odst. 2 písm. k): jízdní souprava — 48 т, без деления по числу осей. */
+const CZ_CAP = 48_000;
 
 /* ── Бельгия ── */
 
@@ -440,6 +447,17 @@ export function legalMassKg(
        * отдельного предела в art. 12 нет — берётся 36 т по 96/53, «до».
        */
       return { kg: totalAxles >= 5 ? LU_CAP : euCombination(totalAxles), basis: 'upper' };
+    }
+    case 'CZ': {
+      /*
+       * 03.12.2026 (docs/countries/cz.md, раздел 3): сцепка — до 48 т, но масса
+       * не больше суммы допустимых нагрузок на оси (§ 5 odst. 1): тягач 2 оси
+       * с трёхосным полуприцепом — 10 + 11,5 + 27 т ≥ 48 т при базе тридема от
+       * 1,4 м; грузовик 3 оси с двухосным прицепом — 26 + 18 = 44 т. Поэтому «до».
+       * Четырёхосной сцепке своего предела нет — 36 т по 96/53.
+       */
+      if (solo) return { kg: rigid(CZ_RIGID, motor.axles), basis: motor.axles === 3 ? 'upper' : 'exact' };
+      return { kg: totalAxles >= 5 ? CZ_CAP : euCombination(totalAxles), basis: 'upper' };
     }
     case 'DE':
       /* 24.11.2026: трёхосный по 96/53 — 25 т, 26 т только при сдвоенных колёсах и пневмоподвеске ведущей оси, поэтому «до». */

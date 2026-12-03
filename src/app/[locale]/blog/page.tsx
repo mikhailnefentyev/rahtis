@@ -27,6 +27,7 @@ const OG_LOCALE: Record<string, string> = {
   fr: 'fr_BE',
   ru: 'ru_RU',
   ro: 'ro_RO',
+  cs: 'cs_CZ',
 };
 
 /** hreflang блога: у каждого языка свой список, x-default — финский /blog. */

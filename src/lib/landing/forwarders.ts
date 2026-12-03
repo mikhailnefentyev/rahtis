@@ -1356,6 +1356,117 @@ const fr: LandingCopy = {
   ],
 };
 
+const cs: LandingCopy = {
+  metaTitle: "Pro speditéry: dopravce pro každý náklad",
+  metaDescription:
+    "Zadejte výměnu návěsu, kontejner nebo expres jednou, vyberte prověřeného dopravce z nabídek a sledujte přepravu krok za krokem. Pro speditéry zdarma.",
+  eyebrow: "RAHTIS pro speditéry",
+  title: "Dopravce pro každý náklad – zdarma",
+  lede: "Zadejte výměnu návěsu, kontejnerovou nebo expresní přepravu jen jednou. Schválení dopravci pošlou nabídky, vy vyberete vozidlo a sledujete přepravu krok za krokem. Smlouvu uzavíráte přímo s dopravcem a RAHTIS si nebere žádnou provizi.",
+  ctaApply: "Připojit se k RAHTIS",
+  ctaSignIn: "Přihlásit se",
+  dayTitle: "Jak probíhá přeprava",
+  day: [
+    {
+      title: "Přijetí zakázky",
+      text: "Zakázku napište, nebo do RAHTIS přepošlete e-mail, PDF či fotku objednávky od zákazníka. Vznikne z ní koncept zakázky, který před zveřejněním zkontrolujete.",
+    },
+    {
+      title: "Zveřejnění jednou",
+      text: "Na burzu nákladů dopravcům s vhodným schváleným vozidlem, přímo jednomu z vašich stálých vozidel, nebo nejdřív 2–10 vašim vlastním vozidlům a teprve potom na burzu.",
+    },
+    {
+      title: "Výběr nabídky",
+      text: "Při pevné ceně mohou nabídnout až tři dopravci, při poptávce ceny až deset dopravců uvede svou cenu. Vidíte hodnocení, odznak Ověřeno, počet jízd, dochvilnost, vozidlo a jazyky řidiče. Žádná aukce: dopravci nevidí ceny ostatních.",
+    },
+    {
+      title: "Sledování každého kroku",
+      text: "Příjezdy, nakládka, vykládka a upozornění na zpoždění v jednom přehledu. Zprávy dopravci a řidiči se překládají – každý čte ve svém jazyce.",
+    },
+    {
+      title: "Doručeno",
+      text: "Nákladní list CMR a fotky z nakládky, vykládky a poškození přímo u přepravy. Týdenní report všech přeprav a výkazy v PDF, Excelu a CSV.",
+    },
+  ],
+  featuresTitle: "Co získáte",
+  features: [
+    {
+      title: "Výměny návěsů, kontejnery, expres",
+      text: "Výměny návěsů mezi přístavy, terminály a zákazníky. Kontejnerová přeprava 20, 30, 40 a 45 stop s kontrolou čísla kontejneru. Expresní přepravy dodávkou nebo nákladním vozidlem.",
+    },
+    {
+      title: "Vaše stálá vozidla",
+      text: "Kamion, který už pro vás jezdil a jehož dopravce povoluje přímé zakázky, si můžete přidat mezi stálá vozidla. Pošlete mu přepravu přímo, nebo ji nabídněte nejdřív svým vlastním vozidlům.",
+    },
+    {
+      title: "Zakázky z e-mailu",
+      text: "Vaše firma dostane vlastní adresu, na kterou přeposíláte e-maily s objednávkami od zákazníků. Můžete také vložit text nebo nahrát PDF či fotku. Z objednávky vznikne koncept – bez vás se nic nezveřejní.",
+    },
+    {
+      title: "Každý ve svém jazyce",
+      text: "Zprávy k přepravě mezi vámi, dopravcem a řidičem se automaticky překládají. Finský speditér, estonský dopravce a polský řidič si rozumí.",
+    },
+    {
+      title: "Prověření dopravci",
+      text: "Každý dopravce je před první přepravou prověřen: obchodní rejstřík, licence k silniční dopravě a pojištění, a každé vozidlo se schvaluje zvlášť. Odznak Ověřeno ukazuje, že doklady podle finského zákona o odpovědnosti objednatele jsou platné.",
+    },
+    {
+      title: "API a webhooky",
+      text: "Propojte svůj TMS nebo ERP: REST API a podepsané webhooky, popsané v OpenAPI 3.1, klíč najdete v přehledu. Zdarma – bez měsíčního poplatku a bez ceny za volání.",
+    },
+  ],
+  priceTitle: "Cena",
+  priceText:
+    "Pro speditéry je RAHTIS zdarma: žádný měsíční poplatek, žádná procenta z přeprav a žádný poplatek za API. Dopravce vám fakturuje přímo cenu přepravy.",
+  faqTitle: "Časté dotazy",
+  faq: [
+    {
+      q: "Kolik RAHTIS stojí speditéra?",
+      a: "Nic. Žádný měsíční poplatek, žádná procenta z přeprav a API je zdarma. Dopravci platí měsíční poplatek za každé používané vozidlo.",
+    },
+    {
+      q: "S kým uzavírám smlouvu?",
+      a: "Přímo s dopravcem, který přepravu převezme. Dopravce vám vystaví fakturu a RAHTIS si nebere žádnou provizi.",
+    },
+    {
+      q: "Mohu využívat své vlastní dopravce?",
+      a: "Ano. Kamiony, které pro vás jezdily, můžete přidat mezi stálá vozidla, pokud jejich dopravce povoluje přímé zakázky. Pošlete přepravu přímo jednomu kamionu, nebo nejdřív skupině 2–10 kamionů a potom na burzu nákladů.",
+    },
+    {
+      q: "Jak se firmy prověřují?",
+      a: "Prověřuje se každá strana. Dopravci: obchodní rejstřík, licence k silniční dopravě a pojištění, a každé vozidlo schvaluje člověk. Speditéři se ověřují ve finském obchodním rejstříku; pokud tam firma automaticky dohledána není, nahraje před zveřejněním první přepravy výpis z rejstříku a pojištění odpovědnosti speditéra. Dopravce tak ví, pro koho jede.",
+    },
+    {
+      q: "Co když nikdo nenabídne nebo kamion zruší?",
+      a: "Pokud vybraný dopravce do 15 minut nepotvrdí nebo zruší, můžete vybrat další nabídku; když jiné nabídky nejsou, přeprava se vrátí na burzu a jde dalším vhodným vozidlům. Pokud nepřijdou žádné nabídky, dostanete upozornění a můžete zvýšit cenu nebo poslat přepravu přímo kamionu, který znáte.",
+    },
+    {
+      q: "Mohu RAHTIS propojit s naším systémem?",
+      a: "Ano. Přes REST API přepravy vytváříte a sledujete, podepsané webhooky hlásí změny stavu. API je popsané v OpenAPI 3.1 v dokumentaci API a klíč si vytvoříte v přehledu.",
+    },
+  ],
+  finalTitle: "Zveřejněte svou první přepravu",
+  finalText:
+    "Zaregistrujte firmu, zveřejněte přepravu a vyberte z nabídek. Pro speditéry zdarma.",
+  teaserEyebrow: "Pro speditéry",
+  teaserTitle: "Dopravci pro vaše náklady – zdarma",
+  teaserText:
+    "Zadejte výměny návěsů, kontejnery a expresní přepravy jednou, vyberte z nabídek prověřených dopravců a sledujte každou přepravu krok za krokem. Bez provize.",
+  teaserCta: "Více informací",
+  footerLink: "RAHTIS pro speditéry",
+  serviceType: "Burza nákladů pro speditéry",
+  features_ld: [
+    "Výměny návěsů, kontejnerová přeprava (20–45 stop) a expresní přeprava",
+    "Zveřejnění na burze nákladů, přímo stálému vozidlu nebo nejdřív vlastním vozidlům",
+    "Pevná cena s až třemi nabídkami, nebo poptávka ceny s až deseti",
+    "Koncept zakázky z e-mailu, PDF nebo fotky",
+    "Sledování krok za krokem, nákladní list CMR a fotky",
+    "Automaticky překládané zprávy s dopravcem a řidičem",
+    "Týdenní report",
+    "Bezplatné REST API a podepsané webhooky",
+  ],
+};
+
 export const FORWARDERS: Record<Locale, LandingCopy> = {
   fi,
   en,
@@ -1369,6 +1480,7 @@ export const FORWARDERS: Record<Locale, LandingCopy> = {
   fr,
   ru,
   ro,
+  cs,
 };
 
 /** Адрес страницы: финский слаг у финского, английский у остальных. */

@@ -52,3 +52,14 @@ test('AT: GO-Maut 2026 — 4+ оси Euro VI 0,5724 €/км, 2 оси 0,2774; C
   assert.equal(eurovignetteCents({ on: '2026-11-26', massKg: 11_000, axles: 2, euro: 6, period: 'DAY' }), null);
   assert.equal(eurovignetteCents({ on: '2027-04-01', massKg: 40_000, axles: 5, euro: 6, period: 'DAY' }), null);
 });
+
+test('CZ: mýtné NV 327/2025 — 5 осей Euro VI: dálnice 5,9644, I. třída 3,6509 Kč/км; легче 12 т — нет', async () => {
+  const { czTollKcPerKm } = await import('./tolls.ts');
+  const q = { on: '2026-12-03', massKg: 40_000, euro: 6, axles: 5 };
+  assert.equal(czTollKcPerKm({ ...q, road: 'D' }).kcPerKm, 5.9644);
+  assert.equal(czTollKcPerKm({ ...q, road: 'I' }).kcPerKm, 3.6509);
+  assert.equal(czTollKcPerKm({ ...q, road: 'D', co2Class: 5 }).kcPerKm, 4.7262);
+  assert.equal(czTollKcPerKm({ ...q, road: 'D', axles: 2, euro: 4 }).kcPerKm, 3.5346);
+  assert.equal(czTollKcPerKm({ ...q, road: 'D', massKg: 11_000 }), null);
+  assert.equal(czTollKcPerKm({ ...q, road: 'D', on: '2027-07-01' }), null);
+});

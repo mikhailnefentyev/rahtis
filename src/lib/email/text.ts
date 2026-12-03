@@ -311,7 +311,7 @@ const fi: Texts = {
     body: (carrier) => `${carrier} käyttää RAHTIS-palvelua ja kutsuu kuljetusliikkeenne mukaan.`,
     points: [
       'Keikkoja tarjouspöydältä: perävaunujen vaihdot, kontit ja pikakuljetukset kaikkialla Euroopassa.',
-      'Kuljettajan sovellus 14 kielellä: saapumiset, kuvat ja rahtikirjat ilman paperia.',
+      'Kuljettajan sovellus 15 kielellä: saapumiset, kuvat ja rahtikirjat ilman paperia.',
       'Omat asiakkaat samaan paikkaan: ensimmäinen auto maksutta, jokainen seuraava ajossa ollut auto 14,90 € kuukaudessa. Ensimmäinen kuukausi maksutta.',
     ],
     button: 'Hae mukaan — tiedot on täytetty valmiiksi',
@@ -353,7 +353,7 @@ const fi: Texts = {
       body: 'RAHTIS on kuljetusten hallintajärjestelmä ja rahtipörssi, joka toimii kaikkialla Euroopassa. Hallitsette kalustoa, kuljettajia ja omia asiakkaitanne samassa paikassa ja saatte keikkoja tarjouspöydältä, kun auto on vapaana: perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
       points: [
         'Omat asiakkaat ja omat keikat: asiakas tilaa suoraan autollenne ja saa seurantalinkin. Ensimmäinen auto maksutta, jokainen seuraava ajossa ollut auto 14,90 € kuukaudessa, ei prosenttia.',
-        'Kuljettajan sovellus 14 kielellä: saapumiset, kuvat, työaika ja rahtikirja skannattuna PDF:ksi.',
+        'Kuljettajan sovellus 15 kielellä: saapumiset, kuvat, työaika ja rahtikirja skannattuna PDF:ksi.',
         'Tilaukset sähköpostista: välitätte asiakkaan tilausviestin, PDF:n tai kuvan, ja RAHTIS tekee siitä keikkaluonnoksen oikealle autolle — ei käsin kirjoittamista.',
         'Keikkachat kääntyy automaattisesti: ajojärjestelijä kirjoittaa suomeksi, kuljettaja lukee ja vastaa omalla kielellään.',
         'Keikkoja tarjouspöydältä satamista ja koko toiminta-alueelta. Kuljetussopimus tehdään suoraan rahdinantajan kanssa, eikä keikoista peritä prosenttia.',
@@ -580,7 +580,7 @@ const en: Texts = {
     body: (carrier) => `${carrier} uses RAHTIS and invites your haulage company to join.`,
     points: [
       'Jobs from the load board: trailer swaps, containers and express runs across Europe.',
-      'A driver app in 14 languages: arrivals, photos and consignment notes, no paper.',
+      'A driver app in 15 languages: arrivals, photos and consignment notes, no paper.',
       'Your own customers in the same place: first truck free, each further truck on the road €14.90 a month. First month free.',
     ],
     button: 'Apply — your details are already filled in',
@@ -622,7 +622,7 @@ const en: Texts = {
       body: 'RAHTIS is a transport management system and freight exchange covering all of Europe. You manage your fleet, drivers and customers in one place and pick up jobs from the load board when a truck is free: trailer swaps, containers, and van and truck loads.',
       points: [
         'Your own customers and your own jobs: the customer books your truck directly and gets a tracking link. First truck free, each further truck on the road €14.90 a month, no percentage.',
-        'A driver app in 14 languages: arrivals, photos, working hours and the consignment note scanned to PDF.',
+        'A driver app in 15 languages: arrivals, photos, working hours and the consignment note scanned to PDF.',
         'Orders from e-mail: forward your customer’s order message, PDF or photo, and RAHTIS turns it into a draft job for the right truck — no retyping.',
         'Job chat is translated automatically: the dispatcher writes in their language, the driver reads and replies in theirs.',
         'Jobs from the load board, from ports and across your whole operating area. The contract of carriage is made directly with the shipper, and no percentage is taken from any job.',

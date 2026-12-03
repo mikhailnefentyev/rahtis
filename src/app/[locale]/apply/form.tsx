@@ -293,7 +293,7 @@ export function ApplyForm({
                   name="vat_number"
                   value={vatNumber}
                   onChange={(e) => setVatNumber(e.target.value)}
-                  placeholder={country === 'NL' ? 'NL123456789B01' : country === 'LU' ? 'LU15550623' : `${country}123456789`}
+                  placeholder={country === 'NL' ? 'NL123456789B01' : country === 'LU' ? 'LU15550623' : country === 'CZ' ? 'CZ45274649' : `${country}123456789`}
                   required
                 />
               )}

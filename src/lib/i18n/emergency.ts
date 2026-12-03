@@ -16,6 +16,7 @@ export const EMERGENCY_TEXT = {
   nl: ['De dienst reageert op dit moment niet', 'Je transportgegevens zijn veilig. Probeer het zo meteen opnieuw.', 'Opnieuw proberen'],
   fr: ['Le service ne répond pas pour le moment', 'Vos données de transport sont en sécurité. Réessayez dans un instant.', 'Réessayer'],
   ro: ['Serviciul nu răspunde momentan', 'Datele transporturilor sunt în siguranță. Încercați din nou peste câteva momente.', 'Încercați din nou'],
+  cs: ['Služba teď neodpovídá', 'Údaje o vašich přepravách jsou v bezpečí. Zkuste to prosím za chvíli znovu.', 'Zkusit znovu'],
 } as const;
 
 export type EmergencyLang = keyof typeof EMERGENCY_TEXT;

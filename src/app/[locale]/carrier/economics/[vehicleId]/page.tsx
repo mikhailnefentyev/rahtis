@@ -6,7 +6,7 @@ import { requireRole } from '@/lib/auth/guard';
 import { deleteVehicleCostAction } from '@/lib/economics/actions';
 import { loadEconomics, monthRange } from '@/lib/economics/load';
 import type { MonthEconomics } from '@/lib/economics/profit';
-import { eurovignetteCents, eurPerKm, tollRate } from '@/lib/economics/tolls';
+import { czTollKcPerKm, eurovignetteCents, eurPerKm, tollRate } from '@/lib/economics/tolls';
 import { parseFuelMonth } from '@/lib/fuel/month';
 import { isLocale } from '@/lib/i18n';
 import { getViewerI18n } from '@/lib/i18n/viewer';
@@ -80,6 +80,15 @@ export default async function VehicleEconomicsPage({
         .replace('{date}', f.date(`${today}T12:00:00Z`))
         .replace('{day}', eur.format(day / 100))
         .replace('{year}', eur.format(year / 100));
+    }
+    /* 03.12.2026: Чехия — mýtné в Kč/км (dálnice и silnice I. třídy). */
+    if (company.country === 'CZ') {
+      const q = { on: today, massKg: 40_000, euro: 6 as const, axles: 5 };
+      const d = czTollKcPerKm({ ...q, road: 'D' });
+      const i = czTollKcPerKm({ ...q, road: 'I' });
+      if (!d || !i) return null;
+      const kc = new Intl.NumberFormat(t.meta.intl, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+      return s.tollRefCZ.replace('{date}', f.date(`${today}T12:00:00Z`)).replace('{d}', kc.format(d.kcPerKm)).replace('{i}', kc.format(i.kcPerKm));
     }
     if (company.country !== 'BE' && company.country !== 'NL') return null;
     const heavy = { on: today, massKg: 40_000, euro: 6 as const };

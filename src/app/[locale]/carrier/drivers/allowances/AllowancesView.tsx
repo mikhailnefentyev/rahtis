@@ -26,6 +26,7 @@ const RULES = [
   'GENERIC',
   'BE_SEJOUR',
   'NL_CAO_HOURLY',
+  'CZ_ZP',
 ] as const;
 type Rule = (typeof RULES)[number];
 const asRule = (value: string): Rule => (RULES as readonly string[]).includes(value) ? (value as Rule) : 'GENERIC';
@@ -128,6 +129,7 @@ export function AllowancesView({
         );
         break;
       }
+      case 'CZ_ZP':
       case 'GENERIC':
         break;
     }

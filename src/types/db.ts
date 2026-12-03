@@ -214,6 +214,7 @@ export const DRIVER_LANGUAGES = [
   'RO',
   'NL',
   'FR',
+  'CS',
 ] as const;
 
 /** Роли, у которых есть компания. У ADMIN её нет. */

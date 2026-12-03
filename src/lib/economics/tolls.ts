@@ -33,6 +33,12 @@
  *   LU — Eurovignette (26.11.2026, eurovignettes.eu «Tariffs in Euro»):
  *        сбор по времени, а не по км, для ТС от 12 т на автомагистралях LU
  *        (и SE); тарифы 01.01–31.12.2026 и 01.01–25.03.2027 одинаковы.
+ *   CZ — mýtné (03.12.2026): nařízení vlády 240/2014 Sb., přílohy 1 a 2 ve
+ *        znění NV 327/2025 Sb., od 1.1.2026 (docs/countries/cz.md, раздел 10).
+ *        Kč/км без НДС на платных dálnicích (D) и silnicích I. třídy (I) для
+ *        ТС от 12 т; по числу осей (2, 3, 4, 5+), классу Euro и CO₂. Ставки
+ *        3,5–12 т не внесены — null. Повышение с 1.7.2027 — проект, не
+ *        утверждён: после 30.06.2027 null, пока не внесём.
  */
 
 export type TollCountry = 'BE' | 'NL' | 'AT';
@@ -83,6 +89,44 @@ const AT_2026: Record<'E' | 6 | 5 | 4, [number, number, number]> = {
   5: [29.24, 40.86, 60.24],
   4: [31.14, 42.96, 63.24],
 };
+
+/* CZ: Kč/км × 10 000 по осям [2, 3, 4, 5+], ТС от 12 т. */
+const CZ_PERIOD: Period = { from: '2026-01-01', to: '2027-06-30' };
+export type CzRoad = 'D' | 'I';
+type CzClass = 4 | 5 | 6 | 'CO2_2' | 'CO2_3' | 'CO2_4' | 'ZE';
+const CZ_2026: Record<CzRoad, Record<CzClass, [number, number, number, number]>> = {
+  D: {
+    4: [35346, 46346, 58656, 68939],
+    5: [30697, 40906, 53935, 64536],
+    6: [28340, 37433, 49285, 59644],
+    CO2_2: [28171, 37221, 48914, 59201],
+    CO2_3: [28001, 37009, 48544, 58759],
+    CO2_4: [26644, 35313, 45576, 55217],
+    ZE: [22871, 30725, 38990, 47262],
+  },
+  I: {
+    4: [24169, 31333, 39604, 45804],
+    5: [19520, 25893, 34883, 41401],
+    6: [17163, 22420, 30233, 36509],
+    CO2_2: [16994, 22208, 29862, 36066],
+    CO2_3: [16824, 21996, 29492, 35624],
+    CO2_4: [15467, 20300, 26524, 32082],
+    ZE: [11694, 15712, 19938, 24127],
+  },
+};
+
+/**
+ * Чешское mýtné, Kč/км без НДС (в кронах, а не в евро: ставку задаёт
+ * государство в кронах, пересчёт — по курсу дня у вызывающего). Null —
+ * легче 12 т или вне срока таблицы.
+ */
+export function czTollKcPerKm(q: { on: string; massKg: number; euro: EuroClass; co2Class?: number; axles?: number; road: CzRoad }): { kcPerKm: number; validFrom: string; validTo: string | null } | null {
+  if (q.massKg < 12_000 || !within(q.on, CZ_PERIOD)) return null;
+  const co2 = q.co2Class ?? 1;
+  const cls: CzClass = co2 === 5 ? 'ZE' : q.euro === 6 && co2 >= 2 && co2 <= 4 ? (`CO2_${co2}` as CzClass) : q.euro;
+  const col = Math.min(Math.max((q.axles ?? 5) - 2, 0), 3);
+  return { kcPerKm: CZ_2026[q.road][cls][col] / 10_000, ...periodOf(CZ_PERIOD) };
+}
 
 export type TollQuery = {
   country: TollCountry;

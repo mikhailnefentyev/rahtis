@@ -97,3 +97,13 @@ test('AT и LU (26.11.2026): AT опасный — EDM, обычный — за�
   assert.equal(lu.lang, 'fr');
   assert.equal(lu.labels.carrier, 'Transporteur');
 });
+
+test('CZ: неопасный — doklad по § 46 (печать), опасный — ohlašovací list в ISPOP/SEPNO', () => {
+  const cz = wasteDocFor('CZ', false, '2026-12-03');
+  assert.equal(cz.mode, 'PRINT');
+  assert.equal(cz.lang, 'cs');
+  assert.equal(cz.labels.carrier, 'Dopravce');
+  const hz = wasteDocFor('CZ', true, '2026-12-03');
+  assert.equal(hz.mode, 'STATE');
+  assert.equal(hz.state.name, 'ISPOP / SEPNO');
+});

@@ -17,7 +17,7 @@ import type { LandingCopy } from "./types";
 const fi: LandingCopy = {
   metaTitle: "Perävaunun vaihto satamissa: keikat, kuskit, kalusto",
   metaDescription:
-    "Irtoperien vaihtoon: satamien keikat tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 14 kielellä ja rahtikirjat. Ensimmäinen auto maksutta.",
+    "Irtoperien vaihtoon: satamien keikat tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 15 kielellä ja rahtikirjat. Ensimmäinen auto maksutta.",
   eyebrow: "Perävaunun vaihto satamissa",
   title: "Irtoperät satamasta asiakkaalle ilman paperisotaa",
   lede: "Ota vaihtokeikat tarjouspöydältä satamista kuten Vuosaari, Muuga, Kapellskär, Travemünde ja Gdynia, aja omien asiakkaiden keikat ja pidä autot, kuskit ja paperit samassa paikassa. Keikoista ei peritä prosenttia.",
@@ -57,7 +57,7 @@ const fi: LandingCopy = {
       text: "Lisää asiakkaan keikka omalle autolle tai anna asiakkaan tilata suoraan autollesi. Tilaussähköpostista tulee luonnos tilauksessa mainitulle autolle. Koko hinta on sinun.",
     },
     {
-      title: "Kuljettajan sovellus 14 kielellä",
+      title: "Kuljettajan sovellus 15 kielellä",
       text: "Suomi, englanti, ruotsi, norja, tanska, viro, latvia, liettua, puola, venäjä, romania, saksa, hollanti ja ranska. Pysähdykset, saapuminen, kuvat, allekirjoitus ja rahtikirjaskanneri – myös ilman verkkoa.",
     },
     {
@@ -88,7 +88,7 @@ const fi: LandingCopy = {
     },
     {
       q: "Millä kielellä kuski käyttää sovellusta?",
-      a: "Omallaan: sovellus toimii 14 kielellä, ja keikan viestit käännetään automaattisesti kuskin kielelle.",
+      a: "Omallaan: sovellus toimii 15 kielellä, ja keikan viestit käännetään automaattisesti kuskin kielelle.",
     },
     {
       q: "Toimiiko sovellus satamassa ilman verkkoa?",
@@ -109,7 +109,7 @@ const fi: LandingCopy = {
   teaserEyebrow: "Perävaunun vaihto",
   teaserTitle: "Irtoperät satamissa",
   teaserText:
-    "Vaihtokeikat satamista tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 14 kielellä rahtikirjaskannerilla, yhdistelmät ja työajat. Ei prosenttia keikoista.",
+    "Vaihtokeikat satamista tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 15 kielellä rahtikirjaskannerilla, yhdistelmät ja työajat. Ei prosenttia keikoista.",
   teaserCta: "Lue lisää",
   footerLink: "Perävaunun vaihto satamissa",
   serviceType: "Kuljetusliikkeen työalusta perävaunujen vaihtoon",
@@ -117,7 +117,7 @@ const fi: LandingCopy = {
     "Keikat satamista ja alueelta tarjouspöydältä",
     "Omien asiakkaiden keikat ja seurantalinkki asiakkaalle",
     "Tilausluonnos sähköpostista rekisterinumeron mukaiselle autolle",
-    "Kuljettajan sovellus 14 kielellä: pysähdykset, kuvat, allekirjoitus, rahtikirjaskanneri, toimii ilman verkkoa",
+    "Kuljettajan sovellus 15 kielellä: pysähdykset, kuvat, allekirjoitus, rahtikirjaskanneri, toimii ilman verkkoa",
     "Perävaunut, yhdistelmät ja suurimmat sallitut massat maittain",
     "GPS- ja polttoaineintegraatiot",
     "Työaika, palkka ja auton kannattavuus",
@@ -127,7 +127,7 @@ const fi: LandingCopy = {
 const en: LandingCopy = {
   metaTitle: "Trailer swaps in ports: jobs, drivers, fleet",
   metaDescription:
-    "For trailer-swap carriers: port jobs from the load board, your own customers, a driver app in 14 languages, CMR notes and combinations. First truck free.",
+    "For trailer-swap carriers: port jobs from the load board, your own customers, a driver app in 15 languages, CMR notes and combinations. First truck free.",
   eyebrow: "Trailer swaps in ports",
   title: "Trailers from port to customer, without the paperwork",
   lede: "Take swap jobs from the load board in ports such as Vuosaari, Muuga, Kapellskär, Travemünde and Gdynia, run your own customers’ jobs and keep trucks, drivers and papers in one place. No percentage on any job.",
@@ -167,7 +167,7 @@ const en: LandingCopy = {
       text: "Add a customer’s job to your own truck, or let the customer order straight to it. An order e-mail becomes a draft for the truck named in the order. The whole price is yours.",
     },
     {
-      title: "Driver app in 14 languages",
+      title: "Driver app in 15 languages",
       text: "Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch and French. Stops, arrival, photos, signature and a CMR scanner – also offline.",
     },
     {
@@ -198,7 +198,7 @@ const en: LandingCopy = {
     },
     {
       q: "What language does the driver use?",
-      a: "Their own: the app works in 14 languages, and messages on the job are translated into the driver’s language automatically.",
+      a: "Their own: the app works in 15 languages, and messages on the job are translated into the driver’s language automatically.",
     },
     {
       q: "Does the app work in the port without a connection?",
@@ -219,7 +219,7 @@ const en: LandingCopy = {
   teaserEyebrow: "Trailer swaps",
   teaserTitle: "Trailer swaps in ports",
   teaserText:
-    "Port swap jobs from the load board, your own customers, a driver app in 14 languages with a CMR scanner, combinations and working time. No percentage on jobs.",
+    "Port swap jobs from the load board, your own customers, a driver app in 15 languages with a CMR scanner, combinations and working time. No percentage on jobs.",
   teaserCta: "Read more",
   footerLink: "Trailer swaps in ports",
   serviceType: "Carrier platform for trailer swaps",
@@ -227,7 +227,7 @@ const en: LandingCopy = {
     "Load-board jobs in ports and near your trucks",
     "Own customers’ jobs and a tracking link for the customer",
     "Order draft from e-mail for the truck named by its registration plate",
-    "Driver app in 14 languages: stops, photos, signature, CMR scanner, works offline",
+    "Driver app in 15 languages: stops, photos, signature, CMR scanner, works offline",
     "Trailers, combinations and maximum weights by country",
     "GPS and fuel integrations",
     "Working time, driver pay and profit per truck",
@@ -237,7 +237,7 @@ const en: LandingCopy = {
 const sv: LandingCopy = {
   metaTitle: "Trailerbyten i hamnar: uppdrag, förare, fordon",
   metaDescription:
-    "För trailerbyten: hamnuppdrag från lastbörsen, egna kunder, förarapp på 14 språk och fraktsedlar. Första bilen gratis.",
+    "För trailerbyten: hamnuppdrag från lastbörsen, egna kunder, förarapp på 15 språk och fraktsedlar. Första bilen gratis.",
   eyebrow: "Trailerbyten i hamnar",
   title: "Trailrar från hamn till kund utan pappersexercis",
   lede: "Ta trailerbyten från lastbörsen i hamnar som Nordsjö (Vuosaari), Muuga, Kapellskär, Travemünde och Gdynia, kör dina egna kunders uppdrag och håll bilar, förare och papper på ett ställe. Ingen procentavgift på uppdragen.",
@@ -277,7 +277,7 @@ const sv: LandingCopy = {
       text: "Lägg in kundens uppdrag på din egen bil eller låt kunden beställa direkt till den. Ett ordermejl blir ett utkast för den bil som nämns i ordern. Hela priset är ditt.",
     },
     {
-      title: "Förarapp på 14 språk",
+      title: "Förarapp på 15 språk",
       text: "Finska, engelska, svenska, norska, danska, estniska, lettiska, litauiska, polska, ryska, rumänska, tyska, nederländska och franska. Stopp, ankomst, foton, signatur och fraktsedelsskanner – även utan nät.",
     },
     {
@@ -308,7 +308,7 @@ const sv: LandingCopy = {
     },
     {
       q: "Vilket språk använder föraren i appen?",
-      a: "Sitt eget: appen finns på 14 språk, och meddelanden i uppdraget översätts automatiskt till förarens språk.",
+      a: "Sitt eget: appen finns på 15 språk, och meddelanden i uppdraget översätts automatiskt till förarens språk.",
     },
     {
       q: "Fungerar appen i hamnen utan nät?",
@@ -329,7 +329,7 @@ const sv: LandingCopy = {
   teaserEyebrow: "Trailerbyten",
   teaserTitle: "Trailerbyten i hamnar",
   teaserText:
-    "Trailerbyten i hamnar från lastbörsen, egna kunder, förarapp på 14 språk med fraktsedelsskanner, ekipage och arbetstid. Ingen procentavgift på uppdragen.",
+    "Trailerbyten i hamnar från lastbörsen, egna kunder, förarapp på 15 språk med fraktsedelsskanner, ekipage och arbetstid. Ingen procentavgift på uppdragen.",
   teaserCta: "Läs mer",
   footerLink: "Trailerbyten i hamnar",
   serviceType: "Driftplattform för åkerier med trailerbyten",
@@ -337,7 +337,7 @@ const sv: LandingCopy = {
     "Uppdrag i hamnar och i området från lastbörsen",
     "Egna kunders uppdrag och spårningslänk till kunden",
     "Orderutkast från e-post till bilen med angivet registreringsnummer",
-    "Förarapp på 14 språk: stopp, foton, signatur, fraktsedelsskanner, fungerar utan nät",
+    "Förarapp på 15 språk: stopp, foton, signatur, fraktsedelsskanner, fungerar utan nät",
     "Trailrar, ekipage och högsta tillåtna bruttovikt per land",
     "GPS- och bränsleintegrationer",
     "Arbetstid, lön och bilens lönsamhet",
@@ -347,7 +347,7 @@ const sv: LandingCopy = {
 const et: LandingCopy = {
   metaTitle: "Haagisevahetus sadamates: veod, juhid, autopark",
   metaDescription:
-    "Haagisevahetuseks: sadamavedud veobörsilt, omad kliendid, juhi rakendus 14 keeles ja veoselehed. Esimene auto tasuta.",
+    "Haagisevahetuseks: sadamavedud veobörsilt, omad kliendid, juhi rakendus 15 keeles ja veoselehed. Esimene auto tasuta.",
   eyebrow: "Haagisevahetus sadamates",
   title: "Haagised sadamast kliendini ilma paberimajanduseta",
   lede: "Võta veobörsilt haagisevahetusi sellistest sadamatest nagu Vuosaari, Muuga, Kapellskär, Travemünde ja Gdynia, sõida oma klientide vedusid ning hoia autod, juhid ja paberid ühes kohas. Vedudelt protsenti ei võeta.",
@@ -387,7 +387,7 @@ const et: LandingCopy = {
       text: "Lisa kliendi vedu oma autole või lase kliendil tellida otse sinu autole. Tellimuse e-kirjast saab mustand tellimuses nimetatud autole. Kogu hind jääb sulle.",
     },
     {
-      title: "Juhi rakendus 14 keeles",
+      title: "Juhi rakendus 15 keeles",
       text: "Soome, inglise, rootsi, norra, taani, eesti, läti, leedu, poola, vene, rumeenia, saksa, hollandi ja prantsuse keel. Peatused, saabumine, fotod, allkiri ja veoselehe skanner – ka ilma võrguta.",
     },
     {
@@ -418,7 +418,7 @@ const et: LandingCopy = {
     },
     {
       q: "Mis keeles juht rakendust kasutab?",
-      a: "Oma keeles: rakendus töötab 14 keeles ja veo sõnumid tõlgitakse automaatselt juhi keelde.",
+      a: "Oma keeles: rakendus töötab 15 keeles ja veo sõnumid tõlgitakse automaatselt juhi keelde.",
     },
     {
       q: "Kas rakendus töötab sadamas ilma võrguta?",
@@ -439,7 +439,7 @@ const et: LandingCopy = {
   teaserEyebrow: "Haagisevahetus",
   teaserTitle: "Haagised sadamates",
   teaserText:
-    "Haagisevahetused sadamatest veobörsilt, omad kliendid, juhi rakendus 14 keeles koos veoselehe skanneriga, autorongid ja tööajad. Vedudelt protsenti ei võeta.",
+    "Haagisevahetused sadamatest veobörsilt, omad kliendid, juhi rakendus 15 keeles koos veoselehe skanneriga, autorongid ja tööajad. Vedudelt protsenti ei võeta.",
   teaserCta: "Loe edasi",
   footerLink: "Haagisevahetus sadamates",
   serviceType: "Vedaja tööplatvorm haagisevahetuseks",
@@ -447,7 +447,7 @@ const et: LandingCopy = {
     "Veod sadamatest ja piirkonnast veobörsilt",
     "Oma klientide veod ja jälgimislink kliendile",
     "Tellimuse mustand e-kirjast registreerimisnumbri järgi valitud autole",
-    "Juhi rakendus 14 keeles: peatused, fotod, allkiri, veoselehe skanner, töötab ilma võrguta",
+    "Juhi rakendus 15 keeles: peatused, fotod, allkiri, veoselehe skanner, töötab ilma võrguta",
     "Haagised, autorongid ja suurimad lubatud täismassid riigiti",
     "GPS- ja kütuseliidesed",
     "Tööaeg, palk ja auto tasuvus",
@@ -457,7 +457,7 @@ const et: LandingCopy = {
 const lv: LandingCopy = {
   metaTitle: "Piekabju maiņa ostās: reisi, vadītāji, autoparks",
   metaDescription:
-    "Piekabju maiņai: ostu reisi no kravu biržas, savi klienti, vadītāja lietotne 14 valodās un CMR pavadzīmes. Pirmais auto bez maksas.",
+    "Piekabju maiņai: ostu reisi no kravu biržas, savi klienti, vadītāja lietotne 15 valodās un CMR pavadzīmes. Pirmais auto bez maksas.",
   eyebrow: "Piekabju maiņa ostās",
   title: "Puspiekabes no ostas līdz klientam bez papīru kalniem",
   lede: "Ņemiet maiņas reisus no kravu biržas tādās ostās kā Vuosāri, Mūga, Kapelšēra, Travemünde un Gdiņa, veiciet savu klientu reisus un turiet auto, vadītājus un dokumentus vienuviet. Nekādu procentu no reisiem.",
@@ -497,7 +497,7 @@ const lv: LandingCopy = {
       text: "Pievienojiet klienta reisu savam auto vai ļaujiet klientam pasūtīt tieši jūsu auto. No pasūtījuma e-pasta top melnraksts pasūtījumā norādītajam auto. Visa cena ir jūsu.",
     },
     {
-      title: "Vadītāja lietotne 14 valodās",
+      title: "Vadītāja lietotne 15 valodās",
       text: "Somu, angļu, zviedru, norvēģu, dāņu, igauņu, latviešu, lietuviešu, poļu, krievu, rumāņu, vācu, nīderlandiešu un franču. Pieturas, ierašanās, foto, paraksts un CMR skeneris – arī bez interneta.",
     },
     {
@@ -528,7 +528,7 @@ const lv: LandingCopy = {
     },
     {
       q: "Kādā valodā vadītājs lieto lietotni?",
-      a: "Savā: lietotne darbojas 14 valodās, un reisa ziņas automātiski tiek tulkotas vadītāja valodā.",
+      a: "Savā: lietotne darbojas 15 valodās, un reisa ziņas automātiski tiek tulkotas vadītāja valodā.",
     },
     {
       q: "Vai lietotne ostā strādā bez interneta?",
@@ -549,7 +549,7 @@ const lv: LandingCopy = {
   teaserEyebrow: "Piekabju maiņa",
   teaserTitle: "Puspiekabes ostās",
   teaserText:
-    "Maiņas reisi no ostām kravu biržā, savi klienti, vadītāja lietotne 14 valodās ar CMR skeneri, sastāvi un darba laiks. Nekādu procentu no reisiem.",
+    "Maiņas reisi no ostām kravu biržā, savi klienti, vadītāja lietotne 15 valodās ar CMR skeneri, sastāvi un darba laiks. Nekādu procentu no reisiem.",
   teaserCta: "Lasīt vairāk",
   footerLink: "Piekabju maiņa ostās",
   serviceType: "Pārvadātāja darba platforma piekabju maiņai",
@@ -557,7 +557,7 @@ const lv: LandingCopy = {
     "Reisi no ostām un apkārtnes kravu biržā",
     "Savu klientu reisi un izsekošanas saite klientam",
     "Pasūtījuma melnraksts no e-pasta auto ar norādīto reģistrācijas numuru",
-    "Vadītāja lietotne 14 valodās: pieturas, foto, paraksts, CMR skeneris, strādā bez interneta",
+    "Vadītāja lietotne 15 valodās: pieturas, foto, paraksts, CMR skeneris, strādā bez interneta",
     "Puspiekabes, sastāvi un maksimālās pieļaujamās masas pa valstīm",
     "GPS un degvielas integrācijas",
     "Darba laiks, alga un auto rentabilitāte",
@@ -567,7 +567,7 @@ const lv: LandingCopy = {
 const lt: LandingCopy = {
   metaTitle: "Priekabų keitimas uostuose: reisai, vairuotojai, parkas",
   metaDescription:
-    "Priekabų keitimui: uostų reisai iš krovinių biržos, savi klientai, vairuotojo programėlė 14 kalbų ir CMR važtaraščiai. Pirmas sunkvežimis nemokamai.",
+    "Priekabų keitimui: uostų reisai iš krovinių biržos, savi klientai, vairuotojo programėlė 15 kalbų ir CMR važtaraščiai. Pirmas sunkvežimis nemokamai.",
   eyebrow: "Priekabų keitimas uostuose",
   title: "Puspriekabės iš uosto klientui be popierių kalnų",
   lede: "Imkite keitimo reisus iš krovinių biržos tokiuose uostuose kaip Vuosaris, Mūga, Kapelšeras, Travemiundė ir Gdynė, vykdykite savo klientų reisus ir laikykite sunkvežimius, vairuotojus ir dokumentus vienoje vietoje. Jokių procentų nuo reisų.",
@@ -607,7 +607,7 @@ const lt: LandingCopy = {
       text: "Įtraukite kliento reisą savo sunkvežimiui arba leiskite klientui užsakyti tiesiai jūsų sunkvežimiui. Iš užsakymo laiško sukuriamas juodraštis užsakyme nurodytam sunkvežimiui. Visa kaina – jūsų.",
     },
     {
-      title: "Vairuotojo programėlė 14 kalbų",
+      title: "Vairuotojo programėlė 15 kalbų",
       text: "Suomių, anglų, švedų, norvegų, danų, estų, latvių, lietuvių, lenkų, rusų, rumunų, vokiečių, nyderlandų ir prancūzų. Sustojimai, atvykimas, nuotraukos, parašas ir CMR skeneris – ir be ryšio.",
     },
     {
@@ -638,7 +638,7 @@ const lt: LandingCopy = {
     },
     {
       q: "Kokia kalba vairuotojas naudoja programėlę?",
-      a: "Savo: programėlė veikia 14 kalbų, o reiso žinutės automatiškai verčiamos į vairuotojo kalbą.",
+      a: "Savo: programėlė veikia 15 kalbų, o reiso žinutės automatiškai verčiamos į vairuotojo kalbą.",
     },
     {
       q: "Ar programėlė uoste veikia be ryšio?",
@@ -659,7 +659,7 @@ const lt: LandingCopy = {
   teaserEyebrow: "Priekabų keitimas",
   teaserTitle: "Puspriekabės uostuose",
   teaserText:
-    "Keitimo reisai iš uostų krovinių biržoje, savi klientai, vairuotojo programėlė 14 kalbų su CMR skeneriu, junginiai ir darbo laikas. Jokių procentų nuo reisų.",
+    "Keitimo reisai iš uostų krovinių biržoje, savi klientai, vairuotojo programėlė 15 kalbų su CMR skeneriu, junginiai ir darbo laikas. Jokių procentų nuo reisų.",
   teaserCta: "Skaityti daugiau",
   footerLink: "Priekabų keitimas uostuose",
   serviceType: "Vežėjo darbo platforma priekabų keitimui",
@@ -667,7 +667,7 @@ const lt: LandingCopy = {
     "Reisai iš uostų ir apylinkių krovinių biržoje",
     "Savų klientų reisai ir sekimo nuoroda klientui",
     "Užsakymo juodraštis iš el. laiško sunkvežimiui pagal valstybinį numerį",
-    "Vairuotojo programėlė 14 kalbų: sustojimai, nuotraukos, parašas, CMR skeneris, veikia be ryšio",
+    "Vairuotojo programėlė 15 kalbų: sustojimai, nuotraukos, parašas, CMR skeneris, veikia be ryšio",
     "Puspriekabės, junginiai ir didžiausios leidžiamosios masės pagal šalį",
     "GPS ir kuro integracijos",
     "Darbo laikas, vairuotojo atlyginimas ir sunkvežimio pelningumas",
@@ -677,7 +677,7 @@ const lt: LandingCopy = {
 const pl: LandingCopy = {
   metaTitle: "Wymiana naczep w portach: zlecenia, kierowcy, flota",
   metaDescription:
-    "Do wymian naczep: zlecenia z portów z giełdy ładunków, własni klienci, aplikacja kierowcy w 14 językach i listy przewozowe. Pierwszy pojazd gratis.",
+    "Do wymian naczep: zlecenia z portów z giełdy ładunków, własni klienci, aplikacja kierowcy w 15 językach i listy przewozowe. Pierwszy pojazd gratis.",
   eyebrow: "Wymiana naczep w portach",
   title: "Naczepy z portu do klienta bez papierologii",
   lede: "Bierz z giełdy ładunków zlecenia wymiany naczep w portach takich jak Vuosaari, Muuga, Kapellskär, Travemünde i Gdynia, obsługuj zlecenia własnych klientów i trzymaj pojazdy, kierowców i dokumenty w jednym miejscu. Bez prowizji od przewozów.",
@@ -717,7 +717,7 @@ const pl: LandingCopy = {
       text: "Dodaj zlecenie klienta do własnego pojazdu albo pozwól klientowi zamawiać bezpośrednio do Twojego pojazdu. Z e-maila ze zleceniem powstaje szkic dla pojazdu wskazanego w zleceniu. Cała cena jest Twoja.",
     },
     {
-      title: "Aplikacja kierowcy w 14 językach",
+      title: "Aplikacja kierowcy w 15 językach",
       text: "Fiński, angielski, szwedzki, norweski, duński, estoński, łotewski, litewski, polski, rosyjski, rumuński, niemiecki, niderlandzki i francuski. Punkty trasy, przyjazd, zdjęcia, podpis i skaner listów przewozowych – także bez zasięgu.",
     },
     {
@@ -748,7 +748,7 @@ const pl: LandingCopy = {
     },
     {
       q: "W jakim języku kierowca korzysta z aplikacji?",
-      a: "We własnym: aplikacja działa w 14 językach, a wiadomości dotyczące przewozu są automatycznie tłumaczone na język kierowcy.",
+      a: "We własnym: aplikacja działa w 15 językach, a wiadomości dotyczące przewozu są automatycznie tłumaczone na język kierowcy.",
     },
     {
       q: "Czy aplikacja działa w porcie bez zasięgu?",
@@ -769,7 +769,7 @@ const pl: LandingCopy = {
   teaserEyebrow: "Wymiana naczep",
   teaserTitle: "Naczepy w portach",
   teaserText:
-    "Zlecenia wymiany naczep w portach z giełdy ładunków, własni klienci, aplikacja kierowcy w 14 językach ze skanerem listów przewozowych, zestawy i czas pracy. Bez prowizji od przewozów.",
+    "Zlecenia wymiany naczep w portach z giełdy ładunków, własni klienci, aplikacja kierowcy w 15 językach ze skanerem listów przewozowych, zestawy i czas pracy. Bez prowizji od przewozów.",
   teaserCta: "Czytaj więcej",
   footerLink: "Wymiana naczep w portach",
   serviceType: "Platforma dla przewoźników do wymiany naczep",
@@ -777,7 +777,7 @@ const pl: LandingCopy = {
     "Zlecenia z portów i z okolicy z giełdy ładunków",
     "Zlecenia własnych klientów i link do śledzenia dla klienta",
     "Szkic zlecenia z e-maila dla pojazdu według numeru rejestracyjnego",
-    "Aplikacja kierowcy w 14 językach: punkty trasy, zdjęcia, podpis, skaner listów przewozowych, działa bez zasięgu",
+    "Aplikacja kierowcy w 15 językach: punkty trasy, zdjęcia, podpis, skaner listów przewozowych, działa bez zasięgu",
     "Naczepy, zestawy i dopuszczalne masy całkowite według kraju",
     "Integracje GPS i paliwowe",
     "Czas pracy, wynagrodzenie i rentowność pojazdu",
@@ -787,7 +787,7 @@ const pl: LandingCopy = {
 const de: LandingCopy = {
   metaTitle: "Trailertausch in Häfen: Aufträge, Fahrer, Fuhrpark",
   metaDescription:
-    "Für den Trailertausch: Hafenaufträge aus der Frachtenbörse, eigene Kunden, Fahrer-App in 14 Sprachen und Frachtbriefe. Erster Lkw kostenlos.",
+    "Für den Trailertausch: Hafenaufträge aus der Frachtenbörse, eigene Kunden, Fahrer-App in 15 Sprachen und Frachtbriefe. Erster Lkw kostenlos.",
   eyebrow: "Trailertausch in Häfen",
   title: "Auflieger vom Hafen zum Kunden – ohne Papierkram",
   lede: "Übernehmen Sie Tauschaufträge aus der Frachtenbörse in Häfen wie Vuosaari, Muuga, Kapellskär, Travemünde und Gdynia, fahren Sie die Aufträge Ihrer eigenen Kunden und behalten Sie Lkw, Fahrer und Papiere an einem Ort. Keine Prozente auf Aufträge.",
@@ -827,7 +827,7 @@ const de: LandingCopy = {
       text: "Legen Sie den Auftrag eines Kunden für Ihren eigenen Lkw an oder lassen Sie den Kunden direkt bei Ihrem Lkw bestellen. Aus einer Auftrags-E-Mail wird ein Entwurf für den im Auftrag genannten Lkw. Der volle Preis gehört Ihnen.",
     },
     {
-      title: "Fahrer-App in 14 Sprachen",
+      title: "Fahrer-App in 15 Sprachen",
       text: "Finnisch, Englisch, Schwedisch, Norwegisch, Dänisch, Estnisch, Lettisch, Litauisch, Polnisch, Russisch, Rumänisch, Deutsch, Niederländisch und Französisch. Stopps, Ankunft, Fotos, Unterschrift und Frachtbrief-Scanner – auch offline.",
     },
     {
@@ -858,7 +858,7 @@ const de: LandingCopy = {
     },
     {
       q: "In welcher Sprache nutzt der Fahrer die App?",
-      a: "In seiner eigenen: Die App gibt es in 14 Sprachen, und Nachrichten zum Auftrag werden automatisch in die Sprache des Fahrers übersetzt.",
+      a: "In seiner eigenen: Die App gibt es in 15 Sprachen, und Nachrichten zum Auftrag werden automatisch in die Sprache des Fahrers übersetzt.",
     },
     {
       q: "Funktioniert die App im Hafen ohne Netz?",
@@ -879,7 +879,7 @@ const de: LandingCopy = {
   teaserEyebrow: "Trailertausch",
   teaserTitle: "Trailertausch in Häfen",
   teaserText:
-    "Tauschaufträge in Häfen aus der Frachtenbörse, eigene Kunden, Fahrer-App in 14 Sprachen mit Frachtbrief-Scanner, Kombinationen und Arbeitszeiten. Keine Prozente auf Aufträge.",
+    "Tauschaufträge in Häfen aus der Frachtenbörse, eigene Kunden, Fahrer-App in 15 Sprachen mit Frachtbrief-Scanner, Kombinationen und Arbeitszeiten. Keine Prozente auf Aufträge.",
   teaserCta: "Mehr erfahren",
   footerLink: "Trailertausch in Häfen",
   serviceType: "Arbeitsplattform für Transportunternehmen im Trailertausch",
@@ -887,7 +887,7 @@ const de: LandingCopy = {
     "Aufträge in Häfen und in der Umgebung aus der Frachtenbörse",
     "Aufträge eigener Kunden und Tracking-Link für den Kunden",
     "Auftragsentwurf aus E-Mail für den Lkw mit dem genannten Kennzeichen",
-    "Fahrer-App in 14 Sprachen: Stopps, Fotos, Unterschrift, Frachtbrief-Scanner, funktioniert offline",
+    "Fahrer-App in 15 Sprachen: Stopps, Fotos, Unterschrift, Frachtbrief-Scanner, funktioniert offline",
     "Auflieger, Kombinationen und zulässige Gesamtgewichte je Land",
     "GPS- und Kraftstoff-Integrationen",
     "Arbeitszeit, Fahrerlohn und Rentabilität je Lkw",
@@ -897,7 +897,7 @@ const de: LandingCopy = {
 const ru: LandingCopy = {
   metaTitle: "Перецепка полуприцепов в портах: рейсы, водители, парк",
   metaDescription:
-    "Для перецепки полуприцепов: рейсы из портов с биржи грузов, свои клиенты, приложение водителя на 14 языках и накладные CMR. Первая машина бесплатно.",
+    "Для перецепки полуприцепов: рейсы из портов с биржи грузов, свои клиенты, приложение водителя на 15 языках и накладные CMR. Первая машина бесплатно.",
   eyebrow: "Перецепка полуприцепов в портах",
   title: "Полуприцепы из порта к клиенту без бумажной волокиты",
   lede: "Берите с биржи рейсы на перецепку в портах Вуосаари, Мууга, Капелльшер, Травемюнде, Гдыня и других, возите заказы своих клиентов и держите машины, водителей и документы в одном месте. Никаких процентов с рейсов.",
@@ -937,7 +937,7 @@ const ru: LandingCopy = {
       text: "Добавьте рейс клиента на свою машину или дайте клиенту заказывать напрямую на вашу машину. Письмо с заказом превращается в черновик для машины, указанной в заказе. Вся цена — ваша.",
     },
     {
-      title: "Приложение водителя на 14 языках",
+      title: "Приложение водителя на 15 языках",
       text: "Финский, английский, шведский, норвежский, датский, эстонский, латышский, литовский, польский, русский, румынский, немецкий, нидерландский и французский. Точки маршрута, прибытие, фото, подпись и сканер накладных — и без сети.",
     },
     {
@@ -968,7 +968,7 @@ const ru: LandingCopy = {
     },
     {
       q: "На каком языке водитель работает в приложении?",
-      a: "На своём: приложение работает на 14 языках, а сообщения по рейсу автоматически переводятся на язык водителя.",
+      a: "На своём: приложение работает на 15 языках, а сообщения по рейсу автоматически переводятся на язык водителя.",
     },
     {
       q: "Работает ли приложение в порту без сети?",
@@ -989,7 +989,7 @@ const ru: LandingCopy = {
   teaserEyebrow: "Перецепка полуприцепов",
   teaserTitle: "Полуприцепы в портах",
   teaserText:
-    "Рейсы на перецепку в портах с биржи, свои клиенты, приложение водителя на 14 языках со сканером накладных, сцепки и рабочее время. Никаких процентов с рейсов.",
+    "Рейсы на перецепку в портах с биржи, свои клиенты, приложение водителя на 15 языках со сканером накладных, сцепки и рабочее время. Никаких процентов с рейсов.",
   teaserCta: "Подробнее",
   footerLink: "Перецепка полуприцепов в портах",
   serviceType: "Рабочая платформа перевозчика для перецепки полуприцепов",
@@ -997,7 +997,7 @@ const ru: LandingCopy = {
     "Рейсы с биржи в портах и рядом с вашими машинами",
     "Рейсы своих клиентов и ссылка отслеживания для клиента",
     "Черновик заказа из письма для машины по госномеру",
-    "Приложение водителя на 14 языках: точки маршрута, фото, подпись, сканер накладных, работает без сети",
+    "Приложение водителя на 15 языках: точки маршрута, фото, подпись, сканер накладных, работает без сети",
     "Полуприцепы, сцепки и максимальные разрешённые массы по странам",
     "Интеграции GPS и топлива",
     "Рабочее время, зарплата и рентабельность машины",
@@ -1008,7 +1008,7 @@ const ru: LandingCopy = {
 const ro: LandingCopy = {
   metaTitle: "Schimb de semiremorci în porturi: comenzi, șoferi, flotă",
   metaDescription:
-    "Pentru transportatorii care fac schimb de semiremorci: comenzi în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 14 limbi, CMR și ansambluri. Primul camion este gratuit.",
+    "Pentru transportatorii care fac schimb de semiremorci: comenzi în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 15 limbi, CMR și ansambluri. Primul camion este gratuit.",
   eyebrow: "Schimb de semiremorci în porturi",
   title: "Semiremorci din port la client, fără hârtii",
   lede: "Preluați de pe bursa de transport comenzi de schimb de semiremorci în porturi precum Vuosaari, Muuga, Kapellskär, Travemünde și Gdynia, gestionați comenzile clienților proprii și țineți camioanele, șoferii și documentele într-un singur loc. Fără procent din nicio comandă.",
@@ -1048,7 +1048,7 @@ const ro: LandingCopy = {
       text: "Adăugați comanda unui client la propriul camion sau lăsați clientul să comande direct către acesta. Un e-mail cu comanda devine ciornă pentru camionul menționat în comandă. Întregul preț rămâne la dumneavoastră.",
     },
     {
-      title: "Aplicație pentru șoferi în 14 limbi",
+      title: "Aplicație pentru șoferi în 15 limbi",
       text: "Finlandeză, engleză, suedeză, norvegiană, daneză, estonă, letonă, lituaniană, poloneză, rusă, română, germană, neerlandeză și franceză. Puncte de oprire, sosire, fotografii, semnătură și scaner CMR – și fără conexiune.",
     },
     {
@@ -1079,7 +1079,7 @@ const ro: LandingCopy = {
     },
     {
       q: "În ce limbă lucrează șoferul?",
-      a: "În limba sa: aplicația funcționează în 14 limbi, iar mesajele din comandă sunt traduse automat în limba șoferului.",
+      a: "În limba sa: aplicația funcționează în 15 limbi, iar mesajele din comandă sunt traduse automat în limba șoferului.",
     },
     {
       q: "Funcționează aplicația în port fără conexiune?",
@@ -1100,7 +1100,7 @@ const ro: LandingCopy = {
   teaserEyebrow: "Schimb de semiremorci",
   teaserTitle: "Schimb de semiremorci în porturi",
   teaserText:
-    "Comenzi de schimb în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 14 limbi cu scaner CMR, ansambluri și timp de lucru. Fără procent din comenzi.",
+    "Comenzi de schimb în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 15 limbi cu scaner CMR, ansambluri și timp de lucru. Fără procent din comenzi.",
   teaserCta: "Aflați mai multe",
   footerLink: "Schimb de semiremorci în porturi",
   serviceType: "Platformă pentru transportatorii care fac schimb de semiremorci",
@@ -1108,7 +1108,7 @@ const ro: LandingCopy = {
     "Comenzi de pe bursa de transport în porturi și în apropierea camioanelor dumneavoastră",
     "Comenzi ale clienților proprii și link de urmărire pentru client",
     "Ciornă de comandă din e-mail pentru camionul identificat după numărul de înmatriculare",
-    "Aplicație pentru șoferi în 14 limbi: puncte de oprire, fotografii, semnătură, scaner CMR, funcționează fără conexiune",
+    "Aplicație pentru șoferi în 15 limbi: puncte de oprire, fotografii, semnătură, scaner CMR, funcționează fără conexiune",
     "Semiremorci, ansambluri și mase maxime pe țări",
     "Integrări GPS și de combustibil",
     "Timp de lucru, salariul șoferului și profit pe camion",
@@ -1119,7 +1119,7 @@ const ro: LandingCopy = {
 const nl: LandingCopy = {
   metaTitle: "Trailerwissels in havens: ritten, chauffeurs, wagenpark",
   metaDescription:
-    "Voor vervoerders met trailerwissels: havenritten van de vrachtbeurs, je eigen klanten, een chauffeursapp in 14 talen, CMR-vrachtbrieven en combinaties. Eerste truck gratis.",
+    "Voor vervoerders met trailerwissels: havenritten van de vrachtbeurs, je eigen klanten, een chauffeursapp in 15 talen, CMR-vrachtbrieven en combinaties. Eerste truck gratis.",
   eyebrow: "Trailerwissels in havens",
   title: "Opleggers van haven naar klant, zonder papierwerk",
   lede: "Pak wisselritten van de vrachtbeurs in havens zoals Vuosaari, Muuga, Kapellskär, Travemünde en Gdynia, rijd de ritten van je eigen klanten en houd trucks, chauffeurs en papieren op één plek. Geen percentage op welke rit dan ook.",
@@ -1159,7 +1159,7 @@ const nl: LandingCopy = {
       text: "Zet de rit van een klant op je eigen truck, of laat de klant er rechtstreeks bij bestellen. Een ordermail wordt een concept voor de truck die in de order staat. De hele prijs is voor jou.",
     },
     {
-      title: "Chauffeursapp in 14 talen",
+      title: "Chauffeursapp in 15 talen",
       text: "Fins, Engels, Zweeds, Noors, Deens, Ests, Lets, Litouws, Pools, Russisch, Roemeens, Duits, Nederlands en Frans. Stops, aankomst, foto’s, handtekening en een CMR-scanner – ook offline.",
     },
     {
@@ -1190,7 +1190,7 @@ const nl: LandingCopy = {
     },
     {
       q: "In welke taal werkt de chauffeur?",
-      a: "In zijn eigen taal: de app werkt in 14 talen, en berichten over de rit worden automatisch vertaald in de taal van de chauffeur.",
+      a: "In zijn eigen taal: de app werkt in 15 talen, en berichten over de rit worden automatisch vertaald in de taal van de chauffeur.",
     },
     {
       q: "Werkt de app in de haven zonder verbinding?",
@@ -1211,7 +1211,7 @@ const nl: LandingCopy = {
   teaserEyebrow: "Trailerwissels",
   teaserTitle: "Trailerwissels in havens",
   teaserText:
-    "Wisselritten in havens van de vrachtbeurs, je eigen klanten, een chauffeursapp in 14 talen met CMR-scanner, combinaties en arbeidstijd. Geen percentage op ritten.",
+    "Wisselritten in havens van de vrachtbeurs, je eigen klanten, een chauffeursapp in 15 talen met CMR-scanner, combinaties en arbeidstijd. Geen percentage op ritten.",
   teaserCta: "Lees meer",
   footerLink: "Trailerwissels in havens",
   serviceType: "Platform voor vervoerders met trailerwissels",
@@ -1219,7 +1219,7 @@ const nl: LandingCopy = {
     "Ritten van de vrachtbeurs in havens en in de buurt van je trucks",
     "Ritten van eigen klanten en een volglink voor de klant",
     "Orderconcept uit e-mail voor de truck met het genoemde kenteken",
-    "Chauffeursapp in 14 talen: stops, foto’s, handtekening, CMR-scanner, werkt offline",
+    "Chauffeursapp in 15 talen: stops, foto’s, handtekening, CMR-scanner, werkt offline",
     "Opleggers, combinaties en maximale gewichten per land",
     "GPS- en brandstofintegraties",
     "Arbeidstijd, chauffeursloon en winst per truck",
@@ -1230,7 +1230,7 @@ const nl: LandingCopy = {
 const fr: LandingCopy = {
   metaTitle: "Échanges de remorques dans les ports : courses, chauffeurs, flotte",
   metaDescription:
-    "Pour les transporteurs d’échanges de remorques : courses portuaires sur la bourse de fret, vos propres clients, une application chauffeur en 14 langues, lettres de voiture CMR et ensembles. Premier camion gratuit.",
+    "Pour les transporteurs d’échanges de remorques : courses portuaires sur la bourse de fret, vos propres clients, une application chauffeur en 15 langues, lettres de voiture CMR et ensembles. Premier camion gratuit.",
   eyebrow: "Échanges de remorques dans les ports",
   title: "Des remorques du port au client, sans paperasse",
   lede: "Prenez des courses d’échange sur la bourse de fret dans des ports comme Vuosaari, Muuga, Kapellskär, Travemünde et Gdynia, réalisez les courses de vos propres clients et gardez camions, chauffeurs et documents au même endroit. Aucun pourcentage sur aucune course.",
@@ -1270,7 +1270,7 @@ const fr: LandingCopy = {
       text: "Affectez la course d’un client à votre propre camion, ou laissez le client commander directement pour ce camion. Un e-mail de commande devient un brouillon pour le camion indiqué dans la commande. Le prix entier vous revient.",
     },
     {
-      title: "Application chauffeur en 14 langues",
+      title: "Application chauffeur en 15 langues",
       text: "Finnois, anglais, suédois, norvégien, danois, estonien, letton, lituanien, polonais, russe, roumain, allemand, néerlandais et français. Arrêts, arrivée, photos, signature et scanner CMR – même hors ligne.",
     },
     {
@@ -1301,7 +1301,7 @@ const fr: LandingCopy = {
     },
     {
       q: "Dans quelle langue le chauffeur travaille-t-il ?",
-      a: "Dans la sienne : l’application fonctionne en 14 langues, et les messages de la course sont traduits automatiquement dans la langue du chauffeur.",
+      a: "Dans la sienne : l’application fonctionne en 15 langues, et les messages de la course sont traduits automatiquement dans la langue du chauffeur.",
     },
     {
       q: "L’application fonctionne-t-elle au port sans connexion ?",
@@ -1322,7 +1322,7 @@ const fr: LandingCopy = {
   teaserEyebrow: "Échanges de remorques",
   teaserTitle: "Échanges de remorques dans les ports",
   teaserText:
-    "Courses d’échange dans les ports sur la bourse de fret, vos propres clients, une application chauffeur en 14 langues avec scanner CMR, ensembles et temps de travail. Aucun pourcentage sur les courses.",
+    "Courses d’échange dans les ports sur la bourse de fret, vos propres clients, une application chauffeur en 15 langues avec scanner CMR, ensembles et temps de travail. Aucun pourcentage sur les courses.",
   teaserCta: "En savoir plus",
   footerLink: "Échanges de remorques dans les ports",
   serviceType: "Plateforme pour les transporteurs d’échanges de remorques",
@@ -1330,10 +1330,120 @@ const fr: LandingCopy = {
     "Courses de la bourse de fret dans les ports et près de vos camions",
     "Courses de vos propres clients et lien de suivi pour le client",
     "Brouillon de commande à partir d’un e-mail pour le camion identifié par son immatriculation",
-    "Application chauffeur en 14 langues : arrêts, photos, signature, scanner CMR, fonctionne hors ligne",
+    "Application chauffeur en 15 langues : arrêts, photos, signature, scanner CMR, fonctionne hors ligne",
     "Remorques, ensembles et poids maximaux par pays",
     "Intégrations GPS et carburant",
     "Temps de travail, salaire du chauffeur et rentabilité par camion",
+  ],
+};
+
+const cs: LandingCopy = {
+  metaTitle: "Výměny návěsů v přístavech: jízdy, řidiči, vozy",
+  metaDescription:
+    "Pro dopravce s výměnami návěsů: přístavní jízdy z burzy, vlastní zákazníci, aplikace pro řidiče ve 15 jazycích, CMR a soupravy. První vozidlo zdarma.",
+  eyebrow: "Výměny návěsů v přístavech",
+  title: "Návěsy z přístavu k zákazníkovi, bez papírování",
+  lede: "Berte výměny návěsů z burzy nákladů v přístavech jako Vuosaari, Muuga, Kapellskär, Travemünde nebo Gdyně, jezděte pro své vlastní zákazníky a mějte kamiony, řidiče i doklady na jednom místě. Žádná procenta z žádné jízdy.",
+  ctaApply: "Připojit se k RAHTIS",
+  ctaSignIn: "Přihlásit se",
+  dayTitle: "Jak probíhá výměna",
+  day: [
+    {
+      title: "Přijetí jízdy",
+      text: "Z burzy nákladů poblíž vašich kamionů, od vlastního zákazníka nebo z e-mailu s objednávkou. Z objednávky e-mailem vznikne koncept pro kamion, jehož registrační značka je v ní uvedena.",
+    },
+    {
+      title: "Předání řidiči",
+      text: "Zastávky popořadě v aplikaci pro řidiče, včetně registrační značky návěsu. Zprávy k jízdě se překládají do jazyka řidiče.",
+    },
+    {
+      title: "Vyzvednutí v přístavu",
+      text: "Řidič označí příjezd, vyfotí návěs a naskenuje nákladní list. Aplikace funguje i bez připojení v areálu přístavu.",
+    },
+    {
+      title: "Doručení",
+      text: "Příjezd, vykládka, podpis a v případě potřeby fotky poškození. Váš vlastní zákazník sleduje jízdu přes odkaz pro sledování.",
+    },
+    {
+      title: "Uzavření jízdy",
+      text: "Pracovní doba a odhad mzdy pro řidiče, tržby a náklady do ziskovosti kamionu. Týdenní report jízd, výdělků a dokladů.",
+    },
+  ],
+  featuresTitle: "Co získáte",
+  features: [
+    {
+      title: "Jízdy v přístavech",
+      text: "Burza nákladů ukazuje volné jízdy tam, kde jsou vaše kamiony, seřazené podle prázdných kilometrů. Přístavy v celé oblasti působnosti, například Vuosaari a Turku, Muuga a Paldiski, Riga, Klaipėda, Kapellskär a Göteborg, Oslo, Kodaň, Gdyně, Travemünde a Rostock.",
+    },
+    {
+      title: "Vaši vlastní zákazníci",
+      text: "Přidejte jízdu zákazníka svému kamionu, nebo nechte zákazníka objednávat přímo u něj. E-mail s objednávkou se změní v koncept pro kamion uvedený v objednávce. Celá cena je vaše.",
+    },
+    {
+      title: "Aplikace pro řidiče ve 15 jazycích",
+      text: "Finština, angličtina, švédština, norština, dánština, estonština, lotyština, litevština, polština, ruština, rumunština, němčina, nizozemština a francouzština. Zastávky, příjezd, fotky, podpis a skener CMR – i offline.",
+    },
+    {
+      title: "Návěsy a soupravy",
+      text: "Tahače, návěsy a kontejnerové podvozky. Maximální hmotnost soupravy podle země a užitečné zatížení se počítají z vašich vlastních vozidel a každá jízda se se soupravou porovná.",
+    },
+    {
+      title: "GPS a palivo",
+      text: "Poloha z vašeho vlastního sledovacího systému, integrace v pilotním provozu: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara nebo Webfleet; ABAX připravujeme. Palivo z výpisu palivové karty, záznamů řidiče a GPS.",
+    },
+    {
+      title: "Pracovní doba, mzda a zisk",
+      text: "Směny a přestávky z aplikace; odhad mzdy za kilometr, za hodinu, podle tabulek finské kolektivní smlouvy nebo jako dohodnutá čistá mzda. Zisk na kamion: tržby minus palivo, mzdy a fixní náklady.",
+    },
+  ],
+  priceTitle: "Cena",
+  priceText:
+    "První vozidlo zdarma, každé další používané vozidlo {price} (bez DPH) měsíčně. Žádná procenta z jízd z burzy ani z jízd pro vlastní zákazníky. První měsíc zdarma.",
+  faqTitle: "Časté dotazy",
+  faq: [
+    {
+      q: "Které přístavy RAHTIS zná?",
+      a: "Ve všech jedenácti zemích. Například ve Finsku Helsinky Vuosaari, Hanko, Turku a HaminaKotka; v Estonsku Muuga a Paldiski; v Lotyšsku Riga a Ventspils; v Litvě Klaipėda; ve Švédsku Kapellskär, Stockholm a Göteborg; v Norsku Oslo; v Dánsku Kodaň a Esbjerg; v Polsku Gdyně a Svinoústí; v Německu Travemünde, Rostock, Kiel a kontejnerové terminály v Hamburku; v Belgii Antverpy a Zeebrugge; a v Nizozemsku Rotterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden a Amsterdam.",
+    },
+    {
+      q: "Berete procenta z jízd?",
+      a: "Ne. Ani z jízd z burzy nákladů, ani z jízd pro vlastní zákazníky. Smlouvu uzavíráte přímo s objednatelem, který platí vám.",
+    },
+    {
+      q: "V jakém jazyce řidič pracuje?",
+      a: "Ve svém vlastním: aplikace funguje ve 15 jazycích a zprávy k jízdě se do jazyka řidiče překládají automaticky.",
+    },
+    {
+      q: "Funguje aplikace v přístavu i bez připojení?",
+      a: "Ano. Příjezd, zastávky, fotky a podpis se uloží v telefonu a odešlou se, jakmile se připojení obnoví. Sken nákladního listu se převede do PDF přímo v telefonu.",
+    },
+    {
+      q: "Může zákazník objednávat přímo u mého kamionu?",
+      a: "Ano. Vaše firma má vlastní e-mailovou adresu pro objednávky: e-mail zákazníka s objednávkou (text, PDF nebo fotka) se změní v koncept pro kamion uvedený v objednávce. Pozdější e-mail se stejným číslem objednávky se zobrazí jako změna, kterou přijmete nebo odmítnete.",
+    },
+    {
+      q: "Kolik to stojí?",
+      a: "První vozidlo je zdarma. Každé další používané vozidlo stojí {price} (bez DPH) měsíčně. Od {from} vozidel je cena na dotaz. Sleva {discount} % při platbě na rok předem. První měsíc je zdarma.",
+    },
+  ],
+  finalTitle: "Vezměte svou první výměnu",
+  finalText:
+    "Přidejte kamion a řidiče a podívejte se na jízdy v přístavech. První měsíc je zdarma.",
+  teaserEyebrow: "Výměny návěsů",
+  teaserTitle: "Výměny návěsů v přístavech",
+  teaserText:
+    "Přístavní výměny z burzy nákladů, vlastní zákazníci, aplikace pro řidiče ve 15 jazycích se skenerem CMR, soupravy a pracovní doba. Žádná procenta z jízd.",
+  teaserCta: "Více informací",
+  footerLink: "Výměny návěsů v přístavech",
+  serviceType: "Platforma pro dopravce s výměnami návěsů",
+  features_ld: [
+    "Jízdy z burzy nákladů v přístavech a poblíž vašich kamionů",
+    "Jízdy vlastních zákazníků a odkaz pro sledování pro zákazníka",
+    "Koncept zakázky z e-mailu pro kamion určený registrační značkou",
+    "Aplikace pro řidiče ve 15 jazycích: zastávky, fotky, podpis, skener CMR, funguje offline",
+    "Návěsy, soupravy a maximální hmotnosti podle země",
+    "Integrace GPS a paliva",
+    "Pracovní doba, mzda řidiče a zisk na kamion",
   ],
 };
 
@@ -1350,6 +1460,7 @@ export const TRAILER_SWAP: Record<Locale, LandingCopy> = {
   fr,
   ru,
   ro,
+  cs,
 };
 
 /** Адрес страницы: финский слаг у финского, английский у остальных. */

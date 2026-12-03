@@ -4,7 +4,7 @@
  * Без импортов: проверяется node --test.
  */
 
-export const REGISTRATION_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'NL', 'AT', 'LU'] as const;
+export const REGISTRATION_COUNTRIES = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'NL', 'AT', 'LU', 'CZ'] as const;
 export type RegistrationCountry = (typeof REGISTRATION_COUNTRIES)[number];
 
 /** Название регистрации на языке страны — так его ищут в своих бумагах. */
@@ -23,6 +23,8 @@ export const REGISTRATION_LABEL: Record<RegistrationCountry, string> = {
   /* AT, LU — 26.11.2026; названия по первоисточнику не подтверждены. */
   AT: 'Erlaubnis als Abfallsammler (§ 24a AWG 2002) / GLN im EDM',
   LU: 'Autorisation de collecteur-transporteur de déchets (Administration de l’environnement)',
+  /* CZ — 03.12.2026: ohlášení, не разрешение (zákon 541/2020 Sb. § 95, 96); вид номера не подтверждён — без проверки. */
+  CZ: 'Ohlášení činnosti dopravce odpadů (krajský úřad, § 95 zákona č. 541/2020 Sb.)',
 };
 
 export type WasteRegistrations = Partial<Record<RegistrationCountry, string>>;

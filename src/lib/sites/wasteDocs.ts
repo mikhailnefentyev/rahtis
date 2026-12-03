@@ -27,8 +27,8 @@
  * законный документ.
  */
 
-export type SiteCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU';
-export const SITE_COUNTRIES: readonly SiteCountry[] = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL', 'AT', 'LU'];
+export type SiteCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ';
+export const SITE_COUNTRIES: readonly SiteCountry[] = ['FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ'];
 
 /**
  * Регион Бельгии по индексу объекта (25.11.2026). Регион в объекте не
@@ -189,6 +189,14 @@ const LABELS: Record<SiteCountry, Labels> = {
     ticket: 'Ticket de pesée', pending: 'En attente de la confirmation du chef de chantier',
     soil: 'Terres d’excavation', contaminated: 'Terres polluées', clean: 'Terres non polluées',
   },
+  /* CZ — 03.12.2026 (zákon 541/2020 Sb.); носителем не вычитано. */
+  CZ: {
+    holder: 'Původce / vlastník odpadu', carrier: 'Dopravce', receiver: 'Příjemce (zařízení)', time: 'Datum a čas přepravy',
+    from: 'Místo nakládky (stavba)', to: 'Místo určení (zařízení)', waste: 'Katalogové číslo a název odpadu', quantity: 'Množství',
+    holderOk: 'Potvrzení původce', carrierOk: 'Potvrzení dopravce', receiverOk: 'Potvrzení příjemce',
+    ticket: 'Vážní lístek', pending: 'Čeká na potvrzení stavbyvedoucího',
+    soil: 'Zemina', contaminated: 'Kontaminovaná zemina', clean: 'Nekontaminovaná zemina',
+  },
   DE: {
     holder: 'Abfallerzeuger / Besitzer', carrier: 'Beförderer', receiver: 'Annahmestelle', time: 'Datum und Uhrzeit der Fuhre',
     from: 'Anfallstelle (Baustelle)', to: 'Verbleib (Annahmestelle)', waste: 'Abfallschlüssel und Bezeichnung', quantity: 'Menge',
@@ -233,7 +241,7 @@ export type WasteDoc = {
   state: StateSystem | null;
   /** Строки для номеров, которых у нас нет (25.11.2026). */
   blanks: readonly BlankField[];
-  /** Язык подписей и названий груза: у BE 'nl' или 'fr' по региону, AT 'de', LU 'fr', иначе код страны строчными. */
+  /** Язык подписей и названий груза: у BE 'nl' или 'fr' по региону, AT 'de', LU 'fr', CZ 'cs', иначе код страны строчными. */
   lang: string;
   /** Регион Бельгии, по которому выбран документ; null — не определён или не BE. */
   region: BeRegion | null;
@@ -250,6 +258,7 @@ const SYSTEMS = {
   BE_WAL: { name: 'Walterre', url: 'https://www.walterre.be' },
   BE_BXL: { name: 'Bruxelles Environnement', url: 'https://environnement.brussels' },
   AT: { name: 'EDM (Elektronisches Datenmanagement)', url: 'https://edm.gv.at' },
+  CZ: { name: 'ISPOP / SEPNO', url: 'https://www.ispop.cz' },
 } as const;
 
 /** Уточнения к документу: груз и адрес объекта (25.11.2026). */
@@ -277,7 +286,7 @@ export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: strin
   const french = region === 'WAL' || region === 'BXL';
   const labels = french ? LABELS_BE_FR : LABELS[country];
   /* AT — немецкий, LU — французский (26.11.2026): своего языка интерфейса у них нет. */
-  const lang = country === 'BE' ? (french ? 'fr' : 'nl') : country === 'AT' ? 'de' : country === 'LU' ? 'fr' : country.toLowerCase();
+  const lang = country === 'BE' ? (french ? 'fr' : 'nl') : country === 'AT' ? 'de' : country === 'LU' ? 'fr' : country === 'CZ' ? 'cs' : country.toLowerCase();
   const base = { country, labels, lang, region };
   const print = (title: string, titleEn: string, law: string, note: WasteDoc['note'] = null, blanks: readonly BlankField[] = []): WasteDoc => ({
     ...base, mode: 'PRINT', title, titleEn, law, note, state: null, blanks,
@@ -424,6 +433,22 @@ export function wasteDocFor(country: SiteCountry, hazardous: boolean, day: strin
         local: 'La fiche enregistre le chargement, le poids et le destinataire. Vérifiez auprès de l’Administration de l’environnement l’autorisation requise pour collecter ou transporter les déchets d’autrui et le document qui accompagne les terres d’excavation. Cette fiche ne remplace pas un document réglementaire.',
         en: 'This record shows the load, weight and receiver. Check with the Environment Agency (Administration de l’environnement) which permit is needed to collect or transport other parties’ waste and which document must accompany excavated soil. This record does not replace a regulatory document.',
       });
+    /*
+     * Чехия (03.12.2026, docs/countries/cz.md раздел 7; zákon 541/2020 Sb.):
+     * любой отход едет с бумажным dokladem (§ 46 odst. 2) — наш документ его
+     * содержит; опасный — ещё ohlašovací list в ISPOP (SEPNO) до начала
+     * перевозки (§ 78, 79). Грунт, использованный на той же стройке, — не
+     * отход (§ 2 odst. 1 písm. e).
+     */
+    case 'CZ':
+      return hazardous
+        ? state('Ohlašovací list pro přepravu nebezpečných odpadů', 'Hazardous waste transport notification', 'Zákon č. 541/2020 Sb., § 78 a 79', SYSTEMS.CZ,
+            'Nebezpečný odpad: odesílatel podává ohlašovací list v ISPOP (SEPNO) před zahájením přepravy a s nákladem jede doklad s jeho číslem. RAHTIS do ISPOP zatím nepodává – údaje níže zadejte v ISPOP.',
+            'Hazardous waste: the sender files the notification in ISPOP (SEPNO) before transport starts, and a document with its number travels with the load. RAHTIS does not submit to ISPOP yet – enter the data below.')
+        : print('Doklad o přepravě odpadu', 'Waste transport document', 'Zákon č. 541/2020 Sb., § 46 odst. 2', {
+            local: 'Doklad jede s nákladem po celou dobu přepravy a uchovává se 5 let. Vozidlo musí nést tabulky s písmenem „A“ (vyhláška č. 273/2021 Sb., § 17). Dopravce odpadů musí zahájení činnosti předem ohlásit krajskému úřadu (§ 95). Nekontaminovaná zemina použitá na téže stavbě není odpad.',
+            en: 'The document travels with the load for the whole trip and is kept for 5 years. The vehicle must carry “A” plates (Decree 273/2021, § 17). A waste carrier must notify the regional authority before starting (§ 95). Clean soil reused on the same site is not waste.',
+          });
     case 'PL':
       return state('Karta przekazania odpadów (KPO)', 'Waste transfer card (KPO)', 'Ustawa o odpadach, art. 67 i 69', SYSTEMS.PL,
         'KPO tworzy się wyłącznie w BDO przed rozpoczęciem transportu; wydruk z RAHTIS nie zastępuje karty. RAHTIS nie łączy się jeszcze z BDO – wpisz dane poniżej w BDO.',

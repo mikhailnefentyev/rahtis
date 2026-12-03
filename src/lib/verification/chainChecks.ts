@@ -22,9 +22,15 @@
  *        командирования иностранного перевозчика (LSD-BG, IMI);
  *   LU — RCS (LBR), VIES, autorisation d'établissement и licence
  *        communautaire, декларация командирования (IMI).
+ *
+ * Чехия (03.12.2026, docs/countries/cz.md § 6): ARES, реестр плательщиков
+ * DPH — nespolehlivý plátce и опубликованный счёт (заказчик ручается за
+ * неуплаченный НДС поставщика, § 109 zákona 235/2004 Sb.), инсолвенция
+ * (ISIR), лицензия перевозчика (RPSD Ministerstva dopravy), декларация
+ * командирования иностранного перевозчика (IMI).
  */
 
-export type ChainCountry = 'BE' | 'NL' | 'AT' | 'LU';
+export type ChainCountry = 'BE' | 'NL' | 'AT' | 'LU' | 'CZ';
 
 export type ChainCheckId =
   | 'BE_KBO'
@@ -45,7 +51,12 @@ export type ChainCheckId =
   | 'LU_RCS'
   | 'LU_VIES'
   | 'LU_LICENCE'
-  | 'LU_POSTING';
+  | 'LU_POSTING'
+  | 'CZ_ARES'
+  | 'CZ_VAT'
+  | 'CZ_INSOLVENCY'
+  | 'CZ_LICENCE'
+  | 'CZ_POSTING';
 
 export type ChainCheck = {
   id: ChainCheckId;
@@ -56,7 +67,7 @@ export type ChainCheck = {
 };
 
 export function chainCountry(country: string | null | undefined): ChainCountry | null {
-  return country === 'BE' || country === 'NL' || country === 'AT' || country === 'LU' ? country : null;
+  return country === 'BE' || country === 'NL' || country === 'AT' || country === 'LU' || country === 'CZ' ? country : null;
 }
 
 const VIES = 'https://ec.europa.eu/taxation_customs/vies/';
@@ -113,6 +124,16 @@ export function chainChecksFor(country: string | null | undefined, businessId?: 
       { id: 'LU_VIES', url: VIES, earthworks: false },
       { id: 'LU_LICENCE', url: 'https://guichet.public.lu', earthworks: false },
       { id: 'LU_POSTING', url: 'https://www.postingdeclaration.eu', earthworks: false },
+    ];
+  }
+  if (c === 'CZ') {
+    const ico = /^\d{1,8}$/.test(id) ? id.padStart(8, '0') : null;
+    return [
+      { id: 'CZ_ARES', url: ico ? `https://ares.gov.cz/ekonomicke-subjekty?ico=${ico}` : 'https://ares.gov.cz', earthworks: false },
+      { id: 'CZ_VAT', url: 'https://adisspr.mfcr.cz/dpr/DphReg', earthworks: false },
+      { id: 'CZ_INSOLVENCY', url: 'https://isir.justice.cz/isir/common/index.do', earthworks: false },
+      { id: 'CZ_LICENCE', url: 'https://rpsd.mdcr.cz', earthworks: false },
+      { id: 'CZ_POSTING', url: 'https://www.postingdeclaration.eu', earthworks: false },
     ];
   }
   return [];

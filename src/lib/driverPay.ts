@@ -405,6 +405,9 @@ const countryHolidayCache = new Map<string, Set<string>>();
  *       (WKO, 26.11.2026): 13 дней; Karfreitag с 2019 года не праздник.
  *   LU: Code du travail art. L.232-2 (с 9 мая — loi du 25.04.2019): 11 дней.
  *       Компенсационный день за праздник в выходной не учтён.
+ *   CZ: zákon 245/2000 Sb. § 1–2 (zakonyprolidi.cz, 03.12.2026): 13 дней —
+ *       státní svátky и ostatní svátky, Velký pátek и Velikonoční pondělí.
+ *       Перенос праздника с выходного законом не предусмотрен.
  * Воскресные праздники (Пасха, Троица) в списке — для надбавки за праздник.
  * Прочие страны — пусто.
  */
@@ -476,6 +479,10 @@ export function countryHolidays(country: string | null | undefined, year: number
     case 'LU':
       days = [`${y}-01-01`, e, addDays(e, 1), `${y}-05-01`, `${y}-05-09`, addDays(e, 39), addDays(e, 49), addDays(e, 50),
         `${y}-06-23`, `${y}-08-15`, `${y}-11-01`, `${y}-12-25`, `${y}-12-26`];
+      break;
+    case 'CZ':
+      days = [`${y}-01-01`, addDays(e, -2), addDays(e, 1), `${y}-05-01`, `${y}-05-08`, `${y}-07-05`, `${y}-07-06`,
+        `${y}-09-28`, `${y}-10-28`, `${y}-11-17`, `${y}-12-24`, `${y}-12-25`, `${y}-12-26`];
       break;
     default:
       days = [];

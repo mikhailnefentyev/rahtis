@@ -78,6 +78,7 @@ const OG_LOCALE: Record<string, string> = {
   fr: 'fr_BE',
   ru: 'ru_RU',
   ro: 'ro_RO',
+  cs: 'cs_CZ',
 };
 
 /* Вопросы раздела FAQ (h2 id="faq"): h3 — вопрос, текст до следующего h3 — ответ. Для разметки FAQPage. */
