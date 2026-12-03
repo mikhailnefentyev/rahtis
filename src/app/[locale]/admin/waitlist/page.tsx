@@ -5,6 +5,8 @@ import { buttonClass } from '@/components/ui/buttonClass';
 import type { StatusTone } from '@/components/ui/tone';
 import { requireRole } from '@/lib/auth/guard';
 import { getI18n, isLocale } from '@/lib/i18n';
+import { enabledCountries } from '@/lib/country';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import {
   applyWaitlistFilters,
@@ -63,6 +65,13 @@ export default async function AdminWaitlistPage({
   const all = data ?? [];
   const counts = countByCountry(all);
   const rows = applyWaitlistFilters(all, filters);
+  /* «Kutsu» — только для открытых стран; уже приглашённым — «Kutsu uudelleen» (03.12.2026). */
+  const open = new Set<string>(enabledCountries());
+  const emails = rows.filter((r) => open.has(r.country)).map((r) => r.email);
+  const { data: sent } = emails.length
+    ? await createAdminClient().from('shipper_invites').select('email').eq('origin', 'OPERATOR').in('email', emails)
+    : { data: [] as { email: string }[] };
+  const invitedEmails = new Set((sent ?? []).map((i) => i.email.toLowerCase()));
   const roleLabel: Record<WaitlistRole, string> = { CARRIER: w.roleCarrier, SHIPPER: w.roleShipper, BOTH: w.roleBoth };
 
   const query = (patch: Partial<typeof filters>) => {
@@ -183,7 +192,7 @@ export default async function AdminWaitlistPage({
                       {r.notified_at ? ` · ${w.adminNotified} ${f.dateTime(r.notified_at)}` : ''}
                     </p>
                     {r.comment && <p className="text-xs whitespace-pre-line">{r.comment}</p>}
-                    <WaitlistRowActions id={r.id} status={status} />
+                    <WaitlistRowActions id={r.id} status={status} canInvite={open.has(r.country)} invited={invitedEmails.has(r.email.toLowerCase())} />
                   </CardBody>
                 </Card>
               </li>

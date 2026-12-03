@@ -1,12 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { createHash, randomBytes } from 'node:crypto';
 import { clientIp, fingerprint } from '@/lib/auth/throttle';
 import { getViewer } from '@/lib/auth/viewer';
 import { siteUrl } from '@/lib/config';
 import { EMAIL_LOCALE, operatorInbox, sendEmail } from '@/lib/email';
-import { countryWaitlistEmail, countryWaitlistOperatorEmail } from '@/lib/email/templates/countryWaitlist';
-import { waitlistCountries } from '@/lib/country';
+import { countryOpenEmail, countryWaitlistEmail, countryWaitlistOperatorEmail } from '@/lib/email/templates/countryWaitlist';
+import { enabledCountries, waitlistCountries } from '@/lib/country';
 import { defaultLocale, getDictionary, isLocale, type Locale } from '@/lib/i18n';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
@@ -152,6 +153,70 @@ export async function removeWaitlistEntryAction(_prev: WaitlistAdminState, formD
   const { error } = await supabase.rpc('admin_remove_country_waitlist', { p_id: id });
   if (error) return { error: t.error.generic, done: false };
 
+  revalidatePath(`/${locale}/admin/waitlist`);
+  return { error: null, done: true };
+}
+
+/**
+ * «Пригласить» (03.12.2026): страна записи открыта — личное приглашение в
+ * заявку (shipper_invites, origin OPERATOR, как ежедневная рассылка) и письмо
+ * «RAHTIS открылся в вашей стране» на языке записи; запись — в статус OPENED.
+ * Раньше статус OPENED ставился без письма, и обещание из подтверждения
+ * («напишем, когда откроемся») не выполнялось.
+ */
+export async function inviteWaitlistEntryAction(_prev: WaitlistAdminState, formData: FormData): Promise<WaitlistAdminState> {
+  const locale = localeOf(formData);
+  const t = await getDictionary(locale);
+
+  const viewer = await getViewer();
+  if (viewer.status !== 'ready' || viewer.role !== 'ADMIN') return { error: t.error.forbidden, done: false };
+
+  const id = String(formData.get('id') ?? '');
+  if (!UUID.test(id)) return { error: t.error.generic, done: false };
+
+  const admin = createAdminClient();
+  const { data: row } = await admin
+    .from('country_waitlist')
+    .select('id, country, company_name, email, role, locale')
+    .eq('id', id)
+    .maybeSingle();
+  if (!row) return { error: t.error.generic, done: false };
+  if (!(enabledCountries() as string[]).includes(row.country)) return { error: t.waitlist.adminInviteClosed, done: false };
+
+  const token = randomBytes(32).toString('hex');
+  const { data: invite, error: inviteError } = await admin
+    .from('shipper_invites')
+    .insert({
+      carrier_company_id: null,
+      origin: 'OPERATOR',
+      invite_kind: row.role === 'SHIPPER' ? 'SHIPPER' : 'CARRIER',
+      token_hash: createHash('sha256').update(token).digest('hex'),
+      company_name: row.company_name,
+      business_id: '',
+      email: row.email,
+      country: row.country,
+    })
+    .select('id')
+    .single();
+  if (inviteError || !invite) return { error: t.error.generic, done: false };
+
+  const mailLocale = isLocale(row.locale) ? row.locale : 'en';
+  const mail = await sendEmail(
+    countryOpenEmail({
+      to: row.email,
+      country: row.country,
+      locale: mailLocale,
+      link: `${siteUrl()}/${mailLocale}/apply?invite=${token}`,
+      operatorEmail: operatorInbox(),
+    }),
+  );
+  if (!mail.sent) {
+    await admin.from('shipper_invites').delete().eq('id', invite.id);
+    return { error: t.waitlist.failed, done: false };
+  }
+
+  const supabase = await createClient();
+  await supabase.rpc('admin_set_country_waitlist_status', { p_id: id, p_status: 'OPENED' });
   revalidatePath(`/${locale}/admin/waitlist`);
   return { error: null, done: true };
 }

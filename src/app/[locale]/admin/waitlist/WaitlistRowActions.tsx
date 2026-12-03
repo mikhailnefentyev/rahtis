@@ -3,7 +3,7 @@
 import { useActionState, useState } from 'react';
 import { Button } from '@/components/ui';
 import { useI18n } from '@/lib/i18n/provider';
-import { removeWaitlistEntryAction, setWaitlistStatusAction, type WaitlistAdminState } from '@/lib/waitlist/actions';
+import { inviteWaitlistEntryAction, removeWaitlistEntryAction, setWaitlistStatusAction, type WaitlistAdminState } from '@/lib/waitlist/actions';
 import { WAITLIST_STATUSES, type WaitlistStatus } from '@/lib/waitlist/form';
 
 const INITIAL: WaitlistAdminState = { error: null, done: false };
@@ -11,14 +11,16 @@ const INITIAL: WaitlistAdminState = { error: null, done: false };
 /**
  * Кнопки строки листа ожидания: статус — кнопкой на каждый (текущий
  * нажат), «Poista» — стирание по GDPR в два шага, без возврата.
+ * «Kutsu» — когда страна записи открыта: письмо и личная ссылка в заявку.
  */
-export function WaitlistRowActions({ id, status }: { id: string; status: WaitlistStatus }) {
+export function WaitlistRowActions({ id, status, canInvite, invited }: { id: string; status: WaitlistStatus; canInvite: boolean; invited: boolean }) {
   const { t, locale } = useI18n();
   const w = t.waitlist;
   const [statusState, statusAction, statusPending] = useActionState(setWaitlistStatusAction, INITIAL);
   const [removeState, removeAction, removePending] = useActionState(removeWaitlistEntryAction, INITIAL);
+  const [inviteState, inviteAction, invitePending] = useActionState(inviteWaitlistEntryAction, INITIAL);
   const [confirming, setConfirming] = useState(false);
-  const error = statusState.error ?? removeState.error;
+  const error = inviteState.error ?? statusState.error ?? removeState.error;
 
   return (
     <div className="flex flex-col gap-2">
@@ -43,6 +45,16 @@ export function WaitlistRowActions({ id, status }: { id: string; status: Waitlis
           ))}
         </form>
 
+        {canInvite && (
+          <form action={inviteAction}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="id" value={id} />
+            <Button type="submit" size="sm" variant={invited ? 'default' : 'primary'} disabled={invitePending || statusPending || removePending}>
+              {invited ? w.adminInviteAgain : w.adminInvite}
+            </Button>
+          </form>
+        )}
+
         <form action={removeAction} className="ml-auto flex items-center gap-2">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="id" value={id} />
@@ -65,6 +77,11 @@ export function WaitlistRowActions({ id, status }: { id: string; status: Waitlis
       {error && (
         <p role="alert" className="text-xs text-danger">
           {error}
+        </p>
+      )}
+      {inviteState.done && !error && (
+        <p role="status" className="text-xs text-ok">
+          {w.adminInviteSent}
         </p>
       )}
       {statusState.done && !error && (

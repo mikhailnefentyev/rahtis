@@ -33,6 +33,13 @@ type Texts = {
   routes: string;
   country: string;
   withdraw: string;
+  /* Письмо «страна открылась» (03.12.2026): заголовок = тема. */
+  openSubject: string;
+  openPreheader: string;
+  openNow: string;
+  openApply: string;
+  openButton: string;
+  openLink: string;
 };
 
 const fi: Texts = {
@@ -49,6 +56,12 @@ const fi: Texts = {
   routes: 'Maanne kautta kulkevia reittejä voi jo nyt käyttää tilauksissa: palvelun maissa toimivat yritykset voivat julkaista kuljetuksia, joiden nouto, toimitus tai kauttakulku on maassanne.',
   country: 'Maa',
   withdraw: 'Jos haluatte, että poistamme tietonne listalta, vastatkaa tähän viestiin. Muussa tapauksessa tiedot poistetaan 24 kuukauden kuluttua.',
+  openSubject: 'RAHTIS on nyt avattu maassanne',
+  openPreheader: 'Maanne yritykset voivat nyt hakea RAHTIS-palveluun.',
+  openNow: 'Kuten lupasimme, kun liityitte odotuslistalle: RAHTIS ottaa nyt vastaan yrityksiä maastanne.',
+  openApply: 'Täyttäkää hakemus alla olevasta painikkeesta. Yrityksen nimi ja maa ovat valmiina; tarkistamme yrityksen julkisesta rekisteristä ja käsittelemme hakemuksen.',
+  openButton: 'Täytä hakemus',
+  openLink: 'Linkki on henkilökohtainen ja voimassa, kunnes hakemus on lähetetty. Kysyttävää? Vastatkaa tähän viestiin.',
 };
 
 const en: Texts = {
@@ -65,6 +78,12 @@ const en: Texts = {
   routes: 'Routes through your country can already be used in orders: companies in the countries where RAHTIS operates can publish transports with pickup, delivery or transit in your country.',
   country: 'Country',
   withdraw: 'If you would like us to remove your details from the list, just reply to this email. Otherwise they are deleted after 24 months.',
+  openSubject: 'RAHTIS is now open in your country',
+  openPreheader: 'Companies from your country can now apply to RAHTIS.',
+  openNow: 'As promised when you joined the waitlist: RAHTIS now accepts companies from your country.',
+  openApply: 'Fill in the application with the button below. Your company name and country are already filled in; we check the company in the public register and review the application.',
+  openButton: 'Fill in the application',
+  openLink: 'The link is personal and stays valid until the application is submitted. Questions? Just reply to this email.',
 };
 
 const sv: Texts = {
@@ -81,6 +100,12 @@ const sv: Texts = {
   routes: 'Rutter genom ert land kan redan användas i beställningar: företag i länder där RAHTIS finns kan publicera transporter med upphämtning, leverans eller transit i ert land.',
   country: 'Land',
   withdraw: 'Om ni vill att vi tar bort era uppgifter från listan räcker det att svara på det här meddelandet. Annars raderas de efter 24 månader.',
+  openSubject: 'RAHTIS är nu öppet i ert land',
+  openPreheader: 'Företag från ert land kan nu ansöka till RAHTIS.',
+  openNow: 'Som vi lovade när ni anmälde er till väntelistan: RAHTIS tar nu emot företag från ert land.',
+  openApply: 'Fyll i ansökan via knappen nedan. Företagets namn och land är redan ifyllda; vi kontrollerar företaget i det offentliga registret och behandlar ansökan.',
+  openButton: 'Fyll i ansökan',
+  openLink: 'Länken är personlig och gäller tills ansökan har skickats. Frågor? Svara bara på det här mejlet.',
 };
 
 const et: Texts = {
@@ -97,6 +122,12 @@ const et: Texts = {
   routes: 'Teie riiki läbivaid marsruute saab tellimustes juba kasutada: RAHTIS-e riikide ettevõtted saavad avaldada vedusid, mille pealelaadimine, mahalaadimine või transiit on teie riigis.',
   country: 'Riik',
   withdraw: 'Kui soovite, et eemaldaksime teie andmed nimekirjast, vastake sellele kirjale. Vastasel juhul kustutatakse andmed 24 kuu pärast.',
+  openSubject: 'RAHTIS on nüüd teie riigis avatud',
+  openPreheader: 'Teie riigi ettevõtted saavad nüüd RAHTIS-ega liituda.',
+  openNow: 'Nagu ootenimekirja lisamisel lubasime: RAHTIS võtab nüüd vastu ettevõtteid teie riigist.',
+  openApply: 'Täitke taotlus allpool oleva nupu kaudu. Ettevõtte nimi ja riik on juba täidetud; kontrollime ettevõtet avalikust registrist ja vaatame taotluse läbi.',
+  openButton: 'Täida taotlus',
+  openLink: 'Link on isiklik ja kehtib, kuni taotlus on esitatud. Küsimusi? Vastake sellele kirjale.',
 };
 
 const ru: Texts = {
@@ -113,6 +144,12 @@ const ru: Texts = {
   routes: 'Маршруты через вашу страну уже можно использовать в заказах: компании из стран, где работает RAHTIS, могут публиковать перевозки с погрузкой, выгрузкой или транзитом в вашей стране.',
   country: 'Страна',
   withdraw: 'Если вы хотите, чтобы мы удалили ваши данные из списка, просто ответьте на это письмо. Иначе они будут удалены через 24 месяца.',
+  openSubject: 'RAHTIS теперь работает в вашей стране',
+  openPreheader: 'Компании из вашей страны теперь могут подать заявку в RAHTIS.',
+  openNow: 'Как мы и обещали, когда вы записались в лист ожидания: RAHTIS теперь принимает компании из вашей страны.',
+  openApply: 'Заполните заявку по кнопке ниже. Название компании и страна уже подставлены; мы проверим компанию в открытом реестре и рассмотрим заявку.',
+  openButton: 'Заполнить заявку',
+  openLink: 'Ссылка личная и действует, пока заявка не подана. Есть вопросы? Просто ответьте на это письмо.',
 };
 
 const de: Texts = {
@@ -129,6 +166,12 @@ const de: Texts = {
   routes: 'Strecken durch Ihr Land können schon jetzt in Aufträgen genutzt werden: Unternehmen aus den RAHTIS-Ländern können Transporte mit Abholung, Zustellung oder Transit in Ihrem Land veröffentlichen.',
   country: 'Land',
   withdraw: 'Wenn wir Ihre Daten von der Liste löschen sollen, antworten Sie einfach auf diese E-Mail. Andernfalls werden sie nach 24 Monaten gelöscht.',
+  openSubject: 'RAHTIS ist jetzt in Ihrem Land verfügbar',
+  openPreheader: 'Unternehmen aus Ihrem Land können sich jetzt bei RAHTIS bewerben.',
+  openNow: 'Wie bei Ihrer Eintragung in die Warteliste versprochen: RAHTIS nimmt jetzt Unternehmen aus Ihrem Land auf.',
+  openApply: 'Füllen Sie den Antrag über die Schaltfläche unten aus. Firmenname und Land sind bereits eingetragen; wir prüfen das Unternehmen im öffentlichen Register und prüfen den Antrag.',
+  openButton: 'Antrag ausfüllen',
+  openLink: 'Der Link ist persönlich und gilt, bis der Antrag abgeschickt ist. Fragen? Antworten Sie einfach auf diese E-Mail.',
 };
 
 const pl: Texts = {
@@ -145,6 +188,12 @@ const pl: Texts = {
   routes: 'Trasy przez Państwa kraj można już wykorzystywać w zleceniach: firmy z krajów, w których działa RAHTIS, mogą publikować przewozy z załadunkiem, rozładunkiem lub tranzytem w Państwa kraju.',
   country: 'Kraj',
   withdraw: 'Jeśli chcą Państwo, abyśmy usunęli dane z listy, wystarczy odpowiedzieć na tę wiadomość. W przeciwnym razie zostaną usunięte po 24 miesiącach.',
+  openSubject: 'RAHTIS działa już w Państwa kraju',
+  openPreheader: 'Firmy z Państwa kraju mogą już zgłaszać się do RAHTIS.',
+  openNow: 'Zgodnie z obietnicą złożoną przy zapisie na listę oczekujących: RAHTIS przyjmuje już firmy z Państwa kraju.',
+  openApply: 'Prosimy wypełnić zgłoszenie, klikając przycisk poniżej. Nazwa firmy i kraj są już wpisane; sprawdzimy firmę w publicznym rejestrze i rozpatrzymy zgłoszenie.',
+  openButton: 'Wypełnij zgłoszenie',
+  openLink: 'Link jest osobisty i ważny do wysłania zgłoszenia. Pytania? Wystarczy odpowiedzieć na tę wiadomość.',
 };
 
 const lt: Texts = {
@@ -161,6 +210,12 @@ const lt: Texts = {
   routes: 'Maršrutus per jūsų šalį jau galima naudoti užsakymuose: įmonės iš šalių, kuriose veikia RAHTIS, gali skelbti pervežimus su pakrovimu, iškrovimu ar tranzitu jūsų šalyje.',
   country: 'Šalis',
   withdraw: 'Jei norite, kad pašalintume jūsų duomenis iš sąrašo, tiesiog atsakykite į šį laišką. Kitu atveju jie bus ištrinti po 24 mėnesių.',
+  openSubject: 'RAHTIS jau veikia jūsų šalyje',
+  openPreheader: 'Jūsų šalies įmonės jau gali teikti paraiškas RAHTIS.',
+  openNow: 'Kaip žadėjome, kai užsiregistravote laukiančiųjų sąraše: RAHTIS jau priima įmones iš jūsų šalies.',
+  openApply: 'Užpildykite paraišką paspaudę mygtuką žemiau. Įmonės pavadinimas ir šalis jau įrašyti; patikrinsime įmonę viešame registre ir išnagrinėsime paraišką.',
+  openButton: 'Pildyti paraišką',
+  openLink: 'Nuoroda asmeninė ir galioja, kol paraiška pateikta. Klausimų? Tiesiog atsakykite į šį laišką.',
 };
 
 const lv: Texts = {
@@ -177,6 +232,12 @@ const lv: Texts = {
   routes: 'Maršrutus caur Jūsu valsti jau tagad var izmantot pasūtījumos: uzņēmumi no valstīm, kurās darbojas RAHTIS, var publicēt pārvadājumus ar iekraušanu, izkraušanu vai tranzītu Jūsu valstī.',
   country: 'Valsts',
   withdraw: 'Ja vēlaties, lai mēs dzēstu Jūsu datus no saraksta, vienkārši atbildiet uz šo e-pastu. Pretējā gadījumā tie tiks dzēsti pēc 24 mēnešiem.',
+  openSubject: 'RAHTIS tagad darbojas jūsu valstī',
+  openPreheader: 'Jūsu valsts uzņēmumi tagad var pieteikties RAHTIS.',
+  openNow: 'Kā solījām, kad pievienojāties gaidīšanas sarakstam: RAHTIS tagad pieņem uzņēmumus no jūsu valsts.',
+  openApply: 'Aizpildiet pieteikumu, izmantojot pogu zemāk. Uzņēmuma nosaukums un valsts jau ir aizpildīti; mēs pārbaudīsim uzņēmumu publiskajā reģistrā un izskatīsim pieteikumu.',
+  openButton: 'Aizpildīt pieteikumu',
+  openLink: 'Saite ir personiska un derīga, līdz pieteikums ir iesniegts. Jautājumi? Atbildiet uz šo e-pastu.',
 };
 
 const nl: Texts = {
@@ -193,6 +254,12 @@ const nl: Texts = {
   routes: 'Routes door uw land kunnen nu al in opdrachten worden gebruikt: bedrijven uit landen waar RAHTIS actief is, kunnen transporten publiceren met laden, lossen of doorvoer in uw land.',
   country: 'Land',
   withdraw: 'Wilt u dat we uw gegevens van de lijst verwijderen? Beantwoord dan gewoon deze e-mail. Anders worden ze na 24 maanden verwijderd.',
+  openSubject: 'RAHTIS is nu beschikbaar in uw land',
+  openPreheader: 'Bedrijven uit uw land kunnen zich nu aanmelden bij RAHTIS.',
+  openNow: 'Zoals beloofd toen u zich op de wachtlijst zette: RAHTIS neemt nu bedrijven uit uw land aan.',
+  openApply: 'Vul de aanvraag in via de knop hieronder. Bedrijfsnaam en land zijn al ingevuld; wij controleren het bedrijf in het openbare register en beoordelen de aanvraag.',
+  openButton: 'Aanvraag invullen',
+  openLink: 'De link is persoonlijk en blijft geldig tot de aanvraag is verstuurd. Vragen? Beantwoord gewoon deze e-mail.',
 };
 
 const fr: Texts = {
@@ -209,6 +276,12 @@ const fr: Texts = {
   routes: 'Les itinéraires passant par votre pays peuvent déjà être utilisés dans les commandes : les entreprises des pays où RAHTIS est présent peuvent publier des transports avec chargement, livraison ou transit dans votre pays.',
   country: 'Pays',
   withdraw: 'Si vous souhaitez que nous retirions vos données de la liste, il vous suffit de répondre à cet e-mail. À défaut, elles sont supprimées au bout de 24 mois.',
+  openSubject: 'RAHTIS est désormais disponible dans votre pays',
+  openPreheader: 'Les entreprises de votre pays peuvent désormais s’inscrire sur RAHTIS.',
+  openNow: 'Comme promis lors de votre inscription sur la liste d’attente : RAHTIS accepte désormais les entreprises de votre pays.',
+  openApply: 'Remplissez la demande avec le bouton ci-dessous. Le nom de l’entreprise et le pays sont déjà indiqués ; nous vérifions l’entreprise dans le registre public et examinons la demande.',
+  openButton: 'Remplir la demande',
+  openLink: 'Le lien est personnel et reste valable jusqu’à l’envoi de la demande. Des questions ? Répondez simplement à cet e-mail.',
 };
 
 const ro: Texts = {
@@ -225,6 +298,12 @@ const ro: Texts = {
   routes: 'Rutele prin țara dumneavoastră pot fi folosite deja în comenzi: companiile din țările în care funcționează RAHTIS pot publica transporturi cu încărcare, descărcare sau tranzit în țara dumneavoastră.',
   country: 'Țara',
   withdraw: 'Dacă doriți să vă ștergem datele din listă, este suficient să răspundeți la acest e-mail. În caz contrar, ele sunt șterse după 24 de luni.',
+  openSubject: 'RAHTIS este acum disponibil în țara dumneavoastră',
+  openPreheader: 'Companiile din țara dumneavoastră se pot înscrie acum în RAHTIS.',
+  openNow: 'Așa cum am promis când v-ați înscris pe lista de așteptare: RAHTIS acceptă acum companii din țara dumneavoastră.',
+  openApply: 'Completați cererea folosind butonul de mai jos. Numele companiei și țara sunt deja completate; verificăm compania în registrul public și analizăm cererea.',
+  openButton: 'Completați cererea',
+  openLink: 'Linkul este personal și rămâne valabil până la trimiterea cererii. Întrebări? Răspundeți la acest e-mail.',
 };
 
 const cs: Texts = {
@@ -241,6 +320,12 @@ const cs: Texts = {
   routes: 'Trasy přes vaši zemi lze v zakázkách používat už teď: firmy ze zemí, kde RAHTIS funguje, mohou zveřejňovat přepravy s nakládkou, vykládkou nebo tranzitem ve vaší zemi.',
   country: 'Země',
   withdraw: 'Pokud chcete, abychom vaše údaje ze seznamu odstranili, stačí odpovědět na tento e-mail. Jinak se smažou po 24 měsících.',
+  openSubject: 'RAHTIS nyní funguje ve vaší zemi',
+  openPreheader: 'Firmy z vaší země se nyní mohou přihlásit do RAHTIS.',
+  openNow: 'Jak jsme slíbili, když jste se zapsali na čekací listinu: RAHTIS nyní přijímá firmy z vaší země.',
+  openApply: 'Vyplňte přihlášku tlačítkem níže. Název firmy a země jsou už vyplněné; firmu ověříme ve veřejném rejstříku a přihlášku posoudíme.',
+  openButton: 'Vyplnit přihlášku',
+  openLink: 'Odkaz je osobní a platí, dokud přihlášku neodešlete. Máte dotazy? Stačí odpovědět na tento e-mail.',
 };
 
 const TEXTS: Record<Locale, Texts> = { fi, en, sv, et, ru, de, pl, lt, lv, nl, fr, ro, cs };
@@ -339,5 +424,33 @@ export function countryWaitlistOperatorContent(input: {
       ...(input.comment ? [{ kind: 'text' as const, value: input.comment }] : []),
       { kind: 'button', label: 'Avaa odotuslista', href: input.adminLink },
     ],
+  };
+}
+
+/**
+ * Письмо «RAHTIS открылся в вашей стране» (03.12.2026) — то, что обещает
+ * подтверждение записи. Оператор отправляет его кнопкой в листе ожидания;
+ * ссылка — личное приглашение в заявку (название и страна подставлены).
+ * Текста из формы в письме по-прежнему нет: только наш текст и страна.
+ */
+export function countryOpenContent(locale: string, input: { country: string; link: string }): CountryWaitlistContent {
+  const known = Object.prototype.hasOwnProperty.call(TEXTS, locale);
+  const t = known ? TEXTS[locale as Locale] : TEXTS.en;
+  const lang = known ? locale : 'en';
+  return {
+    subject: t.openSubject,
+    heading: t.openSubject,
+    preheader: t.openPreheader,
+    blocks: [
+      { kind: 'text', value: t.greeting },
+      { kind: 'text', value: t.openNow },
+      { kind: 'facts', rows: [[t.country, waitlistCountryName(lang, input.country)]] },
+      { kind: 'text', value: t.openApply },
+      { kind: 'button', label: t.openButton, href: input.link },
+      { kind: 'note', value: t.openLink },
+    ],
+    signature: t.signature,
+    neverAsk: t.neverAsk,
+    tagline: t.tagline,
   };
 }

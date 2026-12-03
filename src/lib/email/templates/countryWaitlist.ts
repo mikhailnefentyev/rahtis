@@ -1,10 +1,11 @@
 import { renderEmail, renderText } from '../layout';
 import type { EmailMessage } from '../types';
-import { countryWaitlistContent, countryWaitlistOperatorContent } from './countryWaitlistText';
+import { countryOpenContent, countryWaitlistContent, countryWaitlistOperatorContent } from './countryWaitlistText';
 
 /** Имена шаблонов в email_outbox. */
 export const COUNTRY_WAITLIST_TEMPLATE = 'waitlist.confirmation';
 export const COUNTRY_WAITLIST_OPERATOR_TEMPLATE = 'waitlist.new_entry';
+export const COUNTRY_OPEN_TEMPLATE = 'waitlist.country_open';
 
 /**
  * Человеку: подтверждение записи в лист ожидания (27.11.2026).
@@ -54,5 +55,26 @@ export function countryWaitlistOperatorEmail(
     subject: c.subject,
     text: renderText({ heading: c.heading, blocks: c.blocks, operatorEmail: input.operatorEmail, incoming: true }),
     html: renderEmail({ heading: c.heading, preheader: c.preheader, blocks: c.blocks, operatorEmail: input.operatorEmail, incoming: true }),
+  };
+}
+
+/** Человеку из листа ожидания: страна открылась, ссылка — личное приглашение в заявку (03.12.2026). */
+export function countryOpenEmail(input: { to: string; country: string; locale: string; link: string; operatorEmail: string }): EmailMessage {
+  const c = countryOpenContent(input.locale, input);
+  return {
+    template: COUNTRY_OPEN_TEMPLATE,
+    to: input.to,
+    toName: null,
+    replyTo: input.operatorEmail,
+    subject: c.subject,
+    text: renderText({ heading: c.heading, blocks: c.blocks, operatorEmail: input.operatorEmail, signature: c.signature, neverAsk: c.neverAsk }),
+    html: renderEmail({
+      heading: c.heading,
+      preheader: c.preheader,
+      blocks: c.blocks,
+      operatorEmail: input.operatorEmail,
+      tagline: c.tagline,
+      neverAsk: c.neverAsk,
+    }),
   };
 }

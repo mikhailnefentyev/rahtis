@@ -88,3 +88,15 @@ test('письмо оператору: текст из формы экранир
   for (const raw of ['<img src=x>', '<script>', '<a href="https://evil.example">']) assert.ok(!html.includes(raw), `без «${raw}»`);
   assert.ok(html.includes('Evil &lt;img src=x&gt;'));
 });
+
+test('письмо «страна открылась»: на всех языках, кнопка с личной ссылкой, без текста из формы (03.12.2026)', async () => {
+  const { countryOpenContent } = await import('./countryWaitlistText.ts');
+  for (const locale of LOCALES) {
+    const c = countryOpenContent(locale, { country: 'CZ', link: 'https://www.rahtis.eu/x/apply?invite=abc' });
+    assert.ok(c.subject.startsWith('RAHTIS '), locale);
+    const button = c.blocks.find((b) => b.kind === 'button');
+    assert.equal(button.href, 'https://www.rahtis.eu/x/apply?invite=abc', locale);
+    assert.ok(button.label.length > 3, locale);
+  }
+  assert.equal(countryOpenContent('xx', { country: 'CZ', link: 'l' }).heading, 'RAHTIS is now open in your country');
+});
