@@ -1246,7 +1246,7 @@ export const lt = {
     ownTitle: 'Vežkite savus klientus su mūsų įrankiais.',
     own1: 'Vairuotojo programėlė: reisai, darbo laikas, krovinio nuotraukos, važtaraštis ir parašas telefone.',
     own2: 'Darbo laikas ir apytikslis atlyginimas pagal jūsų tarifus arba kolektyvinės sutarties lenteles (ne darbo užmokesčio apskaita).',
-    own3: 'Sunkvežimių stovėjimo aikštelių, degalinių, dujų (LNG/CNG) stočių ir sunkvežimių įkrovimo vietų žemėlapis 25 Europos šalyse.',
+    own3: 'Sunkvežimių stovėjimo aikštelių, degalinių, dujų (LNG/CNG) stočių ir sunkvežimių įkrovimo vietų žemėlapis 26 Europos šalyse.',
     own4: 'Jūsų klientas siunčia užsakymą tiesiai jūsų mašinai, arba reisą įvedate patys ir skiriate savo mašinai. Klientas, jei nori, gauna sekimo nuorodą. Visa kaina – jūsų, o reisas patenka į jūsų savaitės ataskaitą.',
     own5: 'Pirma mašina nemokama, už kiekvieną kitą naudojamą mokate 14,90 € per mėnesį.',
     own6: 'Kai mašina atsilaisvina, krovinių birža vis tiek po ranka.',
@@ -1322,7 +1322,7 @@ export const lt = {
 
     ai7: 'Poilsio ir serviso vietų žemėlapis',
     ai7Text:
-      'Daugiau nei 14 000 sunkvežimių stovėjimo aikštelių, degalinių, dujų (LNG/CNG) stočių ir sunkvežimių įkrovimo vietų 25 Europos šalyse; dušai ir servisai – daugiausia Šiaurės šalyse ir Estijoje. Programėlė rodo artimiausias ir tada, kai mašina stovi per pertrauką; nemokamos ir saugomos pažymėtos atskirai.',
+      'Daugiau nei 14 000 sunkvežimių stovėjimo aikštelių, degalinių, dujų (LNG/CNG) stočių ir sunkvežimių įkrovimo vietų 26 Europos šalyse; dušai ir servisai – daugiausia Šiaurės šalyse ir Estijoje. Programėlė rodo artimiausias ir tada, kai mašina stovi per pertrauką; nemokamos ir saugomos pažymėtos atskirai.',
     ai8: 'Vairuotojas mato uždarbį',
     ai8Text:
       'Po reiso programėlė parodo, kiek už jį uždirbta ir kiek susidarė per mėnesį. Tai apytikslis skaičiavimas pagal vežėjo pasirinktą modelį arba kolektyvinės sutarties lenteles, o ne atlyginimo lapelis.',

@@ -1246,7 +1246,7 @@ export const et = {
     ownTitle: 'Teeninda oma kliente meie tööriistadega.',
     own1: 'Juhi rakendus: veod, tööaeg, koorma fotod, veoseleht ja allkiri telefonis.',
     own2: 'Tööaeg ja palgahinnang sinu enda määrade või kollektiivlepingu tabelite järgi (mitte palgaarvestus).',
-    own3: 'Veokiparklate, tanklate, gaasitanklate (LNG/CNG) ja veokite laadimiskohtade kaart 25 Euroopa riigis.',
+    own3: 'Veokiparklate, tanklate, gaasitanklate (LNG/CNG) ja veokite laadimiskohtade kaart 26 Euroopa riigis.',
     own4: 'Klient saadab tellimuse otse sinu autole või lisad veo ise ja annad selle oma autole. Soovi korral saab klient jälgimislingi. Kogu hind jääb sulle ja vedu läheb sinu nädalaaruandesse.',
     own5: "Esimene auto on tasuta, iga järgmine kasutuses olev auto maksab 14,90 € kuus.",
     own6: 'Kui auto jääb vabaks, saad ikka veobörsi kasutada.',
@@ -1322,7 +1322,7 @@ export const et = {
 
     ai7: 'Puhke- ja hoolduskohtade kaart',
     ai7Text:
-      'Üle 14 000 veokiparkla, tankla, gaasitankla (LNG/CNG) ja veokite laadimiskoha 25 Euroopa riigis; dušid ja töökojad peamiselt Põhjamaades ja Eestis. Rakendus näitab lähimaid ka siis, kui auto seisab pausil — tasuta ja valvega kohad on eraldi märgitud.',
+      'Üle 14 000 veokiparkla, tankla, gaasitankla (LNG/CNG) ja veokite laadimiskoha 26 Euroopa riigis; dušid ja töökojad peamiselt Põhjamaades ja Eestis. Rakendus näitab lähimaid ka siis, kui auto seisab pausil — tasuta ja valvega kohad on eraldi märgitud.',
     ai8: 'Juht näeb oma teenistust',
     ai8Text:
       'Pärast vedu näitab rakendus, kui palju sellega teenis ja kui suureks on kuu summa kasvanud. Need on hinnangulised summad vedaja valitud mudeli või kollektiivlepingu tabelite järgi, mitte palgaleht.',

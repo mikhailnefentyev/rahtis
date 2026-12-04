@@ -1246,7 +1246,7 @@ export const sv = {
     ownTitle: 'Kör dina egna kunder med våra verktyg.',
     own1: 'Förarappen: uppdrag, arbetstid, lastfoton, fraktsedeln och signaturen i telefonen.',
     own2: 'Arbetstid och en löneuppskattning utifrån egna taxor eller kollektivavtalets tabeller (ingen löneberäkning).',
-    own3: 'En karta över lastbilsparkeringar, tankställen, gasmackar (LNG/CNG) och laddplatser för lastbilar i 25 europeiska länder.',
+    own3: 'En karta över lastbilsparkeringar, tankställen, gasmackar (LNG/CNG) och laddplatser för lastbilar i 26 europeiska länder.',
     own4: 'Din kund skickar ordern direkt till ditt fordon, eller så lägger du in uppdraget själv och ger det till ditt eget fordon. Kunden kan få en spårningslänk. Hela priset är ditt, och uppdraget hamnar i din veckorapport.',
     own5: 'Första bilen är gratis, därefter betalar du 14,90 € i månaden per bil i bruk.',
     own6: 'När en bil blir ledig finns lastbörsen ändå till hands.',
@@ -1322,7 +1322,7 @@ export const sv = {
 
     ai7: 'En karta över rast- och serviceplatser',
     ai7Text:
-      'Över 14 000 lastbilsparkeringar, tankställen, gasmackar (LNG/CNG) och laddplatser för lastbilar i 25 europeiska länder; duschar och verkstäder främst i Norden och Estland. Appen visar de närmaste även när bilen står på rast – gratis och bevakade markerade separat.',
+      'Över 14 000 lastbilsparkeringar, tankställen, gasmackar (LNG/CNG) och laddplatser för lastbilar i 26 europeiska länder; duschar och verkstäder främst i Norden och Estland. Appen visar de närmaste även när bilen står på rast – gratis och bevakade markerade separat.',
     ai8: 'Föraren ser vad hen tjänar',
     ai8Text:
       'Efter ett uppdrag visar appen vad det blev och var månaden står just nu. Siffrorna är en uppskattning utifrån den modell åkeriet valt eller kollektivavtalets tabeller, inte en lönespecifikation.',

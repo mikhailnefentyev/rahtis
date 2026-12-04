@@ -1351,7 +1351,7 @@ export const fi = {
     ownTitle: 'Aja omat asiakkaasi meidän työkaluillamme.',
     own1: 'Kuljettajan sovellus: keikat, työaika, kuormakuvat, rahtikirja ja allekirjoitus puhelimessa.',
     own2: 'Työaika ja palkka-arvio omilla hinnoillasi tai työehtosopimuksen taulukoilla (ei palkanlaskenta).',
-    own3: 'Kartta raskaan liikenteen pysäköinti-, tankkaus-, kaasutankkaus- (LNG/CNG) ja latauspaikoista 25 Euroopan maassa.',
+    own3: 'Kartta raskaan liikenteen pysäköinti-, tankkaus-, kaasutankkaus- (LNG/CNG) ja latauspaikoista 26 Euroopan maassa.',
     own4: 'Asiakkaasi lähettää tilauksen suoraan autollesi, tai lisäät keikan itse ja annat sen omalle autolle. Asiakas saa halutessaan seurantalinkin. Koko hinta on sinun, ja keikka tulee viikkoraporttiisi.',
     own5: 'Ensimmäinen auto on maksuton, jokaisesta seuraavasta käytössä olevasta autosta maksat 14,90 € kuukaudessa.',
     own6: 'Tarjouspöytä on silti käytössäsi, kun auto jää vapaaksi.',
@@ -1433,7 +1433,7 @@ export const fi = {
      */
     ai7: 'Kartta tauko- ja huoltopaikoista',
     ai7Text:
-      'Yli 14 000 raskaan liikenteen pysäköinti-, tankkaus-, kaasutankkaus- (LNG/CNG) ja latauspaikkaa 25 Euroopan maassa; suihkut ja korjaamot pääosin Pohjoismaissa ja Virossa. Sovellus näyttää lähimmät myös silloin, kun auto seisoo tauolla — maksuttomat ja vartioidut erikseen merkittynä.',
+      'Yli 14 000 raskaan liikenteen pysäköinti-, tankkaus-, kaasutankkaus- (LNG/CNG) ja latauspaikkaa 26 Euroopan maassa; suihkut ja korjaamot pääosin Pohjoismaissa ja Virossa. Sovellus näyttää lähimmät myös silloin, kun auto seisoo tauolla — maksuttomat ja vartioidut erikseen merkittynä.',
     ai8: 'Kuljettaja näkee ansionsa',
     ai8Text:
       'Keikan jälkeen sovellus näyttää, paljonko siitä kertyi ja mihin kuukauden summa on noussut. Luvut ovat arvio kuljetusliikkeen valitsemasta mallista tai työehtosopimuksen taulukoista, eivät palkkalaskelma.',

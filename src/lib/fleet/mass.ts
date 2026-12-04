@@ -94,8 +94,8 @@
  *   PL, LT, LV, EE — пока по директиве; национальные исключения не проверены.
  */
 
-export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ';
-export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ'];
+export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ' | 'MK';
+export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ', 'MK'];
 
 /**
  * Класс дороги там, где он меняет предел: SE BK1/BK4, NO сеть 50/60 т, DK обычная/модульная;
@@ -259,6 +259,17 @@ const LU_CAP = 44_000;
 const CZ_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
 /* § 5 odst. 2 písm. k): jízdní souprava — 48 т, без деления по числу осей. */
 const CZ_CAP = 48_000;
+
+/*
+ * Северная Македония (04.12.2026): Правилник за … димензиите и вкупните
+ * маси (Сл. весник 21/2010), Прилог I т. 2–3. Машина 2 оси 18 т, 3 оси
+ * 25 т (26 т при сдвоенных и пневмо), 4 оси 31 (32) т; сцепка 4 оси 36 т,
+ * 5–6 осей 40 т. 44 т нет ни для чего, и для 40-футового контейнера тоже;
+ * больше — только разрешение на «вонреден превоз». Действующая редакция
+ * на 2026 год не сверена (docs/countries/mk.md, раздел 3).
+ */
+const MK_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+const MK_CAP = 40_000;
 
 /* ── Бельгия ── */
 
@@ -447,6 +458,11 @@ export function legalMassKg(
        * отдельного предела в art. 12 нет — берётся 36 т по 96/53, «до».
        */
       return { kg: totalAxles >= 5 ? LU_CAP : euCombination(totalAxles), basis: 'upper' };
+    }
+    case 'MK': {
+      if (solo) return { kg: rigid(MK_RIGID, motor.axles), basis: motor.axles === 2 ? 'exact' : 'upper' };
+      if (totalAxles >= 5) return { kg: MK_CAP, basis: totalAxles <= 6 ? 'exact' : 'upper' };
+      return { kg: 36_000, basis: 'exact' };
     }
     case 'CZ': {
       /*

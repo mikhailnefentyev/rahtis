@@ -29,8 +29,8 @@ const eur = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 const pct = (bps: number) => `${bps / 100} %`;
 const euroFi = (cents: number) => (cents / 100).toFixed(2).replace('.', ',');
 
-/* Бельгия и Нидерланды — с 25.11.2026 (решение владельца: объявить сразу). */
-const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Romania, Belgium, the Netherlands, Austria and Luxembourg';
+/* Бельгия и Нидерланды — с 25.11.2026 (решение владельца: объявить сразу); Чехия — с 03.12.2026, Северная Македония — с 04.12.2026. */
+const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Romania, Belgium, the Netherlands, Austria, Luxembourg, Czechia and North Macedonia';
 /* Интеграции в пилоте (24.11.2026): ни одна не проверена на живом аккаунте клиента; ABAX ждёт регистрации приложения. */
 const GPS = 'Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara and Webfleet; ABAX coming soon';
 
@@ -120,9 +120,9 @@ const CARRIER = `## For carriers (TMS)
 
 const DRIVER = `## Driver app
 
-- Progressive web app in 15 languages: Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch, French.
+- Progressive web app in 15 languages: Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch, French, Czech.
 - Stops in order, navigation, arrival and completion with a tap, load and damage photos, signature, CMR scanned to PDF; works offline (ports, pits) and sends entries when back online.
-- Map of more than 14,000 truck parking, fuel, gas (LNG/CNG) and truck charging places in 25 European countries; showers and workshops mainly in the Nordics and Estonia.
+- Map of more than 14,000 truck parking, fuel, gas (LNG/CNG) and truck charging places in 26 European countries; showers and workshops mainly in the Nordics and Estonia.
 - Training (${SITE_URL}/en/driver/training): short quizzes in the driver app's language on the tachograph and driving and rest times, cargo securing, weights and dimensions, the daily vehicle check, ADR, occupational safety, first aid and road safety; beginner and experienced levels, a cheat sheet per topic and practice exercises (plan a shift, secure a load, axle loads, spot defects on a truck, ADR plates and equipment). Open without signing in; for a driver, progress is saved to the account.`;
 
 const EXCHANGE = `## Freight exchange (load board) and direct orders

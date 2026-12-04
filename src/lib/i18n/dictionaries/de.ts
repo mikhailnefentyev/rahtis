@@ -1246,7 +1246,7 @@ export const de = {
     ownTitle: 'Fahren Sie für Ihre eigenen Kunden — mit unseren Werkzeugen.',
     own1: 'Die Fahrer-App: Aufträge, Arbeitszeit, Ladungsfotos, Frachtbrief und Unterschrift auf dem Handy.',
     own2: 'Arbeitszeit und Lohnschätzung nach Ihren eigenen Sätzen oder nach Tariftabelle (keine Lohnabrechnung).',
-    own3: 'Eine Karte mit Lkw-Parkplätzen, Tankstellen, Gastankstellen (LNG/CNG) und Lkw-Ladepunkten in 25 europäischen Ländern.',
+    own3: 'Eine Karte mit Lkw-Parkplätzen, Tankstellen, Gastankstellen (LNG/CNG) und Lkw-Ladepunkten in 26 europäischen Ländern.',
     own4: 'Ihr Kunde schickt den Auftrag direkt an Ihr Fahrzeug, oder Sie legen den Auftrag selbst an und geben ihn Ihrem eigenen Fahrzeug. Der Kunde bekommt auf Wunsch einen Tracking-Link. Der volle Preis gehört Ihnen, und der Auftrag landet in Ihrem Wochenbericht.',
     own5: "Erstes Fahrzeug kostenlos, jedes weitere genutzte Fahrzeug 14,90 € pro Monat.",
     own6: 'Die Frachtenbörse steht Ihnen trotzdem offen, wenn ein Fahrzeug frei wird.',
@@ -1322,7 +1322,7 @@ export const de = {
 
     ai7: 'Eine Karte mit Rast- und Serviceplätzen',
     ai7Text:
-      'Über 14.000 Lkw-Parkplätze, Tankstellen, Gastankstellen (LNG/CNG) und Lkw-Ladepunkte in 25 europäischen Ländern; Duschen und Werkstätten vor allem in den nordischen Ländern und Estland. Die App zeigt die nächsten Plätze auch, wenn der Lkw in der Pause steht — kostenlose und bewachte sind extra markiert.',
+      'Über 14.000 Lkw-Parkplätze, Tankstellen, Gastankstellen (LNG/CNG) und Lkw-Ladepunkte in 26 europäischen Ländern; Duschen und Werkstätten vor allem in den nordischen Ländern und Estland. Die App zeigt die nächsten Plätze auch, wenn der Lkw in der Pause steht — kostenlose und bewachte sind extra markiert.',
     ai8: 'Der Fahrer sieht seinen Verdienst',
     ai8Text:
       'Nach jedem Auftrag zeigt die App, was er eingebracht hat und wie hoch die Monatssumme inzwischen ist. Die Zahlen sind eine Schätzung nach dem Modell, das das Transportunternehmen gewählt hat, oder nach Tariftabelle – keine Lohnabrechnung.',

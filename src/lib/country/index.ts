@@ -18,7 +18,7 @@
  * только справочно).
  */
 
-export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ';
+export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ' | 'MK';
 
 export type RegistryKind =
   /** Финский PRH/YTJ: открытые данные, название, ALV, ennakkoperintä. */
@@ -37,7 +37,7 @@ export type CountryPack = {
   /** Часовой пояс точек маршрута в этой стране (простой, опоздания, «сегодня» у точки). */
   timeZone: string;
   /** Местная валюта — справочно: деньги на платформе в евро. */
-  currency: 'EUR' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'RON' | 'CZK';
+  currency: 'EUR' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'RON' | 'CZK' | 'MKD';
   /** Обычная ставка НДС страны, базисные пункты — справочно, для подсказок и отчётов. */
   vatStandardBps: number;
   /** Номер компании, по которому она уникальна на платформе. */
@@ -241,6 +241,17 @@ export function validLuVat(vat: string): boolean {
 export function validCzIco(s: string): boolean {
   if (!/^\d{8}$/.test(s)) return false;
   return (11 - (weighted(s, [8, 7, 6, 5, 4, 3, 2]) % 11)) % 10 === Number(s[7]);
+}
+
+/**
+ * Македонский ЕМБС (Единствен матичен број на субјектот): 7 цифр;
+ * контрольная — веса 7…2 на первые шесть, (11 − сумма mod 11) mod 11 mod 10.
+ * Официального описания ЦРМ нет — формула сверена на номерах Макпетрол
+ * 4057643, Алкалоид 4053575, 6795722, 7244991, 6524710 (docs/countries/mk.md).
+ */
+export function validMkEmbs(s: string): boolean {
+  if (!/^\d{7}$/.test(s)) return false;
+  return ((11 - (weighted(s, [7, 6, 5, 4, 3, 2]) % 11)) % 11) % 10 === Number(s[6]);
 }
 
 /**
@@ -667,6 +678,40 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     driverLanguage: 'CS',
     sample: { plate: '1AB 2345', city: 'Praha', address: 'Kolbenova 882/5a, 190 00 Praha 9', place: 'Praha, terminál Uhříněves (Metrans)', person: 'Jan Novák', email: 'jan@priklad.cz', company: 'Novák Doprava s.r.o.' },
   },
+  /*
+   * Северная Македония (04.12.2026): не в ЕС — VIES нет, реестр ЦРМ
+   * (crm.com.mk) без открытой ссылки по номеру: оператор проверяет вручную.
+   * Номер компании — ЕМБС (7 цифр); налоговый ЕДБ (13 цифр, НДС «MK» + ЕДБ)
+   * отдельно не спрашивается. Македонского языка в интерфейсе нет —
+   * водителю по умолчанию английский. Исследование — docs/countries/mk.md.
+   */
+  MK: {
+    code: 'MK',
+    eu: false,
+    timeZone: 'Europe/Skopje',
+    currency: 'MKD',
+    vatStandardBps: 1800,
+    businessId: {
+      label: 'EMBS',
+      example: '4057643',
+      isValid: validMkEmbs,
+      /* «ЕМБС: 4057643», «EMBS 4057643»; восьмизначный с нулём слева («07244991») — без нуля. */
+      normalize: (raw) => {
+        const d = digits(raw.replace(/^\s*(ЕМБС|EMBS)\s*:?/i, ''));
+        return d.length === 8 && d[0] === '0' ? d.slice(1) : d.length > 0 && d.length < 7 ? d.padStart(7, '0') : d;
+      },
+    },
+    vatFromBusinessId: null,
+    registry: 'MANUAL',
+    registryUrl: null,
+    phonePrefix: '+389',
+    /* «1000 Skopje», «7000 Bitola»: четыре цифры перед названием места (и кириллицей). */
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zА-Яа-яЃЌЉЊЏЅЈѓќљњџѕјČŠŽčšž])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'EN',
+    sample: { plate: 'SK 1234 AB', city: 'Skopje', address: 'ul. Partizanska 12, 1000 Skopje', place: 'Tabanovce, granichen premin (Srbija)', person: 'Goran Petrovski', email: 'goran@primer.mk', company: 'Vardar Trans DOOEL' },
+  },
 };
 
 export const COUNTRY_CODES = Object.keys(COUNTRY_PACKS) as CountryCode[];
@@ -775,6 +820,8 @@ export function phonePrefixForLocale(locale: string | null | undefined): string 
    */
   if (lang === 'NL') return COUNTRY_PACKS.NL.phonePrefix;
   if (lang === 'FR') return COUNTRY_PACKS.BE.phonePrefix;
+  /* Английский — язык водителя по умолчанию у стран без своего языка (MK с 04.12.2026), не признак страны. */
+  if (lang === 'EN') return COUNTRY_PACKS.FI.phonePrefix;
   const code = COUNTRY_CODES.find((c) => COUNTRY_PACKS[c].driverLanguage === lang);
   return code ? COUNTRY_PACKS[code].phonePrefix : COUNTRY_PACKS.FI.phonePrefix;
 }

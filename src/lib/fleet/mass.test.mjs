@@ -269,3 +269,10 @@ test('CZ: одиночные 18 / 26 / 32 т; сцепка от пяти осе�
   assert.deepEqual(legalMassKg('CZ', tractor2, [semi3]), { kg: 48_000, basis: 'upper' });
   assert.deepEqual(legalMassKg('CZ', tractor3, [semi3]), { kg: 48_000, basis: 'upper' });
 });
+
+test('MK: одиночные 18 / 26 / 32 т, 4 оси 36 т, сцепка 5–6 осей 40 т, 44 т нет (Правилник 21/2010)', () => {
+  assert.deepEqual(legalMassKg('MK', { kind: 'TRUCK', axles: 2 }, []), { kg: 18_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('MK', { kind: 'TRUCK', axles: 3 }, []), { kg: 26_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('MK', { kind: 'TRACTOR', axles: 2 }, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('MK', { kind: 'TRUCK', axles: 2 }, [{ kind: 'FULL', axles: 2, twinWheels: false }]), { kg: 36_000, basis: 'exact' });
+});

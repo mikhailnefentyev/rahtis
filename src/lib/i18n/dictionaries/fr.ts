@@ -1299,7 +1299,7 @@ export const fr = {
     ownTitle: 'Servez vos propres clients avec nos outils.',
     own1: 'L’application chauffeur : courses, temps de travail, photos du chargement, CMR et signature sur le téléphone.',
     own2: 'Temps de travail et estimation de salaire selon vos propres taux ou les barèmes de la convention collective (pas une paie).',
-    own3: 'Une carte des parkings poids lourds, stations-service, stations GNL/GNC et bornes de recharge poids lourds dans 25 pays européens.',
+    own3: 'Une carte des parkings poids lourds, stations-service, stations GNL/GNC et bornes de recharge poids lourds dans 26 pays européens.',
     own4: 'Votre client envoie la commande directement à votre véhicule, ou vous ajoutez la course vous-même et la confiez à votre propre véhicule. Le client peut recevoir un lien de suivi. Le prix entier est pour vous, et la course figure dans votre rapport hebdomadaire.',
     own5: "Premier véhicule gratuit, puis 14,90 € par mois et par véhicule utilisé.",
     own6: 'La bourse de fret reste là quand un camion est libre.',
@@ -1375,7 +1375,7 @@ export const fr = {
 
     ai7: 'Une carte des aires de repos et de service',
     ai7Text:
-      'Plus de 14 000 parkings poids lourds, stations-service, stations GNL/GNC et bornes de recharge poids lourds dans 25 pays européens ; douches et ateliers surtout dans les pays nordiques et en Estonie. L’application affiche les plus proches même pendant une pause, avec les parkings gratuits et sécurisés signalés.',
+      'Plus de 14 000 parkings poids lourds, stations-service, stations GNL/GNC et bornes de recharge poids lourds dans 26 pays européens ; douches et ateliers surtout dans les pays nordiques et en Estonie. L’application affiche les plus proches même pendant une pause, avec les parkings gratuits et sécurisés signalés.',
     ai8: 'Les chauffeurs voient ce qu’ils gagnent',
     ai8Text:
       'Après une course, l’application indique ce qu’elle a rapporté et où en est le mois. Les chiffres sont une estimation selon le modèle choisi par le transporteur ou les barèmes de la convention collective, pas une fiche de paie.',

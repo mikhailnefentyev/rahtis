@@ -408,6 +408,11 @@ const countryHolidayCache = new Map<string, Set<string>>();
  *   CZ: zákon 245/2000 Sb. § 1–2 (zakonyprolidi.cz, 03.12.2026): 13 дней —
  *       státní svátky и ostatní svátky, Velký pátek и Velikonoční pondělí.
  *       Перенос праздника с выходного законом не предусмотрен.
+ *   MK: Закон за празниците (Сл. весник 21/98, 18/07; по Википедии —
+ *       текст закона не открыт, docs/countries/mk.md): 11 неработных дней
+ *       для всех — с православным пасхальным понедельником и Рамазан
+ *       Байрамом (дата по году объявляется, таблица ниже). Праздник в
+ *       воскресенье переносится на понедельник.
  * Воскресные праздники (Пасха, Троица) в списке — для надбавки за праздник.
  * Прочие страны — пусто.
  */
@@ -480,6 +485,16 @@ export function countryHolidays(country: string | null | undefined, year: number
       days = [`${y}-01-01`, e, addDays(e, 1), `${y}-05-01`, `${y}-05-09`, addDays(e, 39), addDays(e, 49), addDays(e, 50),
         `${y}-06-23`, `${y}-08-15`, `${y}-11-01`, `${y}-12-25`, `${y}-12-26`];
       break;
+    case 'MK': {
+      const o = orthodoxEaster(year);
+      /* Рамазан Байрам (1 Шаввал) объявляется заранее; годы без даты — без него. */
+      const fitr: Record<number, string> = { 2026: '2026-03-20', 2027: '2027-03-10' };
+      const base = [`${y}-01-01`, `${y}-01-07`, addDays(o, 1), ...(fitr[year] ? [fitr[year]] : []), `${y}-05-01`,
+        `${y}-05-24`, `${y}-08-02`, `${y}-09-08`, `${y}-10-11`, `${y}-10-23`, `${y}-12-08`];
+      const shifted = base.map((d) => (new Date(`${d}T12:00:00Z`).getUTCDay() === 0 ? addDays(d, 1) : null)).filter((d): d is string => !!d);
+      days = [...base, ...shifted];
+      break;
+    }
     case 'CZ':
       days = [`${y}-01-01`, addDays(e, -2), addDays(e, 1), `${y}-05-01`, `${y}-05-08`, `${y}-07-05`, `${y}-07-06`,
         `${y}-09-28`, `${y}-10-28`, `${y}-11-17`, `${y}-12-24`, `${y}-12-25`, `${y}-12-26`];

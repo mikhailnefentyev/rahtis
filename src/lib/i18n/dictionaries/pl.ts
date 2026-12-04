@@ -1246,7 +1246,7 @@ export const pl = {
     ownTitle: 'Obsługuj własnych klientów naszymi narzędziami.',
     own1: 'Aplikacja kierowcy: przewozy, czas pracy, zdjęcia ładunku, list przewozowy i podpis w telefonie.',
     own2: 'Czas pracy i szacunkowe wynagrodzenie według własnych stawek lub tabel układu zbiorowego (to nie lista płac).',
-    own3: 'Mapa parkingów dla ciężarówek, stacji paliw, stacji LNG/CNG i ładowarek dla ciężarówek w 25 krajach Europy.',
+    own3: 'Mapa parkingów dla ciężarówek, stacji paliw, stacji LNG/CNG i ładowarek dla ciężarówek w 26 krajach Europy.',
     own4: 'Twój klient wysyła zlecenie prosto do Twojego auta albo sam dodajesz przewóz i przydzielasz go własnemu autu. Na życzenie klient dostaje link do śledzenia. Cała kwota jest Twoja, a przewóz trafia do raportu tygodniowego.',
     own5: 'Pierwszy pojazd gratis, za każdy kolejny pojazd w użyciu płacisz 14,90 € miesięcznie.',
     own6: 'Gdy auto się zwolni, giełda nadal jest do Twojej dyspozycji.',
@@ -1322,7 +1322,7 @@ export const pl = {
 
     ai7: 'Mapa miejsc odpoczynku i serwisów',
     ai7Text:
-      'Ponad 14 000 parkingów dla ciężarówek, stacji paliw, stacji LNG/CNG i ładowarek dla ciężarówek w 25 krajach Europy; prysznice i warsztaty głównie w krajach nordyckich i w Estonii. Aplikacja pokazuje najbliższe także wtedy, gdy auto stoi na przerwie — bezpłatne i strzeżone są osobno oznaczone.',
+      'Ponad 14 000 parkingów dla ciężarówek, stacji paliw, stacji LNG/CNG i ładowarek dla ciężarówek w 26 krajach Europy; prysznice i warsztaty głównie w krajach nordyckich i w Estonii. Aplikacja pokazuje najbliższe także wtedy, gdy auto stoi na przerwie — bezpłatne i strzeżone są osobno oznaczone.',
     ai8: 'Kierowca widzi zarobki',
     ai8Text:
       'Po przewozie aplikacja pokazuje, ile wyszło i jak wygląda bieżący miesiąc. Liczby są szacunkiem według modelu wybranego przez przewoźnika lub tabel układu zbiorowego, a nie paskiem wypłaty.',

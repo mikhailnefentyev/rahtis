@@ -1299,7 +1299,7 @@ export const cs = {
     ownTitle: 'Obsluhujte vlastní zákazníky našimi nástroji.',
     own1: 'Aplikace pro řidiče: jízdy, pracovní doba, fotky nákladu, nákladní list CMR a podpis v telefonu.',
     own2: 'Pracovní doba a odhad mzdy podle vašich sazeb nebo tabulek kolektivní smlouvy (ne mzdové účetnictví).',
-    own3: 'Mapa parkovišť pro kamiony, čerpacích stanic, plynu (LNG/CNG) a nabíjení nákladních vozidel ve 25 evropských zemích.',
+    own3: 'Mapa parkovišť pro kamiony, čerpacích stanic, plynu (LNG/CNG) a nabíjení nákladních vozidel ve 26 evropských zemích.',
     own4: 'Váš zákazník pošle zakázku přímo vašemu vozidlu, nebo jízdu přidáte sami a přidělíte vlastnímu vozidlu. Zákazník může dostat sledovací odkaz. Celá cena je vaše a jízda se objeví ve vašem týdenním přehledu.',
     own5: "První vozidlo zdarma, pak 14,90 € měsíčně za každé používané vozidlo.",
     own6: 'Burza nákladů je tu dál, když je vozidlo volné.',
@@ -1375,7 +1375,7 @@ export const cs = {
 
     ai7: 'Mapa míst k odpočinku a služeb',
     ai7Text:
-      'Více než 14 000 parkovišť pro kamiony, čerpacích stanic, plynu (LNG/CNG) a nabíjení nákladních vozidel ve 25 evropských zemích; sprchy a dílny hlavně v severských zemích a Estonsku. Aplikace ukazuje nejbližší místa i během přestávky a označuje bezplatná a hlídaná parkoviště.',
+      'Více než 14 000 parkovišť pro kamiony, čerpacích stanic, plynu (LNG/CNG) a nabíjení nákladních vozidel ve 26 evropských zemích; sprchy a dílny hlavně v severských zemích a Estonsku. Aplikace ukazuje nejbližší místa i během přestávky a označuje bezplatná a hlídaná parkoviště.',
     ai8: 'Řidiči vidí, kolik vydělají',
     ai8Text:
       'Po jízdě aplikace ukáže, kolik jízda vynesla a jak si stojí měsíc. Čísla jsou odhad podle modelu, který zvolil dopravce, nebo podle tabulek kolektivní smlouvy, ne výplatní páska.',

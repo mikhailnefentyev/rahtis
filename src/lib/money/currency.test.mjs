@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { asCurrency, convertCents, countryCurrency, fxHistory, latestRates, parseEcbXml } from './currency.ts';
+import { asCurrency, convertCents, countryCurrency, fxHistory, latestRates, parseEcbXml, parseNbrmJson } from './currency.ts';
 
 const XML = `<gesmes:Envelope><Cube>
 <Cube time='2026-11-05'><Cube currency='USD' rate='1.1'/><Cube currency='DKK' rate='7.4747'/><Cube currency='PLN' rate='4.3890'/><Cube currency='SEK' rate='10.9845'/><Cube currency='NOK' rate='10.4365'/></Cube>
@@ -42,4 +42,18 @@ test('валюта страны и разбор строки', () => {
   assert.equal(countryCurrency(null), 'EUR');
   assert.equal(asCurrency(' sek '), 'SEK');
   assert.equal(asCurrency('USD', 'PLN'), 'PLN');
+});
+
+test('денар: курс из ответа Народного банка Македонии, только EUR (04.12.2026)', () => {
+  const rows = parseNbrmJson([
+    { datum: '2026-12-01T00:00:00', oznaka: 'EUR', nomin: 1, sreden: 61.695 },
+    { datum: '2026-12-01T00:00:00', oznaka: 'USD', nomin: 1, sreden: 56.6321 },
+    { datum: '2026-12-02T00:00:00', oznaka: 'EUR', nomin: 1, sreden: 61.7 },
+  ]);
+  assert.deepEqual(rows, [
+    { day: '2026-12-01', currency: 'MKD', per_eur: 61.695 },
+    { day: '2026-12-02', currency: 'MKD', per_eur: 61.7 },
+  ]);
+  assert.deepEqual(parseNbrmJson({ error: 1 }), []);
+  assert.equal(countryCurrency('MK'), 'MKD');
 });

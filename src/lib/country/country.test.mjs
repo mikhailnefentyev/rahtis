@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validAtUid, validCzIco, validCzVat, validLuVat, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
+import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, stopTimeZone, validAtUid, validCzIco, validCzVat, validMkEmbs, validLuVat, validNlVat, vatNumberFor, vatNumberValid } from './index.ts';
 
 const REAL = {
   FI: ['3592993-6', '0112038-9'], // Aivomaa Oy, Nokia Oyj
@@ -26,6 +26,7 @@ const REAL = {
   /* Номер RCS — вид, не контрольная (её нет); настоящий номер не сверялся с LBR. */
   LU: ['B12345', 'R.C.S. Luxembourg B 12345', 'b 123 456'],
   CZ: ['45274649', 'IČO: 452 74 649', '00177041', '177041'], // ČEZ, Škoda Auto (семизначный — с нулём слева)
+  MK: ['4057643', 'ЕМБС: 4057643', '07244991', '6795722'], // Макпетрол, Синцеритас (с нулём слева), Фортис Про
 };
 
 /*
@@ -105,7 +106,7 @@ test('часовой пояс точки: по стране, пустая и н�
 });
 
 test('индекс в адресе распознаётся по стране', () => {
-  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht', AT: 'Schnirchgasse 17, 1030 Wien', LU: '4, place de l’Europe, L-1499 Luxembourg', CZ: 'Kolbenova 882/5a, 190 00 Praha 9' };
+  const cases = { FI: '00770 Helsinki', SE: '411 04 Göteborg', NO: '0150 Oslo', DK: '2100 København', EE: '10111 Tallinn', LV: 'LV-1010 Rīga', LT: 'LT-01100 Vilnius', PL: '81-336 Gdynia', DE: '23570 Lübeck', RO: '900900 Constanța', BE: 'Scheldelaan 450, 2040 Antwerpen', NL: 'Pieter Hoebeeweg 46, 3316BT Dordrecht', AT: 'Schnirchgasse 17, 1030 Wien', LU: '4, place de l’Europe, L-1499 Luxembourg', CZ: 'Kolbenova 882/5a, 190 00 Praha 9', MK: 'ul. Partizanska 12, 1000 Skopje' };
   for (const [country, address] of Object.entries(cases)) assert.match(address, COUNTRY_PACKS[country].postcode, country);
 });
 
@@ -244,4 +245,16 @@ test('Чехия: IČO mod 11, DIČ отдельно (у OSVČ — rodné čísl
   assert.equal(normalizeIntlPhone('+420 601 112 233'), '+420601112233');
   /* Номер дома без названия места после — не индекс. */
   assert.doesNotMatch('Na Příkopě 12345', COUNTRY_PACKS.CZ.postcode);
+});
+
+test('Северная Македония: ЕМБС mod 11, реестр вручную, денар, +389 (04.12.2026)', () => {
+  for (const ok of ['4057643', '4053575', '6795722', '7244991', '6524710']) assert.equal(validMkEmbs(ok), true, ok);
+  assert.equal(validMkEmbs('4057642'), false);
+  assert.equal(validMkEmbs('405764'), false);
+  assert.equal(checkBusinessId('MK', '07244991').normalized, '7244991');
+  assert.equal(countryPack('MK').registry, 'MANUAL');
+  assert.equal(countryPack('MK').currency, 'MKD');
+  assert.equal(countryPack('MK').vatStandardBps, 1800);
+  assert.equal(countryPack('MK').phonePrefix, '+389');
+  assert.match('бул. Партизански одреди 12, 1000 Скопје', countryPack('MK').postcode);
 });

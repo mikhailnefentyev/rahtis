@@ -11,7 +11,7 @@
  * (таблица fx_rates). Модуль общий для сервера и браузера.
  */
 
-export const CURRENCIES = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK'] as const;
+export const CURRENCIES = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK', 'MKD'] as const;
 
 export type Currency = (typeof CURRENCIES)[number];
 
@@ -40,6 +40,8 @@ export function countryCurrency(country: string | null | undefined): Currency {
       return 'RON';
     case 'CZ':
       return 'CZK';
+    case 'MK':
+      return 'MKD';
     default:
       return 'EUR';
   }
@@ -165,6 +167,25 @@ export function parseEcbXml(xml: string): { day: string; currency: Currency; per
       const rate = Number(r[2]);
       if (isCurrency(cur) && cur !== 'EUR' && rate > 0) out.push({ day, currency: cur, per_eur: rate });
     }
+  }
+  return out;
+}
+
+/**
+ * Курс денара — от Народного банка Северной Македонии (ЕЦБ денар не
+ * публикует, 04.12.2026): GET https://www.nbrm.mk/KLServiceNOV/GetExchangeRate
+ * ?StartDate=dd.mm.yyyy&EndDate=dd.mm.yyyy&format=json → строки
+ * { datum: '2026-12-01T00:00:00', oznaka: 'EUR', nomin: 1, sreden: 61.695 }.
+ * «sreden» — средний курс, денаров за nomin единиц: за 1 € — sreden / nomin.
+ */
+export function parseNbrmJson(json: unknown): { day: string; currency: 'MKD'; per_eur: number }[] {
+  if (!Array.isArray(json)) return [];
+  const out: { day: string; currency: 'MKD'; per_eur: number }[] = [];
+  for (const row of json as Record<string, unknown>[]) {
+    if (row?.oznaka !== 'EUR') continue;
+    const day = typeof row.datum === 'string' ? row.datum.slice(0, 10) : '';
+    const rate = Number(row.sreden) / (Number(row.nomin) || 1);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && rate > 0) out.push({ day, currency: 'MKD', per_eur: rate });
   }
   return out;
 }

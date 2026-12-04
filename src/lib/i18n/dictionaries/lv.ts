@@ -1246,7 +1246,7 @@ export const lv = {
     ownTitle: 'Brauciet saviem klientiem ar mūsu rīkiem.',
     own1: 'Vadītāja lietotne: reisi, darba laiks, kravas foto, pavadzīme un paraksts telefonā.',
     own2: 'Darba laiks un algas aplēse pēc jūsu likmēm vai darba koplīguma tabulām (nevis algu aprēķins).',
-    own3: 'Kravas auto stāvvietu, degvielas un gāzes (LNG/CNG) uzpildes staciju un kravas auto uzlādes vietu karte 25 Eiropas valstīs.',
+    own3: 'Kravas auto stāvvietu, degvielas un gāzes (LNG/CNG) uzpildes staciju un kravas auto uzlādes vietu karte 26 Eiropas valstīs.',
     own4: 'Jūsu klients sūta pasūtījumu tieši uz jūsu auto, vai arī jūs paši pievienojat reisu un iedodat to savam auto. Ja klients vēlas, viņš saņem izsekošanas saiti. Visa cena ir jūsu, un reiss nonāk jūsu nedēļas atskaitē.',
     own5: "Pirmais auto ir bez maksas, tālāk 14,90 € mēnesī par katru lietošanā esošo auto.",
     own6: 'Kravu birža joprojām ir jūsu rīcībā, kad auto paliek brīvs.',
@@ -1322,7 +1322,7 @@ export const lv = {
 
     ai7: 'Atpūtas un servisa vietu karte',
     ai7Text:
-      'Vairāk nekā 14 000 kravas auto stāvvietu, degvielas un gāzes (LNG/CNG) uzpildes staciju un kravas auto uzlādes vietu 25 Eiropas valstīs; dušas un darbnīcas – galvenokārt Ziemeļvalstīs un Igaunijā. Lietotne rāda tuvākās arī tad, kad mašīna stāv pārtraukumā — bezmaksas un apsargātās atzīmētas atsevišķi.',
+      'Vairāk nekā 14 000 kravas auto stāvvietu, degvielas un gāzes (LNG/CNG) uzpildes staciju un kravas auto uzlādes vietu 26 Eiropas valstīs; dušas un darbnīcas – galvenokārt Ziemeļvalstīs un Igaunijā. Lietotne rāda tuvākās arī tad, kad mašīna stāv pārtraukumā — bezmaksas un apsargātās atzīmētas atsevišķi.',
     ai8: 'Vadītājs redz savu nopelnīto',
     ai8Text:
       'Pēc reisa lietotne parāda, cik par to nopelnīts un cik sanāk mēnesī kopā. Tā ir aplēse pēc pārvadātāja izvēlētā modeļa vai darba koplīguma tabulām, nevis algas lapiņa.',

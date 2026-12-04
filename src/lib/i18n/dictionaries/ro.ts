@@ -1297,7 +1297,7 @@ export const ro = {
     ownTitle: 'Deserviți-vă clienții proprii cu instrumentele noastre.',
     own1: 'Aplicația pentru șoferi: comenzi, timp de lucru, fotografii ale încărcăturii, scrisoarea de trăsură CMR și semnătura pe telefon.',
     own2: 'Timp de lucru și o estimare a salariului, după tarifele proprii sau după tabelele contractului colectiv de muncă (nu calcul de salarizare).',
-    own3: 'O hartă cu parcări pentru camioane, stații de alimentare, stații GNL/GNC și stații de încărcare pentru camioane în 25 de țări europene.',
+    own3: 'O hartă cu parcări pentru camioane, stații de alimentare, stații GNL/GNC și stații de încărcare pentru camioane în 26 de țări europene.',
     own4: 'Clientul dumneavoastră trimite comanda direct către vehiculul dumneavoastră sau adăugați singuri comanda și o atribuiți unui vehicul propriu. Clientul poate primi un link de urmărire. Prețul este integral al dumneavoastră, iar comanda intră în raportul săptămânal.',
     own5: "Primul vehicul este gratuit, apoi 14,90 € pe lună pentru fiecare vehicul utilizat.",
     own6: 'Bursa de transport rămâne la dispoziție când un camion este liber.',
@@ -1373,7 +1373,7 @@ export const ro = {
 
     ai7: 'Hartă cu locuri de odihnă și service',
     ai7Text:
-      'Peste 14.000 de parcări pentru camioane, stații de alimentare, stații GNL/GNC și stații de încărcare pentru camioane în 25 de țări europene; dușuri și ateliere mai ales în țările nordice și în Estonia. Aplicația arată cele mai apropiate și în timpul pauzei, cu parcările gratuite și cele securizate marcate.',
+      'Peste 14.000 de parcări pentru camioane, stații de alimentare, stații GNL/GNC și stații de încărcare pentru camioane în 26 de țări europene; dușuri și ateliere mai ales în țările nordice și în Estonia. Aplicația arată cele mai apropiate și în timpul pauzei, cu parcările gratuite și cele securizate marcate.',
     ai8: 'Șoferii văd cât câștigă',
     ai8Text:
       'După o comandă, aplicația arată cât a ieșit și unde a ajuns luna. Cifrele sunt o estimare pe baza modelului ales de transportator sau a tabelelor contractului colectiv de muncă, nu un fluturaș de salariu.',

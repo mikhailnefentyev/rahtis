@@ -143,6 +143,8 @@ const NEIGHBOURS: Record<string, string[]> = {
   LU: ['BE', 'FR', 'DE'],
   /* Чехия (03.12.2026): границы с DE, SK, PL, AT; HU — частый транзит через SK. */
   CZ: ['DE', 'SK', 'PL', 'AT', 'HU'],
+  /* Северная Македония (04.12.2026): границы с RS, XK, AL, GR, BG. */
+  MK: ['RS', 'GR', 'BG', 'XK', 'AL'],
 };
 
 /** ЕС и ЕЭЗ. */
@@ -185,7 +187,7 @@ export const EU_EEA = [
  * дня проверяется только по виду (driver_day_facts_country — две буквы),
  * миграция не нужна.
  */
-const BEYOND_EU_EEA = ['CH', 'GB', 'UA', 'MD', 'RS', 'TR', 'BA', 'MK', 'AL', 'ME'];
+const BEYOND_EU_EEA = ['CH', 'GB', 'UA', 'MD', 'RS', 'TR', 'BA', 'MK', 'AL', 'ME', 'XK'];
 
 /** Выбор страны дня: страна компании, соседи, затем ЕС/ЕЭЗ и соседние страны вне их (по коду; экран сортирует по названию). */
 export function countryChoices(home: string): {

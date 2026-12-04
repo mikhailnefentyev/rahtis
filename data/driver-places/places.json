@@ -420729,7 +420729,8 @@
    "country": "MK",
    "kinds": [
     "GAS",
-    "FUEL"
+    "FUEL",
+    "PARKING"
    ],
    "name_fi": "Дади Компани",
    "name_en": "Дади Компани",
@@ -440717,6 +440718,2631 @@
    "connectors": [],
    "truck_bays": null,
    "website": null
+  },
+  {
+   "id": "mk-osm-n1964083810",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Saramzalino",
+   "name_en": "Rest area · Saramzalino",
+   "network": null,
+   "address": "Saramzalino",
+   "lat": 41.788431,
+   "lon": 21.941019,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n2006313200",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Tankkaus · Čento",
+   "name_en": "Fuel station · Čento",
+   "network": null,
+   "address": "Čento",
+   "lat": 42.017545,
+   "lon": 21.531743,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n2258080087",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Gevgelija",
+   "name_en": "Makpetrol · Gevgelija",
+   "network": "Makpetrol",
+   "address": "Gevgelija",
+   "lat": 41.151276,
+   "lon": 22.512938,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n5055444425",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Kratovo",
+   "name_en": "Rest area · Kratovo",
+   "network": null,
+   "address": "Kratovo",
+   "lat": 42.077382,
+   "lon": 22.180385,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n5714508623",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Šuto Orizare",
+   "name_en": "Rest area · Šuto Orizare",
+   "network": null,
+   "address": "Šuto Orizare",
+   "lat": 42.03798,
+   "lon": 21.422764,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n6830542287",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Tankkaus · Zelino",
+   "name_en": "Fuel station · Zelino",
+   "network": null,
+   "address": "Zelino, 2 km",
+   "lat": 41.986184,
+   "lon": 21.09221,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n13127670001",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Vratnica",
+   "name_en": "Rest area · Vratnica",
+   "network": null,
+   "address": "Vratnica",
+   "lat": 42.148328,
+   "lon": 21.123197,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-n13132835601",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Novo Selo",
+   "name_en": "Rest area · Novo Selo",
+   "network": null,
+   "address": "Novo Selo",
+   "lat": 41.947968,
+   "lon": 20.868365,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w37760631",
+   "country": "MK",
+   "kinds": [
+    "FUEL",
+    "PARKING"
+   ],
+   "name_fi": "Lukoil · Trkanje",
+   "name_en": "Lukoil · Trkanje",
+   "network": "Lukoil",
+   "address": "Trkanje",
+   "lat": 41.899878,
+   "lon": 22.372752,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://lukoil.com.mk/mk/ForMotorists/PetrolStation?type=gasStation&id=5013207"
+  },
+  {
+   "id": "mk-osm-w175844518",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Tankkaus · Bukovik",
+   "name_en": "Fuel station · Bukovik",
+   "network": null,
+   "address": "Bukovik",
+   "lat": 41.978978,
+   "lon": 21.251654,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w177352012",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Идризово",
+   "name_en": "Makpetrol · Идризово",
+   "network": "Makpetrol",
+   "address": "Идризово",
+   "lat": 41.969052,
+   "lon": 21.569904,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w177647423",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Trubarevo",
+   "name_en": "Makpetrol · Trubarevo",
+   "network": "Makpetrol",
+   "address": "Trubarevo, 2 km",
+   "lat": 41.995815,
+   "lon": 21.549984,
+   "approx": false,
+   "hours_fi": "Mo-Su 06:00-18:00",
+   "hours_en": "Mo-Su 06:00-18:00",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://www.makpetrol.com.mk/"
+  },
+  {
+   "id": "mk-osm-w180444268",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "OKTA · Bogorodica",
+   "name_en": "OKTA · Bogorodica",
+   "network": "OKTA",
+   "address": "Bogorodica",
+   "lat": 41.136294,
+   "lon": 22.545306,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w197940795",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Tri Češmi",
+   "name_en": "Makpetrol · Tri Češmi",
+   "network": "Makpetrol",
+   "address": "Tri Češmi",
+   "lat": 41.77337,
+   "lon": 22.140962,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w217832977",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Dime Petrol · Orovnik",
+   "name_en": "Dime Petrol · Orovnik",
+   "network": null,
+   "address": "Orovnik",
+   "lat": 41.182156,
+   "lon": 20.748637,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w334631904",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Bogorodica",
+   "name_en": "Makpetrol · Bogorodica",
+   "network": "Makpetrol",
+   "address": "Bogorodica",
+   "lat": 41.137824,
+   "lon": 22.545106,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w334634243",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Shell · Grčište",
+   "name_en": "Shell · Grčište",
+   "network": "Shell",
+   "address": "Grčište, 2 km",
+   "lat": 41.247106,
+   "lon": 22.483621,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://www.coralenergy.mk/"
+  },
+  {
+   "id": "mk-osm-w334810078",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Katlanovo",
+   "name_en": "Makpetrol · Katlanovo",
+   "network": "Makpetrol",
+   "address": "Katlanovo",
+   "lat": 41.883724,
+   "lon": 21.688814,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w366777447",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Mitrevska Maala",
+   "name_en": "Rest area · Mitrevska Maala",
+   "network": null,
+   "address": "Mitrevska Maala",
+   "lat": 41.987701,
+   "lon": 22.710214,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w416526273",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Ḱojlija",
+   "name_en": "Makpetrol · Ḱojlija",
+   "network": "Makpetrol",
+   "address": "Ḱojlija",
+   "lat": 41.954983,
+   "lon": 21.629168,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w423419870",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Lukoil · Идризово",
+   "name_en": "Lukoil · Идризово",
+   "network": "Lukoil",
+   "address": "Идризово",
+   "lat": 41.963759,
+   "lon": 21.579092,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w424987301",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Zhelezara",
+   "name_en": "Rest area · Zhelezara",
+   "network": null,
+   "address": "Zhelezara",
+   "lat": 42.004144,
+   "lon": 21.459466,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w435994450",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Rekkaparkki · Табановце",
+   "name_en": "Truck parking · Табановце",
+   "network": null,
+   "address": "Табановце, 2 km",
+   "lat": 42.229006,
+   "lon": 21.702828,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w444872990",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Palvelualue · Novo Selo",
+   "name_en": "Service area · Novo Selo",
+   "network": null,
+   "address": "Novo Selo",
+   "lat": 41.740829,
+   "lon": 22.188457,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w491660371",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Ḱojlija",
+   "name_en": "Makpetrol · Ḱojlija",
+   "network": "Makpetrol",
+   "address": "Ḱojlija",
+   "lat": 41.957122,
+   "lon": 21.632351,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w670787524",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Imo Oil · Čičino Selo",
+   "name_en": "Imo Oil · Čičino Selo",
+   "network": null,
+   "address": "Čičino Selo",
+   "lat": 41.992383,
+   "lon": 21.316233,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w764148011",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Deni International · Trubarevo",
+   "name_en": "Deni International · Trubarevo",
+   "network": null,
+   "address": "Trubarevo, 2 km",
+   "lat": 41.994063,
+   "lon": 21.543318,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w839846765",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "DA Petrol · Sveti Nikole",
+   "name_en": "DA Petrol · Sveti Nikole",
+   "network": null,
+   "address": "Sveti Nikole",
+   "lat": 41.873353,
+   "lon": 21.945853,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w856092885",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Prilep",
+   "name_en": "Rest area · Prilep",
+   "network": null,
+   "address": "Prilep, 2 km",
+   "lat": 41.355465,
+   "lon": 21.579627,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w858640007",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Prilep",
+   "name_en": "Rest area · Prilep",
+   "network": null,
+   "address": "Prilep",
+   "lat": 41.332681,
+   "lon": 21.555256,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w866280264",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Smojmirovo",
+   "name_en": "Rest area · Smojmirovo",
+   "network": null,
+   "address": "Smojmirovo",
+   "lat": 41.739216,
+   "lon": 22.835985,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w867734548",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Žabjani",
+   "name_en": "Rest area · Žabjani",
+   "network": null,
+   "address": "Žabjani",
+   "lat": 41.446226,
+   "lon": 21.380168,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w987506487",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Rekkaparkki · Manovska Maala",
+   "name_en": "Truck parking · Manovska Maala",
+   "network": null,
+   "address": "Manovska Maala, 2 km",
+   "lat": 41.98848,
+   "lon": 22.873888,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1028119689",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Mak-Benz · Табановце",
+   "name_en": "Mak-Benz · Табановце",
+   "network": null,
+   "address": "Табановце",
+   "lat": 42.20636,
+   "lon": 21.702036,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1028121121",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Detoil · Rečica",
+   "name_en": "Detoil · Rečica",
+   "network": null,
+   "address": "Rečica",
+   "lat": 42.174049,
+   "lon": 21.708504,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1028177713",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "OKTA · Katlanovo",
+   "name_en": "OKTA · Katlanovo",
+   "network": "OKTA",
+   "address": "Katlanovo, 3 km",
+   "lat": 41.904429,
+   "lon": 21.654336,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1118459581",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Rekkaparkki · Radožda",
+   "name_en": "Truck parking · Radožda",
+   "network": null,
+   "address": "Radožda, 2 km",
+   "lat": 41.092163,
+   "lon": 20.610394,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1126480216",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Prilep",
+   "name_en": "Rest area · Prilep",
+   "network": null,
+   "address": "Prilep, 2 km",
+   "lat": 41.354736,
+   "lon": 21.539954,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1126489379",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Prilep",
+   "name_en": "Rest area · Prilep",
+   "network": null,
+   "address": "Prilep, 2 km",
+   "lat": 41.355827,
+   "lon": 21.530719,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1127980274",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Krklino",
+   "name_en": "Rest area · Krklino",
+   "network": null,
+   "address": "Krklino",
+   "lat": 41.079292,
+   "lon": 21.34347,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1128012934",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Mogila",
+   "name_en": "Rest area · Mogila",
+   "network": null,
+   "address": "Mogila, 2 km",
+   "lat": 41.10254,
+   "lon": 21.360242,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1132608448",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Mrzenci",
+   "name_en": "Makpetrol · Mrzenci",
+   "network": "Makpetrol",
+   "address": "Mrzenci",
+   "lat": 41.165031,
+   "lon": 22.506839,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1258874583",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Ǵavato",
+   "name_en": "Rest area · Ǵavato",
+   "network": null,
+   "address": "Ǵavato, 3 km",
+   "lat": 41.065794,
+   "lon": 21.114025,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1263400510",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Gulf · Tovilište",
+   "name_en": "Gulf · Tovilište",
+   "network": "Gulf",
+   "address": "Tovilište",
+   "lat": 42.181834,
+   "lon": 21.707136,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://gulf.com.mk/"
+  },
+  {
+   "id": "mk-osm-w1263409698",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Deljadrovci",
+   "name_en": "Makpetrol · Deljadrovci",
+   "network": "Makpetrol",
+   "address": "Deljadrovci",
+   "lat": 42.025685,
+   "lon": 21.676089,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1274691960",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Shell · Smokvica",
+   "name_en": "Shell · Smokvica",
+   "network": "Shell",
+   "address": "Smokvica",
+   "lat": 41.250819,
+   "lon": 22.479606,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://www.coralenergy.mk/"
+  },
+  {
+   "id": "mk-osm-w1275768493",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Debrište",
+   "name_en": "Makpetrol · Debrište",
+   "network": "Makpetrol",
+   "address": "Debrište, 2 km",
+   "lat": 41.443539,
+   "lon": 21.897613,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1303747202",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Detoil · Karabunjište",
+   "name_en": "Detoil · Karabunjište",
+   "network": null,
+   "address": "Karabunjište, 2 km",
+   "lat": 41.807345,
+   "lon": 21.682369,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1303820563",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Gradsko",
+   "name_en": "Makpetrol · Gradsko",
+   "network": "Makpetrol",
+   "address": "Gradsko",
+   "lat": 41.581806,
+   "lon": 21.926344,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1303935477",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Rosoman",
+   "name_en": "Rest area · Rosoman",
+   "network": null,
+   "address": "Rosoman",
+   "lat": 41.528699,
+   "lon": 21.94721,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1303935479",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Trstenik",
+   "name_en": "Rest area · Trstenik",
+   "network": null,
+   "address": "Trstenik",
+   "lat": 41.487624,
+   "lon": 21.923607,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1313743122",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Tajmište",
+   "name_en": "Rest area · Tajmište",
+   "network": null,
+   "address": "Tajmište, 4 km",
+   "lat": 41.67161,
+   "lon": 20.854043,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1313930920",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Trebište",
+   "name_en": "Rest area · Trebište",
+   "network": null,
+   "address": "Trebište, 2 km",
+   "lat": 41.631258,
+   "lon": 20.607012,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1315050982",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Velesta",
+   "name_en": "Rest area · Velesta",
+   "network": null,
+   "address": "Velesta",
+   "lat": 41.249795,
+   "lon": 20.637896,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1316461869",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Gostivar",
+   "name_en": "Rest area · Gostivar",
+   "network": null,
+   "address": "Gostivar",
+   "lat": 41.808094,
+   "lon": 20.906887,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1317557107",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Popovci",
+   "name_en": "Rest area · Popovci",
+   "network": null,
+   "address": "Popovci",
+   "lat": 42.160183,
+   "lon": 21.879227,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1317559933",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Petralica",
+   "name_en": "Rest area · Petralica",
+   "network": null,
+   "address": "Petralica",
+   "lat": 42.170511,
+   "lon": 22.163796,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1318838059",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Podmolje",
+   "name_en": "Makpetrol · Podmolje",
+   "network": "Makpetrol",
+   "address": "Podmolje",
+   "lat": 41.159591,
+   "lon": 20.750819,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://www.makpetrol.com.mk/"
+  },
+  {
+   "id": "mk-osm-w1323499753",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Dolani",
+   "name_en": "Makpetrol · Dolani",
+   "network": "Makpetrol",
+   "address": "Dolani, 3 km",
+   "lat": 41.691708,
+   "lon": 22.166536,
+   "approx": false,
+   "hours_fi": "closed",
+   "hours_en": "closed",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1323683994",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Kumanovo",
+   "name_en": "Makpetrol · Kumanovo",
+   "network": "Makpetrol",
+   "address": "Kumanovo",
+   "lat": 42.133091,
+   "lon": 21.702687,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1327828969",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Tetovo",
+   "name_en": "Rest area · Tetovo",
+   "network": null,
+   "address": "Tetovo",
+   "lat": 42.019124,
+   "lon": 20.980516,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1329189888",
+   "country": "MK",
+   "kinds": [
+    "FUEL",
+    "PARKING"
+   ],
+   "name_fi": "Neptun Petrol · Žerovjane",
+   "name_en": "Neptun Petrol · Žerovjane",
+   "network": null,
+   "address": "Žerovjane",
+   "lat": 41.923229,
+   "lon": 20.944705,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1329461769",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Dukla Petrol · Tetovo",
+   "name_en": "Dukla Petrol · Tetovo",
+   "network": null,
+   "address": "Tetovo, 2 km",
+   "lat": 41.997097,
+   "lon": 20.983032,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1330370061",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Tetovo",
+   "name_en": "Makpetrol · Tetovo",
+   "network": "Makpetrol",
+   "address": "Tetovo, 2 km",
+   "lat": 42.003299,
+   "lon": 20.987934,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://www.makpetrol.com.mk/"
+  },
+  {
+   "id": "mk-osm-w1330389937",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Lukoil · Zelino",
+   "name_en": "Lukoil · Zelino",
+   "network": "Lukoil",
+   "address": "Zelino",
+   "lat": 41.988461,
+   "lon": 21.07415,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1334495796",
+   "country": "MK",
+   "kinds": [
+    "FUEL",
+    "PARKING"
+   ],
+   "name_fi": "Makpetrol · Saračino",
+   "name_en": "Makpetrol · Saračino",
+   "network": "Makpetrol",
+   "address": "Saračino, 2 km",
+   "lat": 41.994015,
+   "lon": 21.027457,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1334497177",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Gulf · Žerovjane",
+   "name_en": "Gulf · Žerovjane",
+   "network": "Gulf",
+   "address": "Žerovjane",
+   "lat": 41.915988,
+   "lon": 20.94186,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://gulf.com.mk/"
+  },
+  {
+   "id": "mk-osm-w1334497179",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Žerovjane",
+   "name_en": "Rest area · Žerovjane",
+   "network": null,
+   "address": "Žerovjane",
+   "lat": 41.91462,
+   "lon": 20.941845,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349817524",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "IB Petrol · Tovilište",
+   "name_en": "IB Petrol · Tovilište",
+   "network": null,
+   "address": "Tovilište",
+   "lat": 42.178063,
+   "lon": 21.707902,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349817533",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "IB Petrol · Romanovci",
+   "name_en": "IB Petrol · Romanovci",
+   "network": null,
+   "address": "Romanovci",
+   "lat": 42.10572,
+   "lon": 21.699705,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349886648",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Dolno Karaslari",
+   "name_en": "Makpetrol · Dolno Karaslari",
+   "network": "Makpetrol",
+   "address": "Dolno Karaslari",
+   "lat": 41.684909,
+   "lon": 21.833589,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349886651",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Gulf · Palikura",
+   "name_en": "Gulf · Palikura",
+   "network": "Gulf",
+   "address": "Palikura, 3 km",
+   "lat": 41.556728,
+   "lon": 21.997485,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://gulf.com.mk/"
+  },
+  {
+   "id": "mk-osm-w1349886656",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Negotino",
+   "name_en": "Makpetrol · Negotino",
+   "network": "Makpetrol",
+   "address": "Negotino, 2 km",
+   "lat": 41.499344,
+   "lon": 22.099805,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349887425",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Detoil · Prždevo",
+   "name_en": "Detoil · Prždevo",
+   "network": null,
+   "address": "Prždevo, 2 km",
+   "lat": 41.426167,
+   "lon": 22.185502,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "http://detoil.com.mk/"
+  },
+  {
+   "id": "mk-osm-w1349980555",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Lukoil · Bogorodica",
+   "name_en": "Lukoil · Bogorodica",
+   "network": "Lukoil",
+   "address": "Bogorodica",
+   "lat": 41.14327,
+   "lon": 22.532798,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349980563",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Lukoil · Bogorodica",
+   "name_en": "Lukoil · Bogorodica",
+   "network": "Lukoil",
+   "address": "Bogorodica",
+   "lat": 41.140743,
+   "lon": 22.534112,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1349987531",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Ilinden",
+   "name_en": "Makpetrol · Ilinden",
+   "network": "Makpetrol",
+   "address": "Ilinden",
+   "lat": 41.999662,
+   "lon": 21.57061,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1357884560",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Topolčani",
+   "name_en": "Rest area · Topolčani",
+   "network": null,
+   "address": "Topolčani",
+   "lat": 41.222919,
+   "lon": 21.437901,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1359949703",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Euro Petrol · Kaluǵerica",
+   "name_en": "Euro Petrol · Kaluǵerica",
+   "network": null,
+   "address": "Kaluǵerica",
+   "lat": 41.580657,
+   "lon": 22.518817,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1375007770",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Berovci",
+   "name_en": "Rest area · Berovci",
+   "network": null,
+   "address": "Berovci",
+   "lat": 41.288442,
+   "lon": 21.49825,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1378110969",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "OKTA · Novo Selo",
+   "name_en": "OKTA · Novo Selo",
+   "network": "OKTA",
+   "address": "Novo Selo",
+   "lat": 41.305405,
+   "lon": 20.798584,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1395083848",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Eko Petrol · Kosturnik",
+   "name_en": "Eko Petrol · Kosturnik",
+   "network": null,
+   "address": "Kosturnik",
+   "lat": 42.199858,
+   "lon": 21.702537,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1408929913",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Romanovci",
+   "name_en": "Makpetrol · Romanovci",
+   "network": "Makpetrol",
+   "address": "Romanovci, 2 km",
+   "lat": 42.077439,
+   "lon": 21.700009,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1409413818",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Ohrid Petrol · Orman",
+   "name_en": "Ohrid Petrol · Orman",
+   "network": null,
+   "address": "Orman",
+   "lat": 41.135495,
+   "lon": 20.773202,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1452974690",
+   "country": "MK",
+   "kinds": [
+    "PARKING"
+   ],
+   "name_fi": "Levähdysalue · Novačani",
+   "name_en": "Rest area · Novačani",
+   "network": null,
+   "address": "Novačani",
+   "lat": 41.768233,
+   "lon": 21.761038,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://ecocamp.mk"
+  },
+  {
+   "id": "mk-osm-w1456601451",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makoil · Dolno Karaslari",
+   "name_en": "Makoil · Dolno Karaslari",
+   "network": null,
+   "address": "Dolno Karaslari",
+   "lat": 41.686088,
+   "lon": 21.831295,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1499166496",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Bašino Selo",
+   "name_en": "Makpetrol · Bašino Selo",
+   "network": "Makpetrol",
+   "address": "Bašino Selo, 2 km",
+   "lat": 41.740133,
+   "lon": 21.778574,
+   "approx": false,
+   "hours_fi": null,
+   "hours_en": null,
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1506089909",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Makpetrol · Demir Kapija",
+   "name_en": "Makpetrol · Demir Kapija",
+   "network": "Makpetrol",
+   "address": "Demir Kapija",
+   "lat": 41.41058,
+   "lon": 22.246979,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1509361524",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Lukoil · Arnakija",
+   "name_en": "Lukoil · Arnakija",
+   "network": "Lukoil",
+   "address": "Arnakija",
+   "lat": 41.98736,
+   "lon": 21.280657,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "mk-osm-w1574045002",
+   "country": "MK",
+   "kinds": [
+    "FUEL"
+   ],
+   "name_fi": "Lukoil · Kumanovo",
+   "name_en": "Lukoil · Kumanovo",
+   "network": "Lukoil",
+   "address": "Kumanovo, 2 km",
+   "lat": 42.121302,
+   "lon": 21.704077,
+   "approx": false,
+   "hours_fi": "24/7",
+   "hours_en": "24/7",
+   "phone": null,
+   "free": false,
+   "paid": false,
+   "secured": false,
+   "sauna": false,
+   "warning": false,
+   "details": [
+    {
+     "k": "notes",
+     "fi": "Lähde: OpenStreetMap (haettu 04.12.2026).",
+     "en": "Source: OpenStreetMap (retrieved 4 Dec 2026)."
+    }
+   ],
+   "website": "https://lukoil.com.mk"
   }
  ]
 }

@@ -142,6 +142,7 @@ export const STANDARD_VAT_BPS: Readonly<Record<string, number>> = {
   LU: 1700,
   /* Чехия 21 % (zákon 235/2004 Sb. § 47, 03.12.2026). */
   CZ: 2100,
+  MK: 1800,
 };
 
 export function standardVatBps(country: string | null | undefined): number | null {

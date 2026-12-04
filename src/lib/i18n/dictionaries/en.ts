@@ -1302,7 +1302,7 @@ export const en = {
     ownTitle: 'Serve your own customers with our tools.',
     own1: 'The driver app: jobs, working time, load photos, the CMR note and the signature on the phone.',
     own2: 'Working time and a pay estimate from your own rates or the collective agreement tables (not payroll).',
-    own3: 'A map of truck parking, fuel, gas (LNG/CNG) and truck charging places in 25 European countries.',
+    own3: 'A map of truck parking, fuel, gas (LNG/CNG) and truck charging places in 26 European countries.',
     own4: 'Your customer sends the order straight to your vehicle, or you add the job yourself and give it to your own vehicle. The customer can get a tracking link. The whole price is yours, and the job goes into your weekly report.',
     own5: "First vehicle free, then €14.90 a month per vehicle in use.",
     own6: 'The load board is still there when a truck is free.',
@@ -1378,7 +1378,7 @@ export const en = {
 
     ai7: 'A map of rest and service places',
     ai7Text:
-      'More than 14,000 truck parking, fuel, gas (LNG/CNG) and truck charging places in 25 European countries; showers and workshops mainly in the Nordics and Estonia. The app shows the nearest ones while the truck is stopped for a break too, with free and secure parking marked.',
+      'More than 14,000 truck parking, fuel, gas (LNG/CNG) and truck charging places in 26 European countries; showers and workshops mainly in the Nordics and Estonia. The app shows the nearest ones while the truck is stopped for a break too, with free and secure parking marked.',
     ai8: 'Drivers see what they earn',
     ai8Text:
       'After a job the app shows what it came to and where the month now stands. The figures are an estimate from the model the carrier chose or from the collective agreement tables, not a payslip.',

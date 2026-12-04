@@ -1298,7 +1298,7 @@ export const nl = {
     ownTitle: 'Bedien je eigen klanten met onze tools.',
     own1: 'De chauffeursapp: ritten, arbeidstijd, ladingfoto’s, de CMR-vrachtbrief en de handtekening op de telefoon.',
     own2: 'Arbeidstijd en een loonraming op basis van je eigen tarieven of de cao-tabellen (geen salarisadministratie).',
-    own3: 'Een kaart met truckparkings, tankstations, LNG/CNG-stations en laadpunten voor trucks in 25 Europese landen.',
+    own3: 'Een kaart met truckparkings, tankstations, LNG/CNG-stations en laadpunten voor trucks in 26 Europese landen.',
     own4: 'Je klant stuurt de order rechtstreeks naar je voertuig, of je voegt de rit zelf toe en geeft hem aan je eigen voertuig. De klant kan een volglink krijgen. De hele prijs is voor jou en de rit komt in je weekrapport.',
     own5: "Eerste voertuig gratis, daarna € 14,90 per maand per voertuig in gebruik.",
     own6: 'De vrachtbeurs blijft er als een truck vrij is.',
@@ -1374,7 +1374,7 @@ export const nl = {
 
     ai7: 'Een kaart met rust- en serviceplekken',
     ai7Text:
-      'Ruim 14.000 truckparkings, tankstations, LNG/CNG-stations en laadpunten voor trucks in 25 Europese landen; douches en werkplaatsen vooral in Scandinavië en Estland. De app toont de dichtstbijzijnde ook als de truck stilstaat voor een pauze, met gratis en beveiligde parkings gemarkeerd.',
+      'Ruim 14.000 truckparkings, tankstations, LNG/CNG-stations en laadpunten voor trucks in 26 Europese landen; douches en werkplaatsen vooral in Scandinavië en Estland. De app toont de dichtstbijzijnde ook als de truck stilstaat voor een pauze, met gratis en beveiligde parkings gemarkeerd.',
     ai8: 'Chauffeurs zien wat ze verdienen',
     ai8Text:
       'Na een rit toont de app wat die heeft opgeleverd en waar de maand nu staat. De bedragen zijn een raming volgens het model dat de vervoerder koos of volgens de cao-tabellen, geen loonstrook.',
