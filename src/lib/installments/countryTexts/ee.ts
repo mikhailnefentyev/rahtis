@@ -354,10 +354,10 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     invoiceNote:
       'Faktury se zasílají ve formátu PDF. Je-li kupující v obchodním rejstříku (äriregister) zapsán jako příjemce elektronických faktur a e-fakturu (e-arve) požaduje, musí mu ji prodávající zaslat ve strojově čitelné podobě ze svého účetního programu – RAHTIS e-faktury nevytváří.',
     thresholdsText:
-      'Estonské právo žádné výchozí limity nestanoví; vyplývají ze smlouvy (čl. 9.1). Prodávající může začít s ukončením prodeje až poté, co je platba v prodlení nejméně 14 dní a v prodlení je nejméně {tenth} (jedna splátka) nebo {twentieth} (dvě a více splátek) – v tomto obchodě je potřebný počet splátek v prodlení: {needed}. Prodávající pak musí písemně poskytnout dodatečnou lhůtu nejméně 14 dní; teprve po jejím uplynutí může od smlouvy odstoupit a požadovat vrácení vozidla.',
+      'Estonské právo žádné výchozí limity nestanoví; vyplývají ze smlouvy (čl. 9.1). Prodávající může začít s ukončením prodeje až poté, co je platba v prodlení nejméně 14 dnů a v prodlení je nejméně {tenth} (jedna splátka) nebo {twentieth} (dvě a více splátek) – v tomto obchodě je potřebný počet splátek v prodlení: {needed}. Prodávající pak musí písemně poskytnout dodatečnou lhůtu nejméně 14 dnů; teprve po jejím uplynutí může od smlouvy odstoupit a požadovat vrácení vozidla.',
     thresholdTitle: 'Dosažen smluvní limit: {plate}',
     threshold:
-      'Splátky v prodlení dosahují limitu podle čl. 9.1 smlouvy. Dalším krokem je písemná dodatečná lhůta k zaplacení v délce nejméně 14 dní (täiendav tähtaeg, VÕS § 114). Teprve pokud marně uplyne, můžete požadovat celý zbytek kupní ceny, nebo od smlouvy odstoupit a požadovat vrácení vozidla. Vozidlo si nesmíte vzít sami: vrací se dobrovolně na základě protokolu o vrácení, nebo prostřednictvím soudu a soudního exekutora (kohtutäitur). Imobilizér se k vymáhání plateb nepoužívá.',
+      'Splátky v prodlení dosahují limitu podle čl. 9.1 smlouvy. Dalším krokem je písemná dodatečná lhůta k zaplacení v délce nejméně 14 dnů (täiendav tähtaeg, VÕS § 114). Teprve pokud marně uplyne, můžete požadovat celý zbytek kupní ceny, nebo od smlouvy odstoupit a požadovat vrácení vozidla. Vozidlo si nesmíte vzít sami: vrací se dobrovolně na základě protokolu o vrácení, nebo prostřednictvím soudu a soudního exekutora (kohtutäitur). Imobilizér se k vymáhání plateb nepoužívá.',
     checkRegister: 'Kupující je zapsán v registru vozidel (Transpordiamet) jako odpovědný uživatel (vastutav kasutaja); vlastníkem zůstává prodávající.',
     checkInsurance: 'Povinné ručení (liikluskindlustus) sjednané kupujícím platí ode dne předání a prodávající je uveden jako oprávněná osoba v havarijním pojištění (kasko).',
     afterPaid:
@@ -366,7 +366,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
       'Zaznamenejte ukončení, pokud jste od smlouvy odstoupili a vozidlo vám bylo vráceno (dobrovolně nebo prostřednictvím soudu a soudního exekutora), nebo pokud jste se s kupujícím dohodli na ukončení prodeje. Faktury za splátky a upomínky se zastaví. Tento krok nelze vrátit.',
     reasonRepossessed: 'Prodávající odstoupil od smlouvy a vozidlo bylo vráceno',
     settlement:
-      'RAHTIS vypořádání nepočítá ani neprovádí. Konečné vypořádání (lõpparveldus) podle čl. 9.6 smlouvy probíhá mezi stranami; spor rozhoduje soud. Jak naložit s DPH při vrácení vozidla (opravný daňový doklad, nebo další prodej), dohodněte s účetním. Kupující do 5 pracovních dnů od vrácení požádá o výmaz z registru vozidel jako odpovědný uživatel.',
+      'RAHTIS vypořádání nepočítá ani neprovádí. Konečné vypořádání (lõpparveldus) podle čl. 9.6 smlouvy probíhá mezi stranami; spor rozhoduje soud. Jak naložit s DPH při vrácení vozidla (opravný daňový doklad, nebo další prodej), dohodněte s účetním. Kupující do 5 pracovních dnů od vrácení požádá o výmaz svého zápisu jako odpovědného uživatele z registru vozidel.',
   },
   es: {
     intro:
@@ -381,10 +381,10 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     invoiceNote:
       'Las facturas se envían en PDF. Si el comprador figura en el registro mercantil (äriregister) como destinatario de facturas electrónicas y solicita una factura electrónica (e-arve), el vendedor debe enviarle una factura legible por máquina desde su propio programa de contabilidad: RAHTIS no genera facturas electrónicas.',
     thresholdsText:
-      'La ley estonia no fija límites por defecto; se derivan del contrato (cláusula 9.1). El vendedor solo puede iniciar la finalización de la venta cuando un pago lleva al menos 14 días vencido y está vencido al menos {tenth} (un plazo) o {twentieth} (dos o más); en esta operación, plazos vencidos necesarios: {needed}. El vendedor debe entonces conceder por escrito un plazo adicional de al menos 14 días; solo cuando haya transcurrido puede desistir del contrato y reclamar la devolución del vehículo.',
+      'La ley estonia no fija límites por defecto; se derivan del contrato (cláusula 9.1). El vendedor solo puede iniciar la finalización de la venta cuando un pago lleva al menos 14 días vencido y está vencido al menos {tenth} (un plazo) o {twentieth} (dos o más); en esta operación, los plazos vencidos necesarios son: {needed}. El vendedor debe entonces conceder por escrito un plazo adicional de al menos 14 días; solo cuando haya transcurrido puede desistir del contrato y reclamar la devolución del vehículo.',
     thresholdTitle: 'Alcanzado el límite del contrato: {plate}',
     threshold:
-      'Los plazos vencidos alcanzan el límite de la cláusula 9.1 del contrato. El siguiente paso es un plazo adicional de pago por escrito de al menos 14 días (täiendav tähtaeg, VÕS § 114). Solo si transcurre sin pago puede exigir la totalidad del resto o desistir del contrato y reclamar la devolución del vehículo. No puede llevarse el vehículo usted mismo: se devuelve voluntariamente con un acta de devolución o a través de un tribunal y un agente judicial (kohtutäitur). El inmovilizador no se utiliza para el cobro de deudas.',
+      'Los plazos vencidos alcanzan el límite de la cláusula 9.1 del contrato. El siguiente paso es un plazo adicional de pago por escrito de al menos 14 días (täiendav tähtaeg, VÕS § 114). Solo si transcurre sin pago puede exigir la totalidad del importe pendiente o desistir del contrato y reclamar la devolución del vehículo. No puede recuperar el vehículo por su cuenta: se devuelve voluntariamente con un acta de devolución o a través de un tribunal y un agente judicial (kohtutäitur). El inmovilizador no puede utilizarse para cobrar deudas.',
     checkRegister: 'El comprador está inscrito en el registro de tráfico (Transpordiamet) como usuario responsable (vastutav kasutaja); el vendedor sigue siendo el propietario.',
     checkInsurance: 'El seguro obligatorio (liikluskindlustus) contratado por el comprador está vigente desde la fecha de entrega y el vendedor figura como beneficiario en la póliza a todo riesgo (kasko).',
     afterPaid:
@@ -397,9 +397,9 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
   },
   it: {
     intro:
-      'Vendete il vostro veicolo a rate a un vettore verificato o acquistatene uno a rate. RAHTIS prepara un contratto secondo la legge estone (vendita con riserva di proprietà, võlaõigusseadus § 233), il piano di pagamento e le fatture a nome del venditore; l’acquirente paga direttamente sul conto del venditore.',
+      'Vendi il tuo veicolo a rate a un vettore verificato o acquistane uno a rate. RAHTIS prepara un contratto secondo la legge estone (vendita con riserva di proprietà, võlaõigusseadus § 233), il piano di pagamento e le fatture a nome del venditore; l’acquirente paga direttamente sul conto del venditore.',
     introSeller:
-      'Vendete un veicolo a rate a un vettore verificato. Aggiungete il veicolo che volete vendere; ne verifichiamo i dati e, una volta approvato, potete pubblicare un annuncio. RAHTIS prepara un contratto secondo la legge estone (vendita con riserva di proprietà, võlaõigusseadus § 233), il piano di pagamento e le fatture a nome del venditore; l’acquirente paga direttamente sul vostro conto.',
+      'Vendi un veicolo a rate a un vettore verificato. Aggiungi il veicolo che vuoi vendere; ne verifichiamo i dati e, una volta approvato, puoi pubblicare un annuncio. RAHTIS prepara un contratto secondo la legge estone (vendita con riserva di proprietà, võlaõigusseadus § 233), il piano di pagamento e le fatture a nome del venditore; l’acquirente paga direttamente sul tuo conto.',
     notAllowed:
       'Ogni azienda estone verificata e registrata su RAHTIS può vendere veicoli a rate; l’acquirente è sempre un vettore estone verificato. La vendita è effettuata dall’utente principale dell’azienda.',
     contract: 'Contratto di vendita a rate (PDF, in estone)',
@@ -411,20 +411,20 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
       'La legge estone non fissa soglie predefinite; derivano dal contratto (punto 9.1). Il venditore può avviare la fine della vendita solo dopo che un pagamento è scaduto da almeno 14 giorni ed è scaduto almeno {tenth} (una rata) o {twentieth} (due o più); in questo contratto le rate scadute necessarie sono: {needed}. Il venditore deve poi concedere per iscritto un termine supplementare di almeno 14 giorni; solo dopo la sua scadenza può recedere dal contratto e chiedere la restituzione del veicolo.',
     thresholdTitle: 'Raggiunta la soglia del contratto: {plate}',
     threshold:
-      'Le rate scadute raggiungono la soglia del punto 9.1 del contratto. Il passo successivo è un termine supplementare scritto di almeno 14 giorni per il pagamento (täiendav tähtaeg, VÕS § 114). Solo se trascorre senza pagamento potete esigere l’intero residuo o recedere dal contratto e chiedere la restituzione del veicolo. Non potete prendere il veicolo da soli: viene restituito volontariamente con un verbale di restituzione oppure tramite un tribunale e un ufficiale giudiziario (kohtutäitur). L’immobilizzatore non si usa per il recupero crediti.',
+      'Le rate scadute raggiungono la soglia del punto 9.1 del contratto. Il passo successivo è un termine supplementare scritto di almeno 14 giorni per il pagamento (täiendav tähtaeg, VÕS § 114). Solo se trascorre senza pagamento puoi esigere l’intero residuo o recedere dal contratto e chiedere la restituzione del veicolo. Non puoi riprendere il veicolo di tua iniziativa: viene restituito volontariamente con un verbale di restituzione oppure tramite un tribunale e un ufficiale giudiziario (kohtutäitur). L’immobilizzatore non può essere usato per il recupero del credito.',
     checkRegister: 'L’acquirente è iscritto nel registro dei veicoli (Transpordiamet) come utilizzatore responsabile (vastutav kasutaja); il venditore resta il proprietario.',
     checkInsurance: 'L’RC auto obbligatoria (liikluskindlustus) stipulata dall’acquirente è in vigore dalla data di consegna e il venditore è indicato come beneficiario nella polizza kasko.',
     afterPaid:
       'La proprietà è passata all’acquirente il giorno dell’ultimo pagamento. Entro 5 giorni lavorativi le parti presentano a Transpordiamet una domanda congiunta per registrare l’acquirente come proprietario, oppure il venditore comunica il trasferimento e l’acquirente chiede la modifica.',
     terminationHint:
-      'Registratela quando avete receduto dal contratto e il veicolo vi è stato restituito (volontariamente o tramite un tribunale e un ufficiale giudiziario), oppure quando voi e l’acquirente avete concordato di porre fine alla vendita. Le fatture delle rate e i solleciti si interrompono. L’operazione non può essere annullata.',
+      'Registrala quando hai receduto dal contratto e il veicolo ti è stato restituito (volontariamente o tramite un tribunale e un ufficiale giudiziario), oppure quando tu e l’acquirente avete concordato di porre fine alla vendita. Le fatture delle rate e i solleciti si interrompono. L’operazione non può essere annullata.',
     reasonRepossessed: 'Il venditore ha receduto dal contratto e il veicolo è stato restituito',
     settlement:
       'RAHTIS non calcola né esegue la liquidazione. La liquidazione finale (lõpparveldus) di cui al punto 9.6 del contratto avviene tra le parti; una controversia è decisa da un tribunale. Il trattamento IVA alla restituzione (nota di credito o rivendita) si concorda con un commercialista. Entro 5 giorni lavorativi dalla restituzione, l’acquirente chiede la propria cancellazione dal registro dei veicoli come utilizzatore responsabile.',
   },
   pt: {
     intro:
-      'Venda o seu próprio veículo a prestações a um transportador verificado ou compre um a prestações. A RAHTIS prepara um contrato nos termos da lei estónia (venda com reserva de propriedade, võlaõigusseadus § 233), o plano de pagamentos e as faturas em nome do vendedor; o comprador paga diretamente na conta do vendedor.',
+      'Venda o seu próprio veículo a prestações a um transportador verificado ou compre um veículo a prestações. A RAHTIS prepara um contrato nos termos da lei estónia (venda com reserva de propriedade, võlaõigusseadus § 233), o plano de pagamentos e as faturas em nome do vendedor; o comprador paga diretamente na conta do vendedor.',
     introSeller:
       'Venda um veículo a prestações a um transportador verificado. Adicione o veículo que pretende vender; verificamos os seus dados e, depois de aprovado, pode publicar um anúncio. A RAHTIS prepara um contrato nos termos da lei estónia (venda com reserva de propriedade, võlaõigusseadus § 233), o plano de pagamentos e as faturas em nome do vendedor; o comprador paga diretamente na sua conta.',
     notAllowed:
@@ -435,7 +435,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     invoiceNote:
       'As faturas são enviadas em PDF. Se o comprador constar do registo comercial (äriregister) como destinatário de faturas eletrónicas e pedir uma fatura eletrónica (e-arve), o vendedor tem de lhe enviar uma fatura legível por máquina a partir do seu próprio programa de contabilidade – a RAHTIS não produz faturas eletrónicas.',
     thresholdsText:
-      'A lei estónia não fixa limites por defeito; estes resultam do contrato (cláusula 9.1). O vendedor só pode iniciar o fim da venda depois de um pagamento estar em atraso há pelo menos 14 dias e de estar em atraso pelo menos {tenth} (uma prestação) ou {twentieth} (duas ou mais) – neste negócio, prestações em atraso necessárias: {needed}. O vendedor tem depois de conceder por escrito um prazo adicional de pelo menos 14 dias; só após o seu decurso pode resolver o contrato e pedir a devolução do veículo.',
+      'A lei estónia não fixa limites de incumprimento; estes resultam do contrato (cláusula 9.1). O vendedor só pode iniciar o fim da venda depois de um pagamento estar em atraso há pelo menos 14 dias e de estar em atraso pelo menos {tenth} (uma prestação) ou {twentieth} (duas ou mais) – neste negócio, prestações em atraso necessárias: {needed}. O vendedor tem depois de conceder por escrito um prazo adicional de pelo menos 14 dias; só após o seu decurso pode resolver o contrato e pedir a devolução do veículo.',
     thresholdTitle: 'Atingido o limite do contrato: {plate}',
     threshold:
       'As prestações em atraso atingem o limite da cláusula 9.1 do contrato. O passo seguinte é um prazo adicional de pagamento por escrito de pelo menos 14 dias (täiendav tähtaeg, VÕS § 114). Só se decorrer sem pagamento pode exigir a totalidade do restante ou resolver o contrato e pedir a devolução do veículo. Não pode levar o veículo por si: é devolvido voluntariamente mediante auto de devolução ou através de um tribunal e de um agente de execução (kohtutäitur). O imobilizador não é usado para cobrança de dívidas.',
@@ -451,7 +451,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
   },
   el: {
     intro:
-      'Πουλήστε το δικό σας όχημα με δόσεις σε επαληθευμένο μεταφορέα ή αγοράστε ένα με δόσεις. Το RAHTIS συντάσσει σύμβαση σύμφωνα με το εσθονικό δίκαιο (πώληση με παρακράτηση κυριότητας, võlaõigusseadus § 233), το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή· ο αγοραστής πληρώνει απευθείας στον λογαριασμό του πωλητή.',
+      'Πουλήστε το δικό σας όχημα με δόσεις σε επαληθευμένο μεταφορέα ή αγοράστε όχημα με δόσεις. Το RAHTIS συντάσσει σύμβαση σύμφωνα με το εσθονικό δίκαιο (πώληση με παρακράτηση κυριότητας, võlaõigusseadus § 233), το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή· ο αγοραστής πληρώνει απευθείας στον λογαριασμό του πωλητή.',
     introSeller:
       'Πουλήστε ένα όχημα με δόσεις σε επαληθευμένο μεταφορέα. Προσθέστε το όχημα που θέλετε να πουλήσετε· ελέγχουμε τα στοιχεία του και, μόλις εγκριθεί, μπορείτε να δημοσιεύσετε αγγελία. Το RAHTIS συντάσσει σύμβαση σύμφωνα με το εσθονικό δίκαιο (πώληση με παρακράτηση κυριότητας, võlaõigusseadus § 233), το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή· ο αγοραστής πληρώνει απευθείας στον λογαριασμό σας.',
     notAllowed:
@@ -462,7 +462,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     invoiceNote:
       'Τα τιμολόγια αποστέλλονται σε PDF. Αν ο αγοραστής είναι καταχωρισμένος στο εμπορικό μητρώο (äriregister) ως παραλήπτης ηλεκτρονικών τιμολογίων και ζητήσει ηλεκτρονικό τιμολόγιο (e-arve), ο πωλητής πρέπει να του στείλει μηχαναγνώσιμο τιμολόγιο από το δικό του λογιστικό πρόγραμμα – το RAHTIS δεν παράγει ηλεκτρονικά τιμολόγια.',
     thresholdsText:
-      'Το εσθονικό δίκαιο δεν ορίζει προεπιλεγμένα όρια· προκύπτουν από τη σύμβαση (όρος 9.1). Ο πωλητής μπορεί να ξεκινήσει τη λήξη της πώλησης μόνο όταν μια πληρωμή καθυστερεί τουλάχιστον 14 ημέρες και είναι ληξιπρόθεσμο τουλάχιστον {tenth} (μία δόση) ή {twentieth} (δύο ή περισσότερες) – σε αυτή τη συμφωνία απαιτούνται ληξιπρόθεσμες δόσεις: {needed}. Ο πωλητής πρέπει στη συνέχεια να δώσει εγγράφως πρόσθετη προθεσμία τουλάχιστον 14 ημερών· μόνο μετά την παρέλευσή της μπορεί να υπαναχωρήσει από τη σύμβαση και να ζητήσει την επιστροφή του οχήματος.',
+      'Το εσθονικό δίκαιο δεν ορίζει όρια υπερημερίας· προκύπτουν από τη σύμβαση (όρος 9.1). Ο πωλητής μπορεί να ξεκινήσει τη λήξη της πώλησης μόνο όταν μια πληρωμή καθυστερεί τουλάχιστον 14 ημέρες και είναι ληξιπρόθεσμο τουλάχιστον {tenth} (μία δόση) ή {twentieth} (δύο ή περισσότερες) – σε αυτή τη συμφωνία απαιτούνται ληξιπρόθεσμες δόσεις: {needed}. Ο πωλητής πρέπει στη συνέχεια να δώσει εγγράφως πρόσθετη προθεσμία τουλάχιστον 14 ημερών· μόνο μετά την παρέλευσή της μπορεί να υπαναχωρήσει από τη σύμβαση και να ζητήσει την επιστροφή του οχήματος.',
     thresholdTitle: 'Συμπληρώθηκε το όριο της σύμβασης: {plate}',
     threshold:
       'Οι ληξιπρόθεσμες δόσεις συμπληρώνουν το όριο του όρου 9.1 της σύμβασης. Το επόμενο βήμα είναι έγγραφη πρόσθετη προθεσμία πληρωμής τουλάχιστον 14 ημερών (täiendav tähtaeg, VÕS § 114). Μόνο αν παρέλθει άπρακτη μπορείτε να απαιτήσετε ολόκληρο το υπόλοιπο ή να υπαναχωρήσετε από τη σύμβαση και να ζητήσετε την επιστροφή του οχήματος. Δεν μπορείτε να πάρετε το όχημα μόνοι σας: επιστρέφεται οικειοθελώς με πρωτόκολλο επιστροφής ή μέσω δικαστηρίου και δικαστικού επιμελητή (kohtutäitur). Το immobiliser δεν χρησιμοποιείται για είσπραξη οφειλών.',
@@ -485,23 +485,23 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
       'Всяка проверена естонска фирма, регистрирана в RAHTIS, може да продава превозни средства на изплащане; купувачът винаги е проверен естонски превозвач. Продажбата се извършва от основния потребител на фирмата.',
     contract: 'Договор за продажба на изплащане (PDF, на естонски)',
     nextSteps:
-      'Преди предаването: подписан договор, платена първа фактура, купувачът е вписан в естонския регистър на превозните средства (liiklusregister, Transpordiamet) като отговорен ползвател (vastutav kasutaja), а продавачът остава собственик – заявлението се подава от продавача с писменото съгласие на купувача в срок от 5 работни дни от промяната; задължителна застраховка (liikluskindlustus), сключена от купувача от датата на предаване, и продавачът посочен като бенефициер в полицата „Каско“ (kasko). Преди да превозва товари срещу заплащане, купувачът получава за превозното средство копие от разрешението си за дейност (tegevusloa ärakiri).',
+      'Преди предаването: подписан договор, платена първа фактура, купувачът е вписан в естонския регистър на превозните средства (liiklusregister, Transpordiamet) като отговорен ползвател (vastutav kasutaja), а продавачът остава собственик – заявлението се подава от продавача с писменото съгласие на купувача в срок от 5 работни дни от промяната; задължителна застраховка „Гражданска отговорност“ (liikluskindlustus), сключена от купувача от датата на предаване, и продавачът е посочен като бенефициер в полицата „Каско“ (kasko). Преди да превозва товари срещу заплащане, купувачът получава за превозното средство копие от разрешението си за дейност (tegevusloa ärakiri).',
     invoiceNote:
       'Фактурите се изпращат в PDF. Ако купувачът е вписан в търговския регистър (äriregister) като получател на електронни фактури и поиска електронна фактура (e-arve), продавачът трябва да му изпрати машинночетима фактура от собствения си счетоводен софтуер – RAHTIS не издава електронни фактури.',
     thresholdsText:
-      'Естонското право не определя прагове по подразбиране; те следват от договора (т. 9.1). Продавачът може да започне прекратяване на продажбата само след като дадено плащане е просрочено поне 14 дни и е просрочено поне {tenth} (една вноска) или {twentieth} (две или повече) – в тази сделка са необходими просрочени вноски: {needed}. След това продавачът трябва писмено да даде допълнителен срок от поне 14 дни; едва след изтичането му може да се откаже от договора и да поиска връщане на превозното средство.',
+      'Естонското право не определя прагове по подразбиране; те следват от договора (т. 9.1). Продавачът може да предприеме стъпки за прекратяване на продажбата само след като дадено плащане е просрочено поне 14 дни и е просрочено поне {tenth} (една вноска) или {twentieth} (две или повече) – в тази сделка са необходими просрочени вноски: {needed}. След това продавачът трябва писмено да даде допълнителен срок от поне 14 дни; едва след изтичането му може да развали договора и да поиска връщане на превозното средство.',
     thresholdTitle: 'Достигнат е прагът по договора: {plate}',
     threshold:
-      'Просрочените вноски достигат прага по т. 9.1 от договора. Следващата стъпка е писмен допълнителен срок за плащане от поне 14 дни (täiendav tähtaeg, VÕS § 114). Едва ако той изтече без плащане, можете да поискате целия остатък или да се откажете от договора и да поискате връщане на превозното средство. Не можете да вземете превозното средство сами: то се връща доброволно с протокол за връщане или чрез съд и съдебен изпълнител (kohtutäitur). Имобилайзерът не се използва за събиране на вземания.',
+      'Просрочените вноски достигат прага по т. 9.1 от договора. Следващата стъпка е писмен допълнителен срок за плащане от поне 14 дни (täiendav tähtaeg, VÕS § 114). Едва ако срокът изтече без плащане, можете да поискате целия остатък или да развалите договора и да поискате връщане на превозното средство. Не можете да вземете превозното средство сами: то се връща доброволно с протокол за връщане или чрез съд и съдебен изпълнител (kohtutäitur). Имобилайзерът не се използва за събиране на вземания.',
     checkRegister: 'Купувачът е вписан в регистъра на превозните средства (Transpordiamet) като отговорен ползвател (vastutav kasutaja); продавачът остава собственик.',
-    checkInsurance: 'Задължителната застраховка (liikluskindlustus), сключена от купувача, е в сила от датата на предаване, а продавачът е посочен като бенефициер в полицата „Каско“ (kasko).',
+    checkInsurance: 'Задължителната застраховка „Гражданска отговорност“ (liikluskindlustus), сключена от купувача, е в сила от датата на предаване, а продавачът е посочен като бенефициер в полицата „Каско“ (kasko).',
     afterPaid:
       'Собствеността премина към купувача в деня на последното плащане. В срок от 5 работни дни страните подават съвместно заявление в Transpordiamet за вписване на купувача като собственик, или продавачът съобщава за прехвърлянето, а купувачът заявява промяната.',
     terminationHint:
-      'Отбележете прекратяването, когато сте се отказали от договора и превозното средство Ви е върнато (доброволно или чрез съд и съдебен изпълнител), или когато сте се договорили с купувача да прекратите продажбата. Фактурите за вноски и напомнянията спират. Действието е необратимо.',
-    reasonRepossessed: 'Продавачът се отказа от договора и превозното средство беше върнато',
+      'Отбележете прекратяването, когато сте развалили договора и превозното средство Ви е върнато (доброволно или чрез съд и съдебен изпълнител), или когато сте се договорили с купувача да прекратите продажбата. Фактурите за вноски и напомнянията спират. Действието е необратимо.',
+    reasonRepossessed: 'Продавачът развали договора и превозното средство беше върнато',
     settlement:
-      'RAHTIS не изчислява и не извършва уреждането на сметките. Окончателното уреждане (lõpparveldus) по т. 9.6 от договора се извършва между страните; спор се решава от съд. Третирането на ДДС при връщането (кредитно известие или препродажба) се договаря със счетоводител. В срок от 5 работни дни от връщането купувачът подава заявление за заличаването си от регистъра като отговорен ползвател.',
+      'RAHTIS не изчислява и не извършва уреждането на сметките. Окончателното уреждане (lõpparveldus) по т. 9.6 от договора се извършва между страните; спор се решава от съд. Третирането по ДДС при връщането (кредитно известие или препродажба) уточнете със счетоводител. В срок от 5 работни дни от връщането купувачът подава заявление за заличаването си от регистъра като отговорен ползвател.',
   },
   hr: {
     intro:
@@ -512,14 +512,14 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
       'Vozila na obroke može prodavati svaka provjerena estonska tvrtka registrirana u RAHTIS-u; kupac je uvijek provjereni estonski prijevoznik. Prodaju obavlja glavni korisnik tvrtke.',
     contract: 'Ugovor o prodaji na obroke (PDF, na estonskom)',
     nextSteps:
-      'Prije predaje: potpisan ugovor, plaćen prvi račun, kupac upisan u estonski registar vozila (liiklusregister, Transpordiamet) kao odgovorni korisnik (vastutav kasutaja), dok prodavatelj ostaje vlasnik – zahtjev podnosi prodavatelj uz pisanu suglasnost kupca u roku od 5 radnih dana od promjene; obvezno osiguranje od automobilske odgovornosti (liikluskindlustus) koje kupac ugovara od datuma predaje i prodavatelj naveden kao korisnik osiguranja u polici kasko osiguranja (kasko). Prije prijevoza tereta za naknadu kupac za vozilo pribavlja preslik svoje licencije za obavljanje djelatnosti (tegevusloa ärakiri).',
+      'Prije predaje: potpisan ugovor, plaćen prvi račun, kupac upisan u estonski registar vozila (liiklusregister, Transpordiamet) kao odgovorni korisnik (vastutav kasutaja), dok prodavatelj ostaje vlasnik – zahtjev podnosi prodavatelj uz pisanu suglasnost kupca u roku od 5 radnih dana od promjene; obvezno osiguranje od automobilske odgovornosti (liikluskindlustus) koje kupac ugovara od datuma predaje, a prodavatelj je naveden kao korisnik osiguranja u polici kasko osiguranja (kasko). Prije prijevoza tereta za naknadu kupac za vozilo pribavlja preslik svoje licencije za obavljanje djelatnosti (tegevusloa ärakiri).',
     invoiceNote:
       'Računi se šalju u PDF-u. Ako je kupac u trgovačkom registru (äriregister) upisan kao primatelj e-računa i zatraži e-račun (e-arve), prodavatelj mu mora poslati strojno čitljiv račun iz vlastitog računovodstvenog programa – RAHTIS ne izrađuje e-račune.',
     thresholdsText:
-      'Estonsko pravo ne propisuje zadane pragove; oni proizlaze iz ugovora (točka 9.1). Prodavatelj može započeti završetak prodaje tek nakon što plaćanje kasni najmanje 14 dana i dospjelo je neplaćeno najmanje {tenth} (jedan obrok) ili {twentieth} (dva ili više) – u ovom poslu potrebno je dospjelih obroka: {needed}. Prodavatelj zatim mora pisano dati dodatni rok od najmanje 14 dana; tek nakon njegova isteka može odustati od ugovora i zatražiti povrat vozila.',
+      'Estonsko pravo ne propisuje zadane pragove; oni proizlaze iz ugovora (točka 9.1). Prodavatelj može poduzeti korake za završetak prodaje tek nakon što plaćanje kasni najmanje 14 dana i dospjelo je neplaćeno najmanje {tenth} (jedan obrok) ili {twentieth} (dva ili više) – u ovom poslu potrebno je dospjelih obroka: {needed}. Prodavatelj zatim mora pisano dati dodatni rok od najmanje 14 dana; tek nakon njegova isteka može odustati od ugovora i zatražiti povrat vozila.',
     thresholdTitle: 'Dosegnut je ugovorni prag: {plate}',
     threshold:
-      'Dospjeli neplaćeni obroci dosežu prag iz točke 9.1 ugovora. Sljedeći je korak pisani dodatni rok za plaćanje od najmanje 14 dana (täiendav tähtaeg, VÕS § 114). Tek ako istekne bez plaćanja, možete zatražiti cijeli ostatak ili odustati od ugovora i zatražiti povrat vozila. Vozilo ne smijete sami uzeti: vraća se dobrovoljno uz zapisnik o povratu ili putem suda i sudskog ovršitelja (kohtutäitur). Imobilizator se ne koristi za naplatu potraživanja.',
+      'Dospjeli neplaćeni obroci dosežu prag iz točke 9.1 ugovora. Sljedeći je korak pisani dodatni rok za plaćanje od najmanje 14 dana (täiendav tähtaeg, VÕS § 114). Tek ako rok istekne bez plaćanja, možete zatražiti cijeli ostatak ili odustati od ugovora i zatražiti povrat vozila. Vozilo ne smijete sami uzeti: vraća se dobrovoljno uz zapisnik o povratu ili putem suda i sudskog ovršitelja (kohtutäitur). Imobilizator se ne koristi za naplatu potraživanja.',
     checkRegister: 'Kupac je upisan u registar vozila (Transpordiamet) kao odgovorni korisnik (vastutav kasutaja); prodavatelj ostaje vlasnik.',
     checkInsurance: 'Obvezno osiguranje od automobilske odgovornosti (liikluskindlustus) koje je ugovorio kupac na snazi je od datuma predaje, a prodavatelj je naveden kao korisnik osiguranja u polici kasko osiguranja (kasko).',
     afterPaid:
@@ -528,7 +528,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
       'Zabilježite završetak kada ste odustali od ugovora i vozilo Vam je vraćeno (dobrovoljno ili putem suda i sudskog ovršitelja), ili kada ste se s kupcem dogovorili o završetku prodaje. Računi za obroke i podsjetnici se zaustavljaju. Radnja se ne može poništiti.',
     reasonRepossessed: 'Prodavatelj je odustao od ugovora i vozilo je vraćeno',
     settlement:
-      'RAHTIS ne izračunava niti provodi obračun. Konačni obračun (lõpparveldus) prema točki 9.6 ugovora provodi se između strana; o sporu odlučuje sud. Porezni tretman PDV-a pri povratu (knjižno odobrenje ili ponovna prodaja) dogovara se s računovođom. Kupac u roku od 5 radnih dana od povrata podnosi zahtjev za brisanje iz registra vozila kao odgovorni korisnik.',
+      'RAHTIS ne izračunava niti provodi obračun. Konačni obračun (lõpparveldus) prema točki 9.6 ugovora provodi se između strana; o sporu odlučuje sud. PDV tretman povrata (knjižno odobrenje ili ponovna prodaja) provjerite s računovođom. Kupac u roku od 5 radnih dana od povrata podnosi zahtjev za brisanje iz registra vozila kao odgovorni korisnik.',
   },
   sl: {
     intro:
@@ -543,16 +543,16 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     invoiceNote:
       'Računi se pošiljajo v PDF. Če je kupec v poslovnem registru (äriregister) vpisan kot prejemnik e-računov in zahteva e-račun (e-arve), mu mora prodajalec poslati strojno berljiv račun iz svojega računovodskega programa – RAHTIS ne izdaja e-računov.',
     thresholdsText:
-      'Estonsko pravo ne določa privzetih pragov; ti izhajajo iz pogodbe (točka 9.1). Prodajalec lahko začne s koncem prodaje šele, ko je plačilo v zamudi najmanj 14 dni in je zapadlo najmanj {tenth} (en obrok) ali {twentieth} (dva ali več) – v tem poslu je potrebnih zapadlih obrokov: {needed}. Prodajalec mora nato pisno določiti dodatni rok najmanj 14 dni; šele po njegovem izteku lahko odstopi od pogodbe in zahteva vrnitev vozila.',
+      'Estonsko pravo ne določa privzetih pragov; ti izhajajo iz pogodbe (točka 9.1). Prodajalec lahko postopek za konec prodaje začne šele, ko je plačilo v zamudi najmanj 14 dni in je zapadlo najmanj {tenth} (en obrok) ali {twentieth} (dva ali več) – v tem poslu je potrebnih zapadlih obrokov: {needed}. Prodajalec mora nato pisno določiti naknadni rok najmanj 14 dni; šele po njegovem izteku lahko odstopi od pogodbe in zahteva vrnitev vozila.',
     thresholdTitle: 'Dosežen pogodbeni prag: {plate}',
     threshold:
-      'Zapadli obroki dosegajo prag iz točke 9.1 pogodbe. Naslednji korak je pisni dodatni rok za plačilo najmanj 14 dni (täiendav tähtaeg, VÕS § 114). Šele če izteče brez plačila, lahko zahtevate celoten preostanek ali odstopite od pogodbe in zahtevate vrnitev vozila. Vozila ne smete vzeti sami: vrne se prostovoljno z zapisnikom o vrnitvi ali prek sodišča in sodnega izvršitelja (kohtutäitur). Imobilizator se ne uporablja za izterjavo.',
+      'Zapadli obroki dosegajo prag iz točke 9.1 pogodbe. Naslednji korak je pisni naknadni rok za plačilo najmanj 14 dni (täiendav tähtaeg, VÕS § 114). Šele če izteče brez plačila, lahko zahtevate celoten preostanek ali odstopite od pogodbe in zahtevate vrnitev vozila. Vozila ne smete vzeti sami: vrne se prostovoljno z zapisnikom o vrnitvi ali prek sodišča in sodnega izvršitelja (kohtutäitur). Imobilizator se ne uporablja za izterjavo.',
     checkRegister: 'Kupec je vpisan v register vozil (Transpordiamet) kot odgovorni uporabnik (vastutav kasutaja); prodajalec ostane lastnik.',
     checkInsurance: 'Obvezno avtomobilsko zavarovanje (liikluskindlustus), ki ga je sklenil kupec, velja od datuma predaje, prodajalec pa je naveden kot upravičenec na polici kasko zavarovanja (kasko).',
     afterPaid:
       'Lastninska pravica je prešla na kupca na dan zadnjega plačila. V 5 delovnih dneh stranki pri Transpordiametu vložita skupno vlogo za vpis kupca kot lastnika ali pa prodajalec prijavi prenos, kupec pa zaprosi za spremembo.',
     terminationHint:
-      'Konec zabeležite, ko ste odstopili od pogodbe in vam je bilo vozilo vrnjeno (prostovoljno ali prek sodišča in sodnega izvršitelja), ali ko ste se s kupcem dogovorili o koncu prodaje. Računi za obroke in opomini se ustavijo. Dejanja ni mogoče razveljaviti.',
+      'Konec prodaje zabeležite, ko ste odstopili od pogodbe in vam je bilo vozilo vrnjeno (prostovoljno ali prek sodišča in sodnega izvršitelja), ali ko ste se s kupcem dogovorili o koncu prodaje. Računi za obroke in opomini se ustavijo. Dejanja ni mogoče razveljaviti.',
     reasonRepossessed: 'Prodajalec je odstopil od pogodbe in vozilo je bilo vrnjeno',
     settlement:
       'RAHTIS poračuna ne izračuna niti ne izvede. Končni poračun (lõpparveldus) po točki 9.6 pogodbe opravita stranki med seboj; o sporu odloči sodišče. Obravnava DDV ob vrnitvi (dobropis ali ponovna prodaja) se dogovori z računovodjem. Kupec v 5 delovnih dneh od vrnitve zaprosi za izbris iz registra vozil kot odgovorni uporabnik.',
@@ -582,7 +582,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
       'Zaznamenajte ukončenie, ak ste od zmluvy odstúpili a vozidlo vám bolo vrátené (dobrovoľne alebo prostredníctvom súdu a súdneho exekútora), alebo ak ste sa s kupujúcim dohodli na ukončení predaja. Faktúry za splátky a upomienky sa zastavia. Tento krok nie je možné vrátiť.',
     reasonRepossessed: 'Predávajúci odstúpil od zmluvy a vozidlo bolo vrátené',
     settlement:
-      'RAHTIS vyúčtovanie nepočíta ani nevykonáva. Konečné vyúčtovanie (lõpparveldus) podľa čl. 9.6 zmluvy prebieha medzi stranami; spor rozhoduje súd. Ako naložiť s DPH pri vrátení vozidla (dobropis alebo ďalší predaj), dohodnite s účtovníkom. Kupujúci do 5 pracovných dní od vrátenia požiada o výmaz z registra vozidiel ako zodpovedný používateľ.',
+      'RAHTIS vyúčtovanie nepočíta ani nevykonáva. Konečné vyúčtovanie (lõpparveldus) podľa čl. 9.6 zmluvy prebieha medzi stranami; spor rozhoduje súd. Ako naložiť s DPH pri vrátení vozidla (dobropis alebo ďalší predaj), dohodnite s účtovníkom. Kupujúci do 5 pracovných dní od vrátenia požiada o výmaz svojho zápisu ako zodpovedného používateľa z registra vozidiel.',
   },
   hu: {
     intro:
@@ -597,7 +597,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     invoiceNote:
       'A számlákat PDF formátumban küldjük. Ha a vevő a cégnyilvántartásban (äriregister) e-számla-fogadóként szerepel, és e-számlát (e-arve) kér, az eladónak saját könyvelőprogramjából gépi feldolgozásra alkalmas számlát kell küldenie – a RAHTIS nem állít elő e-számlát.',
     thresholdsText:
-      'Az észt jog nem határoz meg alapértelmezett határokat; ezek a szerződésből következnek (9.1. pont). Az eladó csak akkor kezdheti meg az adásvétel megszüntetését, ha egy fizetés legalább 14 napja késik, és legalább {tenth} (egy részlet) vagy {twentieth} (két vagy több részlet) lejárt – ebben az ügyletben szükséges lejárt részletek: {needed}. Az eladónak ezután írásban legalább 14 napos póthatáridőt kell adnia; csak ennek leteltével állhat el a szerződéstől, és kérheti a jármű visszaadását.',
+      'Az észt jog nem határoz meg alapértelmezett határokat; ezek a szerződésből következnek (9.1. pont). Az eladó csak akkor kezdheti meg az adásvétel megszüntetését, ha egy fizetés legalább 14 napja késik, és legalább {tenth} (egy részlet) vagy {twentieth} (két vagy több részlet) lejárt – ebben az ügyletben ehhez szükséges lejárt részletek száma: {needed}. Az eladónak ezután írásban legalább 14 napos póthatáridőt kell adnia; csak ennek leteltével állhat el a szerződéstől, és kérheti a jármű visszaadását.',
     thresholdTitle: 'Elérte a szerződéses határt: {plate}',
     threshold:
       'A lejárt részletek elérik a szerződés 9.1. pontja szerinti határt. A következő lépés a fizetésre adott legalább 14 napos írásbeli póthatáridő (täiendav tähtaeg, VÕS § 114). Csak ha az fizetés nélkül telik el, követelheti a teljes fennmaradó összeget, vagy állhat el a szerződéstől és kérheti a jármű visszaadását. A járművet nem veheti el saját maga: visszaadási jegyzőkönyvvel önként adják vissza, vagy bíróság és végrehajtó (kohtutäitur) útján. Az indításgátló nem használható követelésbehajtásra.',
@@ -606,7 +606,7 @@ export const EE_TEXTS: Record<Locale, InstallmentLawCopy> = {
     afterPaid:
       'A tulajdonjog az utolsó fizetés napján átszállt a vevőre. 5 munkanapon belül a felek közös kérelmet nyújtanak be a Transpordiamethez a vevő tulajdonosként való bejegyzésére, vagy az eladó bejelenti az átruházást, a vevő pedig kéri a változás bejegyzését.',
     terminationHint:
-      'Rögzítse, ha elállt a szerződéstől, és a járművet visszaadták Önnek (önként vagy bíróság és végrehajtó útján), vagy ha a vevővel megállapodtak az adásvétel megszüntetéséről. A részletszámlák és az emlékeztetők leállnak. A művelet nem vonható vissza.',
+      'Az adásvétel megszűnését akkor rögzítse, ha elállt a szerződéstől, és a járművet visszaadták Önnek (önként vagy bíróság és végrehajtó útján), vagy ha a vevővel megállapodtak az adásvétel megszüntetéséről. A részletszámlák és az emlékeztetők leállnak. A művelet nem vonható vissza.',
     reasonRepossessed: 'Az eladó elállt a szerződéstől, és a járművet visszaadták',
     settlement:
       'A RAHTIS az elszámolást nem számítja ki és nem végzi el. A szerződés 9.6. pontja szerinti végső elszámolás (lõpparveldus) a felek között történik; jogvita esetén a bíróság dönt. A visszaadáskori áfakezelést (jóváíró számla vagy továbbértékesítés) könyvelővel kell egyeztetni. A vevő a visszaadástól számított 5 munkanapon belül kéri felelős használóként való törlését a járműnyilvántartásból.',

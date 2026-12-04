@@ -8,7 +8,7 @@ export const calc: InstallmentCopy = {
   eyebrow: 'Ratenkauf von Fahrzeugen',
   title: 'Verkaufen Sie Ihren Lkw auf Raten – erst rechnen, dann vereinbaren',
   lede:
-    'Der Unternehmer, der in den Ruhestand geht, erzielt einen guten Preis für seinen Lkw, und ein neues Transportunternehmen startet ohne Bank. Der Rechner zeigt die Raten, die erste Rechnung mit Umsatzsteuer, die Schwellen des finnischen Abzahlungsgesetzes und was passiert, wenn die Zahlungen ausbleiben.',
+    'Ein Fuhrunternehmer, der in den Ruhestand geht, erzielt einen guten Preis für seinen Lkw, und ein neues Transportunternehmen startet ohne Bankkredit. Der Rechner zeigt die Raten, die erste Rechnung mit Umsatzsteuer, die Schwellen des finnischen Abzahlungsgesetzes und was passiert, wenn die Zahlungen ausbleiben.',
   ctaApply: 'Jetzt registrieren',
   ctaSignIn: 'Anmelden',
   calcTitle: 'Rechner',
@@ -74,7 +74,7 @@ export const calc: InstallmentCopy = {
     scenarioTitle: 'Wenn die Zahlungen ausbleiben',
     scenarioText:
       'Der Käufer zahlt die ersten Monate und hört dann auf. Der Verkäufer nimmt den Lkw zurück, sobald die gesetzliche Schwelle erreicht ist, und die Parteien rechnen ab: Der Wert des Lkw wird dem Käufer gutgeschrieben (§§ 3–4).',
-    colStop: 'Zahlungen enden',
+    colStop: 'Zahlungsstopp',
     colPaid: 'Käufer hat gezahlt',
     colValue: 'Wert des Lkw',
     colSettlement: 'Abrechnung',
@@ -101,10 +101,10 @@ export const calc: InstallmentCopy = {
   howTitle: 'So funktioniert der Ratenkauf',
   how: [
     { title: 'Vertrag vor der Übergabe', text: 'Der Ratenkaufvertrag wird schriftlich geschlossen und vor der Übergabe des Lkw unterschrieben. Der Eigentumsvorbehalt muss vor der Übergabe vereinbart werden, sonst schützt er den Verkäufer in der Insolvenz des Käufers nicht.' },
-    { title: 'Erste Rechnung', text: 'Die Umsatzsteuer auf den gesamten Kaufpreis wird zusammen mit der Anzahlung vor der Übergabe in Rechnung gestellt. Der Verkäufer erhält die Umsatzsteuer, bevor er sie abführen muss, sodass keine Liquiditätslücke entsteht. Ein umsatzsteuerpflichtiger Käufer zieht sie in seiner eigenen Erklärung als Vorsteuer ab.' },
+    { title: 'Erste Rechnung', text: 'Die Umsatzsteuer auf den gesamten Kaufpreis wird zusammen mit der Anzahlung vor der Übergabe in Rechnung gestellt. Der Verkäufer erhält die Umsatzsteuer, bevor er sie abführen muss, sodass keine Liquiditätslücke entsteht. Ein umsatzsteuerpflichtiger Käufer zieht sie in seiner Umsatzsteuer-Voranmeldung als Vorsteuer ab.' },
     { title: 'Register und Versicherung', text: 'Der Verkäufer bleibt Eigentümer, der Käufer wird als Halter eingetragen und nimmt den Lkw in seine Güterkraftverkehrserlaubnis (finn. liikennelupa) auf. Die Kfz-Haftpflichtversicherung gilt ab der Übergabe, und der Verkäufer wird in der Kaskoversicherung namentlich benannt.' },
     { title: 'Monatsraten', text: 'Raten ohne Umsatzsteuer, Zinsen in einer eigenen Zeile. Der Käufer darf den Rest jederzeit ablösen.' },
-    { title: 'Schlussrate', text: 'Sobald alles bezahlt ist, meldet der Verkäufer die Veräußerung, und der Käufer lässt sich als Eigentümer eintragen.' },
+    { title: 'Schlussrate', text: 'Sobald alles bezahlt ist, meldet der Verkäufer den Eigentümerwechsel, und der Käufer lässt sich als Eigentümer eintragen.' },
   ],
   faqTitle: 'Fragen',
   faq: [

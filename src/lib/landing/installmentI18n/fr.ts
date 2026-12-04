@@ -8,11 +8,11 @@ import type { InstallmentCopy } from '../installment';
 export const calc: InstallmentCopy = {
   metaTitle: 'Camion à tempérament entre entreprises – calculateur',
   metaDescription:
-    'Vendez ou achetez un camion d’occasion à tempérament entre entreprises dans 9 pays : échéances, TVA, seuils d’impayés et reprise en un calculateur.',
+    'Vendez ou achetez un camion d’occasion à tempérament entre entreprises dans 9 pays : échéances, TVA, seuils d’impayés et reprise dans un seul calculateur.',
   eyebrow: 'Vente de véhicules à tempérament',
   title: 'Vendez votre camion à tempérament – calculez avant de conclure',
   lede:
-    'Le transporteur qui part à la retraite obtient un juste prix pour son camion, et une nouvelle entreprise de transport démarre sans banque. Le calculateur affiche les échéances, la première facture avec TVA, les seuils de la loi finlandaise sur la vente à tempérament et ce qui se passe si les paiements s’arrêtent.',
+    'Le transporteur qui part à la retraite obtient un juste prix pour son camion, et une nouvelle entreprise de transport démarre sans prêt bancaire. Le calculateur affiche les échéances, la première facture avec TVA, les seuils de la loi finlandaise sur la vente à tempérament et ce qui se passe si les paiements s’arrêtent.',
   ctaApply: 'S’inscrire',
   ctaSignIn: 'Se connecter',
   calcTitle: 'Calculateur',
@@ -41,7 +41,7 @@ export const calc: InstallmentCopy = {
     costsHint: 'Transport, expertise et frais d’exécution. Votre estimation.',
     taxMethod: 'Amortissement du camion',
     taxMethods: {
-      NONE: 'Je ne sais pas encore',
+      NONE: 'Pas encore déterminé',
       POOL: 'Amortissement global (menojäännös, EVL § 30)',
       ITEM: 'Véhicule de transport professionnel, amorti séparément (EVL § 33)',
     },
@@ -63,7 +63,7 @@ export const calc: InstallmentCopy = {
     priceWithVat: 'Prix à tempérament (TTC)',
     thresholdsTitle: 'Seuils de la loi sur la vente à tempérament (§ 2)',
     thresholdsText:
-      'Le vendeur ne peut reprendre le camion ou exiger immédiatement le solde qu’après un retard de paiement d’au moins 14 jours, et si au moins {tenth} (une échéance) ou {twentieth} (deux ou plus) est impayé. Dans cette vente : échéances impayées nécessaires – {needed}.',
+      'Le vendeur ne peut reprendre le camion ou exiger immédiatement le solde qu’après un retard de paiement d’au moins 14 jours, et si au moins {tenth} (une échéance) ou {twentieth} (deux ou plus) est impayé. Nombre d’échéances impayées requis dans cette vente : {needed}.',
     adviceTitle: 'Acompte recommandé',
     adviceProtection: 'Perte de valeur sur 6 mois + frais de reprise',
     adviceTax: 'Impôt du vendeur pas encore couvert par les échéances',
@@ -90,7 +90,7 @@ export const calc: InstallmentCopy = {
     buyerTitle: 'Le camion rapporte-t-il assez pour l’échéance ?',
     buyerMargin: 'Reste par mois',
     buyerNegative: 'Avec ces chiffres, le camion ne couvre pas l’échéance.',
-    buyerThin: 'Marge faible : un mois d’immobilisation met le paiement en danger.',
+    buyerThin: 'Marge faible : un mois d’immobilisation compromet le paiement.',
     buyerOk: 'Le chiffre d’affaires couvre l’échéance.',
     buyerEmpty: 'Saisissez le chiffre d’affaires et les coûts.',
   },
@@ -105,7 +105,7 @@ export const calc: InstallmentCopy = {
   howTitle: 'Comment fonctionne une vente à tempérament',
   how: [
     { title: 'Contrat avant la remise', text: 'Le contrat de vente à tempérament est établi par écrit et signé avant la remise du camion. La réserve de propriété doit être convenue avant la remise, sinon elle ne protège pas le vendeur en cas de faillite de l’acheteur.' },
-    { title: 'Première facture', text: 'La TVA sur la totalité du prix est facturée avec l’acompte avant la remise. Le vendeur encaisse la TVA avant de devoir la reverser, il n’y a donc pas de trou de trésorerie. Un acheteur assujetti à la TVA la déduit dans sa propre déclaration.' },
+    { title: 'Première facture', text: 'La TVA sur la totalité du prix est facturée avec l’acompte avant la remise. Le vendeur encaisse la TVA avant de devoir la reverser, il n’y a donc pas de trou de trésorerie. Un acheteur assujetti à la TVA la déduit dans sa déclaration de TVA.' },
     { title: 'Immatriculation et assurance', text: 'Le vendeur reste propriétaire, l’acheteur est inscrit comme détenteur auprès de Traficom et ajoute le camion à sa licence de transport. L’assurance responsabilité civile court dès la remise, et le vendeur est nommément mentionné sur l’assurance tous risques.' },
     { title: 'Échéances mensuelles', text: 'Échéances hors TVA, intérêts sur une ligne distincte. L’acheteur peut rembourser le solde à tout moment.' },
     { title: 'Dernière échéance', text: 'Une fois tout payé, le vendeur déclare la cession et l’acheteur s’inscrit comme propriétaire.' },

@@ -525,7 +525,7 @@ const en: Texts = {
     preheader: 'Set a password and sign in to the partner page.',
     body:
       'We have opened your access to the RAHTIS partner page. There you will find your partner link, ' +
-      'the payments of your clients, your commission and the statement. Set a password using the link below.',
+      'your clients’ payments, your commission and your statement. Set a password using the link below.',
     button: 'Set password',
     note: (operator) =>
       'The link works once and is valid for 24 hours. ' +
@@ -568,7 +568,7 @@ const en: Texts = {
       'Follow each shipment: arrivals, sign-offs, photos and consignment notes in one place.',
       'If needed, send the same order to the load board for other carriers.',
     ],
-    button: 'Apply — your details are already filled in',
+    button: 'Apply – your details are already filled in',
     note: (operator) =>
       `We check each application before sending a login. If you weren’t expecting this email, you can ignore it or write to ${operator}.`,
   },
@@ -576,14 +576,14 @@ const en: Texts = {
   carrierInvite: {
     subject: (carrier) => `${carrier} invites your haulage company to RAHTIS`,
     heading: (carrier) => `${carrier} invites you to RAHTIS`,
-    preheader: 'Fleet, drivers and your own customers in one place — plus jobs from the load board.',
+    preheader: 'Fleet, drivers and your own customers in one place – plus jobs from the load board.',
     body: (carrier) => `${carrier} uses RAHTIS and invites your haulage company to join.`,
     points: [
       'Jobs from the load board: trailer swaps, containers and express runs across Europe.',
       'A driver app in 24 languages: arrivals, photos and consignment notes, no paper.',
       'Your own customers in the same place: first truck free, each further truck on the road €14.90 a month. First month free.',
     ],
-    button: 'Apply — your details are already filled in',
+    button: 'Apply – your details are already filled in',
     note: (operator) =>
       `We check each application before sending a login. If you weren’t expecting this email, you can ignore it or write to ${operator}.`,
   },
@@ -601,14 +601,14 @@ const en: Texts = {
 
   operatorInvite: {
     SHIPPER: {
-      subject: 'RAHTIS for freight forwarders — carriers and loads in one system, free of charge',
+      subject: 'RAHTIS for freight forwarders – carriers and loads in one system, free of charge',
       heading: 'Find carriers and sell your loads with one posting',
-      preheader: 'Post a job to approved carriers in the area or straight to your own partners — offers, progress, photos and consignment note in one view.',
+      preheader: 'Post a job to approved carriers in the area or straight to your own partners – offers, progress, photos and consignment note in one view.',
       body: 'RAHTIS is a transport management system for carriers and freight forwarders across Europe. As a forwarder you post your customers’ transports once: they go to approved carriers in the area or straight to your own transport partners. Trailer swaps, containers, and van and truck loads.',
       points: [
-        'Set a fixed price and up to three carriers make an offer, or request a quote and up to ten state their price — you choose on equipment, ratings and track record. No auction: carriers do not see each other’s prices.',
-        'Regular partners: once a carrier has driven for you and allows direct orders, you give jobs straight to its trucks.',
-        'Orders also from e-mail or PDF; changes, photos and the consignment note reach the carrier, the driver and you.',
+        'Set a fixed price and up to three carriers make an offer, or request a quote and up to ten state their price – you choose on equipment, ratings and track record. No auction: carriers do not see each other’s prices.',
+        'Regular partners: once a carrier has driven for you and allows direct orders, you can send jobs straight to its trucks.',
+        'Orders also from email or PDF; changes, photos and the consignment note reach the carrier, the driver and you.',
         'Messages with the carrier and the driver are translated automatically: everyone writes and reads in their own language.',
         'A weekly report and a free API for your own TMS or ERP.',
         'RAHTIS is free for forwarders, and no commission is taken on transports.',
@@ -616,14 +616,14 @@ const en: Texts = {
       button: 'Apply',
     },
     CARRIER: {
-      subject: 'RAHTIS — transport management and freight exchange for haulage companies, first month free',
+      subject: 'RAHTIS – transport management and freight exchange for haulage companies, first month free',
       heading: 'Your fleet under control, idle trucks back on the road',
-      preheader: 'Fleet, drivers and your own customers in one place — plus jobs from the load board when a truck is free.',
+      preheader: 'Fleet, drivers and your own customers in one place – plus jobs from the load board when a truck is free.',
       body: 'RAHTIS is a transport management system and freight exchange covering all of Europe. You manage your fleet, drivers and customers in one place and pick up jobs from the load board when a truck is free: trailer swaps, containers, and van and truck loads.',
       points: [
         'Your own customers and your own jobs: the customer books your truck directly and gets a tracking link. First truck free, each further truck on the road €14.90 a month, no percentage.',
         'A driver app in 24 languages: arrivals, photos, working hours and the consignment note scanned to PDF.',
-        'Orders from e-mail: forward your customer’s order message, PDF or photo, and RAHTIS turns it into a draft job for the right truck — no retyping.',
+        'Orders from email: forward your customer’s order message, PDF or photo, and RAHTIS turns it into a draft job for the right truck – no retyping.',
         'Job chat is translated automatically: the dispatcher writes in their language, the driver reads and replies in theirs.',
         'Jobs from the load board, from ports and across your whole operating area. The contract of carriage is made directly with the shipper, and no percentage is taken from any job.',
       ],
@@ -640,13 +640,13 @@ const en: Texts = {
       FIRST_ORDER: (company) => `RAHTIS · ${company}: your first transport order`,
     },
     heading: {
-      ACTIVATE: 'Your company is approved — let’s finish the setup',
+      ACTIVATE: 'Your company is approved – let’s finish the setup',
       SETUP: 'The load board is still closed',
       FIRST_ORDER: 'Ready for your first transport order',
     },
     body: {
       ACTIVATE:
-        'We fill in your address from the trade register if it’s listed there. Add your bank account number, check the details and accept the terms — then you can upload your licences and add your trucks.',
+        'We fill in your address from the trade register if it’s listed there. Add your bank account number, check the details and accept the terms – then you can upload your licences and add your trucks.',
       SETUP:
         'Open jobs become visible once your operator licence and insurance are uploaded, at least one truck is approved and that truck has a driver. The home page of your account shows which step is still missing.',
       FIRST_ORDER:
@@ -657,7 +657,7 @@ const en: Texts = {
       SETUP: 'Open my account',
       FIRST_ORDER: 'New order',
     },
-    help: (operator) => `If anything is unclear, reply to this email or write to ${operator} — we’re happy to help.`,
+    help: (operator) => `If anything is unclear, reply to this email or write to ${operator} – we’re happy to help.`,
   },
 
   recovery: {
@@ -668,13 +668,13 @@ const en: Texts = {
     button: 'Set new password',
     note:
       'The link works once and is valid for 24 hours. ' +
-      'If you didn’t ask for a new password, you can ignore this email — ' +
+      'If you didn’t ask for a new password, you can ignore this email – ' +
       'your password won’t change unless the link is used.',
   },
 
   application: {
     heading: 'We have received your application',
-    subject: (company) => `RAHTIS · application received — ${company}`,
+    subject: (company) => `RAHTIS · application received – ${company}`,
     preheader: 'Your application is logged and waiting for review.',
     thanks:
       'Thank you for your application. It has been logged and is waiting for review: ' +
@@ -694,7 +694,7 @@ const en: Texts = {
 
   rejected: {
     heading: 'Decision on your application',
-    subject: (company) => `RAHTIS · decision on your application — ${company}`,
+    subject: (company) => `RAHTIS · decision on your application – ${company}`,
     preheader: 'Your application has been reviewed.',
     note: (operator) =>
       `If you have questions about the decision, reply to this email or write to ${operator}.`,
@@ -725,7 +725,7 @@ const en: Texts = {
         ? 'A job your company can take was posted on the load board.'
         : `${count} jobs your company can take were posted on the load board.`,
     lead: 'These jobs were posted on the load board since our last email. The first three offers get through.',
-    more: (count) => `Plus ${count} more — see the load board.`,
+    more: (count) => `Plus ${count} more – see the load board.`,
     open: 'Open',
     button: 'Open load board',
     note: 'You’re getting this email because your company has an approved truck on RAHTIS. It comes at most once an hour. You can turn off new-job emails on the Your details page; notifications in RAHTIS keep coming.',
@@ -743,7 +743,7 @@ const en: Texts = {
 
   certificate: {
     subject: (driver, type) => `${driver}: ${type} expires soon`,
-    heading: (driver) => `A qualification of ${driver} is about to expire`,
+    heading: (driver) => `${driver}’s qualification is about to expire`,
     preheader: (type, date) => `${type} is valid until ${date}.`,
     lead: (driver, type, date) => `${driver}’s ${type} is valid until ${date}. Make sure it is renewed in time so the driver can keep driving.`,
     button: 'Open driver details',
@@ -761,8 +761,8 @@ const en: Texts = {
     settledHeading: (ref) => `Payout for order ${ref}`,
     settledLead: (vat) =>
       vat
-        ? `The payout for this order has been paid. The amount includes VAT ${vat}.`
-        : 'The payout for this order has been paid. Reverse charge: the amount is at 0% VAT.',
+        ? `The payout for this order has been made. The amount includes VAT ${vat}.`
+        : 'The payout for this order has been made. Reverse charge: the amount is subject to 0% VAT.',
     preheader: (amount) => `Amount ${amount}.`,
     fieldOrder: 'Order',
     fieldAmount: 'Net amount',

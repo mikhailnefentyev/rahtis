@@ -8,7 +8,7 @@ import type { InstallmentCopy } from '../installment';
  * română.
  */
 export const calc: InstallmentCopy = {
-  metaTitle: 'Camioane vândute în rate între firme – calculator',
+  metaTitle: 'Vânzare de camioane în rate între firme – calculator',
   metaDescription:
     'Vindeți sau cumpărați în rate un camion second-hand între firme, în 9 țări: rate, TVA, praguri de întârziere și recuperarea vehiculului.',
   eyebrow: 'Vânzare de vehicule cu plata în rate',
@@ -45,7 +45,7 @@ export const calc: InstallmentCopy = {
     taxMethods: {
       NONE: 'Nu știu încă',
       POOL: 'Valoarea rămasă neamortizată a grupului de active (menojäännös, EVL § 30)',
-      ITEM: 'Vehicul de transport comercial (EVL § 33)',
+      ITEM: 'Vehicul de transport comercial, amortizat separat (EVL § 33)',
     },
     pool: 'Valoarea rămasă neamortizată a grupului (menojäännös) la începutul anului fiscal',
     poolHint: 'De la contabil. Includeți și achizițiile puse în funcțiune în cursul anului.',
@@ -79,7 +79,7 @@ export const calc: InstallmentCopy = {
     taxUnknown: 'Întrebați-l pe contabil cum se amortizează vehiculul și care este valoarea rămasă. Plata în rate nu amână impozitul: întregul preț este venit în anul predării. Pentru întreprinderea individuală (toiminimi) și societatea de persoane, impozitul se calculează cu cota de impozitare proprie a întreprinzătorului.',
     scenarioTitle: 'Dacă plățile se opresc',
     scenarioText:
-      'Cumpărătorul plătește primele luni și apoi se oprește. Vânzătorul recuperează vehiculul când este atins pragul legal, iar părțile fac regularizarea: valoarea vehiculului se scade în favoarea cumpărătorului (§ 3–4).',
+      'Cumpărătorul plătește primele luni și apoi se oprește. Vânzătorul recuperează vehiculul când este atins pragul legal, iar părțile fac regularizarea: valoarea vehiculului se ia în calcul în favoarea cumpărătorului (§ 3–4).',
     colStop: 'Plățile se opresc',
     colPaid: 'Plătit de cumpărător',
     colValue: 'Valoarea vehiculului',
@@ -87,9 +87,9 @@ export const calc: InstallmentCopy = {
     colSeller: 'Vânzătorul primește în total',
     sellerPays: 'vânzătorul plătește {sum}',
     buyerPays: 'cumpărătorul plătește {sum}',
-    even: 'fără diferență de plată',
+    even: 'nimic de plată',
     afterMonths: 'după luna {n}',
-    buyerTitle: 'Acoperă venitul vehiculului rata?',
+    buyerTitle: 'Câștigă vehiculul suficient pentru rată?',
     buyerMargin: 'Rămâne pe lună',
     buyerNegative: 'Cu aceste cifre, vehiculul nu acoperă rata.',
     buyerThin: 'Marjă mică: o lună de staționare pune plata în pericol.',
@@ -109,7 +109,7 @@ export const calc: InstallmentCopy = {
     { title: 'Contract înainte de predare', text: 'Contractul de vânzare cu plata în rate se încheie în scris și se semnează înainte de predarea vehiculului. Rezerva proprietății trebuie convenită înainte de predare; altfel nu îl protejează pe vânzător în cazul falimentului cumpărătorului.' },
     { title: 'Prima factură', text: 'TVA aferentă întregului preț se facturează împreună cu avansul, înainte de predare. Vânzătorul încasează TVA înainte de a trebui să o plătească la buget, astfel că nu rămâne cu un gol de lichiditate. Cumpărătorul înregistrat în scopuri de TVA o deduce în propriul decont de TVA.' },
     { title: 'Înmatriculare și asigurare', text: 'Vânzătorul rămâne proprietar, cumpărătorul este înregistrat ca deținător (haltija) la Traficom și trece vehiculul pe licența sa de transport. Asigurarea de răspundere civilă auto (RCA) este valabilă de la data predării, iar vânzătorul este menționat nominal în polița CASCO.' },
-    { title: 'Rate lunare', text: 'Ratele sunt fără TVA, dobânda apare pe un rând separat. Cumpărătorul poate achita restul oricând.' },
+    { title: 'Rate lunare', text: 'Ratele sunt fără TVA, dobânda apare pe un rând separat. Cumpărătorul poate achita anticipat restul oricând.' },
     { title: 'Ultima rată', text: 'După plata integrală, vânzătorul depune declarația de transfer, iar cumpărătorul se înregistrează ca proprietar.' },
   ],
   faqTitle: 'Întrebări',
@@ -117,11 +117,11 @@ export const calc: InstallmentCopy = {
     { q: 'Se aplică legea finlandeză privind vânzarea cu plata în rate și între firme?', a: 'Da. În afara legii rămân numai vânzările în care vânzătorul este un profesionist, iar cumpărătorul un consumator (§ 1 a). Cumpărătorul nu poate renunța anticipat la drepturile pe care i le dă legea (§ 19).' },
     { q: 'Când poate vânzătorul recupera vehiculul?', a: 'Când o plată este restantă de cel puțin 14 zile și suma restantă reprezintă cel puțin o zecime din prețul total în rate, o douăzecime dacă sunt două sau mai multe rate, sau întregul rest de plată (§ 2). Recuperarea se face prin executorul judecătoresc (ulosottomies) sau prin acord, cu regularizare pe baza valorii vehiculului.' },
     { q: 'Amână plata în rate impozitul vânzătorului?', a: 'Nu. Prețul este venit în anul predării. Dacă vehiculul face parte din grupul de active amortizabile, prețul se scade din valoarea rămasă a grupului și doar partea care o depășește este venit impozabil (EVL § 30).' },
-    { q: 'Poate vânzătorul bloca pornirea vehiculului dacă plățile se opresc?', a: 'Nu pentru recuperarea plăților. Recuperarea se face conform legii, prin executorul judecătoresc; recuperarea forțată pe cont propriu poate fi ilegală (în dreptul finlandez: omankädenoikeus – a-ți face singur dreptate). Blocarea pornirii poate fi folosită după un furt, împreună cu poliția, sau cu acordul cumpărătorului.' },
+    { q: 'Poate vânzătorul bloca pornirea vehiculului dacă plățile se opresc?', a: 'Nu pentru recuperarea plăților. Recuperarea se face conform legii, prin executorul judecătoresc; recuperarea forțată pe cont propriu poate constitui infracțiune (în dreptul finlandez: omankädenoikeus – a-ți face singur dreptate). Blocarea pornirii poate fi folosită după un furt, împreună cu poliția, sau cu acordul cumpărătorului.' },
     { q: 'Cine plătește impozitul pe vehicul și asigurarea?', a: 'Impozitul pe vehicul îl plătește deținătorul înregistrat, adică cumpărătorul. Pentru asigurarea de răspundere civilă auto (RCA), proprietarul și deținătorul răspund solidar; în practică, o încheie cumpărătorul.' },
   ],
   disclaimer:
     'Calculatorul este orientativ și nu înlocuiește consultanța fiscală sau juridică. Surse (Finlanda): Legea privind vânzarea cu plata în rate 91/1966, Legea TVA 1501/1993, Legea privind impozitarea veniturilor din activități economice 360/1968 (EVL) și ghidurile Administrației Fiscale finlandeze.',
-  finalTitle: 'Sistemul firmei de transport, în același loc',
+  finalTitle: 'Tot aici: sistemul pentru firma dumneavoastră de transport',
   finalText: 'RAHTIS este un sistem de gestionare a transporturilor și o bursă de transport. Flota, service-ul, șoferii, combustibilul și rentabilitatea vehiculelor, într-un singur loc.',
 };

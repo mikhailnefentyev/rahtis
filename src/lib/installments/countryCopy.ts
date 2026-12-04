@@ -96,31 +96,31 @@ const COPY: Record<Locale, InstallmentCountryCopy> = {
   it: {
     country: 'Paese',
     otherCountry: 'Vendita solo all’interno dello stesso paese ({country})',
-    differentCountry: 'Una vendita a rate può avvenire solo tra aziende dello stesso paese. Il venditore è di un paese diverso da quello della vostra azienda.',
+    differentCountry: 'Una vendita a rate può avvenire solo tra aziende dello stesso paese. Il venditore è di un paese diverso da quello della tua azienda.',
     publicLink: 'Pagina pubblica degli annunci',
   },
   pt: {
     country: 'País',
-    otherCountry: 'Vendido apenas dentro do mesmo país ({country})',
-    differentCountry: 'Uma venda a prestações só pode ser feita entre empresas do mesmo país. O vendedor é de um país diferente do da sua empresa.',
+    otherCountry: 'Venda apenas no mesmo país ({country})',
+    differentCountry: 'A venda a prestações só é possível entre empresas do mesmo país. O vendedor é de um país diferente do da sua empresa.',
     publicLink: 'Página pública de anúncios',
   },
   el: {
     country: 'Χώρα',
     otherCountry: 'Πώληση μόνο εντός της ίδιας χώρας ({country})',
-    differentCountry: 'Η πώληση με δόσεις μπορεί να γίνει μόνο μεταξύ εταιρειών της ίδιας χώρας. Ο πωλητής είναι από διαφορετική χώρα από την εταιρεία σας.',
+    differentCountry: 'Η πώληση με δόσεις μπορεί να γίνει μόνο μεταξύ εταιρειών της ίδιας χώρας. Ο πωλητής είναι εγκατεστημένος σε άλλη χώρα από την εταιρεία σας.',
     publicLink: 'Δημόσια σελίδα αγγελιών',
   },
   bg: {
     country: 'Държава',
     otherCountry: 'Продава се само в рамките на същата държава ({country})',
-    differentCountry: 'Продажба на изплащане може да се сключи само между фирми от една и съща държава. Продавачът е от различна държава от Вашата фирма.',
+    differentCountry: 'Продажба на изплащане може да се сключи само между фирми от една и съща държава. Продавачът е от друга държава, а не от държавата на Вашата фирма.',
     publicLink: 'Публична страница с обяви',
   },
   hr: {
     country: 'Država',
     otherCountry: 'Prodaja samo unutar iste države ({country})',
-    differentCountry: 'Prodaja na obroke moguća je samo između tvrtki iz iste države. Prodavatelj je iz druge države od Vaše tvrtke.',
+    differentCountry: 'Prodaja na obroke moguća je samo između tvrtki iz iste države. Prodavatelj nije iz iste države kao Vaša tvrtka.',
     publicLink: 'Javna stranica oglasa',
   },
   sl: {

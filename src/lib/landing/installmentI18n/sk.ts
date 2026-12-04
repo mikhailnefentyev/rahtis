@@ -9,7 +9,7 @@ import type { InstallmentCopy } from '../installment';
 export const calc: InstallmentCopy = {
   metaTitle: 'Predaj nákladného vozidla na splátky – kalkulačka',
   metaDescription:
-    'Predajte alebo kúpte ojazdené nákladné vozidlo na splátky medzi firmami v 9 krajinách: splátky, DPH, limity omeškania a odobratie vozidla v jednej kalkulačke.',
+    'Predajte či kúpte ojazdené nákladné vozidlo na splátky medzi firmami v 9 krajinách: splátky, DPH, limity omeškania a odobratie vozidla v jednej kalkulačke.',
   eyebrow: 'Predaj techniky na splátky',
   title: 'Predajte vozidlo na splátky – vypočítajte si to vopred',
   lede:
@@ -78,11 +78,11 @@ export const calc: InstallmentCopy = {
     taxUnknown: 'Opýtajte sa účtovníka, ako sa vozidlo odpisuje. Splátky daň neodkladajú: celá cena je príjmom v roku odovzdania. Pri fyzických osobách (toiminimi) a osobných spoločnostiach sa daň riadi sadzbou vlastníka.',
     scenarioTitle: 'Keď platby prestanú',
     scenarioText:
-      'Kupujúci zaplatí prvé mesiace a potom prestane. Predávajúci vozidlo odoberie, keď je splnený zákonný limit, a strany sa vyrovnajú: hodnota vozidla sa započíta v prospech kupujúceho (§ 3–4).',
+      'Kupujúci zaplatí prvé mesiace a potom prestane. Predávajúci vozidlo odoberie, keď je dosiahnutý zákonný limit, a strany vykonajú vyúčtovanie: hodnota vozidla sa započíta v prospech kupujúceho (§ 3–4).',
     colStop: 'Platby prestanú',
     colPaid: 'Kupujúci zaplatil',
     colValue: 'Hodnota vozidla',
-    colSettlement: 'Vyrovnanie',
+    colSettlement: 'Vyúčtovanie',
     colSeller: 'Predávajúci dostane spolu',
     sellerPays: 'predávajúci doplatí {sum}',
     buyerPays: 'kupujúci doplatí {sum}',
@@ -91,7 +91,7 @@ export const calc: InstallmentCopy = {
     buyerTitle: 'Zarobí vozidlo na splátku?',
     buyerMargin: 'Zostáva mesačne',
     buyerNegative: 'S týmito číslami vozidlo na splátku nezarobí.',
-    buyerThin: 'Tenká marža: jeden mesiac státia ohrozí splátku.',
+    buyerThin: 'Nízka marža: jediný mesiac prestoja ohrozí splátku.',
     buyerOk: 'Tržby pokryjú splátku.',
     buyerEmpty: 'Zadajte tržby a náklady.',
   },
@@ -106,21 +106,21 @@ export const calc: InstallmentCopy = {
   howTitle: 'Ako funguje predaj na splátky',
   how: [
     { title: 'Zmluva pred odovzdaním', text: 'Zmluva o predaji na splátky sa uzatvára písomne a podpisuje sa pred odovzdaním vozidla. Výhradu vlastníckeho práva treba dohodnúť pred odovzdaním, inak predávajúceho pri úpadku kupujúceho nechráni.' },
-    { title: 'Prvá faktúra', text: 'DPH z celej ceny sa fakturuje spolu s akontáciou pred odovzdaním. Predávajúci dostane DPH skôr, než ju musí odviesť, takže mu nevznikne diera v cash flow. Kupujúci, ktorý je platiteľom DPH, si ju odpočíta vo svojom daňovom priznaní.' },
-    { title: 'Register a poistenie', text: 'Predávajúci zostáva vlastníkom, kupujúci sa zapíše ako držiteľ (haltija) na úrade Traficom a doplní vozidlo do svojej licencie na cestnú dopravu. Povinné zmluvné poistenie platí od odovzdania a predávajúci je uvedený v havarijnom poistení.' },
+    { title: 'Prvá faktúra', text: 'DPH z celej ceny sa fakturuje spolu s akontáciou pred odovzdaním. Predávajúci dostane DPH skôr, než ju musí odviesť, takže mu nevznikne výpadok v cash flow. Kupujúci, ktorý je platiteľom DPH, si ju odpočíta vo svojom daňovom priznaní.' },
+    { title: 'Register a poistenie', text: 'Predávajúci zostáva vlastníkom, kupujúci sa zapíše ako držiteľ (haltija) na úrade Traficom a doplní vozidlo do svojej licencie na prevádzkovanie dopravy. Povinné zmluvné poistenie platí od odovzdania a predávajúci je uvedený v havarijnom poistení.' },
     { title: 'Mesačné splátky', text: 'Splátky bez DPH, úrok na samostatnom riadku. Kupujúci môže zvyšok kedykoľvek doplatiť.' },
     { title: 'Posledná splátka', text: 'Po úplnom zaplatení podá predávajúci oznámenie o prevode a kupujúci sa zapíše ako vlastník.' },
   ],
   faqTitle: 'Otázky',
   faq: [
     { q: 'Platí fínsky zákon o predaji na splátky aj medzi firmami?', a: 'Áno. Vylúčené sú len predaje podnikateľa spotrebiteľovi (§ 1a). Kupujúci sa nemôže vopred vzdať práv, ktoré mu dáva zákon (§ 19).' },
-    { q: 'Kedy smie predávajúci vozidlo odobrať?', a: 'Keď je platba po splatnosti aspoň 14 dní a dlžná suma je aspoň desatina ceny na splátky, pri dvoch a viac splátkach dvadsatina, alebo celý zvyšok dlhu (§ 2). Odobratie prebieha cez exekútora (ulosottomies) alebo dohodou, s vyrovnaním podľa hodnoty vozidla.' },
+    { q: 'Kedy smie predávajúci vozidlo odobrať?', a: 'Keď je platba po splatnosti aspoň 14 dní a dlžná suma je aspoň desatina ceny na splátky, pri dvoch a viac splátkach dvadsatina, alebo celý zvyšok dlhu (§ 2). Odobratie prebieha cez exekútora (ulosottomies) alebo dohodou, s vyúčtovaním podľa hodnoty vozidla.' },
     { q: 'Odkladajú splátky daň predávajúceho?', a: 'Nie. Cena je príjmom v roku odovzdania. Ak je vozidlo v skupinových odpisoch, cena sa odpočíta od zostatkovej hodnoty skupiny a zdaňuje sa len prebytok (EVL § 30).' },
     { q: 'Môže predávajúci vozidlo zablokovať, keď platby prestanú?', a: 'Nie kvôli vymáhaniu platieb. Odobratie prebieha cez exekútora; svojpomoc môže byť trestným činom. Imobilizér možno použiť po krádeži v spolupráci s políciou alebo so súhlasom kupujúceho.' },
     { q: 'Kto platí daň z vozidla a poistenie?', a: 'Daň z vozidla platí zapísaný držiteľ, teda kupujúci. Za povinné zmluvné poistenie zodpovedajú vlastník a držiteľ spoločne; v praxi ho uzatvára kupujúci.' },
   ],
   disclaimer:
     'Kalkulačka je orientačná a nenahrádza daňové ani právne poradenstvo. Zdroje (Fínsko): zákon o predaji na splátky 91/1966, zákon o DPH 1501/1993, zákon o dani z príjmov z podnikania 360/1968 (EVL) a pokyny fínskej daňovej správy.',
-  finalTitle: 'Systém pre dopravnú firmu na tom istom mieste',
+  finalTitle: 'K tomu aj systém na riadenie dopravy',
   finalText: 'RAHTIS je systém na riadenie dopravy a burza nákladov. Vozový park, údržba, vodiči, palivo a ziskovosť vozidiel na jednom mieste.',
 };

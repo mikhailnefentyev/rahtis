@@ -4,7 +4,7 @@ import { EARTHWORKS, earthworksPath } from './earthworks.ts';
 import { FORWARDERS, forwardersPath } from './forwarders.ts';
 import { TRAILER_SWAP, trailerSwapPath } from './trailerSwap.ts';
 
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru'];
+import { locales as LOCALES } from '../i18n/config.ts';
 const PAGES = { EARTHWORKS, FORWARDERS, TRAILER_SWAP };
 
 /* Каждый язык — полный текст, той же формы, что финский. */

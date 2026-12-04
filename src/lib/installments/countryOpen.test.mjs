@@ -616,7 +616,7 @@ test('тексты кабинета Швеции и Дании: все поля 
     assert.ok(dk.threshold.includes('fogedretten') && dk.threshold.includes('§ 37') && dk.threshold.includes('indløsning') && /14/.test(dk.threshold), `DK/${l}`);
     assert.equal(dk.checkBefore.length, 1, `DK/${l}`);
     assert.ok(dk.checkBefore[0].includes('Bilbogen') && dk.checkBefore[0].includes('tinglysning'), `DK/${l}: Bilbogen в чек-листе`);
-    assert.ok(dk.nextSteps.includes('Bilbogen') && /1[.,]5 %/.test(dk.nextSteps) && /1[ ,.]?850/.test(dk.nextSteps), `DK/${l}: сбор`);
+    assert.ok(dk.nextSteps.includes('Bilbogen') && /1[.,]5 ?%/.test(dk.nextSteps) && /1[ ,.]?850/.test(dk.nextSteps), `DK/${l}: сбор`);
     assert.ok(dk.checkRegister.includes('bruger') && dk.checkRegister.includes('ejer') && dk.checkRegister.includes('5.3'), `DK/${l}: реестр нейтрально`);
     assert.ok(dk.checkInsurance.includes('ansvarsforsikring'), `DK/${l}`);
     assert.ok(dk.afterPaid.includes('aflysning') && dk.afterPaid.includes('Bilbogen'), `DK/${l}`);
@@ -982,7 +982,8 @@ test('тексты кабинета Литвы и Германии: все по�
     assert.ok(de.threshold.includes('Gerichtsvollzieher') && de.threshold.includes('Rücktritt') && de.threshold.includes('§ 858'), `DE/${l}`);
     assert.ok(de.checkRegister.includes('Zulassungsbescheinigung Teil II') && de.checkRegister.includes('Halter') && de.checkRegister.includes('§ 932'), `DE/${l}`);
     assert.ok(de.checkBefore[0].includes('§ 513'), `DE/${l}: Existenzgründer`);
-    for (const w of ['31.12.2026', 'XRechnung', 'ZUGFeRD', 'Zahlungsaufforderung']) assert.ok(de.invoiceNote.includes(w), `DE/${l}: ${w}`);
+    assert.ok(de.invoiceNote.includes('31.12.2026') || de.invoiceNote.includes('2026. december 31'), `DE/${l}: 31.12.2026`);
+    for (const w of ['XRechnung', 'ZUGFeRD', 'Zahlungsaufforderung']) assert.ok(de.invoiceNote.includes(w), `DE/${l}: ${w}`);
     assert.ok(de.legalNoticeExtra.includes('§ 307') && de.legalNoticeExtra.includes('AGB'), `DE/${l}: AGB`);
     assert.ok(de.rateHint.includes('§ 4 Nr. 8'), `DE/${l}: проценты`);
     assert.equal(de.checkFirstPaid, undefined);

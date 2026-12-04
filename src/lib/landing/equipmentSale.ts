@@ -169,8 +169,8 @@ const sv: EquipmentSaleCopy = {
     },
   ],
   calcLink: 'Räkna på köpet med avbetalningskalkylatorn',
-  notParty: 'RAHTIS är inte part i köpet: köpet görs mellan säljaren och köparen, och RAHTIS tar inte emot betalningarna.',
-  sameCountry: 'Köpet görs alltid mellan företag i samma land. Priserna anges i annonsens valuta, exklusive moms.',
+  notParty: 'RAHTIS är inte part i köpet: köpet sker mellan säljaren och köparen, och RAHTIS tar inte emot betalningarna.',
+  sameCountry: 'Köp sker alltid mellan företag i samma land. Priserna anges i annonsens valuta, exklusive moms.',
   finalTitle: 'Har du ett fordon att sälja?',
   finalText: 'Registrera dig, lägg till fordonet och publicera en annons. Avtal, dokument och påminnelser sköts i RAHTIS.',
   linkLabel: 'Fordon till salu på avbetalning',
@@ -179,21 +179,21 @@ const sv: EquipmentSaleCopy = {
 const et: EquipmentSaleCopy = {
   metaTitle: 'Veokid ja sõidukid müügil järelmaksuga',
   metaDescription:
-    'Kontrollitud ettevõtete müüdavad veokid, sadulveokid ja kaubikud järelmaksuga: hind, sissemakse ja periood. Pakkumise tegemiseks logige sisse RAHTIS-esse.',
+    'Kontrollitud ettevõtete müüdavad veokid, sadulveokid ja kaubikud järelmaksuga: hind, sissemakse ja periood. Pakkumise tegemiseks logi sisse.',
   eyebrow: 'Sõidukid järelmaksuga',
   title: 'Järelmaksuga müügil olevad sõidukid',
-  lede: 'Kontrollitud ettevõtete müüdavad veokid, sadulveokid, kaubikud ja kallurid. Hind, sissemakse ja osamaksete arv on kohe näha – pakkumise saate teha sisselogituna.',
+  lede: 'Kontrollitud ettevõtete müüdavad veokid, sadulveokid, kaubikud ja kallurid. Hind, sissemakse ja osamaksete arv on kohe näha – pakkumise saad teha pärast sisselogimist.',
   ctaOffer: 'Logi sisse ja tee pakkumine',
   listTitle: 'Praegu müügil',
   filterCountry: 'Riik',
   filterClass: 'Sõiduki tüüp',
   filterAll: 'Kõik',
   priceNote: 'käibemaksuta',
-  emptyTitle: 'Praegu pole ühtegi autot müügil',
-  emptyText: 'Kas teil on veok või muu sõiduk müüa? Liituge, lisage sõiduk ja avaldage kuulutus – see ilmub sellel lehel ja kontrollitud vedajatele.',
+  emptyTitle: 'Praegu pole müügil ühtegi sõidukit',
+  emptyText: 'Kas sul on veok või muu sõiduk müüa? Registreeru, lisa sõiduk ja avalda kuulutus – see ilmub sellel lehel ja on nähtav kontrollitud vedajatele.',
   emptyFiltered: 'Nende valikutega sõidukeid ei leitud.',
   showAll: 'Näita kõiki',
-  howTitle: 'Kuidas tehing käib',
+  howTitle: 'Kuidas tehing toimub',
   how: [
     {
       title: 'Müüja avaldab kuulutuse',
@@ -208,11 +208,11 @@ const et: EquipmentSaleCopy = {
       text: 'RAHTIS koostab lepingu, maksegraafiku ja arved müüja nimel ning tuletab osamakseid meelde. Ostja maksab otse müüja kontole. Poolas ja Rumeenias koostab müüja arved ise süsteemis KSeF või RO e-Factura ning RAHTIS saadab makseteatised.',
     },
   ],
-  calcLink: 'Arvutage tehing järelmaksukalkulaatoriga',
+  calcLink: 'Arvuta tehing järelmaksukalkulaatoriga',
   notParty: 'RAHTIS ei ole tehingu pool: tehing sõlmitakse müüja ja ostja vahel ning RAHTIS makseid vastu ei võta.',
   sameCountry: 'Tehing sõlmitakse alati sama riigi ettevõtete vahel. Hinnad on kuulutuse vääringus, käibemaksuta.',
-  finalTitle: 'Kas teil on sõiduk müüa?',
-  finalText: 'Liituge, lisage sõiduk ja avaldage kuulutus. Lepingu, dokumendid ja meeldetuletused korraldab RAHTIS.',
+  finalTitle: 'Kas sul on sõiduk müüa?',
+  finalText: 'Registreeru, lisa sõiduk ja avalda kuulutus. Lepingu, dokumendid ja meeldetuletused korraldab RAHTIS.',
   linkLabel: 'Järelmaksuga müügil olevad sõidukid',
 };
 
@@ -230,8 +230,8 @@ const lv: EquipmentSaleCopy = {
   filterAll: 'Visi',
   priceNote: 'bez PVN',
   emptyTitle: 'Pašlaik pārdošanā nav nevienas automašīnas',
-  emptyText: 'Vai jums ir kravas automašīna vai cita tehnika, ko pārdot? Piesakieties, pievienojiet automašīnu un publicējiet sludinājumu – tas būs redzams šajā lapā un pārbaudītiem pārvadātājiem.',
-  emptyFiltered: 'Ar šādu izvēli nekas nav atrasts.',
+  emptyText: 'Vai jums ir kravas automašīna vai cita tehnika, ko pārdot? Reģistrējieties, pievienojiet automašīnu un publicējiet sludinājumu – tas būs redzams šajā lapā un pārbaudītiem pārvadātājiem.',
+  emptyFiltered: 'Ar šiem filtriem nekas netika atrasts.',
   showAll: 'Rādīt visus',
   howTitle: 'Kā notiek darījums',
   how: [
@@ -252,7 +252,7 @@ const lv: EquipmentSaleCopy = {
   notParty: 'RAHTIS nav darījuma puse: darījumu noslēdz pārdevējs un pircējs, un RAHTIS maksājumus nesaņem.',
   sameCountry: 'Darījumu vienmēr noslēdz vienas valsts uzņēmumi. Cenas norādītas sludinājuma valūtā, bez PVN.',
   finalTitle: 'Vai jums ir automašīna, ko pārdot?',
-  finalText: 'Piesakieties, pievienojiet automašīnu un publicējiet sludinājumu. Līgumu, dokumentus un atgādinājumus sagatavo RAHTIS.',
+  finalText: 'Reģistrējieties, pievienojiet automašīnu un publicējiet sludinājumu. Līgumu, dokumentus un atgādinājumus nodrošina RAHTIS.',
   linkLabel: 'Tehnika pārdošanā uz nomaksu',
 };
 
@@ -269,15 +269,15 @@ const lt: EquipmentSaleCopy = {
   filterClass: 'Transporto priemonės tipas',
   filterAll: 'Visi',
   priceNote: 'be PVM',
-  emptyTitle: 'Šiuo metu parduodamų automobilių nėra',
-  emptyText: 'Turite parduoti sunkvežimį ar kitą techniką? Pateikite paraišką, pridėkite automobilį ir paskelbkite skelbimą – jis bus rodomas šiame puslapyje ir patikrintiems vežėjams.',
-  emptyFiltered: 'Pagal šiuos pasirinkimus nieko nerasta.',
+  emptyTitle: 'Šiuo metu parduodamų transporto priemonių nėra',
+  emptyText: 'Turite parduoti sunkvežimį ar kitą techniką? Pateikite paraišką, pridėkite transporto priemonę ir paskelbkite skelbimą – jis bus rodomas šiame puslapyje ir patikrintiems vežėjams.',
+  emptyFiltered: 'Pagal šiuos filtrus transporto priemonių nerasta.',
   showAll: 'Rodyti visus',
   howTitle: 'Kaip vyksta sandoris',
   how: [
     {
       title: 'Pardavėjas paskelbia skelbimą',
-      text: 'Kiekviena RAHTIS sistemoje užregistruota ir patikrinta įmonė gali parduoti savo automobilį išsimokėtinai. Automobilio duomenys patikrinami prieš paskelbiant.',
+      text: 'Kiekviena RAHTIS sistemoje užregistruota ir patikrinta įmonė gali parduoti savo transporto priemonę išsimokėtinai. Transporto priemonės duomenys patikrinami prieš paskelbiant skelbimą.',
     },
     {
       title: 'Pirkėjas pateikia pasiūlymą',
@@ -288,20 +288,20 @@ const lt: EquipmentSaleCopy = {
       text: 'RAHTIS parengia sutartį, mokėjimų grafiką ir sąskaitas pardavėjo vardu bei primena apie įmokas. Pirkėjas moka tiesiai į pardavėjo sąskaitą. Lenkijoje ir Rumunijoje sąskaitas faktūras pardavėjas išrašo pats sistemoje KSeF arba RO e-Factura, o RAHTIS siunčia mokėjimo pranešimus.',
     },
   ],
-  calcLink: 'Apskaičiuokite sandorį išsimokėtinai skaičiuokle',
+  calcLink: 'Apskaičiuokite sandorį išsimokėtinio pirkimo skaičiuokle',
   notParty: 'RAHTIS nėra sandorio šalis: sandorį sudaro pardavėjas ir pirkėjas, o RAHTIS mokėjimų nepriima.',
   sameCountry: 'Sandoris visada sudaromas tarp tos pačios šalies įmonių. Kainos nurodytos skelbimo valiuta, be PVM.',
-  finalTitle: 'Turite parduoti automobilį?',
-  finalText: 'Pateikite paraišką, pridėkite automobilį ir paskelbkite skelbimą. Sutartį, dokumentus ir priminimus parengia RAHTIS.',
+  finalTitle: 'Norite parduoti transporto priemonę?',
+  finalText: 'Pateikite paraišką, pridėkite transporto priemonę ir paskelbkite skelbimą. Sutartį, dokumentus ir priminimus parengia RAHTIS.',
   linkLabel: 'Išsimokėtinai parduodama technika',
 };
 
 const pl: EquipmentSaleCopy = {
-  metaTitle: 'Ciężarówki i sprzęt na sprzedaż na raty',
+  metaTitle: 'Ciężarówki i sprzęt na raty – oferty sprzedaży',
   metaDescription:
     'Ciężarówki, ciągniki siodłowe i furgony na raty od zweryfikowanych firm: cena, wpłata własna i okres spłaty. Zaloguj się do RAHTIS i złóż ofertę.',
   eyebrow: 'Sprzęt na raty',
-  title: 'Pojazdy na sprzedaż na raty',
+  title: 'Pojazdy do kupienia na raty',
   lede: 'Ciężarówki, ciągniki siodłowe, furgony i wywrotki sprzedawane przez zweryfikowane firmy. Cenę, wpłatę własną i liczbę rat widzisz od razu – ofertę składasz po zalogowaniu.',
   ctaOffer: 'Zaloguj się i złóż ofertę',
   listTitle: 'Obecnie na sprzedaż',
@@ -329,11 +329,11 @@ const pl: EquipmentSaleCopy = {
     },
   ],
   calcLink: 'Policz sprzedaż w kalkulatorze rat',
-  notParty: 'RAHTIS nie jest stroną sprzedaży: umowę zawierają sprzedawca i kupujący, a RAHTIS nie przyjmuje płatności.',
-  sameCountry: 'Sprzedaż jest zawsze zawierana między firmami z tego samego kraju. Ceny podane są w walucie ogłoszenia, netto.',
+  notParty: 'RAHTIS nie jest stroną transakcji: umowę zawierają sprzedawca i kupujący, a RAHTIS nie przyjmuje płatności.',
+  sameCountry: 'Transakcja jest zawsze zawierana między firmami z tego samego kraju. Ceny podane są w walucie ogłoszenia, netto.',
   finalTitle: 'Masz pojazd na sprzedaż?',
   finalText: 'Złóż wniosek, dodaj pojazd i opublikuj ogłoszenie. Umowę, dokumenty i przypomnienia przygotuje RAHTIS.',
-  linkLabel: 'Pojazdy na sprzedaż na raty',
+  linkLabel: 'Pojazdy do kupienia na raty',
 };
 
 const de: EquipmentSaleCopy = {
@@ -350,18 +350,18 @@ const de: EquipmentSaleCopy = {
   filterAll: 'Alle',
   priceNote: 'zzgl. USt.',
   emptyTitle: 'Derzeit stehen keine Fahrzeuge zum Verkauf',
-  emptyText: 'Haben Sie einen Lkw oder ein anderes Fahrzeug zu verkaufen? Registrieren Sie sich, legen Sie das Fahrzeug an und veröffentlichen Sie ein Angebot – es erscheint auf dieser Seite und bei geprüften Transportunternehmen.',
+  emptyText: 'Haben Sie einen Lkw oder ein anderes Fahrzeug zu verkaufen? Registrieren Sie sich, legen Sie das Fahrzeug an und veröffentlichen Sie eine Anzeige – sie erscheint auf dieser Seite und bei geprüften Transportunternehmen.',
   emptyFiltered: 'Für diese Auswahl wurden keine Fahrzeuge gefunden.',
   showAll: 'Alle anzeigen',
   howTitle: 'So läuft der Kauf ab',
   how: [
     {
-      title: 'Der Verkäufer veröffentlicht ein Angebot',
+      title: 'Der Verkäufer veröffentlicht eine Anzeige',
       text: 'Jedes geprüfte Unternehmen, das bei RAHTIS registriert ist, kann sein Fahrzeug auf Raten verkaufen. Die Fahrzeugdaten werden vor der Veröffentlichung geprüft.',
     },
     {
       title: 'Der Käufer macht ein Angebot',
-      text: 'Käufer ist ein geprüftes Transportunternehmen mit gültiger Güterkraftverkehrserlaubnis und gültiger Versicherung. Preis, Anzahlung und Laufzeit werden im Dienst vereinbart.',
+      text: 'Käufer ist ein geprüftes Transportunternehmen mit gültiger Güterkraftverkehrserlaubnis und gültiger Versicherung. Preis, Anzahlung und Laufzeit werden direkt in RAHTIS vereinbart.',
     },
     {
       title: 'Vertrag, Dokumente und Erinnerungen',
@@ -370,9 +370,9 @@ const de: EquipmentSaleCopy = {
   ],
   calcLink: 'Kauf mit dem Ratenrechner durchrechnen',
   notParty: 'RAHTIS ist nicht Partei des Kaufvertrags: Der Kauf kommt zwischen Verkäufer und Käufer zustande, und RAHTIS nimmt keine Zahlungen entgegen.',
-  sameCountry: 'Ein Kauf kommt immer zwischen Unternehmen desselben Landes zustande. Die Preise gelten in der Währung des Angebots, zzgl. Umsatzsteuer.',
+  sameCountry: 'Ein Kauf kommt immer zwischen Unternehmen desselben Landes zustande. Die Preise gelten in der Währung der Anzeige, zzgl. Umsatzsteuer.',
   finalTitle: 'Haben Sie ein Fahrzeug zu verkaufen?',
-  finalText: 'Registrieren Sie sich, legen Sie das Fahrzeug an und veröffentlichen Sie ein Angebot. Vertrag, Dokumente und Erinnerungen übernimmt RAHTIS.',
+  finalText: 'Registrieren Sie sich, legen Sie das Fahrzeug an und veröffentlichen Sie eine Anzeige. Vertrag, Dokumente und Erinnerungen übernimmt RAHTIS.',
   linkLabel: 'Fahrzeuge zum Verkauf auf Raten',
 };
 
@@ -391,7 +391,7 @@ const ru: EquipmentSaleCopy = {
   priceNote: 'без НДС',
   emptyTitle: 'Сейчас машин в продаже нет',
   emptyText: 'Продаёте грузовик или другую технику? Подайте заявку, добавьте машину и опубликуйте объявление — оно появится на этой странице и у проверенных перевозчиков.',
-  emptyFiltered: 'По этим условиям машин не нашлось.',
+  emptyFiltered: 'По выбранным фильтрам машин не найдено.',
   showAll: 'Показать все',
   howTitle: 'Как проходит сделка',
   how: [
@@ -401,7 +401,7 @@ const ru: EquipmentSaleCopy = {
     },
     {
       title: 'Покупатель делает предложение',
-      text: 'Покупатель — проверенный перевозчик с действующими лицензией на перевозки и страховкой. О цене, первоначальном взносе и сроке стороны договариваются в сервисе.',
+      text: 'Покупатель — проверенный перевозчик с действующей лицензией на перевозки и страховкой. О цене, первоначальном взносе и сроке стороны договариваются в сервисе.',
     },
     {
       title: 'Договор, документы и напоминания',
@@ -412,7 +412,7 @@ const ru: EquipmentSaleCopy = {
   notParty: 'RAHTIS не является стороной сделки: её заключают продавец и покупатель, и RAHTIS не принимает платежи.',
   sameCountry: 'Сделка всегда заключается между компаниями одной страны. Цены указаны в валюте объявления, без НДС.',
   finalTitle: 'Есть машина на продажу?',
-  finalText: 'Подайте заявку, добавьте машину и опубликуйте объявление. Договор, документы и напоминания — в RAHTIS.',
+  finalText: 'Подайте заявку, добавьте машину и опубликуйте объявление. Договор, документы и напоминания RAHTIS берёт на себя.',
   linkLabel: 'Техника на продажу в рассрочку',
 };
 
@@ -441,11 +441,11 @@ const ro: EquipmentSaleCopy = {
     },
     {
       title: 'Cumpărătorul face o ofertă',
-      text: 'Cumpărătorul este un transportator verificat, cu licență de transport și asigurare valabile. Prețul, avansul și durata se stabilesc în serviciu.',
+      text: 'Cumpărătorul este un transportator verificat, cu licență de transport și asigurare valabile. Prețul, avansul și durata se stabilesc direct în RAHTIS.',
     },
     {
       title: 'Contract, documente și notificări',
-      text: 'RAHTIS întocmește contractul, graficul de plăți și facturile în numele vânzătorului și amintește de rate. Cumpărătorul plătește direct în contul vânzătorului. În Polonia și România facturile le emite vânzătorul în KSeF sau RO e-Factura, iar RAHTIS trimite notificări de plată.',
+      text: 'RAHTIS întocmește contractul, graficul de plăți și facturile în numele vânzătorului și trimite mementouri pentru rate. Cumpărătorul plătește direct în contul vânzătorului. În Polonia și România vânzătorul emite singur facturile în KSeF sau RO e-Factura, iar RAHTIS trimite notificări de plată.',
     },
   ],
   calcLink: 'Calculați vânzarea cu calculatorul de rate',
@@ -482,7 +482,7 @@ const nl: EquipmentSaleCopy = {
     },
     {
       title: 'De koper doet een bod',
-      text: 'De koper is een geverifieerde vervoerder met een geldige vergunning en verzekering. Prijs, aanbetaling en looptijd spreek je af in de dienst.',
+      text: 'De koper is een geverifieerde vervoerder met een geldige vervoersvergunning en verzekering. Prijs, aanbetaling en looptijd worden in RAHTIS afgesproken.',
     },
     {
       title: 'Contract, documenten en herinneringen',
@@ -522,7 +522,7 @@ const fr: EquipmentSaleCopy = {
     },
     {
       title: 'L’acheteur fait une offre',
-      text: 'L’acheteur est un transporteur vérifié, titulaire d’une licence de transport et d’une assurance valides. Le prix, l’acompte et la durée sont convenus dans le service.',
+      text: 'L’acheteur est un transporteur vérifié, titulaire d’une licence de transport et d’une assurance valides. Le prix, l’acompte et la durée sont convenus directement dans RAHTIS.',
     },
     {
       title: 'Contrat, documents et rappels',
@@ -542,7 +542,7 @@ const cs: EquipmentSaleCopy = {
   metaDescription:
     'Nákladní vozidla, tahače a dodávky na splátky od ověřených firem: cena, akontace a doba splácení. Nabídku podáte po přihlášení do RAHTIS.',
   eyebrow: 'Technika na splátky',
-  title: 'Nákladní vozidla na prodej na splátky',
+  title: 'Prodej nákladních vozidel na splátky',
   lede: 'Nákladní vozidla, tahače, dodávky a sklápěče od ověřených firem. Cenu, akontaci a počet splátek vidíte hned – nabídku podáte po přihlášení.',
   ctaOffer: 'Přihlásit se a podat nabídku',
   listTitle: 'Právě v prodeji',
@@ -562,18 +562,18 @@ const cs: EquipmentSaleCopy = {
     },
     {
       title: 'Kupující podá nabídku',
-      text: 'Kupujícím je ověřený dopravce s platnou licencí pro silniční dopravu a pojištěním. Cena, akontace a doba splácení se domlouvají přímo ve službě.',
+      text: 'Kupujícím je ověřený dopravce s platnou licencí k podnikání v silniční dopravě a pojištěním. Cena, akontace a doba splácení se domlouvají přímo ve službě.',
     },
     {
-      title: 'Smlouva, doklady a připomínky',
-      text: 'RAHTIS připraví smlouvu, splátkový kalendář a faktury jménem prodávajícího a připomíná splátky. Kupující platí přímo na účet prodávajícího. V Polsku a Rumunsku vystavuje faktury sám prodávající v systému KSeF nebo RO e-Factura a RAHTIS posílá upozornění na platby.',
+      title: 'Smlouva, doklady a upomínky',
+      text: 'RAHTIS připraví smlouvu, splátkový kalendář a faktury jménem prodávajícího a posílá upomínky splátek. Kupující platí přímo na účet prodávajícího. V Polsku a Rumunsku vystavuje faktury sám prodávající v systému KSeF nebo RO e-Factura a RAHTIS posílá upozornění na platby.',
     },
   ],
   calcLink: 'Spočítejte si prodej ve splátkové kalkulačce',
-  notParty: 'RAHTIS není stranou obchodu: prodej se uzavírá mezi prodávajícím a kupujícím a RAHTIS žádné platby nepřijímá.',
+  notParty: 'RAHTIS není smluvní stranou: prodej se uzavírá mezi prodávajícím a kupujícím a RAHTIS žádné platby nepřijímá.',
   sameCountry: 'Prodej se vždy uzavírá mezi firmami ze stejné země. Ceny jsou uvedeny v měně inzerátu bez DPH.',
   finalTitle: 'Máte vozidlo na prodej?',
-  finalText: 'Zaregistrujte se, přidejte vozidlo a zveřejněte inzerát. Smlouvu, doklady a připomínky vyřídíte v RAHTIS.',
+  finalText: 'Zaregistrujte se, přidejte vozidlo a zveřejněte inzerát. Smlouvu, doklady a upomínky vyřídíte v RAHTIS.',
   linkLabel: 'Nákladní vozidla na splátky',
 };
 
@@ -602,15 +602,15 @@ const es: EquipmentSaleCopy = {
     },
     {
       title: 'El comprador hace una oferta',
-      text: 'El comprador es un transportista verificado con autorización de transporte y seguro vigentes. El precio, la entrada y el plazo se acuerdan en el servicio.',
+      text: 'El comprador es un transportista verificado con autorización de transporte y seguro vigentes. El precio, la entrada y el plazo se acuerdan en la plataforma.',
     },
     {
       title: 'Contrato, documentos y recordatorios',
-      text: 'RAHTIS prepara el contrato, el calendario de pagos y las facturas a nombre del vendedor y recuerda los plazos. El comprador paga directamente en la cuenta del vendedor. En Polonia y Rumanía el vendedor emite las facturas en KSeF o RO e-Factura, y RAHTIS envía avisos de pago.',
+      text: 'RAHTIS prepara el contrato, el calendario de pagos y las facturas a nombre del vendedor y envía recordatorios de los plazos. El comprador paga directamente en la cuenta del vendedor. En Polonia y Rumanía el vendedor emite las facturas en KSeF o RO e-Factura, y RAHTIS envía avisos de pago.',
     },
   ],
   calcLink: 'Calcule la venta con la calculadora de plazos',
-  notParty: 'RAHTIS no es parte de la venta: la venta se realiza entre el vendedor y el comprador, y RAHTIS no recibe los pagos.',
+  notParty: 'RAHTIS no es parte en la venta: esta se realiza entre el vendedor y el comprador, y RAHTIS no recibe los pagos.',
   sameCountry: 'La venta se realiza siempre entre empresas del mismo país. Los precios están en la moneda del anuncio, sin IVA.',
   finalTitle: '¿Tiene un vehículo para vender?',
   finalText: 'Regístrese, añada el vehículo y publique un anuncio. El contrato, los documentos y los recordatorios se gestionan en RAHTIS.',
@@ -620,10 +620,10 @@ const es: EquipmentSaleCopy = {
 const it: EquipmentSaleCopy = {
   metaTitle: 'Camion e mezzi in vendita a rate',
   metaDescription:
-    'Camion, trattori stradali e furgoni venduti a rate da aziende verificate: prezzo, anticipo e durata. Accedete a RAHTIS per fare un’offerta.',
+    'Camion, trattori stradali e furgoni venduti a rate da aziende verificate: prezzo, anticipo e durata. Accedi a RAHTIS per fare un’offerta.',
   eyebrow: 'Mezzi a rate',
   title: 'Camion in vendita a rate',
-  lede: 'Camion, trattori stradali, furgoni e ribaltabili venduti da aziende verificate. Prezzo, anticipo e numero di rate sono indicati subito – l’offerta si fa dopo l’accesso.',
+  lede: 'Camion, trattori stradali, furgoni e ribaltabili venduti da aziende verificate. Prezzo, anticipo e numero di rate li vedi subito – l’offerta la fai dopo l’accesso.',
   ctaOffer: 'Accedi per fare un’offerta',
   listTitle: 'In vendita ora',
   filterCountry: 'Paese',
@@ -631,40 +631,40 @@ const it: EquipmentSaleCopy = {
   filterAll: 'Tutti',
   priceNote: 'IVA esclusa',
   emptyTitle: 'Al momento non ci sono veicoli in vendita',
-  emptyText: 'Avete un camion o un altro mezzo da vendere? Registratevi, aggiungete il veicolo e pubblicate un annuncio – comparirà su questa pagina e sarà visibile ai trasportatori verificati.',
+  emptyText: 'Hai un camion o un altro mezzo da vendere? Registrati, aggiungi il veicolo e pubblica un annuncio – comparirà su questa pagina e lo vedranno i vettori verificati.',
   emptyFiltered: 'Nessun veicolo corrisponde a questi filtri.',
   showAll: 'Mostra tutti',
-  howTitle: 'Come funziona una vendita',
+  howTitle: 'Come funziona la vendita',
   how: [
     {
       title: 'Il venditore pubblica un annuncio',
-      text: 'Qualsiasi azienda verificata registrata in RAHTIS può vendere il proprio veicolo a rate. I dati del veicolo vengono controllati prima della pubblicazione dell’annuncio.',
+      text: 'Qualsiasi azienda verificata registrata su RAHTIS può vendere il proprio veicolo a rate. I dati del veicolo vengono controllati prima che l’annuncio vada online.',
     },
     {
       title: 'L’acquirente fa un’offerta',
-      text: 'L’acquirente è un trasportatore verificato con licenza di trasporto e assicurazione valide. Prezzo, anticipo e durata si concordano direttamente nel servizio.',
+      text: 'L’acquirente è un vettore verificato con licenza di trasporto e assicurazione valide. Prezzo, anticipo e durata si concordano direttamente sul servizio.',
     },
     {
       title: 'Contratto, documenti e promemoria',
-      text: 'RAHTIS prepara il contratto, il piano di pagamento e le fatture a nome del venditore e invia promemoria delle rate. L’acquirente paga direttamente sul conto del venditore. In Polonia e Romania il venditore emette le fatture in KSeF o RO e-Factura, e RAHTIS invia gli avvisi di pagamento.',
+      text: 'RAHTIS prepara il contratto, il piano di pagamento e le fatture a nome del venditore e invia i promemoria delle rate. L’acquirente paga direttamente sul conto del venditore. In Polonia e Romania il venditore emette le fatture in KSeF o RO e-Factura, e RAHTIS invia gli avvisi di pagamento.',
     },
   ],
-  calcLink: 'Calcolate una vendita con il calcolatore delle rate',
+  calcLink: 'Simula una vendita con il calcolatore delle rate',
   notParty: 'RAHTIS non è parte della vendita: la vendita avviene tra venditore e acquirente, e RAHTIS non riceve i pagamenti.',
-  sameCountry: 'Una vendita avviene sempre tra aziende dello stesso paese. I prezzi sono nella valuta dell’annuncio, IVA esclusa.',
-  finalTitle: 'Avete un veicolo da vendere?',
-  finalText: 'Registratevi, aggiungete il veicolo e pubblicate un annuncio. Contratto, documenti e promemoria si gestiscono in RAHTIS.',
+  sameCountry: 'La vendita avviene sempre tra aziende dello stesso paese. I prezzi sono nella valuta dell’annuncio, IVA esclusa.',
+  finalTitle: 'Hai un veicolo da vendere?',
+  finalText: 'Registrati, aggiungi il veicolo e pubblica un annuncio. Contratto, documenti e promemoria li gestisci su RAHTIS.',
   linkLabel: 'Camion in vendita a rate',
 };
 
 const pt: EquipmentSaleCopy = {
   metaTitle: 'Camiões e equipamento à venda a prestações',
   metaDescription:
-    'Camiões, tratores rodoviários e furgões a prestações de empresas verificadas: preço, entrada e prazo. Inicie sessão no RAHTIS para fazer uma oferta.',
+    'Camiões, tratores e carrinhas a prestações de empresas verificadas: preço, entrada e prazo. Inicie sessão no RAHTIS para fazer uma proposta.',
   eyebrow: 'Equipamento a prestações',
   title: 'Camiões à venda a prestações',
-  lede: 'Camiões, tratores rodoviários, furgões e basculantes vendidos por empresas verificadas. O preço, a entrada e o número de prestações são mostrados logo – a oferta faz-se depois de iniciar sessão.',
-  ctaOffer: 'Iniciar sessão para fazer uma oferta',
+  lede: 'Camiões, tratores, carrinhas e basculantes vendidos por empresas verificadas. O preço, a entrada e o número de prestações são mostrados logo à partida – a proposta faz-se depois de iniciar sessão.',
+  ctaOffer: 'Iniciar sessão para fazer uma proposta',
   listTitle: 'À venda agora',
   filterCountry: 'País',
   filterClass: 'Tipo de veículo',
@@ -681,8 +681,8 @@ const pt: EquipmentSaleCopy = {
       text: 'Qualquer empresa verificada registada no RAHTIS pode vender o seu veículo a prestações. Os dados do veículo são verificados antes de o anúncio ser publicado.',
     },
     {
-      title: 'O comprador faz uma oferta',
-      text: 'O comprador é um transportador verificado com licença de transporte e seguro válidos. O preço, a entrada e o prazo acordam-se no próprio serviço.',
+      title: 'O comprador faz uma proposta',
+      text: 'O comprador é um transportador verificado com licença de transporte e seguro válidos. O preço, a entrada e o prazo acordam-se na própria plataforma.',
     },
     {
       title: 'Contrato, documentos e lembretes',
@@ -703,7 +703,7 @@ const el: EquipmentSaleCopy = {
     'Φορτηγά, τράκτορες και βαν από επαληθευμένες εταιρείες με δόσεις: τιμή, προκαταβολή και διάρκεια. Συνδεθείτε στο RAHTIS για να κάνετε προσφορά.',
   eyebrow: 'Εξοπλισμός με δόσεις',
   title: 'Φορτηγά προς πώληση με δόσεις',
-  lede: 'Φορτηγά, τράκτορες, βαν και ανατρεπόμενα από επαληθευμένες εταιρείες. Η τιμή, η προκαταβολή και ο αριθμός των δόσεων εμφανίζονται από την αρχή – την προσφορά την κάνετε αφού συνδεθείτε.',
+  lede: 'Φορτηγά, τράκτορες, βαν και ανατρεπόμενα από επαληθευμένες εταιρείες. Η τιμή, η προκαταβολή και ο αριθμός των δόσεων φαίνονται από την αρχή – την προσφορά την κάνετε αφού συνδεθείτε.',
   ctaOffer: 'Συνδεθείτε για να κάνετε προσφορά',
   listTitle: 'Προς πώληση τώρα',
   filterCountry: 'Χώρα',
@@ -711,7 +711,7 @@ const el: EquipmentSaleCopy = {
   filterAll: 'Όλα',
   priceNote: 'χωρίς ΦΠΑ',
   emptyTitle: 'Αυτή τη στιγμή δεν υπάρχουν οχήματα προς πώληση',
-  emptyText: 'Έχετε φορτηγό ή άλλο εξοπλισμό προς πώληση; Εγγραφείτε, προσθέστε το όχημα και δημοσιεύστε αγγελία – εμφανίζεται σε αυτή τη σελίδα και τη βλέπουν επαληθευμένοι μεταφορείς.',
+  emptyText: 'Έχετε φορτηγό ή άλλο εξοπλισμό προς πώληση; Εγγραφείτε, προσθέστε το όχημα και δημοσιεύστε αγγελία – θα εμφανιστεί σε αυτή τη σελίδα και θα τη βλέπουν επαληθευμένοι μεταφορείς.',
   emptyFiltered: 'Κανένα όχημα δεν ταιριάζει με αυτά τα φίλτρα.',
   showAll: 'Εμφάνιση όλων',
   howTitle: 'Πώς γίνεται μια πώληση',
@@ -729,11 +729,11 @@ const el: EquipmentSaleCopy = {
       text: 'Το RAHTIS ετοιμάζει τη σύμβαση, το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή και στέλνει υπενθυμίσεις για τις δόσεις. Ο αγοραστής πληρώνει απευθείας στον λογαριασμό του πωλητή. Στην Πολωνία και τη Ρουμανία ο πωλητής εκδίδει τα τιμολόγια στο KSeF ή στο RO e-Factura, και το RAHTIS στέλνει ειδοποιήσεις πληρωμής.',
     },
   ],
-  calcLink: 'Υπολογίστε μια πώληση με τον υπολογιστή δόσεων',
+  calcLink: 'Κάντε τους υπολογισμούς σας με τον υπολογιστή δόσεων',
   notParty: 'Το RAHTIS δεν είναι μέρος της πώλησης: η πώληση γίνεται μεταξύ πωλητή και αγοραστή, και το RAHTIS δεν εισπράττει τις πληρωμές.',
-  sameCountry: 'Μια πώληση γίνεται πάντα μεταξύ εταιρειών της ίδιας χώρας. Οι τιμές είναι στο νόμισμα της αγγελίας, χωρίς ΦΠΑ.',
+  sameCountry: 'Η πώληση γίνεται πάντα μεταξύ εταιρειών της ίδιας χώρας. Οι τιμές είναι στο νόμισμα της αγγελίας, χωρίς ΦΠΑ.',
   finalTitle: 'Έχετε όχημα προς πώληση;',
-  finalText: 'Εγγραφείτε, προσθέστε το όχημα και δημοσιεύστε αγγελία. Η σύμβαση, τα έγγραφα και οι υπενθυμίσεις διεκπεραιώνονται στο RAHTIS.',
+  finalText: 'Εγγραφείτε, προσθέστε το όχημα και δημοσιεύστε αγγελία. Η σύμβαση, τα έγγραφα και οι υπενθυμίσεις διεκπεραιώνονται μέσω του RAHTIS.',
   linkLabel: 'Φορτηγά προς πώληση με δόσεις',
 };
 
@@ -743,7 +743,7 @@ const bg: EquipmentSaleCopy = {
     'Камиони, влекачи и бусове на изплащане от проверени фирми: цена, първоначална вноска и срок. Влезте в RAHTIS, за да направите оферта.',
   eyebrow: 'Техника на изплащане',
   title: 'Камиони за продажба на изплащане',
-  lede: 'Камиони, влекачи, бусове и самосвали от проверени фирми. Цената, първоначалната вноска и броят на вноските се виждат веднага – офертата правите след вход.',
+  lede: 'Камиони, влекачи, бусове и самосвали от проверени фирми. Цената, първоначалната вноска и броят на вноските се виждат веднага – оферта правите, след като влезете.',
   ctaOffer: 'Влезте и направете оферта',
   listTitle: 'В продажба сега',
   filterCountry: 'Държава',
@@ -751,7 +751,7 @@ const bg: EquipmentSaleCopy = {
   filterAll: 'Всички',
   priceNote: 'без ДДС',
   emptyTitle: 'В момента няма превозни средства за продажба',
-  emptyText: 'Имате камион или друга техника за продажба? Регистрирайте се, добавете превозното средство и публикувайте обява – тя се появява на тази страница и се показва на проверени превозвачи.',
+  emptyText: 'Имате ли камион или друга техника за продажба? Регистрирайте се, добавете превозното средство и публикувайте обява – тя се появява на тази страница и се показва на проверени превозвачи.',
   emptyFiltered: 'Няма превозни средства, отговарящи на тези филтри.',
   showAll: 'Покажи всички',
   howTitle: 'Как протича продажбата',
@@ -762,7 +762,7 @@ const bg: EquipmentSaleCopy = {
     },
     {
       title: 'Купувачът прави оферта',
-      text: 'Купувачът е проверен превозвач с валиден лиценз за превоз и застраховка. Цената, първоначалната вноска и срокът се договарят в услугата.',
+      text: 'Купувачът е проверен превозвач с валиден лиценз за превоз и застраховка. Цената, първоначалната вноска и срокът се договарят в платформата.',
     },
     {
       title: 'Договор, документи и напомняния',
@@ -772,7 +772,7 @@ const bg: EquipmentSaleCopy = {
   calcLink: 'Изчислете продажбата с калкулатора за изплащане',
   notParty: 'RAHTIS не е страна по продажбата: сделката се сключва между продавача и купувача и RAHTIS не получава плащанията.',
   sameCountry: 'Продажбата винаги се сключва между фирми от една и съща държава. Цените са във валутата на обявата, без ДДС.',
-  finalTitle: 'Имате превозно средство за продажба?',
+  finalTitle: 'Имате ли превозно средство за продажба?',
   finalText: 'Регистрирайте се, добавете превозното средство и публикувайте обява. Договорът, документите и напомнянията се уреждат в RAHTIS.',
   linkLabel: 'Камиони за продажба на изплащане',
 };
@@ -780,10 +780,10 @@ const bg: EquipmentSaleCopy = {
 const hr: EquipmentSaleCopy = {
   metaTitle: 'Kamioni i oprema na prodaju na obroke',
   metaDescription:
-    'Kamioni, tegljači i kombiji na obroke od provjerenih tvrtki: cijena, predujam i rok otplate. Prijavite se u RAHTIS i pošaljite ponudu.',
+    'Kamioni, tegljači i kombiji na obroke od provjerenih tvrtki: cijena, učešće i rok otplate. Prijavite se u RAHTIS i pošaljite ponudu.',
   eyebrow: 'Oprema na obroke',
   title: 'Kamioni na prodaju na obroke',
-  lede: 'Kamioni, tegljači, kombiji i kiperi od provjerenih tvrtki. Cijena, predujam i broj obroka vidljivi su odmah – ponudu šaljete nakon prijave.',
+  lede: 'Kamioni, tegljači, kombiji i kiperi od provjerenih tvrtki. Cijena, učešće i broj obroka vidljivi su odmah – ponudu šaljete nakon prijave.',
   ctaOffer: 'Prijavite se i pošaljite ponudu',
   listTitle: 'Trenutačno u prodaji',
   filterCountry: 'Zemlja',
@@ -791,7 +791,7 @@ const hr: EquipmentSaleCopy = {
   filterAll: 'Sve',
   priceNote: 'bez PDV-a',
   emptyTitle: 'Trenutačno nema vozila u prodaji',
-  emptyText: 'Imate kamion ili drugu opremu za prodaju? Registrirajte se, dodajte vozilo i objavite oglas – pojavit će se na ovoj stranici i bit će prikazan provjerenim prijevoznicima.',
+  emptyText: 'Imate li kamion ili drugu opremu za prodaju? Registrirajte se, dodajte vozilo i objavite oglas – pojavit će se na ovoj stranici i prikazati provjerenim prijevoznicima.',
   emptyFiltered: 'Nijedno vozilo ne odgovara ovim filtrima.',
   showAll: 'Prikaži sve',
   howTitle: 'Kako teče prodaja',
@@ -802,29 +802,29 @@ const hr: EquipmentSaleCopy = {
     },
     {
       title: 'Kupac šalje ponudu',
-      text: 'Kupac je provjereni prijevoznik s važećom licencijom za prijevoz i osiguranjem. Cijena, predujam i rok otplate dogovaraju se u usluzi.',
+      text: 'Kupac je provjereni prijevoznik s važećom licencijom za prijevoz i osiguranjem. Cijena, učešće i rok otplate dogovaraju se na platformi.',
     },
     {
       title: 'Ugovor, dokumenti i podsjetnici',
-      text: 'RAHTIS priprema ugovor, otplatni plan i račune u ime prodavatelja te šalje podsjetnike na obroke. Kupac plaća izravno na račun prodavatelja. U Poljskoj i Rumunjskoj prodavatelj sam izdaje račune u sustavu KSeF ili RO e-Factura, a RAHTIS šalje obavijesti o plaćanju.',
+      text: 'RAHTIS priprema ugovor, plan otplate i račune u ime prodavatelja te šalje podsjetnike na obroke. Kupac plaća izravno na račun prodavatelja. U Poljskoj i Rumunjskoj prodavatelj sam izdaje račune u sustavu KSeF ili RO e-Factura, a RAHTIS šalje obavijesti o plaćanju.',
     },
   ],
   calcLink: 'Izračunajte prodaju kalkulatorom obroka',
   notParty: 'RAHTIS nije strana u prodaji: prodaja se sklapa između prodavatelja i kupca, a RAHTIS ne prima uplate.',
   sameCountry: 'Prodaja se uvijek sklapa između tvrtki iz iste zemlje. Cijene su u valuti oglasa, bez PDV-a.',
-  finalTitle: 'Imate vozilo za prodaju?',
+  finalTitle: 'Imate li vozilo za prodaju?',
   finalText: 'Registrirajte se, dodajte vozilo i objavite oglas. Ugovor, dokumente i podsjetnike rješavate u RAHTIS-u.',
   linkLabel: 'Kamioni na prodaju na obroke',
 };
 
 const sl: EquipmentSaleCopy = {
-  metaTitle: 'Tovornjaki in oprema za prodajo na obroke',
+  metaTitle: 'Prodaja tovornjakov in opreme na obroke',
   metaDescription:
     'Tovornjaki, vlačilci in kombiji na obroke od preverjenih podjetij: cena, polog in doba odplačila. Prijavite se v RAHTIS in oddajte ponudbo.',
   eyebrow: 'Oprema na obroke',
-  title: 'Tovornjaki za prodajo na obroke',
+  title: 'Tovornjaki naprodaj na obroke',
   lede: 'Tovornjaki, vlačilci, kombiji in prekucniki od preverjenih podjetij. Cena, polog in število obrokov so vidni takoj – ponudbo oddate po prijavi.',
-  ctaOffer: 'Prijavite se in oddajte ponudbo',
+  ctaOffer: 'Prijavi se in oddaj ponudbo',
   listTitle: 'Trenutno v prodaji',
   filterCountry: 'Država',
   filterClass: 'Vrsta vozila',
@@ -838,23 +838,23 @@ const sl: EquipmentSaleCopy = {
   how: [
     {
       title: 'Prodajalec objavi oglas',
-      text: 'Vsako preverjeno podjetje, registrirano v RAHTIS, lahko svoje vozilo proda na obroke. Podatki o vozilu se preverijo, preden je oglas objavljen.',
+      text: 'Vsako preverjeno podjetje, registrirano v RAHTIS, lahko svoje vozilo proda na obroke. Podatke o vozilu preverimo, preden je oglas objavljen.',
     },
     {
       title: 'Kupec odda ponudbo',
-      text: 'Kupec je preverjen prevoznik z veljavno licenco za prevoz in zavarovanjem. Cena, polog in doba odplačila se dogovorijo v storitvi.',
+      text: 'Kupec je preverjen prevoznik z veljavno licenco za prevoz in zavarovanjem. Cena, polog in doba odplačila se dogovorijo v RAHTIS.',
     },
     {
       title: 'Pogodba, dokumenti in opomniki',
       text: 'RAHTIS pripravi pogodbo, načrt odplačevanja in račune v imenu prodajalca ter pošilja opomnike za obroke. Kupec plačuje neposredno na račun prodajalca. Na Poljskem in v Romuniji račune izda prodajalec sam v sistemu KSeF ali RO e-Factura, RAHTIS pa pošilja obvestila o plačilih.',
     },
   ],
-  calcLink: 'Izračunajte prodajo s kalkulatorjem obrokov',
+  calcLink: 'Izračunajte prodajo na obroke s kalkulatorjem',
   notParty: 'RAHTIS ni stranka pri prodaji: prodaja se sklene med prodajalcem in kupcem, RAHTIS pa plačil ne prejema.',
   sameCountry: 'Prodaja se vedno sklene med podjetji iz iste države. Cene so v valuti oglasa, brez DDV.',
   finalTitle: 'Imate vozilo za prodajo?',
-  finalText: 'Registrirajte se, dodajte vozilo in objavite oglas. Pogodbo, dokumente in opomnike uredite v RAHTIS.',
-  linkLabel: 'Tovornjaki za prodajo na obroke',
+  finalText: 'Registrirajte se, dodajte vozilo in objavite oglas. Za pogodbo, dokumente in opomnike poskrbi RAHTIS.',
+  linkLabel: 'Tovornjaki naprodaj na obroke',
 };
 
 const sk: EquipmentSaleCopy = {
@@ -862,7 +862,7 @@ const sk: EquipmentSaleCopy = {
   metaDescription:
     'Nákladné vozidlá, ťahače a dodávky na splátky od overených firiem: cena, akontácia a doba splácania. Ponuku podáte po prihlásení do RAHTIS.',
   eyebrow: 'Technika na splátky',
-  title: 'Nákladné vozidlá na predaj na splátky',
+  title: 'Predaj nákladných vozidiel na splátky',
   lede: 'Nákladné vozidlá, ťahače, dodávky a sklápače od overených firiem. Cenu, akontáciu a počet splátok vidíte hneď – ponuku podáte po prihlásení.',
   ctaOffer: 'Prihlásiť sa a podať ponuku',
   listTitle: 'Práve v predaji',
@@ -882,37 +882,37 @@ const sk: EquipmentSaleCopy = {
     },
     {
       title: 'Kupujúci podá ponuku',
-      text: 'Kupujúcim je overený dopravca s platnou licenciou na cestnú dopravu a poistením. Cena, akontácia a doba splácania sa dohadujú priamo v službe.',
+      text: 'Kupujúcim je overený dopravca s platnou licenciou na prevádzkovanie dopravy a poistením. Cena, akontácia a doba splácania sa dohadujú priamo v službe.',
     },
     {
-      title: 'Zmluva, doklady a pripomienky',
-      text: 'RAHTIS pripraví zmluvu, splátkový kalendár a faktúry v mene predávajúceho a pripomína splátky. Kupujúci platí priamo na účet predávajúceho. V Poľsku a Rumunsku vystavuje faktúry sám predávajúci v systéme KSeF alebo RO e-Factura a RAHTIS posiela upozornenia na platby.',
+      title: 'Zmluva, doklady a upomienky',
+      text: 'RAHTIS pripraví zmluvu, splátkový kalendár a faktúry v mene predávajúceho a posiela upomienky splátok. Kupujúci platí priamo na účet predávajúceho. V Poľsku a Rumunsku vystavuje faktúry sám predávajúci v systéme KSeF alebo RO e-Factura a RAHTIS posiela upozornenia na platby.',
     },
   ],
   calcLink: 'Vypočítajte si predaj v splátkovej kalkulačke',
-  notParty: 'RAHTIS nie je stranou obchodu: predaj sa uzatvára medzi predávajúcim a kupujúcim a RAHTIS žiadne platby neprijíma.',
+  notParty: 'RAHTIS nie je zmluvnou stranou: predaj sa uzatvára medzi predávajúcim a kupujúcim a RAHTIS žiadne platby neprijíma.',
   sameCountry: 'Predaj sa vždy uzatvára medzi firmami z tej istej krajiny. Ceny sú uvedené v mene inzerátu bez DPH.',
   finalTitle: 'Máte vozidlo na predaj?',
-  finalText: 'Zaregistrujte sa, pridajte vozidlo a zverejnite inzerát. Zmluvu, doklady a pripomienky vybavíte v RAHTIS.',
+  finalText: 'Zaregistrujte sa, pridajte vozidlo a zverejnite inzerát. Zmluvu, doklady a upomienky vybavíte v RAHTIS.',
   linkLabel: 'Nákladné vozidlá na splátky',
 };
 
 const hu: EquipmentSaleCopy = {
-  metaTitle: 'Teherautók és járművek részletre',
+  metaTitle: 'Eladó teherautók és járművek részletre',
   metaDescription:
-    'Teherautók, nyergesvontatók és furgonok részletre, ellenőrzött cégektől: ár, előleg és futamidő. Ajánlatot a RAHTIS-ba bejelentkezve tehet.',
+    'Teherautók, nyerges vontatók és furgonok részletre, ellenőrzött cégektől: ár, előleg és futamidő. Ajánlatot a RAHTIS-ba bejelentkezve tehet.',
   eyebrow: 'Járművek részletre',
   title: 'Eladó teherautók részletfizetéssel',
-  lede: 'Teherautók, nyergesvontatók, furgonok és billencsek ellenőrzött cégektől. Az ár, az előleg és a részletek száma azonnal látható – ajánlatot bejelentkezés után tehet.',
+  lede: 'Teherautók, nyerges vontatók, furgonok és billencsek ellenőrzött cégektől. Az ár, az előleg és a részletek száma azonnal látható – ajánlatot bejelentkezés után tehet.',
   ctaOffer: 'Bejelentkezés és ajánlattétel',
   listTitle: 'Most eladó',
   filterCountry: 'Ország',
   filterClass: 'Járműtípus',
-  filterAll: 'Mind',
+  filterAll: 'Összes',
   priceNote: 'áfa nélkül',
   emptyTitle: 'Jelenleg nincs eladó jármű',
   emptyText: 'Van eladó teherautója vagy más járműve? Regisztráljon, vegye fel a járművet, és tegye közzé a hirdetést – megjelenik ezen az oldalon, és ellenőrzött fuvarozók látják.',
-  emptyFiltered: 'Egyetlen jármű sem felel meg ezeknek a szűrőknek.',
+  emptyFiltered: 'A szűrőknek egyetlen jármű sem felel meg.',
   showAll: 'Összes mutatása',
   howTitle: 'Így zajlik az eladás',
   how: [
@@ -922,16 +922,16 @@ const hu: EquipmentSaleCopy = {
     },
     {
       title: 'A vevő ajánlatot tesz',
-      text: 'A vevő ellenőrzött fuvarozó érvényes közúti árufuvarozói engedéllyel és biztosítással. Az árat, az előleget és a futamidőt a szolgáltatásban egyeztetik.',
+      text: 'A vevő ellenőrzött fuvarozó érvényes közúti árufuvarozói engedéllyel és biztosítással. Az árat, az előleget és a futamidőt a RAHTIS-ban egyeztetik.',
     },
     {
       title: 'Szerződés, dokumentumok és emlékeztetők',
-      text: 'A RAHTIS elkészíti a szerződést, a törlesztési tervet és a számlákat az eladó nevében, és emlékeztet a részletekre. A vevő közvetlenül az eladó számlájára fizet. Lengyelországban és Romániában a számlákat maga az eladó állítja ki a KSeF vagy a RO e-Factura rendszerben, a RAHTIS pedig fizetési értesítőket küld.',
+      text: 'A RAHTIS elkészíti a szerződést, a törlesztési tervet és a számlákat az eladó nevében, és emlékeztetőt küld a részletek esedékességéről. A vevő közvetlenül az eladó számlájára fizet. Lengyelországban és Romániában a számlákat maga az eladó állítja ki a KSeF vagy a RO e-Factura rendszerben, a RAHTIS pedig fizetési értesítőket küld.',
     },
   ],
   calcLink: 'Számolja ki az eladást a részletfizetési kalkulátorral',
-  notParty: 'A RAHTIS nem fél az ügyletben: az adásvétel az eladó és a vevő között jön létre, és a RAHTIS nem fogad be kifizetéseket.',
-  sameCountry: 'Az adásvétel mindig azonos országbeli cégek között jön létre. Az árak a hirdetés pénznemében, áfa nélkül értendők.',
+  notParty: 'A RAHTIS nem fél az ügyletben: az adásvétel az eladó és a vevő között jön létre, a kifizetések pedig nem a RAHTIS-hoz érkeznek.',
+  sameCountry: 'Az adásvétel mindig azonos országban bejegyzett cégek között jön létre. Az árak a hirdetés pénznemében, áfa nélkül értendők.',
   finalTitle: 'Van eladó járműve?',
   finalText: 'Regisztráljon, vegye fel a járművet, és tegye közzé a hirdetést. A szerződést, a dokumentumokat és az emlékeztetőket a RAHTIS-ban intézheti.',
   linkLabel: 'Eladó teherautók részletre',

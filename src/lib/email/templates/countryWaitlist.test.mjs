@@ -93,7 +93,7 @@ test('письмо «страна открылась»: на всех языка
   const { countryOpenContent } = await import('./countryWaitlistText.ts');
   for (const locale of LOCALES) {
     const c = countryOpenContent(locale, { country: 'CZ', link: 'https://www.rahtis.eu/x/apply?invite=abc' });
-    assert.ok(c.subject.startsWith('RAHTIS '), locale);
+    assert.ok(c.subject.includes('RAHTIS'), locale); // с артиклем, где его требует язык: «O RAHTIS», «Το RAHTIS»
     const button = c.blocks.find((b) => b.kind === 'button');
     assert.equal(button.href, 'https://www.rahtis.eu/x/apply?invite=abc', locale);
     assert.ok(button.label.length > 3, locale);
