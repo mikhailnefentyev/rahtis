@@ -92,10 +92,19 @@
  *        LZV 60 т / 25,25 м — только с годовым разрешением RDW.
  *   BE и NL сверены по исследованию docs/countries/be.md и nl.md 25.11.2026.
  *   PL, LT, LV, EE — пока по директиве; национальные исключения не проверены.
+ *   13 стран ЕС (04.12.2026, docs/countries/<код>.md, раздел 3) — источники
+ *   у каждой страны ниже. Интермодальные 42/44 т (контейнер до 45 футов)
+ *   и надбавки за альтернативное топливо (+1 т) и нулевой выхлоп (+2 т)
+ *   не учтены: вида перевозки и топлива у нас нет.
  */
 
-export type MassCountry = 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ' | 'MK';
-export const MASS_COUNTRIES: readonly MassCountry[] = ['FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ', 'MK'];
+export type MassCountry =
+  | 'FI' | 'SE' | 'NO' | 'DK' | 'DE' | 'PL' | 'LT' | 'LV' | 'EE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ' | 'MK'
+  | 'FR' | 'ES' | 'IT' | 'PT' | 'IE' | 'GR' | 'CY' | 'MT' | 'BG' | 'HR' | 'SI' | 'SK' | 'HU';
+export const MASS_COUNTRIES: readonly MassCountry[] = [
+  'FI', 'SE', 'NO', 'DK', 'DE', 'PL', 'LT', 'LV', 'EE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ', 'MK',
+  'FR', 'ES', 'IT', 'PT', 'IE', 'GR', 'CY', 'MT', 'BG', 'HR', 'SI', 'SK', 'HU',
+];
 
 /**
  * Класс дороги там, где он меняет предел: SE BK1/BK4, NO сеть 50/60 т, DK обычная/модульная;
@@ -270,6 +279,77 @@ const CZ_CAP = 48_000;
  */
 const MK_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
 const MK_CAP = 40_000;
+
+/* ── 13 стран ЕС (04.12.2026) ── */
+
+/*
+ * Франция: Code de la route R312-4 (в редакции с 1.1.2022, Légifrance
+ * «en vigueur au 04/12/2026»). I — машина 2 оси 19 т, 3 оси 26 т, 4+ оси
+ * 32 т без условий о подвеске. II — сцепка до 4 осей 38 т, больше 4 осей
+ * 40 т; III — 44 т, если перевозка целиком по Франции.
+ */
+const FR_RIGID: Record<number, number> = { 2: 19_000, 3: 26_000, 4: 32_000 };
+/*
+ * Испания: Reglamento General de Vehículos, anexo IX, ред. Orden PJC/780/2025
+ * (BOE-A-2025-15231, tabla 2, в силе с 23.10.2025). 3 оси 25 т (26 т —
+ * сдвоенные и пневмо ведущей), 4 оси 31 т (32 т — две управляемые и пневмо).
+ */
+const ES_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/*
+ * Италия: Codice della strada art. 62 c. 3 (D.Lgs. 285/1992, по brocardi.it).
+ * 2 оси 18 т; 3+ оси 25 т; при сдвоенных и пневмо ведущей 3 оси 26 т,
+ * 4+ оси 32 т — без них четырёхосная тоже 25 т, отсюда «до».
+ */
+const IT_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/* Португалия: DL 132/2017 art. 10 (ред. DL 59/2023): 19 / 26 / 32 т без условий. */
+const PT_RIGID: Record<number, number> = { 2: 19_000, 3: 26_000, 4: 32_000 };
+/*
+ * Ирландия: S.I. 5/2003 Reg. 9–11: 2 оси 18 т (16 т при базе < 3 м),
+ * 3 оси 25 т (26 т — сдвоенные и пневмо), 4 оси 30 т (32 т — то же).
+ */
+const IE_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/*
+ * Греция: национальный акт не найден, по выдержкам таблиц ITF/OECD 2019/2021
+ * (не подтверждено, 04.12.2026): 2 оси 19 т, 3 оси 26 т, 4 оси 32 т (по 96/53).
+ */
+const GR_RIGID: Record<number, number> = { 2: 19_000, 3: 26_000, 4: 32_000 };
+/*
+ * Мальта: акт о массах не найден, по ITF/OECD и FreightLink (не подтверждено,
+ * 04.12.2026): 2 оси 18 т, 3 оси 25 т; 4 оси 32 т — по 96/53.
+ */
+const MT_RIGID: Record<number, number> = { 2: 18_000, 3: 25_000, 4: 32_000 };
+/*
+ * Болгария: Наредба № 11 от 3.07.2001, чл. 6 ал. 1 т. 6, ал. 4: 2 оси 18 т;
+ * 3 оси 25 т (26 т — сдвоенные и пневмо или ≤ 9,5 т на ось); 4 оси 32 т
+ * (с двумя управляемыми осями); 5 осей 40 т.
+ */
+const BG_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000, 5: 40_000 };
+/*
+ * Хорватия: Pravilnik o tehničkim uvjetima vozila u prometu na cestama
+ * (NN 85/2016 и изм.) čl. 13 st. 1: 2 оси 18 т; 3 оси 25/26 т, 4 оси 31/32 т
+ * (большее — сдвоенные и пневмо или ≤ 9,5 т на ось).
+ */
+const HR_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/*
+ * Словения: Pravilnik o merah in masah vozil v cestnem prometu (UL 44/2017,
+ * 16/2022 — по выдержкам приложений, действующая редакция не сверена,
+ * 04.12.2026): 3 оси 25 т (26 т — сдвоенные и пневмо); 2 оси 18 т и 4 оси
+ * 32 т — по 96/53, не подтверждено.
+ */
+const SI_RIGID: Record<number, number> = { 2: 18_000, 3: 26_000, 4: 32_000 };
+/*
+ * Словакия: vyhláška 134/2018 Z. z. § 5 ods. 1 (редакция 1.1.2025–31.12.2026):
+ * 2 оси 18 т (19,5 т — сдвоенные и пневмо ведущей), 3 оси 25/26 т, 4 оси
+ * 32 т, 5+ осей 40 т. С 2027 возможна новая редакция — не проверено.
+ */
+const SK_RIGID: Record<number, number> = { 2: 19_500, 3: 26_000, 4: 32_000, 5: 40_000 };
+/*
+ * Венгрия: 6/1990. (IV. 12.) KöHÉM rendelet § 6 (njt.jog.gov.hu, текст на
+ * 28.11.2026): 2 оси 18 т (20 т — только во внутренних перевозках); 3 оси
+ * 25/26 т; 4+ оси 30/32 т (две управляемые оси и щадящая подвеска) и не
+ * больше 5 т на метр между крайними осями, кроме внутренних перевозок.
+ */
+const HU_RIGID: Record<number, number> = { 2: 20_000, 3: 26_000, 4: 32_000 };
 
 /* ── Бельгия ── */
 
@@ -475,11 +555,119 @@ export function legalMassKg(
       if (solo) return { kg: rigid(CZ_RIGID, motor.axles), basis: motor.axles === 3 ? 'upper' : 'exact' };
       return { kg: totalAxles >= 5 ? CZ_CAP : euCombination(totalAxles), basis: 'upper' };
     }
+    case 'FR': {
+      /* 04.12.2026: R312-4 I — 19 / 26 / 32 т без условий. */
+      if (solo) return { kg: rigid(FR_RIGID, motor.axles), basis: 'exact' };
+      /* II — до 4 осей 38 т; у трёхосной сцепки решает сумма осей, поэтому «до». */
+      if (totalAxles <= 4) return { kg: 38_000, basis: totalAxles === 4 ? 'exact' : 'upper' };
+      /*
+       * III — 44 т только для перевозки целиком по Франции; международная —
+       * 40 т (II). Места рейса мы не знаем, работа самосвалов — внутренняя,
+       * поэтому 44 т и «до».
+       */
+      return { kg: 44_000, basis: 'upper' };
+    }
+    case 'ES': {
+      /* 04.12.2026: anexo IX tabla 2 — трёх- и четырёхосной большее только при условиях подвески. */
+      if (solo) return { kg: rigid(ES_RIGID, motor.axles), basis: motor.axles <= 2 ? 'exact' : 'upper' };
+      const first = trailers[0];
+      if (totalAxles <= 3) return { kg: euCombination(totalAxles), basis: 'upper' };
+      if (totalAxles === 4) {
+        /* Седельный 4 оси 36 т (38 т при сдвоенных и пневмо тягача и тандеме ≥ 1,8 м), автопоезд 2+2 — 36 т. */
+        return first.kind === 'SEMI' ? { kg: 38_000, basis: 'upper' } : { kg: 36_000, basis: 'exact' };
+      }
+      /* Седельный 5+ осей 44 т; автопоезд 2+3 — 42 т, 3+2 и 3+3 — 44 т. */
+      if (first.kind === 'SEMI' || trailers.length > 1) return { kg: 44_000, basis: trailers.length > 1 ? 'upper' : 'exact' };
+      return { kg: motor.axles <= 2 ? 42_000 : 44_000, basis: 'exact' };
+    }
+    case 'IT': {
+      /* 04.12.2026: CdS art. 62 c. 3 — 26 и 32 т только при сдвоенных и пневмо ведущей оси. */
+      if (solo) return { kg: rigid(IT_RIGID, motor.axles), basis: motor.axles <= 2 ? 'exact' : 'upper' };
+      /* c. 4: 5+ осей 44 т (без условия об интермодале), 4 оси 40 т, 3 оси — autoarticolato 30 т, autotreno 24 т. */
+      if (totalAxles >= 5) return { kg: 44_000, basis: 'exact' };
+      if (totalAxles === 4) return { kg: 40_000, basis: 'exact' };
+      return { kg: trailers[0].kind === 'SEMI' ? 30_000 : 24_000, basis: 'exact' };
+    }
+    case 'PT': {
+      /* 04.12.2026: DL 132/2017 art. 10 — седельный 3 / 4 / 5+ осей 29 / 38 / 44 т, автопоезд 29 / 37 / 44 т. */
+      if (solo) return { kg: rigid(PT_RIGID, motor.axles), basis: 'exact' };
+      const semi = trailers.length === 1 && trailers[0].kind === 'SEMI';
+      if (totalAxles <= 3) return { kg: 29_000, basis: 'exact' };
+      if (totalAxles === 4) return { kg: semi ? 38_000 : 37_000, basis: 'exact' };
+      /*
+       * Автопоезд 2+3: машина 19 т + прицеп 3+ оси 24 т = 43 т — меньше 44 т,
+       * поэтому у автопоезда «до». 60 т для леса и грузов порта (art. 11) — по
+       * отметке в свидетельстве, у нас не учтено.
+       */
+      return { kg: 44_000, basis: semi ? 'exact' : 'upper' };
+    }
+    case 'IE': {
+      /* 04.12.2026: S.I. 5/2003 Reg. 9–19 + S.I. 43/2013; поздние поправки (S.I. 47/2025) не прочитаны. */
+      if (solo) return { kg: rigid(IE_RIGID, motor.axles), basis: 'upper' };
+      const articulated = trailers[0].kind === 'SEMI';
+      /*
+       * 6+ осей: сочленённая 3+3 — 46 т при EBS у обоих (новые с 1.4.2013 —
+       * ESC и RSC), иначе 44 т; автопоезд — 44 т с трёхосным прицепом.
+       */
+      if (totalAxles >= 6) return { kg: articulated ? 46_000 : 44_000, basis: 'upper' };
+      /* 5 осей: 40 т; 42 т — трёхосный тягач или машина с двухосным (полу)прицепом; 44 т для контейнера — не учтено. */
+      if (totalAxles === 5) return { kg: motor.axles >= 3 ? 42_000 : 40_000, basis: 'upper' };
+      /* 4 оси: сочленённая 35/38 т, автопоезд 36 т. */
+      return { kg: articulated ? 38_000 : 36_000, basis: 'upper' };
+    }
+    case 'GR':
+      /* 04.12.2026, не подтверждено: сцепка 5+ осей 40 т; 44 т — только 3-осный тягач с 40-футовым контейнером. */
+      return { kg: solo ? rigid(GR_RIGID, motor.axles) : euCombination(totalAxles), basis: 'upper' };
+    case 'MT':
+      /* 04.12.2026, не подтверждено: 4-осная сцепка 36 т, 5–6 осей 40 т (ITF/OECD); Мальта против повышения масс в ЕС. */
+      return { kg: solo ? rigid(MT_RIGID, motor.axles) : euCombination(totalAxles), basis: 'upper' };
+    case 'BG': {
+      /* 04.12.2026: чл. 6 ал. 1 т. 6 — 3 оси 26 т и 4 оси 32 т только при условиях, поэтому «до». */
+      if (solo) return { kg: rigid(BG_RIGID, motor.axles), basis: motor.axles === 2 || motor.axles >= 5 ? 'exact' : 'upper' };
+      /* т. 2, 3: 5+ осей 40 т; 4 оси 36 т, седельный 2+2 — 38 т при условиях ал. 3. */
+      if (totalAxles >= 5) return { kg: 40_000, basis: 'exact' };
+      if (totalAxles === 4) return trailers[0].kind === 'SEMI' ? { kg: 38_000, basis: 'upper' } : { kg: 36_000, basis: 'exact' };
+      return { kg: euCombination(totalAxles), basis: 'upper' };
+    }
+    case 'HR': {
+      /* 04.12.2026: čl. 13 st. 1 — большее у трёх и четырёх осей только при условиях подвески. */
+      if (solo) return { kg: rigid(HR_RIGID, motor.axles), basis: motor.axles <= 2 ? 'exact' : 'upper' };
+      /* 1.2.1 и 1.11: от 5 осей 40 т; 4 оси 36 т, тягач 2 + полуприцеп 2 — 38 т при условиях. */
+      if (totalAxles >= 5) return { kg: 40_000, basis: 'exact' };
+      if (totalAxles === 4) return trailers[0].kind === 'SEMI' ? { kg: 38_000, basis: 'upper' } : { kg: 36_000, basis: 'exact' };
+      return { kg: euCombination(totalAxles), basis: 'upper' };
+    }
+    case 'SI':
+      /*
+       * 04.12.2026: 5–6 осей 40 т, 4-осный седельный 36 т; 44 т — только A3
+       * Terminal Sežana — Terminal Fernetiči и интермодал с 3-осным тягачем.
+       * Редакция после 2022 года не сверена — всё «до», кроме двухосной.
+       */
+      if (solo) return { kg: rigid(SI_RIGID, motor.axles), basis: motor.axles === 2 ? 'exact' : 'upper' };
+      return { kg: euCombination(totalAxles), basis: 'upper' };
+    case 'SK': {
+      /* 04.12.2026: § 5 ods. 1 — 19,5 т у двухосной и 26 т у трёхосной только при сдвоенных и пневмо. */
+      if (solo) return { kg: rigid(SK_RIGID, motor.axles), basis: motor.axles >= 4 ? 'exact' : 'upper' };
+      /* písm. l: jazdná súprava 40 т; 44 т — только интермодал (písm. m). Четырёхосной — 36 т по 96/53. */
+      return { kg: euCombination(totalAxles), basis: totalAxles >= 5 ? 'exact' : 'upper' };
+    }
+    case 'HU': {
+      /* 04.12.2026: § 6 — двухосная 20 т только внутри страны, 26 и 32 т — при условиях; поэтому «до». */
+      if (solo) return { kg: rigid(HU_RIGID, motor.axles), basis: 'upper' };
+      /* Сцепка 3 оси 28 т, 4 оси 36 т (38 т при условиях), 5+ осей 40 т. */
+      if (totalAxles >= 5) return { kg: 40_000, basis: 'exact' };
+      if (totalAxles === 4) return { kg: 38_000, basis: 'upper' };
+      return { kg: 28_000, basis: 'upper' };
+    }
     case 'DE':
       /* 24.11.2026: трёхосный по 96/53 — 25 т, 26 т только при сдвоенных колёсах и пневмоподвеске ведущей оси, поэтому «до». */
       return { kg: solo ? rigid(EU_RIGID, motor.axles) : euCombination(totalAxles), basis: solo && motor.axles === 3 ? 'upper' : 'exact' };
     default:
-      /* PL, LT, LV, EE, RO: директива ЕС 96/53 (5+ осей — 40 т); национальные исключения не проверены. */
+      /*
+       * PL, LT, LV, EE, RO: директива ЕС 96/53 (5+ осей — 40 т); национальные исключения не проверены.
+       * CY (04.12.2026): национальный регламент (КДП 66/84) не открыт — значения 96/53,
+       * обязательные для международной перевозки; не подтверждено.
+       */
       return { kg: solo ? rigid(EU_RIGID, motor.axles) : euCombination(totalAxles), basis: 'upper' };
   }
 }

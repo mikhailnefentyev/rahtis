@@ -57,3 +57,13 @@ test('денар: курс из ответа Народного банка Ма�
   assert.deepEqual(parseNbrmJson({ error: 1 }), []);
   assert.equal(countryCurrency('MK'), 'MKD');
 });
+
+test('форинт: валюта Венгрии, курс из файла ЕЦБ (04.12.2026)', () => {
+  const rows = parseEcbXml(`<Cube><Cube time='2026-12-03'><Cube currency='HUF' rate='385.20'/><Cube currency='BGN' rate='1.9558'/></Cube></Cube>`);
+  assert.deepEqual(rows, [{ day: '2026-12-03', currency: 'HUF', per_eur: 385.2 }]);
+  assert.equal(countryCurrency('HU'), 'HUF');
+  assert.equal(countryCurrency('hu'), 'HUF');
+  /* Болгария с 1.1.2026 в евро — лев не нужен. */
+  assert.equal(countryCurrency('BG'), 'EUR');
+  assert.equal(asCurrency('huf'), 'HUF');
+});

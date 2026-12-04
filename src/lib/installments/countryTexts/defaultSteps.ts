@@ -498,4 +498,319 @@ export const DEFAULT_STEPS_TEXTS: Record<Locale, DefaultStepsCopy> = {
     error: 'Krok se nepodařilo zaznamenat. Obnovte stránku a zkuste to znovu.',
     confirmNeeded: 'Potvrďte, že chcete krok zaznamenat nyní.',
   },
+  es: {
+    title: 'Pasos tras alcanzar el límite de impago',
+    intro:
+      'Son solo registros y recordatorios: no mueven dinero ni el vehículo. El vendedor registra cada paso después de enviar la carta al comprador, y el comprador recibe un aviso en RAHTIS. La finalización de la venta se registra más abajo una vez devuelto el vehículo o alcanzado un acuerdo.',
+    sendHint:
+      'RAHTIS prepara la carta en el idioma del contrato; el vendedor la firma y la envía como exige la cláusula 11.2 del contrato. Una carta se considera recibida el día hábil siguiente a su envío.',
+    holidayHint: 'Se tienen en cuenta los fines de semana, pero no los festivos: compruebe la fecha.',
+    grace: { PERIOD: 'Plazo adicional de pago', WARNING: 'Requerimiento escrito con plazo de pago' },
+    final: { WITHDRAWAL: 'Desistimiento del contrato', TERMINATION: 'Resolución del contrato', REPOSSESSION: 'Notificación de recuperación del vehículo' },
+    graceRule: 'Al menos {days} días desde la recepción de la carta ({term}, {law}; cláusula {clause} del contrato).',
+    finalRule: '{term}, {law}; cláusula {clause} del contrato.',
+    noGrace:
+      'La ley del país no exige plazo adicional: una vez alcanzado el límite, el vendedor puede enviar la notificación escrita de inmediato. El comprador aún puede conservar el vehículo pagando el importe vencido antes de que se recupere.',
+    graceDone: 'Carta del {date}; último día de pago: {deadline}.',
+    finalDone: 'Declarado el {date}.',
+    notYet: 'No registrado.',
+    sentOn: 'Fecha de envío de la carta',
+    deadline: 'Último día de pago: {deadline}',
+    record: 'Registrar',
+    letter: 'Carta (PDF)',
+    warnGraceRunning: 'El plazo anterior corre hasta el {deadline}.',
+    warnDeadline:
+      'El plazo adicional corre hasta el {deadline}. En algunos países el desistimiento puede declararse por adelantado, pero consúltelo con su abogado antes de hacerlo.',
+    warnNoThreshold: 'Según los pagos registrados en RAHTIS, no se ha alcanzado el límite del contrato. Los pagos realizados fuera de RAHTIS no se muestran aquí.',
+    confirm: 'Lo entiendo y quiero registrar el paso ahora',
+    needGrace: 'Registre primero el plazo adicional.',
+    stopped: 'Paso registrado: RAHTIS ya no envía recordatorios de pago ni nuevos documentos de plazos para esta operación.',
+    buyerHint: 'El vendedor ha registrado los pasos siguientes. Pague el importe vencido antes del último día de pago o póngase en contacto con el vendedor.',
+    notifyGraceBody:
+      'El vendedor ha fijado un plazo para pagar el importe vencido de {amount}: {deadline} ({term}). Si no se paga, el vendedor puede dar el siguiente paso previsto en el contrato. Los detalles figuran en la página de la operación.',
+    notifyFinalBody:
+      'El vendedor ha registrado: {step} ({term}) el {date}. La devolución del vehículo y la liquidación se rigen por el contrato; el vendedor no puede llevarse el vehículo sin su consentimiento o una resolución de las autoridades. Los detalles figuran en la página de la operación.',
+    error: 'No se ha podido registrar el paso. Actualice la página e inténtelo de nuevo.',
+    confirmNeeded: 'Confirme que desea registrar el paso ahora.',
+  },
+  it: {
+    title: 'Passi dopo il superamento della soglia di pagamento',
+    intro:
+      'Si tratta solo di registrazioni e promemoria: non spostano denaro né il veicolo. Il venditore registra ogni passo dopo aver inviato la lettera all’acquirente, e l’acquirente riceve una notifica in RAHTIS. La fine della vendita si registra più sotto, una volta restituito il veicolo o raggiunto un accordo.',
+    sendHint:
+      'RAHTIS prepara la lettera nella lingua del contratto; il venditore la firma e la invia come richiesto dal punto 11.2 del contratto. Una lettera si considera ricevuta il giorno lavorativo successivo all’invio.',
+    holidayHint: 'Si tiene conto dei fine settimana, non dei giorni festivi: verificate la data.',
+    grace: { PERIOD: 'Termine supplementare di pagamento', WARNING: 'Diffida scritta con termine di pagamento' },
+    final: { WITHDRAWAL: 'Recesso dal contratto', TERMINATION: 'Risoluzione del contratto', REPOSSESSION: 'Comunicazione di ripresa del veicolo' },
+    graceRule: 'Almeno {days} giorni dal ricevimento della lettera ({term}, {law}; punto {clause} del contratto).',
+    finalRule: '{term}, {law}; punto {clause} del contratto.',
+    noGrace:
+      'La legge del paese non richiede un termine supplementare: raggiunta la soglia, il venditore può inviare subito la comunicazione scritta. L’acquirente può comunque tenere il veicolo pagando l’importo scaduto prima che venga ripreso.',
+    graceDone: 'Lettera del {date}; ultimo giorno di pagamento {deadline}.',
+    finalDone: 'Dichiarato il {date}.',
+    notYet: 'Non registrato.',
+    sentOn: 'Data di invio della lettera',
+    deadline: 'Ultimo giorno di pagamento: {deadline}',
+    record: 'Registra',
+    letter: 'Lettera (PDF)',
+    warnGraceRunning: 'Il termine precedente scade il {deadline}.',
+    warnDeadline:
+      'Il termine supplementare scade il {deadline}. In alcuni paesi il recesso può essere dichiarato in anticipo, ma verificate con il vostro avvocato prima di farlo.',
+    warnNoThreshold: 'Secondo i pagamenti registrati in RAHTIS la soglia del contratto non è stata raggiunta. I pagamenti effettuati al di fuori di RAHTIS non sono mostrati qui.',
+    confirm: 'Ho capito e voglio registrare il passo ora',
+    needGrace: 'Registrate prima il termine supplementare.',
+    stopped: 'Passo registrato: RAHTIS non invia più solleciti di pagamento né nuovi documenti delle rate per questo contratto.',
+    buyerHint: 'Il venditore ha registrato i passi seguenti. Pagate l’importo scaduto entro l’ultimo giorno di pagamento o contattate il venditore.',
+    notifyGraceBody:
+      'Il venditore ha fissato un termine per pagare l’importo scaduto di {amount}: {deadline} ({term}). Se non viene pagato, il venditore può compiere il passo successivo previsto dal contratto. I dettagli sono nella pagina del contratto.',
+    notifyFinalBody:
+      'Il venditore ha registrato: {step} ({term}) il {date}. La restituzione del veicolo e la liquidazione seguono il contratto; il venditore non può prendere il veicolo senza il vostro consenso o una decisione delle autorità. I dettagli sono nella pagina del contratto.',
+    error: 'Impossibile registrare il passo. Aggiornate la pagina e riprovate.',
+    confirmNeeded: 'Confermate che volete registrare il passo ora.',
+  },
+  pt: {
+    title: 'Passos após o limite de pagamento',
+    intro:
+      'São apenas registos e lembretes: não movimentam dinheiro nem o veículo. O vendedor regista cada passo depois de enviar a carta ao comprador, e o comprador é notificado na RAHTIS. O fim da venda regista-se mais abaixo, depois de o veículo ter sido devolvido ou de ter sido alcançado um acordo.',
+    sendHint:
+      'A RAHTIS prepara a carta na língua do contrato; o vendedor assina-a e envia-a conforme exige a cláusula 11.2 do contrato. Uma carta considera-se recebida no dia útil seguinte ao envio.',
+    holidayHint: 'Os fins de semana são tidos em conta, os feriados não – verifique a data.',
+    grace: { PERIOD: 'Prazo adicional de pagamento', WARNING: 'Interpelação escrita com prazo de pagamento' },
+    final: { WITHDRAWAL: 'Resolução do contrato', TERMINATION: 'Cessação do contrato', REPOSSESSION: 'Notificação de recuperação do veículo' },
+    graceRule: 'Pelo menos {days} dias a contar da receção da carta ({term}, {law}; cláusula {clause} do contrato).',
+    finalRule: '{term}, {law}; cláusula {clause} do contrato.',
+    noGrace:
+      'A lei do país não exige prazo adicional: atingido o limite, o vendedor pode enviar de imediato a notificação escrita. O comprador pode ainda ficar com o veículo pagando o montante em atraso antes de este ser recuperado.',
+    graceDone: 'Carta de {date}; último dia de pagamento {deadline}.',
+    finalDone: 'Declarado em {date}.',
+    notYet: 'Não registado.',
+    sentOn: 'Data de envio da carta',
+    deadline: 'Último dia de pagamento: {deadline}',
+    record: 'Registar',
+    letter: 'Carta (PDF)',
+    warnGraceRunning: 'O prazo anterior decorre até {deadline}.',
+    warnDeadline:
+      'O prazo adicional decorre até {deadline}. Em alguns países a resolução pode ser declarada antecipadamente, mas confirme com o seu advogado antes de o fazer.',
+    warnNoThreshold: 'Segundo os pagamentos registados na RAHTIS, o limite do contrato não foi atingido. Os pagamentos feitos fora da RAHTIS não aparecem aqui.',
+    confirm: 'Compreendo e pretendo registar o passo agora',
+    needGrace: 'Registe primeiro o prazo adicional.',
+    stopped: 'Passo registado: a RAHTIS deixa de enviar lembretes de pagamento e novos documentos de prestações para este negócio.',
+    buyerHint: 'O vendedor registou os passos abaixo. Pague o montante em atraso até ao último dia de pagamento ou contacte o vendedor.',
+    notifyGraceBody:
+      'O vendedor fixou um prazo para pagar o montante em atraso de {amount}: {deadline} ({term}). Se não for pago, o vendedor pode dar o passo seguinte previsto no contrato. Os detalhes estão na página do negócio.',
+    notifyFinalBody:
+      'O vendedor registou: {step} ({term}) em {date}. A devolução do veículo e a liquidação seguem o contrato; o vendedor não pode levar o veículo sem o seu consentimento ou uma decisão das autoridades. Os detalhes estão na página do negócio.',
+    error: 'Não foi possível registar o passo. Atualize a página e tente novamente.',
+    confirmNeeded: 'Confirme que pretende registar o passo agora.',
+  },
+  el: {
+    title: 'Βήματα μετά το όριο πληρωμών',
+    intro:
+      'Πρόκειται μόνο για καταγραφές και υπενθυμίσεις: δεν μετακινούν χρήματα ούτε το όχημα. Ο πωλητής καταγράφει κάθε βήμα αφού στείλει την επιστολή στον αγοραστή, και ο αγοραστής ειδοποιείται στο RAHTIS. Η λήξη της πώλησης καταγράφεται παρακάτω, αφού το όχημα επιστραφεί ή επιτευχθεί συμφωνία.',
+    sendHint:
+      'Το RAHTIS συντάσσει την επιστολή στη γλώσσα της σύμβασης· ο πωλητής την υπογράφει και την αποστέλλει όπως ορίζει ο όρος 11.2 της σύμβασης. Μια επιστολή θεωρείται ότι παραλήφθηκε την επόμενη εργάσιμη ημέρα μετά την αποστολή.',
+    holidayHint: 'Τα Σαββατοκύριακα λαμβάνονται υπόψη, οι αργίες όχι – ελέγξτε την ημερομηνία.',
+    grace: { PERIOD: 'Πρόσθετη προθεσμία πληρωμής', WARNING: 'Έγγραφη όχληση με προθεσμία πληρωμής' },
+    final: { WITHDRAWAL: 'Υπαναχώρηση από τη σύμβαση', TERMINATION: 'Καταγγελία της σύμβασης', REPOSSESSION: 'Ειδοποίηση ανάκτησης του οχήματος' },
+    graceRule: 'Τουλάχιστον {days} ημέρες από την παραλαβή της επιστολής ({term}, {law}· όρος {clause} της σύμβασης).',
+    finalRule: '{term}, {law}· όρος {clause} της σύμβασης.',
+    noGrace:
+      'Το δίκαιο της χώρας δεν απαιτεί πρόσθετη προθεσμία: μόλις συμπληρωθεί το όριο, ο πωλητής μπορεί να στείλει αμέσως την έγγραφη ειδοποίηση. Ο αγοραστής μπορεί ακόμη να κρατήσει το όχημα πληρώνοντας το ληξιπρόθεσμο ποσό πριν ανακτηθεί.',
+    graceDone: 'Επιστολή της {date}· τελευταία ημέρα πληρωμής {deadline}.',
+    finalDone: 'Δηλώθηκε στις {date}.',
+    notYet: 'Δεν έχει καταγραφεί.',
+    sentOn: 'Ημερομηνία αποστολής της επιστολής',
+    deadline: 'Τελευταία ημέρα πληρωμής: {deadline}',
+    record: 'Καταγραφή',
+    letter: 'Επιστολή (PDF)',
+    warnGraceRunning: 'Η προηγούμενη προθεσμία τρέχει έως {deadline}.',
+    warnDeadline:
+      'Η πρόσθετη προθεσμία τρέχει έως {deadline}. Σε ορισμένες χώρες η υπαναχώρηση μπορεί να δηλωθεί εκ των προτέρων, αλλά συμβουλευτείτε τον δικηγόρο σας πριν το κάνετε.',
+    warnNoThreshold: 'Σύμφωνα με τις πληρωμές που έχουν καταγραφεί στο RAHTIS, το όριο της σύμβασης δεν έχει συμπληρωθεί. Πληρωμές εκτός RAHTIS δεν εμφανίζονται εδώ.',
+    confirm: 'Κατανοώ και θέλω να καταγράψω το βήμα τώρα',
+    needGrace: 'Καταγράψτε πρώτα την πρόσθετη προθεσμία.',
+    stopped: 'Το βήμα καταγράφηκε: το RAHTIS δεν στέλνει πλέον υπενθυμίσεις πληρωμής ούτε νέα έγγραφα δόσεων για αυτή τη συμφωνία.',
+    buyerHint: 'Ο πωλητής έχει καταγράψει τα παρακάτω βήματα. Πληρώστε το ληξιπρόθεσμο ποσό έως την τελευταία ημέρα πληρωμής ή επικοινωνήστε με τον πωλητή.',
+    notifyGraceBody:
+      'Ο πωλητής όρισε προθεσμία για την πληρωμή του ληξιπρόθεσμου ποσού {amount}: {deadline} ({term}). Αν δεν πληρωθεί, ο πωλητής μπορεί να προχωρήσει στο επόμενο βήμα βάσει της σύμβασης. Λεπτομέρειες στη σελίδα της συμφωνίας.',
+    notifyFinalBody:
+      'Ο πωλητής κατέγραψε: {step} ({term}) στις {date}. Η επιστροφή του οχήματος και η εκκαθάριση γίνονται σύμφωνα με τη σύμβαση· ο πωλητής δεν μπορεί να πάρει το όχημα χωρίς τη συναίνεσή σας ή απόφαση των αρχών. Λεπτομέρειες στη σελίδα της συμφωνίας.',
+    error: 'Δεν ήταν δυνατή η καταγραφή του βήματος. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.',
+    confirmNeeded: 'Επιβεβαιώστε ότι θέλετε να καταγράψετε το βήμα τώρα.',
+  },
+  bg: {
+    title: 'Стъпки след прага на плащанията',
+    intro:
+      'Това са само записи и напомняния: те не местят пари, нито превозното средство. Продавачът отбелязва всяка стъпка, след като изпрати писмото на купувача, а купувачът получава известие в RAHTIS. Прекратяването на продажбата се отбелязва по-долу, след като превозното средство е върнато или е постигнато споразумение.',
+    sendHint:
+      'RAHTIS изготвя писмото на езика на договора; продавачът го подписва и изпраща, както изисква т. 11.2 от договора. Писмото се смята за получено на следващия работен ден след изпращането.',
+    holidayHint: 'Почивните дни се отчитат, официалните празници – не; проверете датата.',
+    grace: { PERIOD: 'Допълнителен срок за плащане', WARNING: 'Писмено предупреждение със срок за плащане' },
+    final: { WITHDRAWAL: 'Отказ от договора', TERMINATION: 'Прекратяване на договора', REPOSSESSION: 'Уведомление за връщане на превозното средство' },
+    graceRule: 'Най-малко {days} дни от получаването на писмото ({term}, {law}; т. {clause} от договора).',
+    finalRule: '{term}, {law}; т. {clause} от договора.',
+    noGrace:
+      'Правото на държавата не изисква допълнителен срок: щом прагът е достигнат, продавачът може веднага да изпрати писменото уведомление. Купувачът все още може да запази превозното средство, като плати просрочената сума, преди то да бъде върнато.',
+    graceDone: 'Писмо от {date}; последен ден за плащане {deadline}.',
+    finalDone: 'Заявено на {date}.',
+    notYet: 'Не е отбелязано.',
+    sentOn: 'Дата на изпращане на писмото',
+    deadline: 'Последен ден за плащане: {deadline}',
+    record: 'Отбележи',
+    letter: 'Писмо (PDF)',
+    warnGraceRunning: 'Предишният срок тече до {deadline}.',
+    warnDeadline:
+      'Допълнителният срок тече до {deadline}. В някои държави отказът може да се заяви предварително, но се консултирайте с адвоката си, преди да го направите.',
+    warnNoThreshold: 'Според плащанията, отбелязани в RAHTIS, прагът по договора не е достигнат. Плащанията извън RAHTIS не се показват тук.',
+    confirm: 'Разбирам и искам да отбележа стъпката сега',
+    needGrace: 'Първо отбележете допълнителния срок.',
+    stopped: 'Стъпката е отбелязана: RAHTIS вече не изпраща напомняния за плащане, нито нови документи за вноски по тази сделка.',
+    buyerHint: 'Продавачът е отбелязал стъпките по-долу. Платете просрочената сума до последния ден за плащане или се свържете с продавача.',
+    notifyGraceBody:
+      'Продавачът определи срок за плащане на просрочената сума {amount}: {deadline} ({term}). Ако тя не бъде платена, продавачът може да предприеме следващата стъпка по договора. Подробности има на страницата на сделката.',
+    notifyFinalBody:
+      'Продавачът отбеляза: {step} ({term}) на {date}. Връщането на превозното средство и уреждането на сметките следват договора; продавачът не може да вземе превозното средство без Вашето съгласие или решение на органите. Подробности има на страницата на сделката.',
+    error: 'Стъпката не можа да бъде отбелязана. Опреснете страницата и опитайте отново.',
+    confirmNeeded: 'Потвърдете, че искате да отбележите стъпката сега.',
+  },
+  hr: {
+    title: 'Koraci nakon dosezanja praga plaćanja',
+    intro:
+      'Ovo su samo zapisi i podsjetnici: ne premještaju novac ni vozilo. Prodavatelj bilježi svaki korak nakon što pošalje dopis kupcu, a kupac dobiva obavijest u RAHTIS-u. Završetak prodaje bilježi se niže, nakon što je vozilo vraćeno ili je postignut dogovor.',
+    sendHint:
+      'RAHTIS sastavlja dopis na jeziku ugovora; prodavatelj ga potpisuje i šalje kako to zahtijeva točka 11.2 ugovora. Dopis se smatra primljenim sljedećeg radnog dana nakon slanja.',
+    holidayHint: 'Vikendi se uzimaju u obzir, blagdani ne – provjerite datum.',
+    grace: { PERIOD: 'Dodatni rok za plaćanje', WARNING: 'Pisana opomena s rokom plaćanja' },
+    final: { WITHDRAWAL: 'Odustanak od ugovora', TERMINATION: 'Raskid ugovora', REPOSSESSION: 'Obavijest o povratu vozila' },
+    graceRule: 'Najmanje {days} dana od primitka dopisa ({term}, {law}; točka {clause} ugovora).',
+    finalRule: '{term}, {law}; točka {clause} ugovora.',
+    noGrace:
+      'Pravo države ne zahtijeva dodatni rok: kada je prag dosegnut, prodavatelj može odmah poslati pisanu obavijest. Kupac i dalje može zadržati vozilo ako plati dospjeli iznos prije nego što se vozilo vrati.',
+    graceDone: 'Dopis od {date}; zadnji dan za plaćanje {deadline}.',
+    finalDone: 'Izjavljeno {date}.',
+    notYet: 'Nije zabilježeno.',
+    sentOn: 'Datum slanja dopisa',
+    deadline: 'Zadnji dan za plaćanje: {deadline}',
+    record: 'Zabilježi',
+    letter: 'Dopis (PDF)',
+    warnGraceRunning: 'Prethodni rok traje do {deadline}.',
+    warnDeadline:
+      'Dodatni rok traje do {deadline}. U nekim se državama odustanak može izjaviti unaprijed, ali se prije toga posavjetujte sa svojim odvjetnikom.',
+    warnNoThreshold: 'Prema plaćanjima zabilježenima u RAHTIS-u prag iz ugovora nije dosegnut. Plaćanja izvan RAHTIS-a ovdje se ne prikazuju.',
+    confirm: 'Razumijem i želim sada zabilježiti korak',
+    needGrace: 'Najprije zabilježite dodatni rok.',
+    stopped: 'Korak zabilježen: RAHTIS za ovaj posao više ne šalje podsjetnike na plaćanje ni nove dokumente za obroke.',
+    buyerHint: 'Prodavatelj je zabilježio korake u nastavku. Platite dospjeli iznos do zadnjeg dana za plaćanje ili se obratite prodavatelju.',
+    notifyGraceBody:
+      'Prodavatelj je odredio rok za plaćanje dospjelog iznosa {amount}: {deadline} ({term}). Ako se ne plati, prodavatelj može poduzeti sljedeći korak prema ugovoru. Pojedinosti su na stranici posla.',
+    notifyFinalBody:
+      'Prodavatelj je zabilježio: {step} ({term}) {date}. Povrat vozila i obračun provode se prema ugovoru; prodavatelj ne smije uzeti vozilo bez Vaše suglasnosti ili odluke nadležnog tijela. Pojedinosti su na stranici posla.',
+    error: 'Korak nije bilo moguće zabilježiti. Osvježite stranicu i pokušajte ponovno.',
+    confirmNeeded: 'Potvrdite da sada želite zabilježiti korak.',
+  },
+  sl: {
+    title: 'Koraki po doseženem pragu plačil',
+    intro:
+      'To so le zapisi in opomniki: ne premikajo denarja ne vozila. Prodajalec zabeleži vsak korak, potem ko kupcu pošlje dopis, kupec pa prejme obvestilo v RAHTIS. Konec prodaje se zabeleži spodaj, ko je vozilo vrnjeno ali je dosežen dogovor.',
+    sendHint:
+      'RAHTIS pripravi dopis v jeziku pogodbe; prodajalec ga podpiše in pošlje, kot zahteva točka 11.2 pogodbe. Dopis se šteje za prejetega naslednji delovni dan po odpošiljanju.',
+    holidayHint: 'Vikendi se upoštevajo, prazniki ne – preverite datum.',
+    grace: { PERIOD: 'Dodatni rok za plačilo', WARNING: 'Pisni opomin z rokom plačila' },
+    final: { WITHDRAWAL: 'Odstop od pogodbe', TERMINATION: 'Odpoved pogodbe', REPOSSESSION: 'Obvestilo o odvzemu vozila' },
+    graceRule: 'Najmanj {days} dni od prejema dopisa ({term}, {law}; točka {clause} pogodbe).',
+    finalRule: '{term}, {law}; točka {clause} pogodbe.',
+    noGrace:
+      'Pravo države ne zahteva dodatnega roka: ko je prag dosežen, lahko prodajalec takoj pošlje pisno obvestilo. Kupec lahko vozilo še vedno obdrži, če plača zapadli znesek, preden se vozilo vzame nazaj.',
+    graceDone: 'Dopis z dne {date}; zadnji dan za plačilo {deadline}.',
+    finalDone: 'Izjavljeno {date}.',
+    notYet: 'Ni zabeleženo.',
+    sentOn: 'Datum odpošiljanja dopisa',
+    deadline: 'Zadnji dan za plačilo: {deadline}',
+    record: 'Zabeleži',
+    letter: 'Dopis (PDF)',
+    warnGraceRunning: 'Prejšnji rok teče do {deadline}.',
+    warnDeadline:
+      'Dodatni rok teče do {deadline}. V nekaterih državah je odstop mogoče izjaviti vnaprej, vendar se pred tem posvetujte s svojim odvetnikom.',
+    warnNoThreshold: 'Glede na plačila, zabeležena v RAHTIS, prag iz pogodbe ni dosežen. Plačila zunaj RAHTIS tukaj niso prikazana.',
+    confirm: 'Razumem in želim korak zabeležiti zdaj',
+    needGrace: 'Najprej zabeležite dodatni rok.',
+    stopped: 'Korak zabeležen: RAHTIS za ta posel ne pošilja več opominov za plačilo ne novih dokumentov za obroke.',
+    buyerHint: 'Prodajalec je zabeležil spodnje korake. Zapadli znesek plačajte do zadnjega dne za plačilo ali se obrnite na prodajalca.',
+    notifyGraceBody:
+      'Prodajalec je določil rok za plačilo zapadlega zneska {amount}: {deadline} ({term}). Če ne bo plačan, lahko prodajalec stori naslednji korak po pogodbi. Podrobnosti so na strani posla.',
+    notifyFinalBody:
+      'Prodajalec je zabeležil: {step} ({term}) {date}. Vrnitev vozila in poračun potekata po pogodbi; prodajalec vozila ne sme vzeti brez vašega soglasja ali odločbe pristojnega organa. Podrobnosti so na strani posla.',
+    error: 'Koraka ni bilo mogoče zabeležiti. Osvežite stran in poskusite znova.',
+    confirmNeeded: 'Potrdite, da želite korak zabeležiti zdaj.',
+  },
+  sk: {
+    title: 'Kroky po dosiahnutí platobného limitu',
+    intro:
+      'Ide iba o záznamy a pripomienky: nepresúvajú peniaze ani vozidlo. Predávajúci zaznamená každý krok po odoslaní listu kupujúcemu a kupujúci dostane oznámenie v RAHTIS. Ukončenie predaja sa zaznamenáva nižšie, keď je vozidlo vrátené alebo je dosiahnutá dohoda.',
+    sendHint:
+      'RAHTIS pripraví list v jazyku zmluvy; predávajúci ho podpíše a odošle tak, ako vyžaduje čl. 11.2 zmluvy. List sa považuje za doručený nasledujúci pracovný deň po odoslaní.',
+    holidayHint: 'Víkendy sa zohľadňujú, sviatky nie – skontrolujte dátum.',
+    grace: { PERIOD: 'Dodatočná lehota na zaplatenie', WARNING: 'Písomná výzva s lehotou na zaplatenie' },
+    final: { WITHDRAWAL: 'Odstúpenie od zmluvy', TERMINATION: 'Výpoveď zmluvy', REPOSSESSION: 'Oznámenie o odobratí vozidla' },
+    graceRule: 'Najmenej {days} dní od doručenia listu ({term}, {law}; čl. {clause} zmluvy).',
+    finalRule: '{term}, {law}; čl. {clause} zmluvy.',
+    noGrace:
+      'Právo krajiny nevyžaduje dodatočnú lehotu: po dosiahnutí limitu môže predávajúci ihneď poslať písomné oznámenie. Kupujúci si môže vozidlo stále ponechať, ak zaplatí dlžnú sumu skôr, ako je vozidlo odobraté.',
+    graceDone: 'List zo dňa {date}; posledný deň na zaplatenie {deadline}.',
+    finalDone: 'Vyhlásené {date}.',
+    notYet: 'Nezaznamenané.',
+    sentOn: 'Dátum odoslania listu',
+    deadline: 'Posledný deň na zaplatenie: {deadline}',
+    record: 'Zaznamenať',
+    letter: 'List (PDF)',
+    warnGraceRunning: 'Predchádzajúca lehota plynie do {deadline}.',
+    warnDeadline:
+      'Dodatočná lehota plynie do {deadline}. V niektorých krajinách možno odstúpenie vyhlásiť vopred, ale pred tým sa poraďte so svojím advokátom.',
+    warnNoThreshold: 'Podľa platieb zaznamenaných v RAHTIS nebol limit zmluvy dosiahnutý. Platby mimo RAHTIS sa tu nezobrazujú.',
+    confirm: 'Rozumiem a chcem krok zaznamenať teraz',
+    needGrace: 'Najprv zaznamenajte dodatočnú lehotu.',
+    stopped: 'Krok zaznamenaný: RAHTIS už pre tento obchod neposiela upomienky ani nové dokumenty k splátkam.',
+    buyerHint: 'Predávajúci zaznamenal nasledujúce kroky. Zaplaťte dlžnú sumu do posledného dňa na zaplatenie alebo kontaktujte predávajúceho.',
+    notifyGraceBody:
+      'Predávajúci stanovil lehotu na zaplatenie dlžnej sumy {amount}: {deadline} ({term}). Ak nebude zaplatená, predávajúci môže urobiť ďalší krok podľa zmluvy. Podrobnosti nájdete na stránke obchodu.',
+    notifyFinalBody:
+      'Predávajúci zaznamenal: {step} ({term}) {date}. Vrátenie vozidla a vyúčtovanie sa riadia zmluvou; predávajúci si nesmie vziať vozidlo bez vášho súhlasu alebo rozhodnutia orgánov. Podrobnosti nájdete na stránke obchodu.',
+    error: 'Krok sa nepodarilo zaznamenať. Obnovte stránku a skúste to znova.',
+    confirmNeeded: 'Potvrďte, že chcete krok zaznamenať teraz.',
+  },
+  hu: {
+    title: 'Lépések a fizetési határ elérése után',
+    intro:
+      'Ezek csak nyilvántartások és emlékeztetők: nem mozgatnak pénzt, sem a járművet. Az eladó minden lépést azután rögzít, hogy a levelet elküldte a vevőnek, a vevő pedig értesítést kap a RAHTIS-ban. Az adásvétel megszűnését lent kell rögzíteni, miután a járművet visszaadták, vagy megállapodás született.',
+    sendHint:
+      'A RAHTIS a szerződés nyelvén készíti el a levelet; az eladó aláírja és a szerződés 11.2. pontja szerint küldi el. A levelet az elküldést követő munkanapon kézbesítettnek kell tekinteni.',
+    holidayHint: 'A hétvégéket figyelembe vesszük, a munkaszüneti napokat nem – ellenőrizze a dátumot.',
+    grace: { PERIOD: 'Póthatáridő a fizetésre', WARNING: 'Írásbeli felszólítás fizetési határidővel' },
+    final: { WITHDRAWAL: 'Elállás a szerződéstől', TERMINATION: 'A szerződés felmondása', REPOSSESSION: 'Értesítés a jármű visszavételéről' },
+    graceRule: 'Legalább {days} nap a levél kézbesítésétől ({term}, {law}; a szerződés {clause}. pontja).',
+    finalRule: '{term}, {law}; a szerződés {clause}. pontja.',
+    noGrace:
+      'Az ország joga nem ír elő póthatáridőt: a határ elérésekor az eladó azonnal elküldheti az írásbeli értesítést. A vevő még megtarthatja a járművet, ha a visszavétel előtt kifizeti a lejárt összeget.',
+    graceDone: '{date} napon kelt levél; a fizetés utolsó napja: {deadline}.',
+    finalDone: 'Közölve: {date}.',
+    notYet: 'Nincs rögzítve.',
+    sentOn: 'A levél elküldésének dátuma',
+    deadline: 'A fizetés utolsó napja: {deadline}',
+    record: 'Rögzítés',
+    letter: 'Levél (PDF)',
+    warnGraceRunning: 'Az előző határidő {deadline} napig tart.',
+    warnDeadline:
+      'A póthatáridő {deadline} napig tart. Egyes országokban az elállás előre is közölhető, de ehhez előbb kérje ki ügyvédje véleményét.',
+    warnNoThreshold: 'A RAHTIS-ban rögzített fizetések szerint a szerződéses határt nem érték el. A RAHTIS-on kívüli fizetések itt nem jelennek meg.',
+    confirm: 'Megértettem, és most szeretném rögzíteni a lépést',
+    needGrace: 'Először rögzítse a póthatáridőt.',
+    stopped: 'Lépés rögzítve: a RAHTIS ehhez az ügylethez már nem küld fizetési emlékeztetőt és új részletdokumentumot.',
+    buyerHint: 'Az eladó az alábbi lépéseket rögzítette. Fizesse ki a lejárt összeget a fizetés utolsó napjáig, vagy vegye fel a kapcsolatot az eladóval.',
+    notifyGraceBody:
+      'Az eladó határidőt szabott a(z) {amount} lejárt összeg megfizetésére: {deadline} ({term}). Ha nem fizeti meg, az eladó a szerződés szerinti következő lépést teheti meg. A részletek az ügylet oldalán találhatók.',
+    notifyFinalBody:
+      'Az eladó rögzítette: {step} ({term}), {date}. A jármű visszaadása és az elszámolás a szerződés szerint történik; az eladó az Ön hozzájárulása vagy hatósági határozat nélkül nem viheti el a járművet. A részletek az ügylet oldalán találhatók.',
+    error: 'A lépést nem sikerült rögzíteni. Frissítse az oldalt, és próbálja újra.',
+    confirmNeeded: 'Erősítse meg, hogy most szeretné rögzíteni a lépést.',
+  },
 };

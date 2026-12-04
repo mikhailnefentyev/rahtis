@@ -333,7 +333,8 @@ function readOrderForm(
   /* Запрос цены (25.11.2026): цены нет — её предложат перевозчики; режим база ставит при создании. */
   const quoteMode = str(formData, 'pricing_mode') === 'QUOTE' && haulKind(str(formData, 'haul_kind')) !== 'TIPPER';
   const perKmCents = perKmMode ? toCents(str(formData, 'rate_per_km')) : null;
-  if (perKmMode && (!perKmCents || perKmCents > 100000)) return { error: t.validation.positiveNumber };
+  /* Предел — как orders_rate_per_km (под форинт — 20261213100200_huf_limits). */
+  if (perKmMode && (!perKmCents || perKmCents > 10_000_000)) return { error: t.validation.positiveNumber };
   const rateCents = quoteMode
     ? null
     : perKmMode && perKmCents && Number.isFinite(distance) && distance > 0

@@ -840,7 +840,7 @@ export const et = {
       'Omad kliendid ja otsetellimused, jälgimislink kliendile',
       'Veobörs haagisevahetusteks, konteineriteks ja ekspressvedudeks',
       'Pinnasetööd ja kallurid: kaalutud koormad, Soome jäätmeveo saatekirjad, tunnid ja arved objektilt',
-      'Juhi rakendus 15 keeles, töötab ka ilma võrguta',
+      'Juhi rakendus 24 keeles, töötab ka ilma võrguta',
       'Tööaeg ja palgahinnang (mitte palgaarvestus): kilomeetritasu, protsent veo hinnast, tunnitasu, Soome kollektiivlepingu (TES) tabelid või kokkulepitud netopalk',
       'Elektrooniline veoseleht (CMR), fotod ja allkiri',
       'Veo jälgimine samm-sammult, teavitused hilinemisest ja seisakust',
@@ -1328,7 +1328,7 @@ export const et = {
       'Pärast vedu näitab rakendus, kui palju sellega teenis ja kui suureks on kuu summa kasvanud. Need on hinnangulised summad vedaja valitud mudeli või kollektiivlepingu tabelite järgi, mitte palgaleht.',
     ai9: 'Juhi oma keel',
     ai9Text:
-      'Rakendus räägib telefoni keelt: soome, inglise, eesti, vene, rootsi, läti, leedu, poola, norra, taani, rumeenia, saksa, hollandi ja prantsuse. Keele saab valida ka profiilis.',
+      'Rakendus räägib telefoni keelt: soome, inglise, eesti, vene, rootsi, läti, leedu, poola, norra, taani, rumeenia, saksa, hollandi, prantsuse, tšehhi, hispaania, itaalia, portugali, kreeka, bulgaaria, horvaadi, sloveeni, slovaki ja ungari. Keele saab valida ka profiilis.',
 
     servicesEyebrow: 'Teenus kasvab etappide kaupa',
     servicesTitle: "Haagisevahetused, konteinerid, kiirveod ja kallurid — kõik juba töös",

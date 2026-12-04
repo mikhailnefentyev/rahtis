@@ -16,7 +16,7 @@ import {
 } from './driverInviteText.ts';
 import { renderEmail, renderText } from '../layout.ts';
 
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro', 'cs'];
+const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro', 'cs', 'es', 'it', 'pt', 'el', 'bg', 'hr', 'sl', 'sk', 'hu'];
 const LINK = 'https://rahtis.eu/et/driver-invite/abc123';
 const input = { companyName: 'Kuljetus <Virtanen> Oy', link: LINK, code: '042917', relinked: false };
 

@@ -143,6 +143,25 @@ export const STANDARD_VAT_BPS: Readonly<Record<string, number>> = {
   /* Чехия 21 % (zákon 235/2004 Sb. § 47, 03.12.2026). */
   CZ: 2100,
   MK: 1800,
+  /*
+   * 13 стран ЕС (04.12.2026, docs/countries/*.md, раздел 12). Ставка на
+   * дизель в исследованиях — та же обычная; отдельно по топливу не
+   * подтверждено (FR, ES, IT, IE, MT, HR, SI, SK, HU). PT — материк
+   * (Мадейра 22 %, Азоры 16 % — не различаются). HU 27 %.
+   */
+  FR: 2000,
+  ES: 2100,
+  IT: 2200,
+  PT: 2300,
+  IE: 2300,
+  GR: 2400,
+  CY: 1900,
+  MT: 1800,
+  BG: 2000,
+  HR: 2500,
+  SI: 2200,
+  SK: 2300,
+  HU: 2700,
 };
 
 export function standardVatBps(country: string | null | undefined): number | null {

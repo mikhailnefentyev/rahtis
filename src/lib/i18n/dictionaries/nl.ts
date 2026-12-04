@@ -853,7 +853,7 @@ export const nl = {
       'Eigen klanten en directe orders, volglink voor de klant',
       'Vrachtbeurs voor trailerwissels, containers en spoedtransport',
       'Grondverzet en kippers: gewogen vrachten, Finse begeleidingsdocumenten voor afval, uren en facturen vanaf de bouwplaats',
-      'Chauffeursapp in 15 talen, werkt offline',
+      'Chauffeursapp in 24 talen, werkt offline',
       'Arbeidstijd en een loonraming (geen salarisadministratie): per kilometer, percentage van de ritwaarde, uurloon, Finse cao-tabellen (TES) of afgesproken nettoloon',
       'Elektronische vrachtbrief (CMR), foto’s en handtekening',
       'Stap-voor-stap ritopvolging met meldingen bij vertraging en wachttijd',
@@ -1380,7 +1380,7 @@ export const nl = {
       'Na een rit toont de app wat die heeft opgeleverd en waar de maand nu staat. De bedragen zijn een raming volgens het model dat de vervoerder koos of volgens de cao-tabellen, geen loonstrook.',
     ai9: 'De eigen taal van de chauffeur',
     ai9Text:
-      'De app gebruikt de taal van de telefoon: Fins, Engels, Ests, Russisch, Zweeds, Lets, Litouws, Pools, Noors, Deens, Roemeens, Duits, Nederlands en Frans. Je kunt de taal ook in je profiel kiezen.',
+      'De app gebruikt de taal van de telefoon: Fins, Engels, Ests, Russisch, Zweeds, Lets, Litouws, Pools, Noors, Deens, Roemeens, Duits, Nederlands, Frans, Tsjechisch, Spaans, Italiaans, Portugees, Grieks, Bulgaars, Kroatisch, Sloveens, Slowaaks en Hongaars. Je kunt de taal ook in je profiel kiezen.',
 
     servicesEyebrow: 'De dienst groeit in fases',
     servicesTitle: "Trailerwissels, containers, spoed en kippers — alles draait",

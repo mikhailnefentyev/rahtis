@@ -276,3 +276,77 @@ test('MK: одиночные 18 / 26 / 32 т, 4 оси 36 т, сцепка 5–6
   assert.deepEqual(legalMassKg('MK', { kind: 'TRACTOR', axles: 2 }, [semi3]), { kg: 40_000, basis: 'exact' });
   assert.deepEqual(legalMassKg('MK', { kind: 'TRUCK', axles: 2 }, [{ kind: 'FULL', axles: 2, twinWheels: false }]), { kg: 36_000, basis: 'exact' });
 });
+
+/* 13 стран ЕС (04.12.2026, docs/countries/<код>.md, раздел 3). */
+const full2 = { kind: 'FULL', axles: 2, twinWheels: false };
+
+test('FR: одиночные 19 / 26 / 32 т; сцепка до 4 осей 38 т, больше — до 44 т (R312-4)', () => {
+  assert.deepEqual(legalMassKg('FR', truck2, []), { kg: 19_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('FR', nuppi4, []), { kg: 32_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('FR', truck2, [full2]), { kg: 38_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('FR', tractor2, [semi3]), { kg: 44_000, basis: 'upper' });
+});
+
+test('ES: седельный 5+ осей 44 т, автопоезд 2+3 — 42 т, 3+2 — 44 т (anexo IX)', () => {
+  assert.deepEqual(legalMassKg('ES', truck2, []), { kg: 18_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('ES', truck3, []), { kg: 26_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('ES', tractor2, [semi3]), { kg: 44_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('ES', truck2, [full3]), { kg: 42_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('ES', truck3, [full2]), { kg: 44_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('ES', truck2, [full2]), { kg: 36_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('ES', tractor2, [semi2]), { kg: 38_000, basis: 'upper' });
+});
+
+test('IT: 4 оси 40 т, 5+ осей 44 т; трёхосные сцепки 30 / 24 т (CdS art. 62)', () => {
+  assert.deepEqual(legalMassKg('IT', truck2, []), { kg: 18_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('IT', nuppi4, []), { kg: 32_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('IT', tractor2, [semi3]), { kg: 44_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('IT', truck2, [full2]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('IT', tractor2, [{ kind: 'SEMI', axles: 1, twinWheels: false }]), { kg: 30_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('IT', truck2, [{ kind: 'CENTER_AXLE', axles: 1, twinWheels: false }]), { kg: 24_000, basis: 'exact' });
+});
+
+test('PT: двухосный 19 т; седельный 4 оси 38 т, автопоезд 37 т; 5+ осей 44 т (DL 132/2017)', () => {
+  assert.deepEqual(legalMassKg('PT', truck2, []), { kg: 19_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('PT', tractor2, [semi2]), { kg: 38_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('PT', truck2, [full2]), { kg: 37_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('PT', tractor3, [semi3]), { kg: 44_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('PT', truck2, [full3]), { kg: 44_000, basis: 'upper' });
+});
+
+test('IE: 5 осей 40 / 42 т, сочленённая 3+3 до 46 т (S.I. 5/2003, S.I. 43/2013)', () => {
+  assert.deepEqual(legalMassKg('IE', tractor2, [semi3]), { kg: 40_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('IE', tractor3, [semi2]), { kg: 42_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('IE', tractor3, [semi3]), { kg: 46_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('IE', truck3, [full3]), { kg: 44_000, basis: 'upper' });
+});
+
+test('GR, CY, MT: по 96/53 — 40 т, всё «до» (не подтверждено)', () => {
+  assert.deepEqual(legalMassKg('GR', truck2, []), { kg: 19_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('GR', tractor3, [semi3]), { kg: 40_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('CY', truck2, []), { kg: 18_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('CY', tractor2, [semi3]), { kg: 40_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('MT', truck3, []), { kg: 25_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('MT', truck2, [full2]), { kg: 36_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('MT', tractor3, [semi3]), { kg: 40_000, basis: 'upper' });
+});
+
+test('BG, HR: 5+ осей 40 т; седельный 2+2 до 38 т', () => {
+  assert.deepEqual(legalMassKg('BG', nuppi5, []), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('BG', tractor2, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('BG', tractor2, [semi2]), { kg: 38_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('HR', truck3, []), { kg: 26_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('HR', tractor3, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('HR', truck2, [full2]), { kg: 36_000, basis: 'exact' });
+});
+
+test('SI, SK, HU: сцепка 40 т; SK двухосный до 19,5 т, HU до 20 т', () => {
+  assert.deepEqual(legalMassKg('SI', truck2, []), { kg: 18_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('SI', tractor3, [semi3]), { kg: 40_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('SK', truck2, []), { kg: 19_500, basis: 'upper' });
+  assert.deepEqual(legalMassKg('SK', nuppi5, []), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('SK', tractor2, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('HU', truck2, []), { kg: 20_000, basis: 'upper' });
+  assert.deepEqual(legalMassKg('HU', tractor2, [semi3]), { kg: 40_000, basis: 'exact' });
+  assert.deepEqual(legalMassKg('HU', truck2, [full2]), { kg: 38_000, basis: 'upper' });
+});

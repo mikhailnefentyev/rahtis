@@ -853,7 +853,7 @@ export const ro = {
       'Clienți proprii și comenzi directe, link de urmărire pentru client',
       'Bursă de transport pentru schimburi de semiremorci, containere și transport expres',
       'Terasamente și camioane basculante: încărcături cântărite, documente finlandeze de transfer al deșeurilor, ore și facturi de pe șantier',
-      'Aplicație pentru șoferi în 15 limbi, funcționează și offline',
+      'Aplicație pentru șoferi în 24 de limbi, funcționează și offline',
       'Timp de lucru și o estimare a salariului (nu calcul de salarizare): pe kilometru, procent din valoarea comenzii, tarif orar, tabelele contractului colectiv de muncă finlandez (TES) sau salariu net convenit',
       'Scrisoare de trăsură electronică (CMR), fotografii și semnătură',
       'Urmărirea comenzii pas cu pas, cu alerte de întârziere și de timp de așteptare',
@@ -1379,7 +1379,7 @@ export const ro = {
       'După o comandă, aplicația arată cât a ieșit și unde a ajuns luna. Cifrele sunt o estimare pe baza modelului ales de transportator sau a tabelelor contractului colectiv de muncă, nu un fluturaș de salariu.',
     ai9: 'Limba proprie a șoferului',
     ai9Text:
-      'Aplicația folosește limba telefonului: finlandeză, engleză, estonă, rusă, suedeză, letonă, lituaniană, poloneză, norvegiană, daneză, română, germană, neerlandeză și franceză. Puteți alege limba și din profil.',
+      'Aplicația folosește limba telefonului: finlandeză, engleză, estonă, rusă, suedeză, letonă, lituaniană, poloneză, norvegiană, daneză, română, germană, neerlandeză, franceză, cehă, spaniolă, italiană, portugheză, greacă, bulgară, croată, slovenă, slovacă și maghiară. Puteți alege limba și din profil.',
 
     servicesEyebrow: 'Serviciul crește în etape',
     servicesTitle: "Schimburi de semiremorci, containere, transport expres și basculante — toate funcționează",

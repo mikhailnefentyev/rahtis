@@ -37,6 +37,16 @@ const LOADERS: Record<Locale, () => Promise<{ default: Table }>> = {
   fr: () => import('./i18n/fr.json'),
   /* Чешский (03.12.2026): переводов статей пока нет — на /cs/blog видны только статьи, написанные по-чешски. */
   cs: () => import('./i18n/cs.json'),
+  /* Испанский, итальянский, португальский, греческий, болгарский, хорватский, словенский, словацкий, венгерский (04.12.2026): переводов статей пока нет. */
+  es: () => import('./i18n/es.json'),
+  it: () => import('./i18n/it.json'),
+  pt: () => import('./i18n/pt.json'),
+  el: () => import('./i18n/el.json'),
+  bg: () => import('./i18n/bg.json'),
+  hr: () => import('./i18n/hr.json'),
+  sl: () => import('./i18n/sl.json'),
+  sk: () => import('./i18n/sk.json'),
+  hu: () => import('./i18n/hu.json'),
 };
 
 async function table(locale: Locale): Promise<Table> {

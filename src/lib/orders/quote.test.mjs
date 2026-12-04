@@ -38,7 +38,10 @@ test('цена отклика из поля формы', () => {
   assert.equal(quoteCents('-5'), null);
   assert.equal(quoteCents('12,345'), null);
   assert.equal(quoteCents('abc'), null);
-  assert.equal(quoteCents('1000001'), null);
+  /* Рейс в форинтах — миллионы (20261213100200_huf_limits); предел — 20 000 000. */
+  assert.equal(quoteCents('1 500 000'), 150_000_000);
+  assert.equal(quoteCents('20000000'), 2_000_000_000);
+  assert.equal(quoteCents('20000001'), null);
   assert.equal(quoteCents(null), null);
 });
 

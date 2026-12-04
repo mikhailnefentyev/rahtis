@@ -16,8 +16,12 @@ export type PricingMode = 'FIXED' | 'PER_KM' | 'QUOTE';
 export const MAX_OFFERS = 3;
 export const MAX_QUOTE_OFFERS = 10;
 
-/** Цена отклика — от 1 цента до миллиона в валюте заказа (как orders_rate_positive). */
-export const MAX_QUOTE_CENTS = 100_000_000;
+/**
+ * Цена отклика — от 1 цента до 20 миллионов в валюте заказа (как
+ * orders_rate_positive и order_offers_price; под форинт —
+ * 20261213100200_huf_limits, integer дальше не вмещает).
+ */
+export const MAX_QUOTE_CENTS = 2_000_000_000;
 
 /** Заметка к цене — до 500 знаков (order_offers_note). */
 export const MAX_QUOTE_NOTE = 500;

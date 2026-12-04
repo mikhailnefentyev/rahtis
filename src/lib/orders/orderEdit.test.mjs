@@ -56,5 +56,7 @@ test('цена и ставка за км — в центах, больше ну�
   assert.deepEqual(buildDetailsPatch(form({ rate: '1 200,50' }), money), { patch: { rate_cents: 120050 } });
   assert.deepEqual(buildDetailsPatch(form({ rate_per_km: '1,80' }), money), { patch: { rate_per_km_cents: 180 } });
   assert.deepEqual(buildDetailsPatch(form({ rate: '0' }), money), { error: 'positive' });
-  assert.deepEqual(buildDetailsPatch(form({ rate_per_km: '2000' }), money), { error: 'positive' });
+  /* Ставка в форинтах — сотни за км (предел 100 000, 20261213100200_huf_limits). */
+  assert.deepEqual(buildDetailsPatch(form({ rate_per_km: '2000' }), money), { patch: { rate_per_km_cents: 200000 } });
+  assert.deepEqual(buildDetailsPatch(form({ rate_per_km: '100001' }), money), { error: 'positive' });
 });

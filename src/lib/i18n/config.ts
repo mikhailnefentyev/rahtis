@@ -24,7 +24,7 @@
  * финского не хватает — водителям из Балтии и Польши, зарубежным
  * экспедиторам, которые ставят заказы из-за границы.
  */
-export const locales = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro', 'cs'] as const;
+export const locales = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'nl', 'fr', 'ru', 'ro', 'cs', 'es', 'it', 'pt', 'el', 'bg', 'hr', 'sl', 'sk', 'hu'] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -61,6 +61,15 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   ru: 'Русский',
   ro: 'Română',
   cs: 'Čeština',
+  es: 'Español',
+  it: 'Italiano',
+  pt: 'Português',
+  el: 'Ελληνικά',
+  bg: 'Български',
+  hr: 'Hrvatski',
+  sl: 'Slovenščina',
+  sk: 'Slovenčina',
+  hu: 'Magyar',
 };
 
 /**

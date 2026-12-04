@@ -840,7 +840,7 @@ export const pl = {
       'Własni klienci i zlecenia bezpośrednie, link do śledzenia dla klienta',
       'Giełda ładunków (tablica ofert) dla wymian naczep, kontenerów i transportu ekspresowego',
       'Roboty ziemne i wywrotki: ważone kursy, fińskie dokumenty przewozu odpadów, godziny i faktury z budowy',
-      'Aplikacja kierowcy w 15 językach, działa offline',
+      'Aplikacja kierowcy w 24 językach, działa offline',
       'Czas pracy i szacunkowe wynagrodzenie (to nie lista płac): za kilometr, procent od frachtu, stawka godzinowa, tabele fińskiego układu zbiorowego pracy (TES) lub uzgodnione wynagrodzenie netto',
       'Elektroniczny list przewozowy (CMR), zdjęcia i podpis',
       'Śledzenie przewozu krok po kroku z alertami o opóźnieniach i czasie oczekiwania',
@@ -1328,7 +1328,7 @@ export const pl = {
       'Po przewozie aplikacja pokazuje, ile wyszło i jak wygląda bieżący miesiąc. Liczby są szacunkiem według modelu wybranego przez przewoźnika lub tabel układu zbiorowego, a nie paskiem wypłaty.',
     ai9: 'Język kierowcy',
     ai9Text:
-      'Aplikacja działa w języku ustawionym w telefonie: fińskim, angielskim, estońskim, rosyjskim, szwedzkim, łotewskim, litewskim, polskim, norweskim, duńskim, rumuńskim, niemieckim, niderlandzkim i francuskim. Język można też wybrać w profilu.',
+      'Aplikacja działa w języku ustawionym w telefonie: fińskim, angielskim, estońskim, rosyjskim, szwedzkim, łotewskim, litewskim, polskim, norweskim, duńskim, rumuńskim, niemieckim, niderlandzkim, francuskim, czeskim, hiszpańskim, włoskim, portugalskim, greckim, bułgarskim, chorwackim, słoweńskim, słowackim i węgierskim. Język można też wybrać w profilu.',
 
     servicesEyebrow: 'Usługa rośnie etapami',
     servicesTitle: "Wymiany naczep, kontenery, przewozy ekspresowe i wywrotki — wszystko już działa",

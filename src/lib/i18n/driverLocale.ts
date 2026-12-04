@@ -14,7 +14,8 @@
  * (`driver.test.mjs`), а сборка словаря живёт в `driver.ts`.
  */
 
-export const DRIVER_LOCALES = ['fi', 'en', 'et', 'ru', 'sv', 'lv', 'lt', 'pl', 'nb', 'da', 'ro', 'de', 'nl', 'fr', 'cs'] as const;
+export const DRIVER_LOCALES = ['fi', 'en', 'et', 'ru', 'sv', 'lv', 'lt', 'pl', 'nb', 'da', 'ro', 'de', 'nl', 'fr', 'cs',
+  'es', 'it', 'pt', 'el', 'bg', 'hr', 'sl', 'sk', 'hu'] as const;
 
 export type DriverLocale = (typeof DRIVER_LOCALES)[number];
 
@@ -35,6 +36,15 @@ export const DRIVER_LOCALE_NAMES: Record<DriverLocale, string> = {
   nl: 'Nederlands',
   fr: 'Français',
   cs: 'Čeština',
+  es: 'Español',
+  it: 'Italiano',
+  pt: 'Português',
+  el: 'Ελληνικά',
+  bg: 'Български',
+  hr: 'Hrvatski',
+  sl: 'Slovenščina',
+  sk: 'Slovenčina',
+  hu: 'Magyar',
 };
 
 export function isDriverLocale(value: string | null | undefined): value is DriverLocale {

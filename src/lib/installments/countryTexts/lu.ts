@@ -520,4 +520,346 @@ export const LU_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS nepočítá vypořádání ani DPH při odebrání vozidla. Podle čl. 9.5 se hodnota vráceného vozidla (dohodnutá nebo stanovená znalcem) započte proti pohledávce prodávajícího; případný přebytek se kupujícímu vyplatí do 15 dnů. DPH: prodávající vystaví dobropis a obě strany opraví DPH a odpočet – postup si před dalším krokem nechte potvrdit místním účetním (expert-comptable). Spory rozhodují soudy.',
   },
+  es: {
+    intro:
+      'Venda su propio vehículo a plazos a un transportista verificado o compre uno a plazos. RAHTIS prepara un contrato de compraventa con reserva de dominio conforme a la ley luxemburguesa (vente à tempérament avec réserve de propriété) en francés, el plan de pagos y las facturas y solicitudes de pago en nombre del vendedor; el comprador paga directamente en la cuenta del vendedor. Luxemburgo no tiene una ley especial para la venta a plazos entre empresas: los límites por defecto son condiciones contractuales.',
+    introSeller:
+      'Venda un vehículo a plazos a un transportista verificado. Añada el vehículo que desea vender; comprobamos sus datos y, una vez aprobado, puede publicar un anuncio. RAHTIS prepara un contrato conforme a la ley luxemburguesa (réserve de propriété), el plan de pagos y las facturas en nombre del vendedor. Una factura en PDF es válida con el consentimiento del comprador (cláusula 4.2 del contrato). Los límites por defecto son condiciones contractuales, no legales.',
+    notAllowed:
+      'Cualquier empresa luxemburguesa verificada y registrada en RAHTIS puede vender vehículos a plazos; el comprador es siempre un transportista luxemburgués verificado con licencia comunitaria (licence communautaire). La venta la realiza el usuario principal de la empresa.',
+    contract: 'Contrato de compraventa con reserva de dominio (PDF, en francés)',
+    nextSteps:
+      'Antes de la entrega: el contrato con la cláusula de reserva de dominio está firmado por escrito por ambas partes antes de la entrega (de lo contrario la cláusula no vincula a la masa de la quiebra, Código de Comercio – Code de commerce – art. 567-1) y el momento de la entrega consta en el acta de entrega (procès-verbal de livraison); la primera factura está pagada (entrada y el 17 % de IVA de todo el precio); el comprador matricula el vehículo en la SNCA a su propio nombre como titular (détenteur); están vigentes el seguro obligatorio de responsabilidad civil del comprador (RC) y un seguro a todo riesgo (casco) que designa al vendedor como propietario y beneficiario; en el vehículo se lleva una copia compulsada de la licencia comunitaria (licence communautaire).',
+    invoiceNote:
+      'RAHTIS prepara la factura de todo el precio con un 17 % de IVA (TVA) en nombre del vendedor. Una factura en PDF solo es válida con el consentimiento del comprador, otorgado en la cláusula 4.2 del contrato; la facturación electrónica Peppol entre empresas aún no es obligatoria en Luxemburgo. Los documentos mensuales son solicitudes de pago (demande de paiement), no facturas, y no muestran IVA; los intereses figuran en una línea propia como crédito exento (ley del IVA, art. 44; no confirmado; consúltelo con un asesor contable). Los intereses de demora corren sin requerimiento desde el día siguiente al vencimiento al tipo legal de las operaciones comerciales (ley de 18 de abril de 2004) más una cantidad fija de 40 €.',
+    thresholdsText:
+      'Según la cláusula 9.1 del contrato (una condición contractual: la ley luxemburguesa no fija límite), el vendedor solo puede actuar cuando al menos dos plazos (no necesariamente consecutivos) están total o parcialmente impagados y los atrasos alcanzan al menos {tenth} (el 10 % del precio total con IVA; el 5 % si la duración supera tres años), o cuando está impagado el último plazo o la totalidad del resto. En esta operación, plazos vencidos necesarios: {needed}. El vendedor debe entonces enviar un requerimiento formal escrito (mise en demeure) con al menos 15 días para pagar.',
+    thresholdTitle: 'Alcanzado el límite de impago del contrato: {plate}',
+    threshold:
+      'Los plazos vencidos alcanzan el límite de la cláusula 9.1 del contrato. Solo permite el paso siguiente: enviar al comprador, por correo certificado o por correo electrónico con acuse de recibo, un requerimiento formal escrito (mise en demeure, Código Civil, art. 1139 y 1146) con al menos 15 días para pagar, indicando que después resolverá el contrato o exigirá la totalidad del resto. Solo si el plazo vence sin pago puede exigir el resto o resolver el contrato mediante notificación escrita en virtud de la cláusula resolutoria expresa (clause résolutoire, Código Civil, art. 1184) y reclamar el vehículo. El vehículo solo se devuelve voluntariamente o por orden judicial ejecutada por un agente judicial (huissier de justice). No se lleve el vehículo usted mismo ni lo bloquee a distancia.',
+    checkBefore: [
+      'El contrato con la cláusula de reserva de dominio (cláusula 5.1) se firmó por escrito por ambas partes antes de la entrega; una cláusula pactada después no vincula a la masa de la quiebra del comprador (Code de commerce, art. 567-1, ley de 31 de marzo de 2000).',
+    ],
+    checkRegister:
+      'El vehículo está matriculado en la SNCA (Société nationale de circulation automobile) a nombre del comprador como titular (détenteur) con sus placas. El vendedor no figura; la propiedad se basa en el contrato. Hasta el pago total, el vendedor conserva los documentos que no son necesarios para la matriculación y la circulación (p. ej., el certificado de conformidad; el procedimiento de la SNCA no está confirmado). En el vehículo se llevan una copia compulsada de la licencia comunitaria y una copia del contrato.',
+    checkInsurance:
+      'El comprador ha contratado el seguro obligatorio de responsabilidad civil (assurance RC, ley de 16 de abril de 2003) y un seguro a todo riesgo (casco) que designa al vendedor como propietario y beneficiario; la aseguradora ha confirmado por escrito que las indemnizaciones se pagan al vendedor y que le informará de las primas impagadas.',
+    rateHint:
+      '0 = sin intereses. Los intereses pactados por separado como tipo anual y facturados en una línea propia son crédito exento (ley del IVA, art. 44; no confirmado; consúltelo con su asesor contable, expert-comptable). Los intereses incluidos en el precio tributan al 17 % de IVA.',
+    legalNoticeExtra:
+      'La plantilla la redactó la plataforma y no ha sido revisada por un abogado luxemburgués (avocat). El IVA en la recuperación corresponde al asesor contable del vendedor (expert-comptable).',
+    listingNote:
+      'Luxemburgo: RAHTIS no calcula el IVA en la devolución del vehículo: consulte a un asesor contable local (expert-comptable). El contrato con la cláusula de reserva de dominio debe firmarse antes de la entrega.',
+    afterPaid:
+      'La propiedad pasó automáticamente al comprador cuando el último pago llegó a la cuenta del vendedor; en un plazo de 7 días, el vendedor lo confirma por escrito y entrega los documentos que conservaba. La matriculación en la SNCA no cambia: el comprador ya es el titular.',
+    terminationHint:
+      'Regístrela después de haber resuelto el contrato y de que el vehículo haya sido devuelto (voluntariamente o a través del agente judicial), o si usted y el comprador han acordado poner fin a la venta. Durante 15 días tras la devolución, el comprador aún puede conservar o recomprar el vehículo (cláusula 9.7). Las solicitudes de pago y los recordatorios se detienen. Esta acción no se puede deshacer.',
+    reasonRepossessed: 'El vendedor recuperó el vehículo tras la resolución (revendication)',
+    settlement:
+      'RAHTIS no calcula la liquidación ni el IVA en la recuperación. Según la cláusula 9.5, el valor del vehículo devuelto (acordado o fijado por un perito) se compensa con la reclamación del vendedor; cualquier excedente se paga al comprador en un plazo de 15 días. IVA: el vendedor emite una nota de crédito y ambas partes corrigen el IVA y la deducción; haga confirmar el procedimiento por un asesor contable local (expert-comptable) antes de actuar. Las controversias van a los tribunales.',
+  },
+  it: {
+    intro:
+      'Vendete il vostro veicolo a rate a un vettore verificato o acquistatene uno a rate. RAHTIS prepara un contratto di vendita con riserva di proprietà secondo la legge lussemburghese (vente à tempérament avec réserve de propriété) in francese, il piano di pagamento e le fatture e richieste di pagamento a nome del venditore; l’acquirente paga direttamente sul conto del venditore. Il Lussemburgo non ha una legge speciale sulla vendita a rate tra imprese: le soglie predefinite sono clausole contrattuali.',
+    introSeller:
+      'Vendete un veicolo a rate a un vettore verificato. Aggiungete il veicolo che volete vendere; ne verifichiamo i dati e, una volta approvato, potete pubblicare un annuncio. RAHTIS prepara un contratto secondo la legge lussemburghese (réserve de propriété), il piano di pagamento e le fatture a nome del venditore. Una fattura PDF è valida con il consenso dell’acquirente (punto 4.2 del contratto). Le soglie predefinite sono clausole contrattuali, non di legge.',
+    notAllowed:
+      'Ogni azienda lussemburghese verificata e registrata su RAHTIS può vendere veicoli a rate; l’acquirente è sempre un vettore lussemburghese verificato titolare di una licenza comunitaria (licence communautaire). La vendita è effettuata dall’utente principale dell’azienda.',
+    contract: 'Contratto di vendita con riserva di proprietà (PDF, in francese)',
+    nextSteps:
+      'Prima della consegna: il contratto con la clausola di riserva di proprietà è firmato per iscritto da entrambe le parti prima della consegna (altrimenti la clausola non è opponibile alla massa fallimentare, Codice di commercio – Code de commerce – art. 567-1) e il momento della consegna è riportato nel verbale di consegna (procès-verbal de livraison); la prima fattura è pagata (anticipo e IVA al 17 % sull’intero prezzo); l’acquirente immatricola il veicolo presso la SNCA a proprio nome come detentore (détenteur); sono in vigore l’RC auto obbligatoria dell’acquirente (RC) e una polizza casco che indica il venditore come proprietario e beneficiario; nel veicolo è conservata una copia autenticata della licenza comunitaria (licence communautaire).',
+    invoiceNote:
+      'RAHTIS prepara la fattura per l’intero prezzo con IVA al 17 % (TVA) a nome del venditore. Una fattura PDF è valida solo con il consenso dell’acquirente, dato al punto 4.2 del contratto; la fatturazione elettronica Peppol tra imprese non è ancora obbligatoria in Lussemburgo. I documenti mensili sono richieste di pagamento (demande de paiement), non fatture, e non mostrano IVA; gli interessi sono su una riga propria come credito esente (legge IVA art. 44 – non confermato; verificate con un commercialista). Gli interessi di mora decorrono senza sollecito dal giorno successivo alla scadenza al tasso legale per le transazioni commerciali (legge del 18 aprile 2004) più un forfait di 40 €.',
+    thresholdsText:
+      'Secondo il punto 9.1 del contratto (una clausola contrattuale – la legge lussemburghese non fissa soglie) il venditore può agire solo quando almeno due rate (non necessariamente consecutive) sono in tutto o in parte non pagate e gli arretrati raggiungono almeno {tenth} (il 10 % del prezzo totale IVA inclusa; il 5 % se la durata supera tre anni), oppure non è pagata l’ultima rata o l’intero residuo. In questo contratto le rate scadute necessarie sono: {needed}. Il venditore deve poi inviare una messa in mora scritta (mise en demeure) con almeno 15 giorni per pagare.',
+    thresholdTitle: 'Raggiunta la soglia di inadempimento del contratto: {plate}',
+    threshold:
+      'Le rate scadute raggiungono la soglia del punto 9.1 del contratto. Consente solo il passo successivo: inviate all’acquirente, per raccomandata o per e-mail con avviso di ricevimento, una messa in mora scritta (mise en demeure, Codice civile artt. 1139 e 1146) con almeno 15 giorni per pagare, dichiarando che in seguito risolverete il contratto o esigerete l’intero residuo. Solo se il termine scade senza pagamento potete esigere il residuo o risolvere il contratto con comunicazione scritta in base alla clausola risolutiva espressa (clause résolutoire, Codice civile art. 1184) e rivendicare il veicolo. Il veicolo ritorna solo volontariamente o con un provvedimento del giudice eseguito da un ufficiale giudiziario (huissier de justice). Non prendete il veicolo da soli e non bloccatelo a distanza.',
+    checkBefore: [
+      'Il contratto con la clausola di riserva di proprietà (punto 5.1) è stato firmato per iscritto da entrambe le parti prima della consegna – una clausola pattuita dopo non è opponibile alla massa fallimentare dell’acquirente (Code de commerce art. 567-1, legge del 31 marzo 2000).',
+    ],
+    checkRegister:
+      'Il veicolo è immatricolato presso la SNCA (Société nationale de circulation automobile) a nome dell’acquirente come detentore (détenteur) con le sue targhe. Il venditore non è registrato; la proprietà si fonda sul contratto. Fino al pagamento completo il venditore conserva i documenti non necessari per l’immatricolazione e la circolazione (ad es. il certificato di conformità – la procedura della SNCA non è confermata). Nel veicolo sono conservate una copia autenticata della licenza comunitaria e una copia del contratto.',
+    checkInsurance:
+      'L’acquirente ha stipulato l’RC auto obbligatoria (assurance RC, legge del 16 aprile 2003) e una polizza casco che indica il venditore come proprietario e beneficiario; l’assicuratore ha confermato per iscritto che gli indennizzi sono pagati al venditore e che lo informerà dei premi non pagati.',
+    rateHint:
+      '0 = senza interessi. Gli interessi pattuiti separatamente come tasso annuo e fatturati su una riga propria sono credito esente (legge IVA art. 44 – non confermato; verificate con il vostro commercialista, expert-comptable). Gli interessi inclusi nel prezzo sono soggetti a IVA al 17 %.',
+    legalNoticeExtra:
+      'Il modello è stato redatto dalla piattaforma e non è stato esaminato da un avvocato lussemburghese (avocat). L’IVA sulla ripresa spetta al commercialista del venditore (expert-comptable).',
+    listingNote:
+      'Lussemburgo: RAHTIS non calcola l’IVA sulla restituzione del veicolo – chiedete a un commercialista locale (expert-comptable). Il contratto con la clausola di riserva di proprietà deve essere firmato prima della consegna.',
+    afterPaid:
+      'La proprietà è passata automaticamente all’acquirente quando l’ultimo pagamento è arrivato sul conto del venditore; entro 7 giorni il venditore lo conferma per iscritto e consegna i documenti che aveva trattenuto. L’immatricolazione presso la SNCA non cambia – l’acquirente è già il detentore.',
+    terminationHint:
+      'Registratela dopo aver risolto il contratto e dopo che il veicolo è stato restituito (volontariamente o tramite l’ufficiale giudiziario), oppure quando voi e l’acquirente avete concordato di porre fine alla vendita. Per 15 giorni dopo la restituzione l’acquirente può ancora tenere o riacquistare il veicolo (punto 9.7). Le richieste di pagamento e i solleciti si interrompono. L’operazione non può essere annullata.',
+    reasonRepossessed: 'Il venditore ha ripreso il veicolo dopo la risoluzione (revendication)',
+    settlement:
+      'RAHTIS non calcola la liquidazione né l’IVA sulla ripresa. Secondo il punto 9.5 il valore del veicolo restituito (concordato o fissato da un perito) è compensato con il credito del venditore; l’eventuale eccedenza è pagata all’acquirente entro 15 giorni. IVA: il venditore emette una nota di credito ed entrambe le parti rettificano IVA e detrazione – fate confermare la procedura da un commercialista locale (expert-comptable) prima di agire. Le controversie vanno ai tribunali.',
+  },
+  pt: {
+    intro:
+      'Venda o seu próprio veículo a prestações a um transportador verificado ou compre um a prestações. A RAHTIS prepara um contrato de compra e venda com reserva de propriedade nos termos da lei luxemburguesa (vente à tempérament avec réserve de propriété) em francês, o plano de pagamentos e as faturas e pedidos de pagamento em nome do vendedor; o comprador paga diretamente na conta do vendedor. O Luxemburgo não tem lei especial para vendas a prestações entre empresas: os limites por defeito são cláusulas contratuais.',
+    introSeller:
+      'Venda um veículo a prestações a um transportador verificado. Adicione o veículo que pretende vender; verificamos os seus dados e, depois de aprovado, pode publicar um anúncio. A RAHTIS prepara um contrato nos termos da lei luxemburguesa (réserve de propriété), o plano de pagamentos e as faturas em nome do vendedor. Uma fatura em PDF é válida com o consentimento do comprador (cláusula 4.2 do contrato). Os limites por defeito são cláusulas contratuais, não legais.',
+    notAllowed:
+      'Qualquer empresa luxemburguesa verificada e registada na RAHTIS pode vender veículos a prestações; o comprador é sempre um transportador luxemburguês verificado com licença comunitária (licence communautaire). A venda é feita pelo utilizador principal da empresa.',
+    contract: 'Contrato de compra e venda com reserva de propriedade (PDF, em francês)',
+    nextSteps:
+      'Antes da entrega: o contrato com a cláusula de reserva de propriedade é assinado por escrito por ambas as partes antes da entrega (caso contrário a cláusula não vincula a massa falida, Código Comercial – Code de commerce – art. 567-1) e o momento da entrega consta do auto de entrega (procès-verbal de livraison); a primeira fatura está paga (entrada e IVA de 17 % sobre o preço total); o comprador matricula o veículo na SNCA em seu próprio nome como detentor (détenteur); estão em vigor o seguro obrigatório de responsabilidade civil do comprador (RC) e um seguro casco que indica o vendedor como proprietário e beneficiário; é mantida no veículo uma cópia autenticada da licença comunitária (licence communautaire).',
+    invoiceNote:
+      'A RAHTIS prepara a fatura do preço total com IVA de 17 % (TVA) em nome do vendedor. Uma fatura em PDF só é válida com o consentimento do comprador, dado na cláusula 4.2 do contrato; a faturação eletrónica Peppol entre empresas ainda não é obrigatória no Luxemburgo. Os documentos mensais são pedidos de pagamento (demande de paiement), não faturas, e não mostram IVA; os juros aparecem numa linha própria como crédito isento (lei do IVA, art. 44 – não confirmado; confirme com um contabilista). Os juros de mora correm sem interpelação a partir do dia seguinte ao vencimento à taxa legal das transações comerciais (lei de 18 de abril de 2004) mais um montante fixo de 40 €.',
+    thresholdsText:
+      'Segundo a cláusula 9.1 do contrato (uma cláusula contratual – a lei luxemburguesa não fixa limite), o vendedor só pode agir quando pelo menos duas prestações (não necessariamente consecutivas) estiverem total ou parcialmente por pagar e os atrasos atingirem pelo menos {tenth} (10 % do preço total com IVA; 5 % se o prazo for superior a três anos), ou quando estiver por pagar a última prestação ou a totalidade do restante. Neste negócio, prestações em atraso necessárias: {needed}. O vendedor tem depois de enviar uma interpelação formal escrita (mise en demeure) com pelo menos 15 dias para pagar.',
+    thresholdTitle: 'Atingido o limite de incumprimento do contrato: {plate}',
+    threshold:
+      'As prestações em atraso atingem o limite da cláusula 9.1 do contrato. Permite apenas o passo seguinte: enviar ao comprador, por carta registada ou por e-mail com aviso de receção, uma interpelação formal escrita (mise en demeure, Código Civil, art. 1139 e 1146) com pelo menos 15 dias para pagar, declarando que depois resolverá o contrato ou exigirá a totalidade do restante. Só se o prazo terminar sem pagamento pode exigir o restante ou resolver o contrato por notificação escrita ao abrigo da cláusula resolutiva expressa (clause résolutoire, Código Civil, art. 1184) e reivindicar o veículo. O veículo só regressa voluntariamente ou por decisão judicial executada por um oficial de justiça (huissier de justice). Não leve o veículo por si nem o bloqueie à distância.',
+    checkBefore: [
+      'O contrato com a cláusula de reserva de propriedade (cláusula 5.1) foi assinado por escrito por ambas as partes antes da entrega – uma cláusula acordada depois não vincula a massa falida do comprador (Code de commerce, art. 567-1, lei de 31 de março de 2000).',
+    ],
+    checkRegister:
+      'O veículo está matriculado na SNCA (Société nationale de circulation automobile) em nome do comprador como detentor (détenteur) com as matrículas do comprador. O vendedor não fica registado; a propriedade assenta no contrato. Até ao pagamento total, o vendedor guarda os documentos que não são necessários para a matrícula e a circulação (por exemplo, o certificado de conformidade – o procedimento da SNCA não está confirmado). São mantidas no veículo uma cópia autenticada da licença comunitária e uma cópia do contrato.',
+    checkInsurance:
+      'O comprador contratou o seguro obrigatório de responsabilidade civil (assurance RC, lei de 16 de abril de 2003) e um seguro casco que indica o vendedor como proprietário e beneficiário; a seguradora confirmou por escrito que as indemnizações são pagas ao vendedor e que o informará de prémios em falta.',
+    rateHint:
+      '0 = sem juros. Os juros acordados separadamente como taxa anual e faturados numa linha própria são crédito isento (lei do IVA, art. 44 – não confirmado; confirme com o seu contabilista, expert-comptable). Os juros incluídos no preço estão sujeitos a IVA de 17 %.',
+    legalNoticeExtra:
+      'O modelo foi redigido pela plataforma e não foi revisto por um advogado luxemburguês (avocat). O IVA na recuperação cabe ao contabilista do vendedor (expert-comptable).',
+    listingNote:
+      'Luxemburgo: a RAHTIS não calcula o IVA na devolução do veículo – consulte um contabilista local (expert-comptable). O contrato com a cláusula de reserva de propriedade tem de ser assinado antes da entrega.',
+    afterPaid:
+      'A propriedade passou automaticamente para o comprador quando o último pagamento chegou à conta do vendedor; no prazo de 7 dias, o vendedor confirma-o por escrito e entrega os documentos que guardou. A matrícula na SNCA não muda – o comprador já é o detentor.',
+    terminationHint:
+      'Registe-o depois de ter resolvido o contrato e de o veículo ter sido devolvido (voluntariamente ou através do oficial de justiça), ou quando tiver acordado com o comprador pôr fim à venda. Durante 15 dias após a devolução, o comprador pode ainda ficar com o veículo ou recomprá-lo (cláusula 9.7). Os pedidos de pagamento e os lembretes são interrompidos. Esta ação não pode ser anulada.',
+    reasonRepossessed: 'O vendedor recuperou o veículo após a resolução (revendication)',
+    settlement:
+      'A RAHTIS não calcula a liquidação nem o IVA na recuperação. Segundo a cláusula 9.5, o valor do veículo devolvido (acordado ou fixado por um perito) é compensado com o crédito do vendedor; qualquer excedente é pago ao comprador no prazo de 15 dias. IVA: o vendedor emite uma nota de crédito e ambas as partes regularizam o IVA e a dedução – peça a um contabilista local (expert-comptable) que confirme o procedimento antes de agir. Os litígios seguem para os tribunais.',
+  },
+  el: {
+    intro:
+      'Πουλήστε το δικό σας όχημα με δόσεις σε επαληθευμένο μεταφορέα ή αγοράστε ένα με δόσεις. Το RAHTIS συντάσσει σύμβαση πώλησης με παρακράτηση κυριότητας σύμφωνα με το λουξεμβουργιανό δίκαιο (vente à tempérament avec réserve de propriété) στα γαλλικά, το πρόγραμμα πληρωμών και τα τιμολόγια και αιτήματα πληρωμής στο όνομα του πωλητή· ο αγοραστής πληρώνει απευθείας στον λογαριασμό του πωλητή. Το Λουξεμβούργο δεν έχει ειδικό νόμο για πωλήσεις με δόσεις μεταξύ επιχειρήσεων: τα προεπιλεγμένα όρια είναι συμβατικοί όροι.',
+    introSeller:
+      'Πουλήστε ένα όχημα με δόσεις σε επαληθευμένο μεταφορέα. Προσθέστε το όχημα που θέλετε να πουλήσετε· ελέγχουμε τα στοιχεία του και, μόλις εγκριθεί, μπορείτε να δημοσιεύσετε αγγελία. Το RAHTIS συντάσσει σύμβαση σύμφωνα με το λουξεμβουργιανό δίκαιο (réserve de propriété), το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή. Ένα τιμολόγιο PDF είναι έγκυρο με τη συναίνεση του αγοραστή (όρος 4.2 της σύμβασης). Τα προεπιλεγμένα όρια είναι συμβατικοί όροι, όχι νόμος.',
+    notAllowed:
+      'Κάθε επαληθευμένη λουξεμβουργιανή εταιρεία εγγεγραμμένη στο RAHTIS μπορεί να πουλά οχήματα με δόσεις· αγοραστής είναι πάντα επαληθευμένος λουξεμβουργιανός μεταφορέας με κοινοτική άδεια (licence communautaire). Την πώληση πραγματοποιεί ο κύριος χρήστης της εταιρείας.',
+    contract: 'Σύμβαση πώλησης με παρακράτηση κυριότητας (PDF, στα γαλλικά)',
+    nextSteps:
+      'Πριν από την παράδοση: η σύμβαση με τον όρο παρακράτησης κυριότητας έχει υπογραφεί εγγράφως και από τα δύο μέρη πριν από την παράδοση (διαφορετικά ο όρος δεν δεσμεύει την πτωχευτική περιουσία, Εμπορικός Κώδικας – Code de commerce – άρθρο 567-1) και ο χρόνος παράδοσης καταγράφεται στο πρωτόκολλο παράδοσης (procès-verbal de livraison)· το πρώτο τιμολόγιο έχει πληρωθεί (προκαταβολή και ΦΠΑ 17 % επί ολόκληρης της τιμής)· ο αγοραστής ταξινομεί το όχημα στη SNCA στο δικό του όνομα ως κάτοχος (détenteur)· ισχύουν η υποχρεωτική ασφάλιση αστικής ευθύνης του αγοραστή (RC) και ασφάλιση casco που ορίζει τον πωλητή ως κύριο και δικαιούχο· στο όχημα φυλάσσεται επικυρωμένο αντίγραφο της κοινοτικής άδειας (licence communautaire).',
+    invoiceNote:
+      'Το RAHTIS συντάσσει το τιμολόγιο για ολόκληρη την τιμή με ΦΠΑ 17 % (TVA) στο όνομα του πωλητή. Ένα τιμολόγιο PDF είναι έγκυρο μόνο με τη συναίνεση του αγοραστή, που δίνεται στον όρο 4.2 της σύμβασης· η ηλεκτρονική τιμολόγηση Peppol μεταξύ επιχειρήσεων δεν είναι ακόμη υποχρεωτική στο Λουξεμβούργο. Τα μηνιαία έγγραφα είναι αιτήματα πληρωμής (demande de paiement), όχι τιμολόγια, και δεν εμφανίζουν ΦΠΑ· ο τόκος βρίσκεται σε δική του γραμμή ως απαλλασσόμενη πίστωση (νόμος για τον ΦΠΑ άρθρο 44 – δεν έχει επιβεβαιωθεί· ελέγξτε με λογιστή). Οι τόκοι υπερημερίας τρέχουν χωρίς όχληση από την επομένη της λήξης με το νόμιμο επιτόκιο των εμπορικών συναλλαγών (νόμος της 18ης Απριλίου 2004) συν κατ’ αποκοπή ποσό 40 €.',
+    thresholdsText:
+      'Σύμφωνα με τον όρο 9.1 της σύμβασης (συμβατικός όρος – το λουξεμβουργιανό δίκαιο δεν ορίζει όριο) ο πωλητής μπορεί να ενεργήσει μόνο όταν τουλάχιστον δύο δόσεις (όχι απαραίτητα διαδοχικές) είναι ολικά ή μερικά απλήρωτες και οι καθυστερήσεις φτάνουν τουλάχιστον {tenth} (10 % της συνολικής τιμής με ΦΠΑ· 5 % αν η διάρκεια υπερβαίνει τα τρία χρόνια), ή όταν είναι απλήρωτη η τελευταία δόση ή ολόκληρο το υπόλοιπο. Σε αυτή τη συμφωνία απαιτούνται ληξιπρόθεσμες δόσεις: {needed}. Ο πωλητής πρέπει στη συνέχεια να στείλει έγγραφη επίσημη όχληση (mise en demeure) με προθεσμία πληρωμής τουλάχιστον 15 ημερών.',
+    thresholdTitle: 'Συμπληρώθηκε το όριο υπερημερίας της σύμβασης: {plate}',
+    threshold:
+      'Οι ληξιπρόθεσμες δόσεις συμπληρώνουν το όριο του όρου 9.1 της σύμβασης. Επιτρέπει μόνο το επόμενο βήμα: στείλτε στον αγοραστή, με συστημένη επιστολή ή με e-mail με απόδειξη παραλαβής, έγγραφη επίσημη όχληση (mise en demeure, Αστικός Κώδικας άρθρα 1139 και 1146) με προθεσμία πληρωμής τουλάχιστον 15 ημερών, δηλώνοντας ότι στη συνέχεια θα καταγγείλετε τη σύμβαση ή θα απαιτήσετε ολόκληρο το υπόλοιπο. Μόνο αν η προθεσμία λήξει άπρακτη μπορείτε να απαιτήσετε το υπόλοιπο ή να καταγγείλετε τη σύμβαση με έγγραφη δήλωση βάσει του ρητού διαλυτικού όρου (clause résolutoire, Αστικός Κώδικας άρθρο 1184) και να διεκδικήσετε το όχημα. Το όχημα επιστρέφει μόνο οικειοθελώς ή με δικαστική απόφαση που εκτελεί δικαστικός επιμελητής (huissier de justice). Μην πάρετε το όχημα μόνοι σας και μην το μπλοκάρετε εξ αποστάσεως.',
+    checkBefore: [
+      'Η σύμβαση με τον όρο παρακράτησης κυριότητας (όρος 5.1) υπογράφηκε εγγράφως και από τα δύο μέρη πριν από την παράδοση – όρος που συμφωνείται αργότερα δεν δεσμεύει την πτωχευτική περιουσία του αγοραστή (Code de commerce άρθρο 567-1, νόμος της 31ης Μαρτίου 2000).',
+    ],
+    checkRegister:
+      'Το όχημα είναι ταξινομημένο στη SNCA (Société nationale de circulation automobile) στο όνομα του αγοραστή ως κατόχου (détenteur) με τις πινακίδες του αγοραστή. Ο πωλητής δεν καταγράφεται· η κυριότητα στηρίζεται στη σύμβαση. Έως την πλήρη εξόφληση ο πωλητής κρατά τα έγγραφα που δεν χρειάζονται για την ταξινόμηση και την κυκλοφορία (π.χ. το πιστοποιητικό συμμόρφωσης – η διαδικασία της SNCA δεν έχει επιβεβαιωθεί). Στο όχημα φυλάσσονται επικυρωμένο αντίγραφο της κοινοτικής άδειας και αντίγραφο της σύμβασης.',
+    checkInsurance:
+      'Ο αγοραστής έχει συνάψει υποχρεωτική ασφάλιση αστικής ευθύνης (assurance RC, νόμος της 16ης Απριλίου 2003) και ασφάλιση casco που ορίζει τον πωλητή ως κύριο και δικαιούχο· ο ασφαλιστής έχει επιβεβαιώσει εγγράφως ότι οι αποζημιώσεις καταβάλλονται στον πωλητή και ότι θα τον ενημερώνει για απλήρωτα ασφάλιστρα.',
+    rateHint:
+      '0 = χωρίς τόκο. Ο τόκος που συμφωνείται χωριστά ως ετήσιο επιτόκιο και τιμολογείται σε δική του γραμμή είναι απαλλασσόμενη πίστωση (νόμος για τον ΦΠΑ άρθρο 44 – δεν έχει επιβεβαιωθεί· ελέγξτε με τον λογιστή σας, expert-comptable). Ο τόκος που ενσωματώνεται στην τιμή υπόκειται σε ΦΠΑ 17 %.',
+    legalNoticeExtra:
+      'Το υπόδειγμα συντάχθηκε από την πλατφόρμα και δεν έχει ελεγχθεί από λουξεμβουργιανό δικηγόρο (avocat). Ο ΦΠΑ κατά την ανάκτηση αφορά τον λογιστή του πωλητή (expert-comptable).',
+    listingNote:
+      'Λουξεμβούργο: το RAHTIS δεν υπολογίζει τον ΦΠΑ κατά την επιστροφή του οχήματος – ρωτήστε τοπικό λογιστή (expert-comptable). Η σύμβαση με τον όρο παρακράτησης κυριότητας πρέπει να υπογραφεί πριν από την παράδοση.',
+    afterPaid:
+      'Η κυριότητα πέρασε αυτόματα στον αγοραστή όταν η τελευταία πληρωμή έφτασε στον λογαριασμό του πωλητή· εντός 7 ημερών ο πωλητής το επιβεβαιώνει εγγράφως και παραδίδει τα έγγραφα που κρατούσε. Η ταξινόμηση στη SNCA δεν αλλάζει – ο αγοραστής είναι ήδη ο κάτοχος.',
+    terminationHint:
+      'Καταγράψτε τη λήξη αφού καταγγείλετε τη σύμβαση και το όχημα επιστραφεί (οικειοθελώς ή μέσω δικαστικού επιμελητή), ή όταν έχετε συμφωνήσει με τον αγοραστή να λήξει η πώληση. Για 15 ημέρες μετά την επιστροφή ο αγοραστής μπορεί ακόμη να κρατήσει ή να επαναγοράσει το όχημα (όρος 9.7). Τα αιτήματα πληρωμής και οι υπενθυμίσεις σταματούν. Η ενέργεια δεν αναιρείται.',
+    reasonRepossessed: 'Ο πωλητής πήρε πίσω το όχημα μετά την καταγγελία (revendication)',
+    settlement:
+      'Το RAHTIS δεν υπολογίζει την εκκαθάριση ούτε τον ΦΠΑ κατά την ανάκτηση. Σύμφωνα με τον όρο 9.5, η αξία του επιστραφέντος οχήματος (συμφωνημένη ή οριζόμενη από πραγματογνώμονα) συμψηφίζεται με την απαίτηση του πωλητή· τυχόν πλεόνασμα καταβάλλεται στον αγοραστή εντός 15 ημερών. ΦΠΑ: ο πωλητής εκδίδει πιστωτικό τιμολόγιο και τα δύο μέρη διορθώνουν ΦΠΑ και έκπτωση – ζητήστε από τοπικό λογιστή (expert-comptable) να επιβεβαιώσει τη διαδικασία πριν ενεργήσετε. Οι διαφορές εκδικάζονται από τα δικαστήρια.',
+  },
+  bg: {
+    intro:
+      'Продайте собственото си превозно средство на изплащане на проверен превозвач или купете такова на изплащане. RAHTIS изготвя договор за продажба със запазване на собствеността по люксембургското право (vente à tempérament avec réserve de propriété) на френски, погасителния план и фактурите и исканията за плащане от името на продавача; купувачът плаща директно по сметката на продавача. Люксембург няма специален закон за продажбите на изплащане между предприятия: праговете по подразбиране са договорни условия.',
+    introSeller:
+      'Продайте превозно средство на изплащане на проверен превозвач. Добавете превозното средство, което искате да продадете; проверяваме данните му и след одобрение можете да публикувате обява. RAHTIS изготвя договор по люксембургското право (réserve de propriété), погасителния план и фактурите от името на продавача. PDF фактура е валидна със съгласието на купувача (т. 4.2 от договора). Праговете по подразбиране са договорни условия, а не закон.',
+    notAllowed:
+      'Всяка проверена люксембургска фирма, регистрирана в RAHTIS, може да продава превозни средства на изплащане; купувачът винаги е проверен люксембургски превозвач с лиценз на Общността (licence communautaire). Продажбата се извършва от основния потребител на фирмата.',
+    contract: 'Договор за продажба със запазване на собствеността (PDF, на френски)',
+    nextSteps:
+      'Преди предаването: договорът с клаузата за запазване на собствеността е подписан писмено от двете страни преди предаването (иначе клаузата не обвързва масата на несъстоятелността, Търговски кодекс – Code de commerce – чл. 567-1), а моментът на предаване е записан в протокола за доставка (procès-verbal de livraison); първата фактура е платена (първоначална вноска и 17 % ДДС върху цялата цена); купувачът регистрира превозното средство в SNCA на свое име като държател (détenteur); в сила са задължителната застраховка „Гражданска отговорност“ на купувача (RC) и застраховка casco, посочваща продавача като собственик и бенефициер; в превозното средство се държи заверено копие от лиценза на Общността (licence communautaire).',
+    invoiceNote:
+      'RAHTIS изготвя фактурата за цялата цена със 17 % ДДС (TVA) от името на продавача. PDF фактура е валидна само със съгласието на купувача, дадено в т. 4.2 от договора; електронното фактуриране чрез Peppol между предприятия все още не е задължително в Люксембург. Месечните документи са искания за плащане (demande de paiement), а не фактури, и не показват ДДС; лихвата е на отделен ред като освободен кредит (закон за ДДС чл. 44 – не е потвърдено; проверете със счетоводител). Лихвата за забава тече без покана от деня след падежа по законовия процент за търговски сделки (закон от 18 април 2004 г.) плюс фиксирана сума от 40 €.',
+    thresholdsText:
+      'Съгласно т. 9.1 от договора (договорно условие – люксембургското право не определя праг) продавачът може да действа само когато поне две вноски (не непременно последователни) са изцяло или частично неплатени и просрочието достига поне {tenth} (10 % от общата цена с ДДС; 5 %, ако срокът надхвърля три години), или е неплатена последната вноска или целият остатък. В тази сделка са необходими просрочени вноски: {needed}. След това продавачът трябва да изпрати писмена официална покана (mise en demeure) с поне 15 дни за плащане.',
+    thresholdTitle: 'Достигнат е прагът на неизпълнение по договора: {plate}',
+    threshold:
+      'Просрочените вноски достигат прага по т. 9.1 от договора. Той позволява само следващата стъпка: изпратете на купувача с препоръчано писмо или с имейл с потвърждение за получаване писмена официална покана (mise en demeure, Граждански кодекс чл. 1139 и 1146) с поне 15 дни за плащане, като заявите, че след това ще прекратите договора или ще поискате целия остатък. Едва ако срокът изтече без плащане, можете да поискате остатъка или да прекратите договора с писмено уведомление въз основа на изричната прекратителна клауза (clause résolutoire, Граждански кодекс чл. 1184) и да поискате превозното средство обратно. Превозното средство се връща само доброволно или по съдебен акт, изпълнен от съдебен изпълнител (huissier de justice). Не вземайте превозното средство сами и не го блокирайте дистанционно.',
+    checkBefore: [
+      'Договорът с клаузата за запазване на собствеността (т. 5.1) е подписан писмено от двете страни преди предаването – клауза, уговорена по-късно, не обвързва масата на несъстоятелността на купувача (Code de commerce чл. 567-1, закон от 31 март 2000 г.).',
+    ],
+    checkRegister:
+      'Превозното средство е регистрирано в SNCA (Société nationale de circulation automobile) на името на купувача като държател (détenteur) с регистрационните номера на купувача. Продавачът не се вписва; собствеността се основава на договора. До пълното плащане продавачът държи документите, които не са необходими за регистрацията и движението (напр. сертификата за съответствие – процедурата на SNCA не е потвърдена). В превозното средство се държат заверено копие от лиценза на Общността и копие от договора.',
+    checkInsurance:
+      'Купувачът е сключил задължителна застраховка „Гражданска отговорност“ (assurance RC, закон от 16 април 2003 г.) и застраховка casco, посочваща продавача като собственик и бенефициер; застрахователят е потвърдил писмено, че обезщетенията се изплащат на продавача и че ще го уведомява за неплатени премии.',
+    rateHint:
+      '0 = без лихва. Лихвата, уговорена отделно като годишен процент и фактурирана на отделен ред, е освободен кредит (закон за ДДС чл. 44 – не е потвърдено; проверете със счетоводителя си, expert-comptable). Лихвата, включена в цената, се облага със 17 % ДДС.',
+    legalNoticeExtra:
+      'Образецът е изготвен от платформата и не е проверен от люксембургски адвокат (avocat). ДДС при връщането е въпрос на счетоводителя на продавача (expert-comptable).',
+    listingNote:
+      'Люксембург: RAHTIS не изчислява ДДС при връщане на превозното средство – попитайте местен счетоводител (expert-comptable). Договорът с клаузата за запазване на собствеността трябва да бъде подписан преди предаването.',
+    afterPaid:
+      'Собствеността премина автоматично към купувача, когато последното плащане е постъпило по сметката на продавача; в срок от 7 дни продавачът го потвърждава писмено и предава задържаните документи. Регистрацията в SNCA не се променя – купувачът вече е държателят.',
+    terminationHint:
+      'Отбележете прекратяването, след като сте прекратили договора и превозното средство е върнато (доброволно или чрез съдебен изпълнител), или когато сте се договорили с купувача да прекратите продажбата. В продължение на 15 дни след връщането купувачът все още може да запази или да откупи превозното средство (т. 9.7). Исканията за плащане и напомнянията спират. Действието е необратимо.',
+    reasonRepossessed: 'Продавачът си върна превозното средство след прекратяването (revendication)',
+    settlement:
+      'RAHTIS не изчислява уреждането на сметките, нито ДДС при връщането. Съгласно т. 9.5 стойността на върнатото превозно средство (договорена или определена от експерт) се прихваща срещу вземането на продавача; евентуалният излишък се изплаща на купувача в срок от 15 дни. ДДС: продавачът издава кредитно известие и двете страни коригират ДДС и данъчния кредит – поискайте от местен счетоводител (expert-comptable) да потвърди процедурата, преди да действате. Споровете се решават от съдилищата.',
+  },
+  hr: {
+    intro:
+      'Prodajte vlastito vozilo na obroke provjerenom prijevozniku ili kupite vozilo na obroke. RAHTIS sastavlja kupoprodajni ugovor s pridržajem prava vlasništva prema luksemburškom pravu (vente à tempérament avec réserve de propriété) na francuskom, plan otplate te račune i zahtjeve za plaćanje u ime prodavatelja; kupac plaća izravno na račun prodavatelja. Luksemburg nema poseban zakon o prodaji na obroke između poduzetnika: zadani pragovi su ugovorni uvjeti.',
+    introSeller:
+      'Prodajte vozilo na obroke provjerenom prijevozniku. Dodajte vozilo koje želite prodati; provjerit ćemo njegove podatke, a nakon odobrenja možete objaviti oglas. RAHTIS sastavlja ugovor prema luksemburškom pravu (réserve de propriété), plan otplate i račune u ime prodavatelja. Račun u PDF-u valjan je uz suglasnost kupca (točka 4.2 ugovora). Zadani pragovi su ugovorni uvjeti, a ne zakon.',
+    notAllowed:
+      'Vozila na obroke može prodavati svaka provjerena luksemburška tvrtka registrirana u RAHTIS-u; kupac je uvijek provjereni luksemburški prijevoznik s licencijom Zajednice (licence communautaire). Prodaju obavlja glavni korisnik tvrtke.',
+    contract: 'Kupoprodajni ugovor s pridržajem prava vlasništva (PDF, na francuskom)',
+    nextSteps:
+      'Prije predaje: ugovor s odredbom o pridržaju prava vlasništva pisano su potpisale obje strane prije predaje (inače odredba ne obvezuje stečajnu masu, Trgovački zakonik – Code de commerce – čl. 567-1), a trenutak predaje zabilježen je u zapisniku o isporuci (procès-verbal de livraison); prvi račun je plaćen (učešće i 17 % PDV-a na cijelu cijenu); kupac registrira vozilo u SNCA-u na svoje ime kao imatelj (détenteur); na snazi su kupčevo obvezno osiguranje od automobilske odgovornosti (RC) i casco osiguranje u kojem je prodavatelj naveden kao vlasnik i korisnik osiguranja; u vozilu se drži ovjereni preslik licencije Zajednice (licence communautaire).',
+    invoiceNote:
+      'RAHTIS sastavlja račun za cijelu cijenu sa 17 % PDV-a (TVA) u ime prodavatelja. Račun u PDF-u valjan je samo uz suglasnost kupca, danu u točki 4.2 ugovora; Peppol e-fakturiranje između poduzetnika u Luksemburgu još nije obvezno. Mjesečni dokumenti su zahtjevi za plaćanje (demande de paiement), a ne računi, i ne iskazuju PDV; kamata je u zasebnoj stavci kao oslobođeni kredit (Zakon o PDV-u čl. 44 – nije potvrđeno; provjerite s računovođom). Zatezne kamate teku bez opomene od dana nakon dospijeća po zakonskoj stopi za trgovačke transakcije (zakon od 18. travnja 2004.) plus paušalni iznos od 40 €.',
+    thresholdsText:
+      'Prema točki 9.1 ugovora (ugovorni uvjet – luksemburško pravo ne propisuje prag) prodavatelj može djelovati samo kada su najmanje dva obroka (ne nužno uzastopna) u cijelosti ili djelomično neplaćena, a zaostatak doseže najmanje {tenth} (10 % ukupne cijene s PDV-om; 5 % ako trajanje prelazi tri godine), ili je neplaćen zadnji obrok ili cijeli ostatak. U ovom poslu potrebno je dospjelih obroka: {needed}. Prodavatelj zatim mora poslati pisanu službenu opomenu (mise en demeure) s najmanje 15 dana za plaćanje.',
+    thresholdTitle: 'Dosegnut je ugovorni prag zakašnjenja: {plate}',
+    threshold:
+      'Dospjeli neplaćeni obroci dosežu prag iz točke 9.1 ugovora. On dopušta samo sljedeći korak: kupcu preporučenom poštom ili e-poštom s potvrdom primitka pošaljite pisanu službenu opomenu (mise en demeure, Građanski zakonik čl. 1139 i 1146) s najmanje 15 dana za plaćanje, uz navod da ćete nakon toga raskinuti ugovor ili zatražiti cijeli ostatak. Tek ako rok istekne bez plaćanja, možete zatražiti ostatak ili raskinuti ugovor pisanom obaviješću na temelju izričite raskidne odredbe (clause résolutoire, Građanski zakonik čl. 1184) i zatražiti vozilo natrag. Vozilo se vraća samo dobrovoljno ili na temelju sudske odluke koju provodi sudski ovršitelj (huissier de justice). Ne uzimajte vozilo sami i ne blokirajte ga na daljinu.',
+    checkBefore: [
+      'Ugovor s odredbom o pridržaju prava vlasništva (točka 5.1) pisano su potpisale obje strane prije predaje – odredba ugovorena kasnije ne obvezuje kupčevu stečajnu masu (Code de commerce čl. 567-1, zakon od 31. ožujka 2000.).',
+    ],
+    checkRegister:
+      'Vozilo je registrirano u SNCA-u (Société nationale de circulation automobile) na ime kupca kao imatelja (détenteur) s kupčevim registarskim pločicama. Prodavatelj nije upisan; vlasništvo se temelji na ugovoru. Do potpune otplate prodavatelj zadržava dokumente koji nisu potrebni za registraciju i vožnju (npr. potvrdu o sukladnosti – postupak SNCA-e nije potvrđen). U vozilu se drže ovjereni preslik licencije Zajednice i primjerak ugovora.',
+    checkInsurance:
+      'Kupac je ugovorio obvezno osiguranje od automobilske odgovornosti (assurance RC, zakon od 16. travnja 2003.) i casco osiguranje u kojem je prodavatelj naveden kao vlasnik i korisnik osiguranja; osiguratelj je pisano potvrdio da se naknade isplaćuju prodavatelju i da će ga obavještavati o neplaćenim premijama.',
+    rateHint:
+      '0 = bez kamata. Kamata ugovorena odvojeno kao godišnja stopa i fakturirana u zasebnoj stavci oslobođeni je kredit (Zakon o PDV-u čl. 44 – nije potvrđeno; provjerite sa svojim računovođom, expert-comptable). Kamata uključena u cijenu podliježe PDV-u od 17 %.',
+    legalNoticeExtra:
+      'Predložak je sastavila platforma i nije ga pregledao luksemburški odvjetnik (avocat). PDV pri povratu vozila pitanje je za računovođu prodavatelja (expert-comptable).',
+    listingNote:
+      'Luksemburg: RAHTIS ne izračunava PDV pri povratu vozila – obratite se lokalnom računovođi (expert-comptable). Ugovor s odredbom o pridržaju prava vlasništva mora se potpisati prije predaje.',
+    afterPaid:
+      'Vlasništvo je automatski prešlo na kupca kada je zadnja uplata stigla na račun prodavatelja; u roku od 7 dana prodavatelj to pisano potvrđuje i predaje dokumente koje je zadržao. Registracija u SNCA-u se ne mijenja – kupac je već imatelj.',
+    terminationHint:
+      'Zabilježite završetak nakon što ste raskinuli ugovor i vozilo je vraćeno (dobrovoljno ili putem sudskog ovršitelja), ili kada ste se s kupcem dogovorili o završetku prodaje. Tijekom 15 dana nakon povrata kupac još može zadržati ili otkupiti vozilo (točka 9.7). Zahtjevi za plaćanje i podsjetnici se zaustavljaju. Radnja se ne može poništiti.',
+    reasonRepossessed: 'Prodavatelj je vratio vozilo nakon raskida (revendication)',
+    settlement:
+      'RAHTIS ne izračunava obračun ni PDV pri povratu vozila. Prema točki 9.5 vrijednost vraćenog vozila (dogovorena ili utvrđena od vještaka) prebija se s potraživanjem prodavatelja; eventualni višak isplaćuje se kupcu u roku od 15 dana. PDV: prodavatelj izdaje knjižno odobrenje, a obje strane ispravljaju PDV i pretporez – prije nego što poduzmete korake, neka postupak potvrdi lokalni računovođa (expert-comptable). Sporovi idu sudovima.',
+  },
+  sl: {
+    intro:
+      'Prodajte svoje vozilo na obroke preverjenemu prevozniku ali kupite vozilo na obroke. RAHTIS pripravi prodajno pogodbo s pridržkom lastninske pravice po luksemburškem pravu (vente à tempérament avec réserve de propriété) v francoščini, načrt odplačevanja ter račune in plačilne pozive v imenu prodajalca; kupec plačuje neposredno na račun prodajalca. Luksemburg nima posebnega zakona o prodaji na obroke med podjetji: privzeti pragovi so pogodbeni pogoji.',
+    introSeller:
+      'Prodajte vozilo na obroke preverjenemu prevozniku. Dodajte vozilo, ki ga želite prodati; preverimo njegove podatke, po odobritvi pa lahko objavite oglas. RAHTIS pripravi pogodbo po luksemburškem pravu (réserve de propriété), načrt odplačevanja in račune v imenu prodajalca. Račun v PDF je veljaven s soglasjem kupca (točka 4.2 pogodbe). Privzeti pragovi so pogodbeni pogoji, ne zakon.',
+    notAllowed:
+      'Vozila na obroke lahko prodaja vsako preverjeno luksemburško podjetje, registrirano v RAHTIS; kupec je vedno preverjen luksemburški prevoznik z licenco Skupnosti (licence communautaire). Prodajo opravi glavni uporabnik podjetja.',
+    contract: 'Prodajna pogodba s pridržkom lastninske pravice (PDF, v francoščini)',
+    nextSteps:
+      'Pred predajo: pogodbo z določilom o pridržku lastninske pravice sta pred predajo pisno podpisali obe stranki (sicer določilo ne zavezuje stečajne mase, Trgovinski zakonik – Code de commerce – čl. 567-1), čas predaje pa je zabeležen v zapisniku o dobavi (procès-verbal de livraison); prvi račun je plačan (polog in 17 % DDV od celotne cene); kupec registrira vozilo pri SNCA na svoje ime kot imetnik (détenteur); veljata kupčevo obvezno avtomobilsko zavarovanje (RC) in zavarovanje casco, v katerem je prodajalec naveden kot lastnik in upravičenec; v vozilu se hrani overjena kopija licence Skupnosti (licence communautaire).',
+    invoiceNote:
+      'RAHTIS pripravi račun za celotno ceno s 17 % DDV (TVA) v imenu prodajalca. Račun v PDF je veljaven le s soglasjem kupca, danim v točki 4.2 pogodbe; e-računi Peppol med podjetji v Luksemburgu še niso obvezni. Mesečni dokumenti so plačilni pozivi (demande de paiement), ne računi, in ne izkazujejo DDV; obresti so v ločeni postavki kot oproščen kredit (zakon o DDV čl. 44 – ni potrjeno; preverite pri računovodji). Zamudne obresti tečejo brez opomina od dne po zapadlosti po zakonski obrestni meri za poslovne transakcije (zakon z dne 18. aprila 2004) in pavšalni znesek 40 €.',
+    thresholdsText:
+      'Po točki 9.1 pogodbe (pogodbeni pogoj – luksemburško pravo praga ne določa) lahko prodajalec ukrepa le, ko sta najmanj dva obroka (ne nujno zaporedna) v celoti ali delno neplačana, zaostanek pa doseže najmanj {tenth} (10 % celotne cene z DDV; 5 %, če trajanje presega tri leta), ali ko je neplačan zadnji obrok ali celoten preostanek. V tem poslu je potrebnih zapadlih obrokov: {needed}. Prodajalec mora nato poslati pisni uradni opomin (mise en demeure) z najmanj 15 dnevi za plačilo.',
+    thresholdTitle: 'Dosežen pogodbeni prag zamude: {plate}',
+    threshold:
+      'Zapadli obroki dosegajo prag iz točke 9.1 pogodbe. Ta dovoljuje le naslednji korak: kupcu s priporočeno pošto ali po e-pošti s potrdilom o prejemu pošljite pisni uradni opomin (mise en demeure, Civilni zakonik čl. 1139 in 1146) z najmanj 15 dnevi za plačilo in navedite, da boste nato odpovedali pogodbo ali zahtevali celoten preostanek. Šele če rok izteče brez plačila, lahko zahtevate preostanek ali pogodbo odpoveste s pisnim obvestilom na podlagi izrecnega razveznega določila (clause résolutoire, Civilni zakonik čl. 1184) in zahtevate vozilo nazaj. Vozilo se vrne le prostovoljno ali na podlagi sodne odločbe, ki jo izvrši sodni izvršitelj (huissier de justice). Vozila ne vzemite sami in ga ne blokirajte na daljavo.',
+    checkBefore: [
+      'Pogodbo z določilom o pridržku lastninske pravice (točka 5.1) sta pred predajo pisno podpisali obe stranki – določilo, dogovorjeno pozneje, ne zavezuje kupčeve stečajne mase (Code de commerce čl. 567-1, zakon z dne 31. marca 2000).',
+    ],
+    checkRegister:
+      'Vozilo je pri SNCA (Société nationale de circulation automobile) registrirano na ime kupca kot imetnika (détenteur) s kupčevimi tablicami. Prodajalec ni vpisan; lastninska pravica temelji na pogodbi. Do celotnega plačila prodajalec hrani dokumente, ki niso potrebni za registracijo in vožnjo (npr. potrdilo o skladnosti – postopek SNCA ni potrjen). V vozilu se hranita overjena kopija licence Skupnosti in izvod pogodbe.',
+    checkInsurance:
+      'Kupec je sklenil obvezno avtomobilsko zavarovanje (assurance RC, zakon z dne 16. aprila 2003) in zavarovanje casco, v katerem je prodajalec naveden kot lastnik in upravičenec; zavarovalnica je pisno potrdila, da se odškodnine izplačujejo prodajalcu in da ga bo obveščala o neplačanih premijah.',
+    rateHint:
+      '0 = brez obresti. Obresti, dogovorjene ločeno kot letna obrestna mera in zaračunane v ločeni postavki, so oproščen kredit (zakon o DDV čl. 44 – ni potrjeno; preverite pri svojem računovodji, expert-comptable). Obresti, vključene v ceno, so obdavčene s 17 % DDV.',
+    legalNoticeExtra:
+      'Predlogo je pripravila platforma in je ni pregledal luksemburški odvetnik (avocat). DDV ob odvzemu je stvar prodajalčevega računovodje (expert-comptable).',
+    listingNote:
+      'Luksemburg: RAHTIS ne izračuna DDV ob vrnitvi vozila – vprašajte lokalnega računovodjo (expert-comptable). Pogodba z določilom o pridržku lastninske pravice mora biti podpisana pred predajo.',
+    afterPaid:
+      'Lastninska pravica je samodejno prešla na kupca, ko je zadnje plačilo prispelo na račun prodajalca; v 7 dneh prodajalec to pisno potrdi in izroči dokumente, ki jih je hranil. Registracija pri SNCA se ne spremeni – kupec je že imetnik.',
+    terminationHint:
+      'Konec zabeležite, ko ste pogodbo odpovedali in je bilo vozilo vrnjeno (prostovoljno ali prek sodnega izvršitelja), ali ko ste se s kupcem dogovorili o koncu prodaje. Še 15 dni po vrnitvi lahko kupec vozilo obdrži ali odkupi (točka 9.7). Plačilni pozivi in opomini se ustavijo. Dejanja ni mogoče razveljaviti.',
+    reasonRepossessed: 'Prodajalec je vozilo po odpovedi vzel nazaj (revendication)',
+    settlement:
+      'RAHTIS ne izračuna poračuna ne DDV ob odvzemu. Po točki 9.5 se vrednost vrnjenega vozila (dogovorjena ali jo določi izvedenec) pobota s terjatvijo prodajalca; morebitni presežek se kupcu izplača v 15 dneh. DDV: prodajalec izda dobropis, obe stranki pa popravita DDV in odbitek – preden ukrepate, naj postopek potrdi lokalni računovodja (expert-comptable). Spori gredo pred sodišča.',
+  },
+  sk: {
+    intro:
+      'Predajte vlastné vozidlo na splátky overenému dopravcovi alebo si kúpte vozidlo na splátky. RAHTIS pripraví kúpnu zmluvu s výhradou vlastníckeho práva podľa luxemburského práva (vente à tempérament avec réserve de propriété) vo francúzštine, splátkový kalendár a faktúry a platobné výzvy v mene predávajúceho; kupujúci platí priamo na účet predávajúceho. Luxembursko nemá osobitný zákon o predaji na splátky medzi podnikateľmi: predvolené limity sú zmluvné podmienky.',
+    introSeller:
+      'Predajte vozidlo na splátky overenému dopravcovi. Pridajte vozidlo, ktoré chcete predať; skontrolujeme jeho údaje a po schválení môžete zverejniť inzerát. RAHTIS pripraví zmluvu podľa luxemburského práva (réserve de propriété), splátkový kalendár a faktúry v mene predávajúceho. Faktúra v PDF je platná so súhlasom kupujúceho (čl. 4.2 zmluvy). Predvolené limity sú zmluvné podmienky, nie zákon.',
+    notAllowed:
+      'Vozidlá na splátky môže predávať každá overená luxemburská firma registrovaná v RAHTIS; kupujúcim je vždy overený luxemburský dopravca s licenciou Spoločenstva (licence communautaire). Predaj vykonáva hlavný používateľ firmy.',
+    contract: 'Kúpna zmluva s výhradou vlastníckeho práva (PDF, vo francúzštine)',
+    nextSteps:
+      'Pred odovzdaním: zmluvu s doložkou o výhrade vlastníckeho práva písomne podpísali obe strany pred odovzdaním (inak doložka nezaväzuje konkurznú podstatu, Obchodný zákonník – Code de commerce – čl. 567-1) a čas odovzdania je zaznamenaný v protokole o dodaní (procès-verbal de livraison); prvá faktúra je zaplatená (akontácia a 17 % DPH z celej ceny); kupujúci zaeviduje vozidlo v SNCA na svoje meno ako držiteľ (détenteur); platí PZP kupujúceho (RC) a havarijné poistenie casco s predávajúcim ako vlastníkom a oprávnenou osobou; vo vozidle sa vozí overená kópia licencie Spoločenstva (licence communautaire).',
+    invoiceNote:
+      'RAHTIS pripraví faktúru na celú cenu so 17 % DPH (TVA) v mene predávajúceho. Faktúra v PDF je platná iba so súhlasom kupujúceho, ktorý je daný v čl. 4.2 zmluvy; elektronická fakturácia Peppol medzi podnikateľmi zatiaľ v Luxembursku nie je povinná. Mesačné doklady sú platobné výzvy (demande de paiement), nie faktúry, a neuvádzajú DPH; úrok je v samostatnom riadku ako oslobodený úver (zákon o DPH čl. 44 – nepotvrdené; overte si to u účtovníka). Úroky z omeškania plynú bez upomienky odo dňa nasledujúceho po splatnosti v zákonnej sadzbe pre obchodné transakcie (zákon z 18. apríla 2004) plus paušálna suma 40 €.',
+    thresholdsText:
+      'Podľa čl. 9.1 zmluvy (zmluvná podmienka – luxemburské právo limit nestanovuje) môže predávajúci konať iba vtedy, ak sú najmenej dve splátky (nie nevyhnutne po sebe idúce) úplne alebo čiastočne nezaplatené a nedoplatok dosiahne najmenej {tenth} (10 % celkovej ceny s DPH; 5 %, ak doba presahuje tri roky), alebo ak je nezaplatená posledná splátka alebo celý zvyšok. V tomto obchode je potrebný počet splátok v omeškaní: {needed}. Predávajúci potom musí poslať písomnú formálnu výzvu (mise en demeure) s lehotou najmenej 15 dní na zaplatenie.',
+    thresholdTitle: 'Dosiahnutý zmluvný limit omeškania: {plate}',
+    threshold:
+      'Splátky v omeškaní dosahujú limit podľa čl. 9.1 zmluvy. Ten umožňuje iba ďalší krok: pošlite kupujúcemu doporučenou poštou alebo e-mailom s potvrdením o doručení písomnú formálnu výzvu (mise en demeure, Občiansky zákonník čl. 1139 a 1146) s lehotou najmenej 15 dní na zaplatenie a uveďte, že potom zmluvu vypoviete alebo budete požadovať celý zvyšok. Až ak lehota márne uplynie, môžete požadovať zvyšok alebo zmluvu písomne vypovedať na základe výslovnej rozväzovacej doložky (clause résolutoire, Občiansky zákonník čl. 1184) a požadovať vozidlo späť. Vozidlo sa vráti iba dobrovoľne alebo na základe súdneho rozhodnutia, ktoré vykoná súdny exekútor (huissier de justice). Neberte si vozidlo sami ani ho na diaľku neblokujte.',
+    checkBefore: [
+      'Zmluvu s doložkou o výhrade vlastníckeho práva (čl. 5.1) písomne podpísali obe strany pred odovzdaním – doložka dohodnutá neskôr nezaväzuje konkurznú podstatu kupujúceho (Code de commerce čl. 567-1, zákon z 31. marca 2000).',
+    ],
+    checkRegister:
+      'Vozidlo je zaevidované v SNCA (Société nationale de circulation automobile) na meno kupujúceho ako držiteľa (détenteur) s evidenčnými číslami kupujúceho. Predávajúci zapísaný nie je; vlastníctvo vyplýva zo zmluvy. Do úplného zaplatenia si predávajúci ponechá doklady, ktoré nie sú potrebné na evidenciu a jazdu (napr. osvedčenie o zhode – postup SNCA nie je potvrdený). Vo vozidle sa vozí overená kópia licencie Spoločenstva a kópia zmluvy.',
+    checkInsurance:
+      'Kupujúci uzavrel povinné zmluvné poistenie (assurance RC, zákon zo 16. apríla 2003) a havarijné poistenie casco s predávajúcim ako vlastníkom a oprávnenou osobou; poisťovňa písomne potvrdila, že plnenia sa vyplácajú predávajúcemu a že ho bude informovať o nezaplatenom poistnom.',
+    rateHint:
+      '0 = bez úroku. Úrok dohodnutý oddelene ako ročná sadzba a fakturovaný v samostatnom riadku je oslobodený úver (zákon o DPH čl. 44 – nepotvrdené; overte si to u svojho účtovníka, expert-comptable). Úrok zahrnutý v cene podlieha 17 % DPH.',
+    legalNoticeExtra:
+      'Šablónu vypracovala platforma a neskontroloval ju luxemburský advokát (avocat). DPH pri odobratí je vecou účtovníka predávajúceho (expert-comptable).',
+    listingNote:
+      'Luxembursko: RAHTIS nepočíta DPH pri vrátení vozidla – opýtajte sa miestneho účtovníka (expert-comptable). Zmluva s doložkou o výhrade vlastníckeho práva musí byť podpísaná pred odovzdaním.',
+    afterPaid:
+      'Vlastnícke právo prešlo na kupujúceho automaticky, keď posledná platba dorazila na účet predávajúceho; do 7 dní to predávajúci písomne potvrdí a odovzdá doklady, ktoré si ponechal. Evidencia v SNCA sa nemení – kupujúci je už držiteľom.',
+    terminationHint:
+      'Zaznamenajte ukončenie po tom, čo ste zmluvu vypovedali a vozidlo bolo vrátené (dobrovoľne alebo prostredníctvom súdneho exekútora), alebo ak ste sa s kupujúcim dohodli na ukončení predaja. Ešte 15 dní po vrátení si kupujúci môže vozidlo ponechať alebo ho spätne kúpiť (čl. 9.7). Platobné výzvy a upomienky sa zastavia. Tento krok nie je možné vrátiť.',
+    reasonRepossessed: 'Predávajúci si po výpovedi vzal vozidlo späť (revendication)',
+    settlement:
+      'RAHTIS nepočíta vyúčtovanie ani DPH pri odobratí. Podľa čl. 9.5 sa hodnota vráteného vozidla (dohodnutá alebo určená znalcom) započíta proti pohľadávke predávajúceho; prípadný prebytok sa kupujúcemu vyplatí do 15 dní. DPH: predávajúci vystaví dobropis a obe strany opravia DPH a odpočet – skôr ako budete konať, dajte si postup potvrdiť miestnym účtovníkom (expert-comptable). Spory rozhodujú súdy.',
+  },
+  hu: {
+    intro:
+      'Adja el saját járművét részletre ellenőrzött fuvarozónak, vagy vásároljon járművet részletre. A RAHTIS elkészíti a luxemburgi jog szerinti, tulajdonjog-fenntartásos adásvételi szerződést (vente à tempérament avec réserve de propriété) francia nyelven, a fizetési ütemtervet, valamint a számlákat és fizetési felszólításokat az eladó nevében; a vevő közvetlenül az eladó számlájára fizet. Luxemburgban nincs külön törvény a vállalkozások közötti részletvételről: az alapértelmezett határok szerződéses feltételek.',
+    introSeller:
+      'Adjon el járművet részletre ellenőrzött fuvarozónak. Adja hozzá az eladni kívánt járművet; ellenőrizzük az adatait, és jóváhagyás után közzéteheti a hirdetést. A RAHTIS elkészíti a luxemburgi jog szerinti szerződést (réserve de propriété), a fizetési ütemtervet és a számlákat az eladó nevében. A PDF-számla a vevő hozzájárulásával érvényes (a szerződés 4.2. pontja). Az alapértelmezett határok szerződéses feltételek, nem jogszabályi előírások.',
+    notAllowed:
+      'Részletre bármely, a RAHTIS-ban regisztrált, ellenőrzött luxemburgi cég értékesíthet járművet; a vevő mindig közösségi engedéllyel (licence communautaire) rendelkező, ellenőrzött luxemburgi fuvarozó. Az eladást a cég fő felhasználója végzi.',
+    contract: 'Adásvételi szerződés tulajdonjog-fenntartással (PDF, francia nyelven)',
+    nextSteps:
+      'Az átadás előtt: a tulajdonjog-fenntartási kikötést tartalmazó szerződést mindkét fél az átadás előtt írásban aláírta (különben a kikötés nem köti a csődvagyont, Kereskedelmi Törvénykönyv – Code de commerce – 567-1. cikk), és az átadás időpontját a szállítási jegyzőkönyv (procès-verbal de livraison) rögzíti; az első számla ki van fizetve (előleg és a teljes vételár 17 %-os áfája); a vevő a SNCA-nál saját nevére, üzembentartóként (détenteur) helyezi forgalomba a járművet; hatályos a vevő kötelező gépjármű-felelősségbiztosítása (RC) és egy casco, amely az eladót tulajdonosként és kedvezményezettként tünteti fel; a járműben tartják a közösségi engedély (licence communautaire) hitelesített másolatát.',
+    invoiceNote:
+      'A RAHTIS az eladó nevében elkészíti a teljes vételárra szóló, 17 % áfát (TVA) tartalmazó számlát. A PDF-számla csak a vevő hozzájárulásával érvényes, amelyet a szerződés 4.2. pontja tartalmaz; a vállalkozások közötti Peppol e-számlázás Luxemburgban még nem kötelező. A havi dokumentumok fizetési felszólítások (demande de paiement), nem számlák, és nem tüntetnek fel áfát; a kamat külön tételként, mentes hitelként szerepel (áfatörvény 44. cikk – nem megerősített; egyeztessen könyvelővel). A késedelmi kamat felszólítás nélkül, az esedékességet követő naptól a kereskedelmi ügyletekre vonatkozó törvényes kamatlábbal fut (2004. április 18-i törvény), plusz 40 € átalány.',
+    thresholdsText:
+      'A szerződés 9.1. pontja (szerződéses feltétel – a luxemburgi jog nem határoz meg határt) szerint az eladó csak akkor léphet, ha legalább két (nem feltétlenül egymást követő) részlet részben vagy egészben kifizetetlen, és a hátralék eléri legalább a(z) {tenth} összeget (az áfás teljes vételár 10 %-a; 5 %, ha a futamidő három évnél hosszabb), vagy ha az utolsó részlet vagy a teljes fennmaradó összeg kifizetetlen. Ebben az ügyletben szükséges lejárt részletek: {needed}. Az eladónak ezután legalább 15 napos fizetési határidőt tartalmazó írásbeli hivatalos felszólítást (mise en demeure) kell küldenie.',
+    thresholdTitle: 'Elérte a szerződéses késedelmi határt: {plate}',
+    threshold:
+      'A lejárt részletek elérik a szerződés 9.1. pontja szerinti határt. Ez csak a következő lépést teszi lehetővé: küldjön a vevőnek ajánlott levélben vagy átvételi visszaigazolással kért e-mailben írásbeli hivatalos felszólítást (mise en demeure, Ptk. 1139. és 1146. cikk) legalább 15 napos fizetési határidővel, közölve, hogy ezt követően felmondja a szerződést vagy követeli a teljes fennmaradó összeget. Csak ha a határidő fizetés nélkül telik el, követelheti a fennmaradó összeget, vagy mondhatja fel a szerződést írásbeli értesítéssel a kifejezett bontó kikötés (clause résolutoire, Ptk. 1184. cikk) alapján, és követelheti vissza a járművet. A jármű csak önként vagy végrehajtó (huissier de justice) által végrehajtott bírósági határozattal kerül vissza. Ne vigye el saját maga a járművet, és ne tiltsa le távolról.',
+    checkBefore: [
+      'A tulajdonjog-fenntartási kikötést (5.1. pont) tartalmazó szerződést mindkét fél az átadás előtt írásban aláírta – a később kikötött záradék nem köti a vevő csődvagyonát (Code de commerce 567-1. cikk, 2000. március 31-i törvény).',
+    ],
+    checkRegister:
+      'A jármű a SNCA-nál (Société nationale de circulation automobile) a vevő nevére, üzembentartóként (détenteur), a vevő rendszámával van forgalomba helyezve. Az eladót nem jegyzik be; a tulajdonjog a szerződésen alapul. A teljes kifizetésig az eladó megtartja a forgalomba helyezéshez és a közlekedéshez nem szükséges okmányokat (pl. a megfelelőségi tanúsítványt – a SNCA eljárása nem megerősített). A járműben tartják a közösségi engedély hitelesített másolatát és a szerződés egy példányát.',
+    checkInsurance:
+      'A vevő megkötötte a kötelező gépjármű-felelősségbiztosítást (assurance RC, 2003. április 16-i törvény) és egy cascót, amely az eladót tulajdonosként és kedvezményezettként tünteti fel; a biztosító írásban megerősítette, hogy a kártérítést az eladónak fizeti, és értesíti az eladót a díjtartozásokról.',
+    rateHint:
+      '0 = kamatmentes. A külön, éves kamatlábként kikötött és külön tételként számlázott kamat mentes hitel (áfatörvény 44. cikk – nem megerősített; egyeztessen könyvelőjével, expert-comptable). A vételárba épített kamatra 17 % áfa vonatkozik.',
+    legalNoticeExtra:
+      'A mintát a platform készítette, és luxemburgi ügyvéd (avocat) nem vizsgálta át. A visszavételkori áfa az eladó könyvelőjének (expert-comptable) feladata.',
+    listingNote:
+      'Luxemburg: a RAHTIS nem számítja ki a jármű visszaadásakor felmerülő áfát – kérdezzen helyi könyvelőt (expert-comptable). A tulajdonjog-fenntartási kikötést tartalmazó szerződést az átadás előtt alá kell írni.',
+    afterPaid:
+      'A tulajdonjog automatikusan átszállt a vevőre, amikor az utolsó fizetés beérkezett az eladó számlájára; az eladó 7 napon belül ezt írásban megerősíti, és átadja a nála maradt okmányokat. A SNCA-nál a forgalomba helyezés nem változik – a vevő már az üzembentartó.',
+    terminationHint:
+      'Rögzítse, miután felmondta a szerződést, és a járművet visszaadták (önként vagy a végrehajtó útján), vagy ha a vevővel megállapodtak az adásvétel megszüntetéséről. A visszaadást követő 15 napig a vevő még megtarthatja vagy visszavásárolhatja a járművet (9.7. pont). A fizetési felszólítások és az emlékeztetők leállnak. A művelet nem vonható vissza.',
+    reasonRepossessed: 'Az eladó a felmondás után visszavette a járművet (revendication)',
+    settlement:
+      'A RAHTIS nem számítja ki sem az elszámolást, sem a visszavételkori áfát. A 9.5. pont szerint a visszaadott jármű (megállapodott vagy szakértő által megállapított) értékét beszámítják az eladó követelésébe; az esetleges többletet 15 napon belül kifizetik a vevőnek. Áfa: az eladó jóváíró számlát állít ki, és mindkét fél helyesbíti az áfát és a levonást – mielőtt lépne, erősíttesse meg az eljárást helyi könyvelővel (expert-comptable). A jogvitákban a bíróságok döntenek.',
+  },
 };

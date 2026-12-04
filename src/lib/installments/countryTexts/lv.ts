@@ -374,4 +374,247 @@ export const LV_TEXTS: Record<Locale, InstallmentLawCopy> = {
     settlement:
       'RAHTIS vypořádání nepočítá ani neprovádí. Vzájemné vypořádání (savstarpējais norēķins) podle Civillikums 2070. p. je povinné: prodávajícímu náleží náhrada za užívání a za škody, započítávají se všechny platby kupujícího a případný přebytek se kupujícímu vrací. Strany ho provádějí mezi sebou; spor rozhoduje soud. Doklady k DPH při vrácení se připravují s účetním. Po vrácení podá prodávající u CSDD žádost o výmaz zápisu provozovatele.',
   },
+  es: {
+    intro:
+      'Venda su propio vehículo a plazos a un transportista verificado o compre uno a plazos. RAHTIS prepara un contrato de compraventa a plazos conforme a la ley letona (nomaksas pirkums, Civillikums 2069.–2071. p.), el plan de pagos y las facturas en nombre del vendedor; el comprador paga directamente en la cuenta del vendedor.',
+    introSeller:
+      'Venda un vehículo a plazos a un transportista verificado. Añada el vehículo que desea vender; comprobamos sus datos y, una vez aprobado, puede publicar un anuncio. RAHTIS prepara un contrato de compraventa a plazos conforme a la ley letona (nomaksas pirkums, Civillikums 2069.–2071. p.), el plan de pagos y las facturas en nombre del vendedor; el comprador paga directamente en su cuenta.',
+    notAllowed:
+      'Cualquier empresa letona verificada y registrada en RAHTIS puede vender vehículos a plazos; el comprador es siempre un transportista letón verificado. La venta la realiza el usuario principal de la empresa.',
+    contract: 'Contrato de compraventa a plazos (PDF, en letón)',
+    nextSteps:
+      'Antes de la entrega: contrato firmado, primera factura pagada, comprador inscrito en la CSDD como poseedor (turētājs) mientras el vendedor sigue siendo el propietario (īpašnieks); la solicitud la presenta el vendedor y el comprador comparece o otorga un poder por escrito (el cambio se inscribe en un plazo de 5 días); seguro obligatorio (OCTA) vigente desde la fecha de entrega (la cláusula 7.1 del contrato indica quién lo contrata; por ley la obligación sigue siendo del propietario si no hay póliza) y el vendedor designado como perceptor de la indemnización en la póliza KASKO. Antes del transporte comercial, el comprador obtiene para el vehículo una copia de la licencia comunitaria o una tarjeta de licencia (licences kartīte).',
+    invoiceNote:
+      'Las facturas se envían en PDF; esto funciona mientras el comprador acepte facturas electrónicas. A partir del 1 de enero de 2028, las facturas entre empresas letonas deben ser facturas electrónicas estructuradas: desde esa fecha RAHTIS solo envía avisos de pago y el vendedor emite las facturas desde su propio sistema contable.',
+    thresholdsText:
+      'Según la ley letona (Civillikums 2070. p.), el vendedor solo puede solicitar la resolución del contrato y la devolución del vehículo cuando se han incumplido dos fechas de pago y ambos plazos siguen sin pagar; el contrato exige entonces un requerimiento escrito con al menos 14 días para pagar. Un solo plazo impagado, aunque sea un último plazo elevado, solo da derecho a reclamar el importe vencido.',
+    thresholdTitle: 'Dos plazos vencidos: {plate}',
+    threshold:
+      'Se han incumplido dos fechas de pago y ambos plazos están sin pagar (Civillikums 2070. p., cláusula 9.1 del contrato). El siguiente paso es un requerimiento escrito que conceda al comprador al menos 14 días para pagar. Solo después puede solicitar la resolución del contrato y la devolución del vehículo. No puede llevarse el vehículo usted mismo: se devuelve voluntariamente con un acta de entrega o a través de un tribunal y un agente judicial jurado (zvērināts tiesu izpildītājs). El inmovilizador no se utiliza para el cobro de deudas.',
+    checkRegister: 'El comprador está inscrito en la CSDD como poseedor (turētājs); el vendedor sigue siendo el propietario (īpašnieks).',
+    checkInsurance: 'El seguro obligatorio (OCTA) está vigente desde la fecha de entrega y el vendedor figura como perceptor de la indemnización en la póliza KASKO.',
+    afterPaid:
+      'La propiedad pasó al comprador el día del último pago. En un plazo de 5 días, el vendedor entrega al comprador una confirmación escrita y hace lo necesario para que la CSDD inscriba el cambio de propietario.',
+    terminationHint:
+      'Regístrela si el contrato se ha resuelto y el vehículo le ha sido devuelto (voluntariamente o a través de un tribunal y un agente judicial jurado), o si usted y el comprador han acordado poner fin a la venta. Las facturas de los plazos y los recordatorios se detienen. Esta acción no se puede deshacer.',
+    reasonRepossessed: 'El contrato se resolvió y el vehículo se devolvió al vendedor',
+    settlement:
+      'RAHTIS no calcula ni realiza la liquidación. La liquidación recíproca (savstarpējais norēķins) según Civillikums 2070. p. es obligatoria: al vendedor le corresponde una compensación por el uso y los daños, se computan todos los pagos del comprador y cualquier excedente se devuelve al comprador. Las partes la realizan entre sí; las controversias las resuelve un tribunal. Los documentos de IVA de la devolución se preparan con un asesor contable. Tras la devolución, el vendedor solicita a la CSDD la baja de la inscripción del poseedor.',
+  },
+  it: {
+    intro:
+      'Vendete il vostro veicolo a rate a un vettore verificato o acquistatene uno a rate. RAHTIS prepara un contratto di acquisto a rate secondo la legge lettone (nomaksas pirkums, Civillikums 2069.–2071. p.), il piano di pagamento e le fatture a nome del venditore; l’acquirente paga direttamente sul conto del venditore.',
+    introSeller:
+      'Vendete un veicolo a rate a un vettore verificato. Aggiungete il veicolo che volete vendere; ne verifichiamo i dati e, una volta approvato, potete pubblicare un annuncio. RAHTIS prepara un contratto di acquisto a rate secondo la legge lettone (nomaksas pirkums, Civillikums 2069.–2071. p.), il piano di pagamento e le fatture a nome del venditore; l’acquirente paga direttamente sul vostro conto.',
+    notAllowed:
+      'Ogni azienda lettone verificata e registrata su RAHTIS può vendere veicoli a rate; l’acquirente è sempre un vettore lettone verificato. La vendita è effettuata dall’utente principale dell’azienda.',
+    contract: 'Contratto di acquisto a rate (PDF, in lettone)',
+    nextSteps:
+      'Prima della consegna: contratto firmato, prima fattura pagata, acquirente registrato presso la CSDD come detentore (turētājs) mentre il venditore resta proprietario (īpašnieks) – la domanda è presentata dal venditore e l’acquirente è presente o rilascia una procura scritta (la modifica è registrata entro 5 giorni); RC auto obbligatoria (OCTA) in vigore dalla data di consegna (il punto 7.1 del contratto indica chi la stipula; per legge l’obbligo resta al proprietario se non c’è polizza) e venditore indicato come beneficiario dell’indennizzo nella polizza KASKO. Prima del trasporto commerciale, l’acquirente ottiene per il veicolo una copia della licenza comunitaria o una carta di licenza (licences kartīte).',
+    invoiceNote:
+      'Le fatture sono inviate in PDF; ciò funziona finché l’acquirente accetta fatture elettroniche. Dal 1° gennaio 2028 le fatture tra aziende lettoni devono essere fatture elettroniche strutturate: da quella data RAHTIS invia solo avvisi di pagamento e il venditore emette le fatture dal proprio sistema contabile.',
+    thresholdsText:
+      'Secondo la legge lettone (Civillikums 2070. p.) il venditore può chiedere lo scioglimento del contratto e la restituzione del veicolo solo quando sono state mancate due scadenze e entrambe le rate sono ancora non pagate; il contratto richiede poi una diffida scritta con almeno 14 giorni per pagare. Una sola rata mancata, anche un’ultima rata elevata, dà solo il diritto di recuperare l’importo scaduto.',
+    thresholdTitle: 'Due rate scadute: {plate}',
+    threshold:
+      'Sono state mancate due scadenze ed entrambe le rate non sono pagate (Civillikums 2070. p., punto 9.1 del contratto). Il passo successivo è una diffida scritta che conceda all’acquirente almeno 14 giorni per pagare. Solo dopo potete chiedere lo scioglimento del contratto e la restituzione del veicolo. Non potete prendere il veicolo da soli: viene restituito volontariamente con un verbale di consegna oppure tramite un tribunale e un ufficiale giudiziario giurato (zvērināts tiesu izpildītājs). L’immobilizzatore non si usa per il recupero crediti.',
+    checkRegister: 'L’acquirente è registrato presso la CSDD come detentore (turētājs); il venditore resta il proprietario (īpašnieks).',
+    checkInsurance: 'L’RC auto obbligatoria (OCTA) è in vigore dalla data di consegna e il venditore è indicato come beneficiario dell’indennizzo nella polizza KASKO.',
+    afterPaid:
+      'La proprietà è passata all’acquirente il giorno dell’ultimo pagamento. Entro 5 giorni il venditore consegna all’acquirente una conferma scritta e fa quanto necessario perché la CSDD registri il cambio di proprietario.',
+    terminationHint:
+      'Registratela quando il contratto è stato sciolto e il veicolo vi è stato restituito (volontariamente o tramite un tribunale e un ufficiale giudiziario giurato), oppure quando voi e l’acquirente avete concordato di porre fine alla vendita. Le fatture delle rate e i solleciti si interrompono. L’operazione non può essere annullata.',
+    reasonRepossessed: 'Il contratto è stato sciolto e il veicolo restituito al venditore',
+    settlement:
+      'RAHTIS non calcola né esegue la liquidazione. La liquidazione reciproca (savstarpējais norēķins) ai sensi di Civillikums 2070. p. è obbligatoria: al venditore spetta un compenso per l’uso e per i danni, si computano tutti i pagamenti dell’acquirente e l’eventuale eccedenza è restituita all’acquirente. Le parti la effettuano tra loro; una controversia è decisa da un tribunale. I documenti IVA per la restituzione si preparano con un commercialista. Dopo la restituzione il venditore chiede alla CSDD di cancellare l’iscrizione del detentore.',
+  },
+  pt: {
+    intro:
+      'Venda o seu próprio veículo a prestações a um transportador verificado ou compre um a prestações. A RAHTIS prepara um contrato de compra a prestações nos termos da lei letã (nomaksas pirkums, Civillikums 2069.–2071. p.), o plano de pagamentos e as faturas em nome do vendedor; o comprador paga diretamente na conta do vendedor.',
+    introSeller:
+      'Venda um veículo a prestações a um transportador verificado. Adicione o veículo que pretende vender; verificamos os seus dados e, depois de aprovado, pode publicar um anúncio. A RAHTIS prepara um contrato de compra a prestações nos termos da lei letã (nomaksas pirkums, Civillikums 2069.–2071. p.), o plano de pagamentos e as faturas em nome do vendedor; o comprador paga diretamente na sua conta.',
+    notAllowed:
+      'Qualquer empresa letã verificada e registada na RAHTIS pode vender veículos a prestações; o comprador é sempre um transportador letão verificado. A venda é feita pelo utilizador principal da empresa.',
+    contract: 'Contrato de compra a prestações (PDF, em letão)',
+    nextSteps:
+      'Antes da entrega: contrato assinado, primeira fatura paga, comprador registado na CSDD como detentor (turētājs), mantendo-se o vendedor como proprietário (īpašnieks) – o pedido é feito pelo vendedor e o comprador comparece ou dá uma procuração escrita (a alteração é registada no prazo de 5 dias); seguro obrigatório (OCTA) em vigor a partir da data de entrega (a cláusula 7.1 do contrato indica quem o contrata; por lei a obrigação continua a ser do proprietário se não houver apólice) e vendedor indicado como beneficiário da indemnização na apólice KASKO. Antes do transporte comercial, o comprador obtém para o veículo uma cópia da licença comunitária ou um cartão de licença (licences kartīte).',
+    invoiceNote:
+      'As faturas são enviadas em PDF; isto funciona enquanto o comprador aceitar faturas eletrónicas. A partir de 1 de janeiro de 2028, as faturas entre empresas letãs têm de ser faturas eletrónicas estruturadas: a partir dessa data a RAHTIS envia apenas avisos de pagamento e o vendedor emite as faturas a partir do seu próprio sistema de contabilidade.',
+    thresholdsText:
+      'Segundo a lei letã (Civillikums 2070. p.), o vendedor só pode pedir a resolução do contrato e a devolução do veículo quando tiverem falhado duas datas de pagamento e ambas as prestações continuarem por pagar; o contrato exige então uma interpelação escrita com pelo menos 14 dias para pagar. Uma única prestação em falta – mesmo uma última prestação elevada – dá apenas o direito de cobrar o montante em atraso.',
+    thresholdTitle: 'Duas prestações em atraso: {plate}',
+    threshold:
+      'Falharam duas datas de pagamento e ambas as prestações estão por pagar (Civillikums 2070. p., cláusula 9.1 do contrato). O passo seguinte é uma interpelação escrita que conceda ao comprador pelo menos 14 dias para pagar. Só depois pode pedir a resolução do contrato e a devolução do veículo. Não pode levar o veículo por si: é devolvido voluntariamente mediante auto de entrega ou através de um tribunal e de um agente de execução ajuramentado (zvērināts tiesu izpildītājs). O imobilizador não é usado para cobrança de dívidas.',
+    checkRegister: 'O comprador está registado na CSDD como detentor (turētājs); o vendedor continua a ser o proprietário (īpašnieks).',
+    checkInsurance: 'O seguro obrigatório (OCTA) está em vigor a partir da data de entrega e o vendedor está indicado como beneficiário da indemnização na apólice KASKO.',
+    afterPaid:
+      'A propriedade passou para o comprador no dia do último pagamento. No prazo de 5 dias, o vendedor entrega ao comprador uma confirmação escrita e faz o necessário para que a CSDD registe a mudança de proprietário.',
+    terminationHint:
+      'Registe-o quando o contrato tiver sido resolvido e o veículo lhe tiver sido devolvido (voluntariamente ou através de um tribunal e de um agente de execução ajuramentado), ou quando tiver acordado com o comprador pôr fim à venda. As faturas das prestações e os lembretes são interrompidos. Esta ação não pode ser anulada.',
+    reasonRepossessed: 'O contrato foi resolvido e o veículo devolvido ao vendedor',
+    settlement:
+      'A RAHTIS não calcula nem efetua a liquidação. A liquidação recíproca (savstarpējais norēķins) prevista em Civillikums 2070. p. é obrigatória: o vendedor tem direito a compensação pelo uso e pelos danos, contam-se todos os pagamentos do comprador e qualquer excedente é devolvido ao comprador. As partes fazem-na entre si; um litígio é decidido por um tribunal. Os documentos de IVA da devolução são preparados com um contabilista. Após a devolução, o vendedor pede à CSDD a remoção do registo do detentor.',
+  },
+  el: {
+    intro:
+      'Πουλήστε το δικό σας όχημα με δόσεις σε επαληθευμένο μεταφορέα ή αγοράστε ένα με δόσεις. Το RAHTIS συντάσσει σύμβαση αγοράς με δόσεις σύμφωνα με το λετονικό δίκαιο (nomaksas pirkums, Civillikums 2069.–2071. p.), το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή· ο αγοραστής πληρώνει απευθείας στον λογαριασμό του πωλητή.',
+    introSeller:
+      'Πουλήστε ένα όχημα με δόσεις σε επαληθευμένο μεταφορέα. Προσθέστε το όχημα που θέλετε να πουλήσετε· ελέγχουμε τα στοιχεία του και, μόλις εγκριθεί, μπορείτε να δημοσιεύσετε αγγελία. Το RAHTIS συντάσσει σύμβαση αγοράς με δόσεις σύμφωνα με το λετονικό δίκαιο (nomaksas pirkums, Civillikums 2069.–2071. p.), το πρόγραμμα πληρωμών και τα τιμολόγια στο όνομα του πωλητή· ο αγοραστής πληρώνει απευθείας στον λογαριασμό σας.',
+    notAllowed:
+      'Κάθε επαληθευμένη λετονική εταιρεία εγγεγραμμένη στο RAHTIS μπορεί να πουλά οχήματα με δόσεις· αγοραστής είναι πάντα επαληθευμένος λετονός μεταφορέας. Την πώληση πραγματοποιεί ο κύριος χρήστης της εταιρείας.',
+    contract: 'Σύμβαση αγοράς με δόσεις (PDF, στα λετονικά)',
+    nextSteps:
+      'Πριν από την παράδοση: υπογεγραμμένη σύμβαση, εξοφλημένο πρώτο τιμολόγιο, ο αγοραστής καταχωρισμένος στη CSDD ως κάτοχος (turētājs) ενώ ο πωλητής παραμένει κύριος (īpašnieks) – την αίτηση υποβάλλει ο πωλητής και ο αγοραστής παρίσταται ή δίνει έγγραφη εξουσιοδότηση (η αλλαγή καταχωρίζεται εντός 5 ημερών)· υποχρεωτική ασφάλιση (OCTA) σε ισχύ από την ημερομηνία παράδοσης (ο όρος 7.1 της σύμβασης ορίζει ποιος τη συνάπτει· κατά τον νόμο η υποχρέωση παραμένει στον κύριο αν δεν υπάρχει ασφαλιστήριο) και ο πωλητής ορισμένος ως δικαιούχος της αποζημίωσης στο ασφαλιστήριο KASKO. Πριν από τις εμπορικές μεταφορές, ο αγοραστής λαμβάνει για το όχημα αντίγραφο της κοινοτικής άδειας ή κάρτα άδειας (licences kartīte).',
+    invoiceNote:
+      'Τα τιμολόγια αποστέλλονται σε PDF· αυτό λειτουργεί όσο ο αγοραστής δέχεται ηλεκτρονικά τιμολόγια. Από 1 Ιανουαρίου 2028 τα τιμολόγια μεταξύ λετονικών εταιρειών πρέπει να είναι δομημένα ηλεκτρονικά τιμολόγια: από την ημερομηνία αυτή το RAHTIS στέλνει μόνο ειδοποιήσεις πληρωμής και ο πωλητής εκδίδει τα τιμολόγια από το δικό του λογιστικό σύστημα.',
+    thresholdsText:
+      'Σύμφωνα με το λετονικό δίκαιο (Civillikums 2070. p.) ο πωλητής μπορεί να ζητήσει τη λύση της σύμβασης και την επιστροφή του οχήματος μόνο όταν έχουν χαθεί δύο ημερομηνίες πληρωμής και και οι δύο δόσεις παραμένουν απλήρωτες· η σύμβαση απαιτεί τότε έγγραφη όχληση με προθεσμία πληρωμής τουλάχιστον 14 ημερών. Μία μόνο απλήρωτη δόση – ακόμη και μεγάλη τελευταία δόση – δίνει μόνο το δικαίωμα είσπραξης του ληξιπρόθεσμου ποσού.',
+    thresholdTitle: 'Δύο ληξιπρόθεσμες δόσεις: {plate}',
+    threshold:
+      'Έχουν χαθεί δύο ημερομηνίες πληρωμής και και οι δύο δόσεις είναι απλήρωτες (Civillikums 2070. p., όρος 9.1 της σύμβασης). Το επόμενο βήμα είναι έγγραφη όχληση που δίνει στον αγοραστή τουλάχιστον 14 ημέρες για πληρωμή. Μόνο μετά μπορείτε να ζητήσετε τη λύση της σύμβασης και την επιστροφή του οχήματος. Δεν μπορείτε να πάρετε το όχημα μόνοι σας: επιστρέφεται οικειοθελώς με πρωτόκολλο παράδοσης ή μέσω δικαστηρίου και ορκωτού δικαστικού επιμελητή (zvērināts tiesu izpildītājs). Το immobiliser δεν χρησιμοποιείται για είσπραξη οφειλών.',
+    checkRegister: 'Ο αγοραστής είναι καταχωρισμένος στη CSDD ως κάτοχος (turētājs)· ο πωλητής παραμένει κύριος (īpašnieks).',
+    checkInsurance: 'Η υποχρεωτική ασφάλιση (OCTA) ισχύει από την ημερομηνία παράδοσης και ο πωλητής αναγράφεται ως δικαιούχος της αποζημίωσης στο ασφαλιστήριο KASKO.',
+    afterPaid:
+      'Η κυριότητα πέρασε στον αγοραστή την ημέρα της τελευταίας πληρωμής. Εντός 5 ημερών ο πωλητής δίνει στον αγοραστή έγγραφη επιβεβαίωση και κάνει ό,τι χρειάζεται ώστε η CSDD να καταχωρίσει την αλλαγή κυρίου.',
+    terminationHint:
+      'Καταγράψτε τη λήξη όταν η σύμβαση έχει λυθεί και το όχημα σας έχει επιστραφεί (οικειοθελώς ή μέσω δικαστηρίου και ορκωτού δικαστικού επιμελητή), ή όταν έχετε συμφωνήσει με τον αγοραστή να λήξει η πώληση. Τα τιμολόγια δόσεων και οι υπενθυμίσεις σταματούν. Η ενέργεια δεν αναιρείται.',
+    reasonRepossessed: 'Η σύμβαση λύθηκε και το όχημα επιστράφηκε στον πωλητή',
+    settlement:
+      'Το RAHTIS δεν υπολογίζει ούτε διενεργεί την εκκαθάριση. Η αμοιβαία εκκαθάριση (savstarpējais norēķins) κατά Civillikums 2070. p. είναι υποχρεωτική: ο πωλητής δικαιούται αποζημίωση για τη χρήση και τις ζημίες, συνυπολογίζονται όλες οι πληρωμές του αγοραστή και τυχόν πλεόνασμα επιστρέφεται στον αγοραστή. Τα μέρη τη διενεργούν μεταξύ τους· μια διαφορά επιλύεται από δικαστήριο. Τα έγγραφα ΦΠΑ για την επιστροφή συντάσσονται με λογιστή. Μετά την επιστροφή ο πωλητής ζητά από τη CSDD τη διαγραφή της καταχώρισης του κατόχου.',
+  },
+  bg: {
+    intro:
+      'Продайте собственото си превозно средство на изплащане на проверен превозвач или купете такова на изплащане. RAHTIS изготвя договор за покупка на изплащане по латвийското право (nomaksas pirkums, Civillikums 2069.–2071. p.), погасителния план и фактурите от името на продавача; купувачът плаща директно по сметката на продавача.',
+    introSeller:
+      'Продайте превозно средство на изплащане на проверен превозвач. Добавете превозното средство, което искате да продадете; проверяваме данните му и след одобрение можете да публикувате обява. RAHTIS изготвя договор за покупка на изплащане по латвийското право (nomaksas pirkums, Civillikums 2069.–2071. p.), погасителния план и фактурите от името на продавача; купувачът плаща директно по Вашата сметка.',
+    notAllowed:
+      'Всяка проверена латвийска фирма, регистрирана в RAHTIS, може да продава превозни средства на изплащане; купувачът винаги е проверен латвийски превозвач. Продажбата се извършва от основния потребител на фирмата.',
+    contract: 'Договор за покупка на изплащане (PDF, на латвийски)',
+    nextSteps:
+      'Преди предаването: подписан договор, платена първа фактура, купувачът е регистриран в CSDD като държател (turētājs), а продавачът остава собственик (īpašnieks) – заявлението се подава от продавача, а купувачът присъства или дава писмено пълномощно (промяната се регистрира в срок от 5 дни); задължителна застраховка (OCTA) в сила от датата на предаване (т. 7.1 от договора определя кой я сключва; по закон задължението остава за собственика, ако няма полица) и продавачът посочен като получател на обезщетението в полицата KASKO. Преди търговски превоз купувачът получава за превозното средство копие от лиценза на Общността или лицензионна карта (licences kartīte).',
+    invoiceNote:
+      'Фактурите се изпращат в PDF; това е възможно, докато купувачът приема електронни фактури. От 1 януари 2028 г. фактурите между латвийски фирми трябва да бъдат структурирани електронни фактури: от тази дата RAHTIS изпраща само уведомления за плащане, а продавачът издава фактурите от собствената си счетоводна система.',
+    thresholdsText:
+      'Съгласно латвийското право (Civillikums 2070. p.) продавачът може да поиска разваляне на договора и връщане на превозното средство само когато са пропуснати две дати на плащане и двете вноски все още са неплатени; тогава договорът изисква писмено предупреждение с поне 14 дни за плащане. Една пропусната вноска – дори голяма последна вноска – дава право само да се събере просрочената сума.',
+    thresholdTitle: 'Две просрочени вноски: {plate}',
+    threshold:
+      'Пропуснати са две дати на плащане и двете вноски са неплатени (Civillikums 2070. p., т. 9.1 от договора). Следващата стъпка е писмено предупреждение, което дава на купувача поне 14 дни за плащане. Едва след това можете да поискате разваляне на договора и връщане на превозното средство. Не можете да вземете превозното средство сами: то се връща доброволно с приемо-предавателен протокол или чрез съд и заклет съдебен изпълнител (zvērināts tiesu izpildītājs). Имобилайзерът не се използва за събиране на вземания.',
+    checkRegister: 'Купувачът е регистриран в CSDD като държател (turētājs); продавачът остава собственик (īpašnieks).',
+    checkInsurance: 'Задължителната застраховка (OCTA) е в сила от датата на предаване, а продавачът е посочен като получател на обезщетението в полицата KASKO.',
+    afterPaid:
+      'Собствеността премина към купувача в деня на последното плащане. В срок от 5 дни продавачът дава на купувача писмено потвърждение и прави необходимото CSDD да регистрира смяната на собственика.',
+    terminationHint:
+      'Отбележете прекратяването, когато договорът е развален и превозното средство Ви е върнато (доброволно или чрез съд и заклет съдебен изпълнител), или когато сте се договорили с купувача да прекратите продажбата. Фактурите за вноски и напомнянията спират. Действието е необратимо.',
+    reasonRepossessed: 'Договорът беше развален и превозното средство върнато на продавача',
+    settlement:
+      'RAHTIS не изчислява и не извършва уреждането на сметките. Взаимното уреждане (savstarpējais norēķins) по Civillikums 2070. p. е задължително: на продавача се дължи обезщетение за ползването и за щетите, всички плащания на купувача се зачитат, а евентуалният излишък се връща на купувача. Страните го извършват помежду си; спор се решава от съд. Документите по ДДС за връщането се изготвят със счетоводител. След връщането продавачът подава заявление в CSDD за заличаване на вписването на държателя.',
+  },
+  hr: {
+    intro:
+      'Prodajte vlastito vozilo na obroke provjerenom prijevozniku ili kupite vozilo na obroke. RAHTIS sastavlja ugovor o kupnji na obroke prema latvijskom pravu (nomaksas pirkums, Civillikums 2069.–2071. p.), plan otplate i račune u ime prodavatelja; kupac plaća izravno na račun prodavatelja.',
+    introSeller:
+      'Prodajte vozilo na obroke provjerenom prijevozniku. Dodajte vozilo koje želite prodati; provjerit ćemo njegove podatke, a nakon odobrenja možete objaviti oglas. RAHTIS sastavlja ugovor o kupnji na obroke prema latvijskom pravu (nomaksas pirkums, Civillikums 2069.–2071. p.), plan otplate i račune u ime prodavatelja; kupac plaća izravno na Vaš račun.',
+    notAllowed:
+      'Vozila na obroke može prodavati svaka provjerena latvijska tvrtka registrirana u RAHTIS-u; kupac je uvijek provjereni latvijski prijevoznik. Prodaju obavlja glavni korisnik tvrtke.',
+    contract: 'Ugovor o kupnji na obroke (PDF, na latvijskom)',
+    nextSteps:
+      'Prije predaje: potpisan ugovor, plaćen prvi račun, kupac upisan u CSDD kao imatelj (turētājs), dok prodavatelj ostaje vlasnik (īpašnieks) – zahtjev podnosi prodavatelj, a kupac je prisutan ili daje pisanu punomoć (promjena se upisuje u roku od 5 dana); obvezno osiguranje od automobilske odgovornosti (OCTA) na snazi od datuma predaje (točka 7.1 ugovora određuje tko ga ugovara; po zakonu obveza ostaje na vlasniku ako police nema) i prodavatelj naveden kao primatelj naknade u polici KASKO. Prije komercijalnog prijevoza kupac za vozilo pribavlja preslik licencije Zajednice ili karticu licencije (licences kartīte).',
+    invoiceNote:
+      'Računi se šalju u PDF-u; to je moguće dok kupac prihvaća elektroničke račune. Od 1. siječnja 2028. računi između latvijskih tvrtki moraju biti strukturirani e-računi: od tog datuma RAHTIS šalje samo obavijesti o plaćanju, a prodavatelj izdaje račune iz vlastitog računovodstvenog sustava.',
+    thresholdsText:
+      'Prema latvijskom pravu (Civillikums 2070. p.) prodavatelj može zatražiti raskid ugovora i povrat vozila samo kada su propuštena dva datuma plaćanja i oba obroka su i dalje neplaćena; ugovor tada zahtijeva pisanu opomenu s najmanje 14 dana za plaćanje. Jedan propušteni obrok – čak i visok zadnji obrok – daje samo pravo na naplatu dospjelog iznosa.',
+    thresholdTitle: 'Dva obroka dospjela i neplaćena: {plate}',
+    threshold:
+      'Propuštena su dva datuma plaćanja i oba obroka su neplaćena (Civillikums 2070. p., točka 9.1 ugovora). Sljedeći je korak pisana opomena kojom se kupcu daje najmanje 14 dana za plaćanje. Tek nakon toga možete zatražiti raskid ugovora i povrat vozila. Vozilo ne smijete sami uzeti: vraća se dobrovoljno uz zapisnik o predaji ili putem suda i prisegnutog sudskog ovršitelja (zvērināts tiesu izpildītājs). Imobilizator se ne koristi za naplatu potraživanja.',
+    checkRegister: 'Kupac je upisan u CSDD kao imatelj (turētājs); prodavatelj ostaje vlasnik (īpašnieks).',
+    checkInsurance: 'Obvezno osiguranje od automobilske odgovornosti (OCTA) na snazi je od datuma predaje, a prodavatelj je naveden kao primatelj naknade u polici KASKO.',
+    afterPaid:
+      'Vlasništvo je prešlo na kupca na dan zadnje uplate. U roku od 5 dana prodavatelj kupcu daje pisanu potvrdu i čini sve potrebno da CSDD upiše promjenu vlasnika.',
+    terminationHint:
+      'Zabilježite završetak kada je ugovor raskinut i vozilo Vam je vraćeno (dobrovoljno ili putem suda i prisegnutog sudskog ovršitelja), ili kada ste se s kupcem dogovorili o završetku prodaje. Računi za obroke i podsjetnici se zaustavljaju. Radnja se ne može poništiti.',
+    reasonRepossessed: 'Ugovor je raskinut i vozilo je vraćeno prodavatelju',
+    settlement:
+      'RAHTIS ne izračunava niti provodi obračun. Međusobni obračun (savstarpējais norēķins) prema Civillikums 2070. p. je obvezan: prodavatelju pripada naknada za korištenje i štetu, uračunavaju se sva plaćanja kupca, a eventualni višak vraća se kupcu. Strane ga provode međusobno; o sporu odlučuje sud. Dokumenti za PDV pri povratu pripremaju se s računovođom. Nakon povrata prodavatelj podnosi CSDD-u zahtjev za brisanje upisa imatelja.',
+  },
+  sl: {
+    intro:
+      'Prodajte svoje vozilo na obroke preverjenemu prevozniku ali kupite vozilo na obroke. RAHTIS pripravi pogodbo o nakupu na obroke po latvijskem pravu (nomaksas pirkums, Civillikums 2069.–2071. p.), načrt odplačevanja in račune v imenu prodajalca; kupec plačuje neposredno na račun prodajalca.',
+    introSeller:
+      'Prodajte vozilo na obroke preverjenemu prevozniku. Dodajte vozilo, ki ga želite prodati; preverimo njegove podatke, po odobritvi pa lahko objavite oglas. RAHTIS pripravi pogodbo o nakupu na obroke po latvijskem pravu (nomaksas pirkums, Civillikums 2069.–2071. p.), načrt odplačevanja in račune v imenu prodajalca; kupec plačuje neposredno na vaš račun.',
+    notAllowed:
+      'Vozila na obroke lahko prodaja vsako preverjeno latvijsko podjetje, registrirano v RAHTIS; kupec je vedno preverjen latvijski prevoznik. Prodajo opravi glavni uporabnik podjetja.',
+    contract: 'Pogodba o nakupu na obroke (PDF, v latvijščini)',
+    nextSteps:
+      'Pred predajo: podpisana pogodba, plačan prvi račun, kupec vpisan pri CSDD kot imetnik (turētājs), prodajalec pa ostane lastnik (īpašnieks) – vlogo vloži prodajalec, kupec pa je navzoč ali da pisno pooblastilo (sprememba se vpiše v 5 dneh); obvezno avtomobilsko zavarovanje (OCTA) velja od datuma predaje (točka 7.1 pogodbe določa, kdo ga sklene; po zakonu obveznost ostane lastniku, če police ni) in prodajalec je naveden kot prejemnik odškodnine na polici KASKO. Pred komercialnim prevozom kupec za vozilo pridobi izvod licence Skupnosti ali kartico licence (licences kartīte).',
+    invoiceNote:
+      'Računi se pošiljajo v PDF; to deluje, dokler kupec sprejema elektronske račune. Od 1. januarja 2028 morajo biti računi med latvijskimi podjetji strukturirani e-računi: od tega datuma RAHTIS pošilja le obvestila o plačilu, prodajalec pa račune izdaja iz svojega računovodskega sistema.',
+    thresholdsText:
+      'Po latvijskem pravu (Civillikums 2070. p.) lahko prodajalec zahteva razvezo pogodbe in vrnitev vozila le, ko sta zamujena dva datuma plačila in sta oba obroka še neplačana; pogodba nato zahteva pisni opomin z najmanj 14 dnevi za plačilo. En zamujen obrok – tudi visok zadnji obrok – daje le pravico do izterjave zapadlega zneska.',
+    thresholdTitle: 'Dva obroka zapadla: {plate}',
+    threshold:
+      'Zamujena sta dva datuma plačila in oba obroka sta neplačana (Civillikums 2070. p., točka 9.1 pogodbe). Naslednji korak je pisni opomin, ki kupcu da najmanj 14 dni za plačilo. Šele nato lahko zahtevate razvezo pogodbe in vrnitev vozila. Vozila ne smete vzeti sami: vrne se prostovoljno s primopredajnim zapisnikom ali prek sodišča in zapriseženega sodnega izvršitelja (zvērināts tiesu izpildītājs). Imobilizator se ne uporablja za izterjavo.',
+    checkRegister: 'Kupec je pri CSDD vpisan kot imetnik (turētājs); prodajalec ostane lastnik (īpašnieks).',
+    checkInsurance: 'Obvezno avtomobilsko zavarovanje (OCTA) velja od datuma predaje, prodajalec pa je naveden kot prejemnik odškodnine na polici KASKO.',
+    afterPaid:
+      'Lastninska pravica je prešla na kupca na dan zadnjega plačila. V 5 dneh prodajalec kupcu izroči pisno potrdilo in stori vse potrebno, da CSDD vpiše spremembo lastnika.',
+    terminationHint:
+      'Konec zabeležite, ko je pogodba razvezana in vam je bilo vozilo vrnjeno (prostovoljno ali prek sodišča in zapriseženega sodnega izvršitelja), ali ko ste se s kupcem dogovorili o koncu prodaje. Računi za obroke in opomini se ustavijo. Dejanja ni mogoče razveljaviti.',
+    reasonRepossessed: 'Pogodba je bila razvezana in vozilo vrnjeno prodajalcu',
+    settlement:
+      'RAHTIS poračuna ne izračuna niti ne izvede. Medsebojni poračun (savstarpējais norēķins) po Civillikums 2070. p. je obvezen: prodajalcu pripada nadomestilo za uporabo in škodo, upoštevajo se vsa plačila kupca, morebitni presežek pa se vrne kupcu. Stranki ga opravita med seboj; o sporu odloči sodišče. Dokumente DDV za vrnitev pripravite z računovodjem. Po vrnitvi prodajalec pri CSDD zaprosi za izbris vpisa imetnika.',
+  },
+  sk: {
+    intro:
+      'Predajte vlastné vozidlo na splátky overenému dopravcovi alebo si kúpte vozidlo na splátky. RAHTIS pripraví zmluvu o kúpe na splátky podľa lotyšského práva (nomaksas pirkums, Civillikums 2069.–2071. p.), splátkový kalendár a faktúry v mene predávajúceho; kupujúci platí priamo na účet predávajúceho.',
+    introSeller:
+      'Predajte vozidlo na splátky overenému dopravcovi. Pridajte vozidlo, ktoré chcete predať; skontrolujeme jeho údaje a po schválení môžete zverejniť inzerát. RAHTIS pripraví zmluvu o kúpe na splátky podľa lotyšského práva (nomaksas pirkums, Civillikums 2069.–2071. p.), splátkový kalendár a faktúry v mene predávajúceho; kupujúci platí priamo na váš účet.',
+    notAllowed:
+      'Vozidlá na splátky môže predávať každá overená lotyšská firma registrovaná v RAHTIS; kupujúcim je vždy overený lotyšský dopravca. Predaj vykonáva hlavný používateľ firmy.',
+    contract: 'Zmluva o kúpe na splátky (PDF, v lotyštine)',
+    nextSteps:
+      'Pred odovzdaním: podpísaná zmluva, zaplatená prvá faktúra, kupujúci zapísaný v CSDD ako držiteľ (turētājs), pričom vlastníkom (īpašnieks) zostáva predávajúci – žiadosť podáva predávajúci a kupujúci je prítomný alebo udelí písomné splnomocnenie (zmena sa zapíše do 5 dní); povinné zmluvné poistenie (OCTA) platné odo dňa odovzdania (čl. 7.1 zmluvy určuje, kto ho uzatvára; zo zákona zostáva povinnosť na vlastníkovi, ak poistka neexistuje) a predávajúci uvedený ako príjemca poistného plnenia v poistke KASKO. Pred komerčnou prepravou si kupujúci pre vozidlo zaobstará kópiu licencie Spoločenstva alebo licenčnú kartu (licences kartīte).',
+    invoiceNote:
+      'Faktúry sa zasielajú vo formáte PDF; funguje to, kým kupujúci prijíma elektronické faktúry. Od 1. januára 2028 musia byť faktúry medzi lotyšskými firmami štruktúrované e-faktúry: od tohto dátumu RAHTIS posiela iba platobné oznámenia a predávajúci vystavuje faktúry zo svojho účtovného systému.',
+    thresholdsText:
+      'Podľa lotyšského práva (Civillikums 2070. p.) môže predávajúci požadovať zrušenie zmluvy a vrátenie vozidla iba vtedy, ak boli zmeškané dva termíny platby a obe splátky sú stále nezaplatené; zmluva potom vyžaduje písomnú výzvu s lehotou najmenej 14 dní na zaplatenie. Jedna zmeškaná splátka – aj vysoká posledná splátka – dáva iba právo vymáhať dlžnú sumu.',
+    thresholdTitle: 'Dve splátky po splatnosti: {plate}',
+    threshold:
+      'Boli zmeškané dva termíny platby a obe splátky sú nezaplatené (Civillikums 2070. p., čl. 9.1 zmluvy). Ďalším krokom je písomná výzva, ktorá dá kupujúcemu najmenej 14 dní na zaplatenie. Až potom môžete požadovať zrušenie zmluvy a vrátenie vozidla. Vozidlo si nesmiete vziať sami: vracia sa dobrovoľne na základe odovzdávacieho protokolu alebo prostredníctvom súdu a prísažného súdneho exekútora (zvērināts tiesu izpildītājs). Imobilizér sa na vymáhanie platieb nepoužíva.',
+    checkRegister: 'Kupujúci je zapísaný v CSDD ako držiteľ (turētājs); vlastníkom (īpašnieks) zostáva predávajúci.',
+    checkInsurance: 'Povinné zmluvné poistenie (OCTA) platí odo dňa odovzdania a predávajúci je uvedený ako príjemca poistného plnenia v poistke KASKO.',
+    afterPaid:
+      'Vlastnícke právo prešlo na kupujúceho dňom poslednej platby. Do 5 dní dá predávajúci kupujúcemu písomné potvrdenie a urobí všetko potrebné, aby CSDD zapísala zmenu vlastníka.',
+    terminationHint:
+      'Zaznamenajte ukončenie, ak bola zmluva zrušená a vozidlo vám bolo vrátené (dobrovoľne alebo prostredníctvom súdu a prísažného súdneho exekútora), alebo ak ste sa s kupujúcim dohodli na ukončení predaja. Faktúry za splátky a upomienky sa zastavia. Tento krok nie je možné vrátiť.',
+    reasonRepossessed: 'Zmluva bola zrušená a vozidlo bolo vrátené predávajúcemu',
+    settlement:
+      'RAHTIS vyúčtovanie nepočíta ani nevykonáva. Vzájomné vyúčtovanie (savstarpējais norēķins) podľa Civillikums 2070. p. je povinné: predávajúcemu patrí náhrada za užívanie a za škodu, započítavajú sa všetky platby kupujúceho a prípadný prebytok sa vracia kupujúcemu. Strany ho vykonajú medzi sebou; spor rozhoduje súd. Doklady k DPH pri vrátení sa pripravujú s účtovníkom. Po vrátení predávajúci požiada CSDD o výmaz zápisu držiteľa.',
+  },
+  hu: {
+    intro:
+      'Adja el saját járművét részletre ellenőrzött fuvarozónak, vagy vásároljon járművet részletre. A RAHTIS elkészíti a lett jog szerinti részletvételi szerződést (nomaksas pirkums, Civillikums 2069.–2071. p.), a fizetési ütemtervet és a számlákat az eladó nevében; a vevő közvetlenül az eladó számlájára fizet.',
+    introSeller:
+      'Adjon el járművet részletre ellenőrzött fuvarozónak. Adja hozzá az eladni kívánt járművet; ellenőrizzük az adatait, és jóváhagyás után közzéteheti a hirdetést. A RAHTIS elkészíti a lett jog szerinti részletvételi szerződést (nomaksas pirkums, Civillikums 2069.–2071. p.), a fizetési ütemtervet és a számlákat az eladó nevében; a vevő közvetlenül az Ön számlájára fizet.',
+    notAllowed:
+      'Részletre bármely, a RAHTIS-ban regisztrált, ellenőrzött lett cég értékesíthet járművet; a vevő mindig ellenőrzött lett fuvarozó. Az eladást a cég fő felhasználója végzi.',
+    contract: 'Részletvételi szerződés (PDF, lett nyelven)',
+    nextSteps:
+      'Az átadás előtt: aláírt szerződés, kifizetett első számla, a vevő üzembentartóként (turētājs) bejegyezve a CSDD-nél, miközben a tulajdonos (īpašnieks) az eladó marad – a kérelmet az eladó nyújtja be, a vevő pedig jelen van vagy írásbeli meghatalmazást ad (a változást 5 napon belül bejegyzik); a kötelező gépjármű-felelősségbiztosítás (OCTA) az átadás napjától hatályos (a szerződés 7.1. pontja határozza meg, ki köti meg; jogszabály szerint kötvény hiányában a kötelezettség a tulajdonosé marad), és az eladó a kártérítés kedvezményezettjeként szerepel a KASKO kötvényen. Kereskedelmi fuvarozás előtt a vevő beszerzi a járműre a közösségi engedély másolatát vagy engedélykártyát (licences kartīte).',
+    invoiceNote:
+      'A számlákat PDF formátumban küldjük; ez addig működik, amíg a vevő elfogadja az elektronikus számlát. 2028. január 1-jétől a lett cégek közötti számláknak strukturált e-számlának kell lenniük: ettől az időponttól a RAHTIS csak fizetési értesítőket küld, a számlákat pedig az eladó saját könyvelési rendszeréből állítja ki.',
+    thresholdsText:
+      'A lett jog (Civillikums 2070. p.) szerint az eladó csak akkor kérheti a szerződés felbontását és a jármű visszaadását, ha két fizetési határidő elmulasztásra került, és mindkét részlet továbbra is kifizetetlen; a szerződés ekkor legalább 14 napos fizetési határidőt tartalmazó írásbeli felszólítást ír elő. Egyetlen elmulasztott részlet – még egy nagy összegű utolsó részlet is – csak a lejárt összeg behajtására jogosít.',
+    thresholdTitle: 'Két részlet lejárt: {plate}',
+    threshold:
+      'Két fizetési határidő elmulasztásra került, és mindkét részlet kifizetetlen (Civillikums 2070. p., a szerződés 9.1. pontja). A következő lépés egy írásbeli felszólítás, amely legalább 14 napot ad a vevőnek a fizetésre. Csak ezután kérheti a szerződés felbontását és a jármű visszaadását. A járművet nem veheti el saját maga: átadás-átvételi jegyzőkönyvvel önként adják vissza, vagy bíróság és felesküdött végrehajtó (zvērināts tiesu izpildītājs) útján. Az indításgátló nem használható követelésbehajtásra.',
+    checkRegister: 'A vevő üzembentartóként (turētājs) be van jegyezve a CSDD-nél; a tulajdonos (īpašnieks) az eladó marad.',
+    checkInsurance: 'A kötelező gépjármű-felelősségbiztosítás (OCTA) az átadás napjától hatályos, és az eladó a kártérítés kedvezményezettjeként szerepel a KASKO kötvényen.',
+    afterPaid:
+      'A tulajdonjog az utolsó fizetés napján átszállt a vevőre. Az eladó 5 napon belül írásbeli megerősítést ad a vevőnek, és megtesz mindent, ami szükséges ahhoz, hogy a CSDD bejegyezze a tulajdonosváltozást.',
+    terminationHint:
+      'Rögzítse, ha a szerződést felbontották, és a járművet visszaadták Önnek (önként vagy bíróság és felesküdött végrehajtó útján), vagy ha a vevővel megállapodtak az adásvétel megszüntetéséről. A részletszámlák és az emlékeztetők leállnak. A művelet nem vonható vissza.',
+    reasonRepossessed: 'A szerződést felbontották, és a járművet visszaadták az eladónak',
+    settlement:
+      'A RAHTIS az elszámolást nem számítja ki és nem végzi el. A Civillikums 2070. p. szerinti kölcsönös elszámolás (savstarpējais norēķins) kötelező: az eladót megilleti a használatért és a károkért járó kártalanítás, a vevő minden befizetését beszámítják, a többletet pedig visszafizetik a vevőnek. A felek egymás között végzik el; jogvita esetén a bíróság dönt. A visszaadás áfadokumentumait könyvelővel kell elkészíteni. A visszaadás után az eladó kéri a CSDD-től az üzembentartói bejegyzés törlését.',
+  },
 };

@@ -26,6 +26,7 @@ const CURRENCY_COUNTRY: Readonly<Record<string, string>> = {
   RON: 'RO',
   CZK: 'CZ',
   MKD: 'MK',
+  HUF: 'HU',
 };
 
 /** Страна, по ставке которой снимается НДС с чека. Неизвестна — null. */

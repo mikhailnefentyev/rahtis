@@ -864,7 +864,7 @@ export const fi = {
       'Omat asiakkaat ja suorat tilaukset, seurantalinkki asiakkaalle',
       'Rahtipörssi (tarjouspöytä) irtoperille, konteille ja pikakuljetuksille',
       'Maansiirto ja kippiautot: kuormat punnituksineen, siirtoasiakirjat, tunnit ja laskut työmaalta',
-      'Kuljettajan sovellus 15 kielellä, toimii ilman verkkoa',
+      'Kuljettajan sovellus 24 kielellä, toimii ilman verkkoa',
       'Työaika ja palkka-arvio (ei palkanlaskenta): kilometripalkka, prosentti keikasta, tuntipalkka, TES:n taulukot tai sovittu nettopalkka',
       'Sähköinen rahtikirja, kuvat ja allekirjoitus',
       'Kuljetuksen seuranta vaihe vaiheelta, myöhästymis- ja seisontahälytykset',
@@ -1439,7 +1439,7 @@ export const fi = {
       'Keikan jälkeen sovellus näyttää, paljonko siitä kertyi ja mihin kuukauden summa on noussut. Luvut ovat arvio kuljetusliikkeen valitsemasta mallista tai työehtosopimuksen taulukoista, eivät palkkalaskelma.',
     ai9: 'Kuljettajan oma kieli',
     ai9Text:
-      'Sovellus puhuu puhelimen kieltä: suomi, englanti, viro, venäjä, ruotsi, latvia, liettua, puola, norja, tanska, romania, saksa, hollanti ja ranska. Kielen voi myös valita itse profiilista.',
+      'Sovellus puhuu puhelimen kieltä: suomi, englanti, viro, venäjä, ruotsi, latvia, liettua, puola, norja, tanska, romania, saksa, hollanti, ranska, tšekki, espanja, italia, portugali, kreikka, bulgaria, kroatia, sloveeni, slovakki ja unkari. Kielen voi myös valita itse profiilista.',
 
     servicesEyebrow: 'Palvelu laajenee vaiheittain',
     /*

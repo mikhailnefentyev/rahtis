@@ -11,7 +11,7 @@ import { openInstallmentCountries } from '../installments/countries.ts';
 import { LAW_TEXTS } from '../installments/countryTexts/index.ts';
 import { SELLER_INVOICE_TEXTS } from '../installments/countryTexts/sellerInvoices.ts';
 
-const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro', 'nl', 'fr', 'cs'];
+const LOCALES = ['fi', 'en', 'sv', 'et', 'lv', 'lt', 'pl', 'de', 'ru', 'ro', 'nl', 'fr', 'cs', 'es', 'it', 'pt', 'el', 'bg', 'hr', 'sl', 'sk', 'hu'];
 
 /* Основной (финский) текст страницы — заглушка той же формы. */
 const base = {

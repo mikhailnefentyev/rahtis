@@ -854,7 +854,7 @@ export const cs = {
       'Vlastní zákazníci a přímé zakázky, sledovací odkaz pro zákazníka',
       'Burza nákladů pro výměny návěsů, kontejnery a expresní přepravu',
       'Zemní práce a sklápěče: vážené náklady, finské průvodní doklady k odpadu, hodiny a faktury ze stavby',
-      'Aplikace pro řidiče ve 15 jazycích, funguje i offline',
+      'Aplikace pro řidiče ve 24 jazycích, funguje i offline',
       'Pracovní doba a odhad mzdy (ne mzdové účetnictví): za kilometr, procento z hodnoty jízdy, hodinová sazba, tabulky finské kolektivní smlouvy (TES) nebo sjednaná čistá mzda',
       'Elektronický nákladní list (CMR), fotky a podpis',
       'Sledování jízdy krok za krokem s upozorněním na zpoždění a čekání',
@@ -1381,7 +1381,7 @@ export const cs = {
       'Po jízdě aplikace ukáže, kolik jízda vynesla a jak si stojí měsíc. Čísla jsou odhad podle modelu, který zvolil dopravce, nebo podle tabulek kolektivní smlouvy, ne výplatní páska.',
     ai9: 'Řidičův vlastní jazyk',
     ai9Text:
-      'Aplikace používá jazyk telefonu: finštinu, angličtinu, estonštinu, ruštinu, švédštinu, lotyštinu, litevštinu, polštinu, norštinu, dánštinu, rumunštinu, němčinu, nizozemštinu a francouzštinu. Jazyk si můžete zvolit i v profilu.',
+      'Aplikace používá jazyk telefonu: finštinu, angličtinu, estonštinu, ruštinu, švédštinu, lotyštinu, litevštinu, polštinu, norštinu, dánštinu, rumunštinu, němčinu, nizozemštinu, francouzštinu, češtinu, španělštinu, italštinu, portugalštinu, řečtinu, bulharštinu, chorvatštinu, slovinštinu, slovenštinu a maďarštinu. Jazyk si můžete zvolit i v profilu.',
 
     servicesEyebrow: 'Služba roste po etapách',
     servicesTitle: "Výměny návěsů, kontejnery, expres a sklápěče — vše v provozu",

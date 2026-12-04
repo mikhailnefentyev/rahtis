@@ -494,7 +494,322 @@ const cs: InstallmentCountryLandingCopy = {
   disclaimer: 'Kalkulačka je orientační a nenahrazuje daňové ani právní poradenství.',
 };
 
-export const INSTALLMENT_COUNTRY_LANDING: Record<Locale, InstallmentCountryLandingCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr, cs };
+/* Español (usted), 04.12.2026: traducción del inglés. */
+const es: InstallmentCountryLandingCopy = {
+  countryLabel: 'País de la venta',
+  countryApply: 'Mostrar',
+  lede:
+    'El transportista autónomo que se jubila obtiene un precio justo por su camión, y una nueva empresa de transporte puede empezar sin banco. La calculadora muestra los pagos, el importe que se paga antes de la entrega con IVA, los umbrales de impago del país del vendedor y qué ocurre si se dejan de pagar los plazos.',
+  thresholdsTitle: 'Umbrales de impago ({country})',
+  firstInvoiceHint: 'Entrada {down} + un importe igual al IVA de todo el precio {vat}. El camión se entrega una vez pagado.',
+  scenarioText:
+    'El comprador paga los primeros meses y deja de pagar. La tabla es una ilustración: el vendedor recupera el camión cuando se alcanza el umbral y el valor del camión se abona al comprador. Cuándo puede actuar el vendedor (tras el umbral de la ley o del contrato y, si el país lo exige, tras un plazo adicional por escrito) y cómo se hace la liquidación dependen de la ley del país del vendedor y del contrato.',
+  taxNote:
+    'El impuesto del vendedor por la venta depende del país y de la forma de la empresa, y la calculadora no lo calcula. Pida a su asesor fiscal que confirme el impuesto antes de cerrar el acuerdo.',
+  rateMax: 'Interés 0–{max} anual.',
+  how: {
+    contract:
+      'El contrato se formaliza por escrito conforme a la ley del país del vendedor y se firma antes de entregar el camión. El vendedor conserva la propiedad hasta que se paga todo el precio.',
+    first:
+      'La entrada y un importe igual al IVA de todo el precio se pagan antes de la entrega. Qué documento emite el vendedor por ello depende del país: vea las preguntas más abajo.',
+    register: 'La matriculación, el seguro y la autorización de transporte siguen las normas del país del vendedor: vea las preguntas más abajo.',
+    final: 'Una vez pagado todo, la propiedad pasa al comprador y el registro se actualiza según las normas del país: vea las preguntas más abajo.',
+  },
+  faq: {
+    lawQ: '¿Qué ley se aplica y qué prepara RAHTIS?',
+    thresholdQ: '¿Cuándo puede el vendedor resolver la venta o recuperar el camión?',
+    thresholdA:
+      'Solo cuando se alcanza el umbral de impago de la ley o del contrato (la calculadora de arriba lo muestra para esta operación) y, si el país lo exige, tras un plazo adicional por escrito. La liquidación la hacen las partes entre sí conforme a la ley del país y al contrato; RAHTIS no la realiza.',
+    beforeQ: '¿Qué hay que hacer antes de la entrega?',
+    invoicesQ: '¿Cómo se emiten las facturas?',
+    afterQ: '¿Qué ocurre cuando todo está pagado?',
+    taxQ: '¿Los plazos aplazan el impuesto del vendedor?',
+    taxA: 'Depende del país y de la forma de la empresa. Pregunte a su asesor fiscal en qué año tributa el precio y cómo se trata la amortización del camión.',
+  },
+  disclaimer: 'La calculadora es orientativa y no sustituye el asesoramiento fiscal ni jurídico.',
+};
+
+/* Italiano, 04.12.2026: traduzione dall’inglese. */
+const it: InstallmentCountryLandingCopy = {
+  countryLabel: 'Paese della vendita',
+  countryApply: 'Mostra',
+  lede:
+    'Un padroncino che chiude l’attività ottiene un prezzo equo per il camion, e una nuova impresa di trasporto può partire senza banca. Il calcolatore mostra le rate, l’importo dovuto prima della consegna con IVA, le soglie di ritardo del paese del venditore e cosa succede se i pagamenti si fermano.',
+  thresholdsTitle: 'Soglie di ritardo ({country})',
+  firstInvoiceHint: 'Anticipo {down} + un importo pari all’IVA sull’intero prezzo {vat}. Il camion viene consegnato una volta pagato.',
+  scenarioText:
+    'L’acquirente paga i primi mesi e poi smette. La tabella è un’illustrazione: il venditore riprende il camion una volta raggiunta la soglia, e il valore del camion viene accreditato all’acquirente. Quando il venditore può agire – dopo la soglia di legge o di contratto e, dove il paese lo richiede, dopo un termine aggiuntivo scritto – e come avviene la liquidazione dipendono dalla legge del paese del venditore e dal contratto.',
+  taxNote:
+    'L’imposta del venditore sulla vendita dipende dal paese e dalla forma giuridica dell’azienda, e il calcolatore non la calcola. Fatevi confermare l’imposta dal vostro commercialista prima di accordarvi.',
+  rateMax: 'Interesse 0–{max} all’anno.',
+  how: {
+    contract:
+      'Il contratto si stipula per iscritto secondo la legge del paese del venditore e si firma prima della consegna del camion. Il venditore resta proprietario finché l’intero prezzo non è pagato.',
+    first:
+      'L’anticipo e un importo pari all’IVA sull’intero prezzo si pagano prima della consegna. Quale documento emette il venditore dipende dal paese – vedere le domande qui sotto.',
+    register: 'Immatricolazione, assicurazione e licenza di trasporto seguono le regole del paese del venditore – vedere le domande qui sotto.',
+    final: 'Una volta pagato tutto, la proprietà passa all’acquirente e il registro viene aggiornato secondo le regole del paese – vedere le domande qui sotto.',
+  },
+  faq: {
+    lawQ: 'Si applica la legge di quale paese, e cosa prepara RAHTIS?',
+    thresholdQ: 'Quando può il venditore risolvere la vendita o riprendere il camion?',
+    thresholdA:
+      'Solo quando è raggiunta la soglia di ritardo di legge o di contratto – il calcolatore qui sopra la mostra per questo affare – e, dove il paese lo richiede, dopo un termine aggiuntivo scritto. La liquidazione avviene tra le parti secondo la legge del paese e il contratto; RAHTIS non la esegue.',
+    beforeQ: 'Cosa bisogna fare prima della consegna?',
+    invoicesQ: 'Come vengono emesse le fatture?',
+    afterQ: 'Cosa succede quando tutto è pagato?',
+    taxQ: 'Le rate rinviano l’imposta del venditore?',
+    taxA: 'Dipende dal paese e dalla forma giuridica dell’azienda. Chiedete al vostro commercialista in quale anno il prezzo è tassato e come viene trattato l’ammortamento del camion.',
+  },
+  disclaimer: 'Il calcolatore è indicativo e non sostituisce una consulenza fiscale o legale.',
+};
+
+/* Português europeu, 04.12.2026: tradução do inglês. */
+const pt: InstallmentCountryLandingCopy = {
+  countryLabel: 'País da venda',
+  countryApply: 'Mostrar',
+  lede:
+    'Um motorista por conta própria que se retira recebe um preço justo pelo camião, e uma nova transportadora pode começar sem banco. A calculadora mostra as prestações, o montante a pagar antes da entrega com IVA, os limites de atraso do país do vendedor e o que acontece se os pagamentos pararem.',
+  thresholdsTitle: 'Limites de atraso ({country})',
+  firstInvoiceHint: 'Entrada {down} + um montante igual ao IVA sobre o preço total {vat}. O camião é entregue depois de pago.',
+  scenarioText:
+    'O comprador paga os primeiros meses e para. A tabela é uma ilustração: o vendedor retoma o camião quando o limite é atingido, e o valor do camião é creditado ao comprador. Quando o vendedor pode agir – depois do limite da lei ou do contrato e, se o país o exigir, de um prazo adicional por escrito – e como se faz o acerto de contas seguem a lei do país do vendedor e o contrato.',
+  taxNote:
+    'O imposto do vendedor sobre a venda depende do país e da forma jurídica da empresa, e a calculadora não o calcula. Peça ao seu contabilista que confirme o imposto antes de fechar o acordo.',
+  rateMax: 'Juro de 0–{max} por ano.',
+  how: {
+    contract:
+      'O contrato é celebrado por escrito ao abrigo da lei do país do vendedor e assinado antes da entrega do camião. O vendedor mantém a propriedade até o preço total estar pago.',
+    first:
+      'A entrada e um montante igual ao IVA sobre o preço total são pagos antes da entrega. O documento que o vendedor emite para isso depende do país – ver as perguntas abaixo.',
+    register: 'O registo, o seguro e a licença de transporte seguem as regras do país do vendedor – ver as perguntas abaixo.',
+    final: 'Quando tudo estiver pago, a propriedade passa para o comprador e o registo é atualizado conforme as regras do país – ver as perguntas abaixo.',
+  },
+  faq: {
+    lawQ: 'A lei de que país se aplica e o que prepara o RAHTIS?',
+    thresholdQ: 'Quando pode o vendedor resolver a venda ou retomar o camião?',
+    thresholdA:
+      'Só quando o limite de atraso da lei ou do contrato é atingido – a calculadora acima mostra-o para este negócio – e, se o país o exigir, depois de um prazo adicional por escrito. O acerto de contas é feito entre as partes nos termos da lei do país e do contrato; o RAHTIS não o executa.',
+    beforeQ: 'O que é preciso fazer antes da entrega?',
+    invoicesQ: 'Como são emitidas as faturas?',
+    afterQ: 'O que acontece quando tudo estiver pago?',
+    taxQ: 'As prestações adiam o imposto do vendedor?',
+    taxA: 'Depende do país e da forma jurídica da empresa. Pergunte ao seu contabilista em que ano o preço é tributado e como é tratada a depreciação do camião.',
+  },
+  disclaimer: 'A calculadora é indicativa e não substitui aconselhamento fiscal ou jurídico.',
+};
+
+/* Ελληνικά (πληθυντικός ευγενείας), 04.12.2026: μετάφραση από τα αγγλικά. */
+const el: InstallmentCountryLandingCopy = {
+  countryLabel: 'Χώρα πώλησης',
+  countryApply: 'Εμφάνιση',
+  lede:
+    'Ένας ιδιοκτήτης-οδηγός που αποσύρεται παίρνει δίκαιη τιμή για το φορτηγό, και μια νέα μεταφορική εταιρεία μπορεί να ξεκινήσει χωρίς τράπεζα. Ο υπολογιστής δείχνει τις δόσεις, το ποσό που οφείλεται πριν από την παράδοση με ΦΠΑ, τα όρια καθυστέρησης της χώρας του πωλητή και τι γίνεται αν σταματήσουν οι πληρωμές.',
+  thresholdsTitle: 'Όρια καθυστέρησης ({country})',
+  firstInvoiceHint: 'Προκαταβολή {down} + ποσό ίσο με τον ΦΠΑ επί ολόκληρης της τιμής {vat}. Το φορτηγό παραδίδεται μόλις εξοφληθεί.',
+  scenarioText:
+    'Ο αγοραστής πληρώνει τους πρώτους μήνες και σταματά. Ο πίνακας είναι ενδεικτικός: ο πωλητής παίρνει πίσω το φορτηγό μόλις καλυφθεί το όριο, και η αξία του φορτηγού πιστώνεται στον αγοραστή. Πότε μπορεί να ενεργήσει ο πωλητής – μετά το όριο του νόμου ή της σύμβασης και, όπου το απαιτεί η χώρα, μετά από γραπτή πρόσθετη προθεσμία – και πώς γίνεται η εκκαθάριση ορίζονται από το δίκαιο της χώρας του πωλητή και τη σύμβαση.',
+  taxNote:
+    'Ο φόρος του πωλητή επί της πώλησης εξαρτάται από τη χώρα και τη νομική μορφή της εταιρείας, και ο υπολογιστής δεν τον υπολογίζει. Ζητήστε από τον λογιστή σας να επιβεβαιώσει τον φόρο πριν συμφωνήσετε.',
+  rateMax: 'Τόκος 0–{max} ετησίως.',
+  how: {
+    contract:
+      'Η σύμβαση συνάπτεται γραπτώς σύμφωνα με το δίκαιο της χώρας του πωλητή και υπογράφεται πριν από την παράδοση του φορτηγού. Ο πωλητής παραμένει κύριος μέχρι να εξοφληθεί ολόκληρη η τιμή.',
+    first:
+      'Η προκαταβολή και ποσό ίσο με τον ΦΠΑ επί ολόκληρης της τιμής καταβάλλονται πριν από την παράδοση. Ποιο παραστατικό εκδίδει ο πωλητής γι’ αυτό εξαρτάται από τη χώρα – δείτε τις ερωτήσεις παρακάτω.',
+    register: 'Η ταξινόμηση, η ασφάλιση και η άδεια μεταφορέα ακολουθούν τους κανόνες της χώρας του πωλητή – δείτε τις ερωτήσεις παρακάτω.',
+    final: 'Μόλις εξοφληθούν όλα, η κυριότητα περνά στον αγοραστή και το μητρώο ενημερώνεται όπως ορίζουν οι κανόνες της χώρας – δείτε τις ερωτήσεις παρακάτω.',
+  },
+  faq: {
+    lawQ: 'Ποιας χώρας το δίκαιο ισχύει και τι ετοιμάζει το RAHTIS;',
+    thresholdQ: 'Πότε μπορεί ο πωλητής να λύσει την πώληση ή να πάρει πίσω το φορτηγό;',
+    thresholdA:
+      'Μόνο όταν καλυφθεί το όριο καθυστέρησης του νόμου ή της σύμβασης – ο υπολογιστής παραπάνω το δείχνει για αυτή τη συναλλαγή – και, όπου το απαιτεί η χώρα, μετά από γραπτή πρόσθετη προθεσμία. Η εκκαθάριση γίνεται μεταξύ των μερών σύμφωνα με το δίκαιο της χώρας και τη σύμβαση· το RAHTIS δεν τη διενεργεί.',
+    beforeQ: 'Τι πρέπει να γίνει πριν από την παράδοση;',
+    invoicesQ: 'Πώς εκδίδονται τα τιμολόγια;',
+    afterQ: 'Τι γίνεται όταν εξοφληθούν όλα;',
+    taxQ: 'Οι δόσεις μεταθέτουν τον φόρο του πωλητή;',
+    taxA: 'Εξαρτάται από τη χώρα και τη νομική μορφή της εταιρείας. Ρωτήστε τον λογιστή σας σε ποιο έτος φορολογείται η τιμή και πώς αντιμετωπίζονται οι αποσβέσεις του φορτηγού.',
+  },
+  disclaimer: 'Ο υπολογιστής είναι ενδεικτικός και δεν αντικαθιστά φορολογική ή νομική συμβουλή.',
+};
+
+/* Български (учтива форма „вие“), 04.12.2026: превод от английски. */
+const bg: InstallmentCountryLandingCopy = {
+  countryLabel: 'Държава на продажбата',
+  countryApply: 'Покажи',
+  lede:
+    'Превозвач, който прекратява дейността си, получава справедлива цена за камиона, а нова транспортна фирма може да започне без банка. Калкулаторът показва вноските, сумата, дължима преди предаването, с ДДС, праговете на забава в държавата на продавача и какво става, ако плащанията спрат.',
+  thresholdsTitle: 'Прагове на забава ({country})',
+  firstInvoiceHint: 'Първоначална вноска {down} + сума, равна на ДДС върху цялата цена {vat}. Камионът се предава след плащането ѝ.',
+  scenarioText:
+    'Купувачът плаща първите месеци и спира. Таблицата е само илюстрация: продавачът си взема камиона обратно, щом прагът бъде достигнат, а стойността на камиона се приспада в полза на купувача. Кога продавачът може да действа – след прага по закон или по договор и, където държавата го изисква, след писмен допълнителен срок – и как се извършва уреждането на сметките, се определя от правото на държавата на продавача и от договора.',
+  taxNote:
+    'Данъкът на продавача от продажбата зависи от държавата и правната форма на фирмата и калкулаторът не го изчислява. Преди да се договорите, потвърдете данъка със своя счетоводител.',
+  rateMax: 'Лихва 0–{max} годишно.',
+  how: {
+    contract:
+      'Договорът се сключва писмено по правото на държавата на продавача и се подписва преди предаването на камиона. Продавачът остава собственик, докато не бъде платена цялата цена.',
+    first:
+      'Първоначалната вноска и сума, равна на ДДС върху цялата цена, се плащат преди предаването. Какъв документ издава продавачът за тях, зависи от държавата – вижте въпросите по-долу.',
+    register: 'Регистрацията, застраховката и лицензът за превоз следват правилата на държавата на продавача – вижте въпросите по-долу.',
+    final: 'След пълното плащане собствеността преминава към купувача и регистърът се актуализира според правилата на държавата – вижте въпросите по-долу.',
+  },
+  faq: {
+    lawQ: 'Правото на коя държава се прилага и какво подготвя RAHTIS?',
+    thresholdQ: 'Кога продавачът може да прекрати продажбата или да вземе камиона обратно?',
+    thresholdA:
+      'Само когато прагът на забава по закон или по договор е достигнат – калкулаторът по-горе го показва за тази сделка – и, където държавата го изисква, след писмен допълнителен срок. Уреждането на сметките се извършва между страните по правото на държавата и договора; RAHTIS не го извършва.',
+    beforeQ: 'Какво трябва да се направи преди предаването?',
+    invoicesQ: 'Как се издават фактурите?',
+    afterQ: 'Какво става, когато всичко е платено?',
+    taxQ: 'Отлагат ли вноските данъка на продавача?',
+    taxA: 'Зависи от държавата и правната форма на фирмата. Попитайте счетоводителя си в коя година се облага цената и как се третира амортизацията на камиона.',
+  },
+  disclaimer: 'Калкулаторът е ориентировъчен и не замества данъчна или правна консултация.',
+};
+
+/* Hrvatski (persiranje), 04.12.2026: prijevod s engleskog. */
+const hr: InstallmentCountryLandingCopy = {
+  countryLabel: 'Zemlja prodaje',
+  countryApply: 'Prikaži',
+  lede:
+    'Prijevoznik koji se povlači iz posla dobiva poštenu cijenu za kamion, a nova prijevoznička tvrtka može početi bez banke. Kalkulator prikazuje obroke, iznos koji dospijeva prije primopredaje s PDV-om, pragove kašnjenja u zemlji prodavatelja i što se događa ako plaćanja prestanu.',
+  thresholdsTitle: 'Pragovi kašnjenja ({country})',
+  firstInvoiceHint: 'Predujam {down} + iznos jednak PDV-u na cijelu cijenu {vat}. Kamion se predaje nakon što je plaćen.',
+  scenarioText:
+    'Kupac plati prve mjesece i prestane. Tablica je samo ilustracija: prodavatelj uzima kamion natrag čim je prag dosegnut, a vrijednost kamiona uračunava se u korist kupca. Kada prodavatelj smije postupiti – nakon praga iz zakona ili ugovora te, gdje to zemlja zahtijeva, nakon pisanog dodatnog roka – i kako se provodi obračun, uređuju pravo zemlje prodavatelja i ugovor.',
+  taxNote:
+    'Porez prodavatelja na prodaju ovisi o zemlji i pravnom obliku tvrtke, a kalkulator ga ne izračunava. Prije dogovora neka vam porez potvrdi vaš računovođa.',
+  rateMax: 'Kamata 0–{max} godišnje.',
+  how: {
+    contract:
+      'Ugovor se sklapa u pisanom obliku prema pravu zemlje prodavatelja i potpisuje prije primopredaje kamiona. Prodavatelj ostaje vlasnik dok cijela cijena ne bude plaćena.',
+    first:
+      'Predujam i iznos jednak PDV-u na cijelu cijenu plaćaju se prije primopredaje. Koju ispravu prodavatelj za to izdaje, ovisi o zemlji – pogledajte pitanja u nastavku.',
+    register: 'Registracija, osiguranje i licencija za prijevoz uređuju se pravilima zemlje prodavatelja – pogledajte pitanja u nastavku.',
+    final: 'Nakon potpune otplate vlasništvo prelazi na kupca, a registar se ažurira prema pravilima zemlje – pogledajte pitanja u nastavku.',
+  },
+  faq: {
+    lawQ: 'Pravo koje zemlje vrijedi i što priprema RAHTIS?',
+    thresholdQ: 'Kada prodavatelj smije raskinuti prodaju ili uzeti kamion natrag?',
+    thresholdA:
+      'Samo kada je dosegnut prag kašnjenja iz zakona ili ugovora – kalkulator iznad ga prikazuje za ovaj posao – te, gdje to zemlja zahtijeva, nakon pisanog dodatnog roka. Obračun provode stranke međusobno prema pravu zemlje i ugovoru; RAHTIS ga ne provodi.',
+    beforeQ: 'Što treba učiniti prije primopredaje?',
+    invoicesQ: 'Kako se izdaju računi?',
+    afterQ: 'Što se događa kada je sve plaćeno?',
+    taxQ: 'Odgađaju li obroci porez prodavatelja?',
+    taxA: 'Ovisi o zemlji i pravnom obliku tvrtke. Pitajte svog računovođu u kojoj se godini cijena oporezuje i kako se postupa s amortizacijom kamiona.',
+  },
+  disclaimer: 'Kalkulator je okviran i ne zamjenjuje porezni ni pravni savjet.',
+};
+
+/* Slovenščina (vikanje), 04.12.2026: prevod iz angleščine. */
+const sl: InstallmentCountryLandingCopy = {
+  countryLabel: 'Država prodaje',
+  countryApply: 'Prikaži',
+  lede:
+    'Prevoznik, ki se upokojuje, dobi za tovornjak pošteno ceno, novo prevozno podjetje pa lahko začne brez banke. Kalkulator prikaže obroke, znesek, ki zapade pred izročitvijo, z DDV, pragove zamude v državi prodajalca in kaj se zgodi, če plačila prenehajo.',
+  thresholdsTitle: 'Pragovi zamude ({country})',
+  firstInvoiceHint: 'Polog {down} + znesek v višini DDV od celotne cene {vat}. Tovornjak se izroči, ko je plačan.',
+  scenarioText:
+    'Kupec plača prve mesece in nato preneha. Tabela je le ponazoritev: prodajalec vzame tovornjak nazaj, ko je prag dosežen, vrednost tovornjaka pa se upošteva v dobro kupca. Kdaj sme prodajalec ukrepati – po pragu iz zakona ali pogodbe in, kjer to zahteva država, po pisnem dodatnem roku – in kako poteka poračun, določata pravo države prodajalca in pogodba.',
+  taxNote:
+    'Davek prodajalca od prodaje je odvisen od države in pravne oblike podjetja, kalkulator ga ne izračuna. Preden se dogovorite, naj vam davek potrdi vaš računovodja.',
+  rateMax: 'Obresti 0–{max} letno.',
+  how: {
+    contract:
+      'Pogodba se sklene v pisni obliki po pravu države prodajalca in podpiše pred izročitvijo tovornjaka. Prodajalec ostane lastnik, dokler ni plačana celotna cena.',
+    first:
+      'Polog in znesek v višini DDV od celotne cene se plačata pred izročitvijo. Kateri dokument zanju izda prodajalec, je odvisno od države – glejte vprašanja spodaj.',
+    register: 'Registracija, zavarovanje in licenca za prevoz sledijo pravilom države prodajalca – glejte vprašanja spodaj.',
+    final: 'Ko je vse plačano, lastništvo preide na kupca in register se posodobi po pravilih države – glejte vprašanja spodaj.',
+  },
+  faq: {
+    lawQ: 'Pravo katere države velja in kaj pripravi RAHTIS?',
+    thresholdQ: 'Kdaj lahko prodajalec odstopi od prodaje ali vzame tovornjak nazaj?',
+    thresholdA:
+      'Samo ko je dosežen prag zamude iz zakona ali pogodbe – kalkulator zgoraj ga prikaže za ta posel – in, kjer to zahteva država, po pisnem dodatnem roku. Poračun izvedeta stranki med seboj po pravu države in pogodbi; RAHTIS ga ne izvaja.',
+    beforeQ: 'Kaj je treba urediti pred izročitvijo?',
+    invoicesQ: 'Kako se izdajajo računi?',
+    afterQ: 'Kaj se zgodi, ko je vse plačano?',
+    taxQ: 'Ali obroki odložijo davek prodajalca?',
+    taxA: 'Odvisno od države in pravne oblike podjetja. Vprašajte svojega računovodjo, v katerem letu se cena obdavči in kako se obravnava amortizacija tovornjaka.',
+  },
+  disclaimer: 'Kalkulator je okviren in ne nadomešča davčnega ali pravnega svetovanja.',
+};
+
+/* Slovenčina (vykanie), 04.12.2026: preklad z angličtiny. */
+const sk: InstallmentCountryLandingCopy = {
+  countryLabel: 'Krajina predaja',
+  countryApply: 'Zobraziť',
+  lede:
+    'Dopravca, ktorý končí s podnikaním, dostane za vozidlo férovú cenu a nová dopravná firma môže začať bez banky. Kalkulačka ukáže splátky, sumu splatnú pred odovzdaním vrátane DPH, limity omeškania v krajine predávajúceho a čo sa stane, keď platby prestanú.',
+  thresholdsTitle: 'Limity omeškania ({country})',
+  firstInvoiceHint: 'Akontácia {down} + suma vo výške DPH z celej ceny {vat}. Vozidlo sa odovzdá po jej zaplatení.',
+  scenarioText:
+    'Kupujúci zaplatí prvé mesiace a potom prestane. Tabuľka je len ilustrácia: predávajúci si vozidlo vezme späť, keď je limit splnený, a hodnota vozidla sa započíta v prospech kupujúceho. Kedy smie predávajúci konať – po splnení limitu zo zákona alebo zo zmluvy a tam, kde to krajina vyžaduje, po písomnej dodatočnej lehote – a ako prebehne vyrovnanie, sa riadi právom krajiny predávajúceho a zmluvou.',
+  taxNote:
+    'Daň predávajúceho z predaja závisí od krajiny a právnej formy firmy a kalkulačka ju nepočíta. Skôr než sa dohodnete, nechajte si daň potvrdiť od svojho účtovníka.',
+  rateMax: 'Úrok 0–{max} ročne.',
+  how: {
+    contract:
+      'Zmluva sa uzatvára písomne podľa práva krajiny predávajúceho a podpisuje sa pred odovzdaním vozidla. Predávajúci zostáva vlastníkom, kým nie je zaplatená celá cena.',
+    first:
+      'Akontácia a suma vo výške DPH z celej ceny sa platia pred odovzdaním. Aký doklad na ne predávajúci vystaví, závisí od krajiny – pozrite otázky nižšie.',
+    register: 'Evidencia vozidla, poistenie a licencia na cestnú dopravu sa riadia pravidlami krajiny predávajúceho – pozrite otázky nižšie.',
+    final: 'Po úplnom zaplatení prechádza vlastníctvo na kupujúceho a register sa aktualizuje podľa pravidiel danej krajiny – pozrite otázky nižšie.',
+  },
+  faq: {
+    lawQ: 'Právo ktorej krajiny platí a čo RAHTIS pripraví?',
+    thresholdQ: 'Kedy môže predávajúci od predaja odstúpiť alebo si vozidlo vziať späť?',
+    thresholdA:
+      'Len keď je splnený limit omeškania zo zákona alebo zo zmluvy – kalkulačka vyššie ho pre tento obchod ukazuje – a tam, kde to krajina vyžaduje, po písomnej dodatočnej lehote. Vyrovnanie robia strany medzi sebou podľa práva krajiny a zmluvy; RAHTIS ho nevykonáva.',
+    beforeQ: 'Čo treba urobiť pred odovzdaním?',
+    invoicesQ: 'Ako sa vystavujú faktúry?',
+    afterQ: 'Čo sa stane po úplnom zaplatení?',
+    taxQ: 'Odkladajú splátky daň predávajúceho?',
+    taxA: 'Závisí to od krajiny a právnej formy firmy. Opýtajte sa svojho účtovníka, v ktorom roku sa cena zdaňuje a ako sa zaobchádza s odpismi vozidla.',
+  },
+  disclaimer: 'Kalkulačka je orientačná a nenahrádza daňové ani právne poradenstvo.',
+};
+
+/* Magyar (magázó), 04.12.2026: fordítás angolból. */
+const hu: InstallmentCountryLandingCopy = {
+  countryLabel: 'Az eladás országa',
+  countryApply: 'Megjelenítés',
+  lede:
+    'A visszavonuló egyéni fuvarozó tisztességes árat kap a teherautóért, egy új fuvarozó cég pedig bank nélkül indulhat. A kalkulátor megmutatja a részleteket, az átadás előtt fizetendő összeget áfával, az eladó országának késedelmi küszöbeit, és hogy mi történik, ha a fizetések elmaradnak.',
+  thresholdsTitle: 'Késedelmi küszöbök ({country})',
+  firstInvoiceHint: 'Előleg {down} + a teljes ár áfájával egyező összeg {vat}. A teherautót a kifizetése után adják át.',
+  scenarioText:
+    'A vevő kifizeti az első hónapokat, majd abbahagyja. A táblázat csak szemléltetés: az eladó a küszöb teljesülésekor visszaveszi a teherautót, és annak értékét a vevő javára jóváírják. Hogy az eladó mikor léphet – a törvényi vagy szerződéses küszöb után, és ahol az ország előírja, írásbeli póthatáridő után –, és hogyan történik az elszámolás, azt az eladó országának joga és a szerződés határozza meg.',
+  taxNote:
+    'Az eladó adója az eladás után az országtól és a cég formájától függ, a kalkulátor nem számolja ki. Mielőtt megállapodnak, erősíttesse meg az adót a könyvelőjével.',
+  rateMax: 'Kamat évi 0–{max}.',
+  how: {
+    contract:
+      'A szerződést írásban, az eladó országának joga szerint kötik, és a teherautó átadása előtt írják alá. A teljes vételár kifizetéséig az eladó marad a tulajdonos.',
+    first:
+      'Az előleget és a teljes ár áfájával egyező összeget az átadás előtt kell kifizetni. Hogy az eladó milyen bizonylatot állít ki róla, az országtól függ – lásd az alábbi kérdéseket.',
+    register: 'A forgalmi nyilvántartásra, a biztosításra és a közúti árufuvarozói engedélyre az eladó országának szabályai vonatkoznak – lásd az alábbi kérdéseket.',
+    final: 'A teljes kifizetés után a tulajdonjog a vevőre száll, és a nyilvántartást az ország szabályai szerint frissítik – lásd az alábbi kérdéseket.',
+  },
+  faq: {
+    lawQ: 'Melyik ország joga az irányadó, és mit készít elő a RAHTIS?',
+    thresholdQ: 'Mikor állhat el az eladó az adásvételtől, vagy mikor veheti vissza a teherautót?',
+    thresholdA:
+      'Csak akkor, ha a törvényi vagy szerződéses késedelmi küszöb teljesül – a fenti kalkulátor megmutatja ennél az ügyletnél –, és ahol az ország előírja, írásbeli póthatáridő után. Az elszámolást a felek egymás között végzik az ország joga és a szerződés szerint; a RAHTIS nem végzi el.',
+    beforeQ: 'Mit kell elintézni az átadás előtt?',
+    invoicesQ: 'Hogyan állítják ki a számlákat?',
+    afterQ: 'Mi történik a teljes kifizetés után?',
+    taxQ: 'Elhalasztja a részletfizetés az eladó adóját?',
+    taxA: 'Az országtól és a cég formájától függ. Kérdezze meg könyvelőjét, melyik évben adózik a vételár, és hogyan kezelik a teherautó értékcsökkenését.',
+  },
+  disclaimer: 'A kalkulátor tájékoztató jellegű, és nem helyettesíti az adó- vagy jogi tanácsadást.',
+};
+
+export const INSTALLMENT_COUNTRY_LANDING: Record<Locale, InstallmentCountryLandingCopy> = { fi, en, sv, et, lv, lt, pl, de, ru, ro, nl, fr, cs, es, it, pt, el, bg, hr, sl, sk, hu };
 
 export function installmentCountryLandingCopy(locale: string): InstallmentCountryLandingCopy {
   return INSTALLMENT_COUNTRY_LANDING[locale as Locale] ?? en;

@@ -551,7 +551,7 @@ export function openApi(serverUrl: string) {
             currency: {
               enum: [...CURRENCIES],
               example: 'EUR',
-              description: 'Currency of the order rate: EUR, or the working currency of a direct order (SEK, NOK, DKK, PLN, RON, CZK, MKD).',
+              description: 'Currency of the order rate: EUR, or the working currency of a direct order (SEK, NOK, DKK, PLN, RON, CZK, MKD, HUF).',
             },
             vat_included: { const: false },
           },

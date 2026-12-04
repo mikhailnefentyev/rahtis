@@ -17,6 +17,15 @@ export const EMERGENCY_TEXT = {
   fr: ['Le service ne répond pas pour le moment', 'Vos données de transport sont en sécurité. Réessayez dans un instant.', 'Réessayer'],
   ro: ['Serviciul nu răspunde momentan', 'Datele transporturilor sunt în siguranță. Încercați din nou peste câteva momente.', 'Încercați din nou'],
   cs: ['Služba teď neodpovídá', 'Údaje o vašich přepravách jsou v bezpečí. Zkuste to prosím za chvíli znovu.', 'Zkusit znovu'],
+  es: ['El servicio no responde en este momento', 'Los datos de sus transportes están a salvo. Inténtelo de nuevo en unos instantes.', 'Reintentar'],
+  it: ['Il servizio al momento non risponde', 'I dati dei vostri trasporti sono al sicuro. Riprovate tra qualche istante.', 'Riprova'],
+  pt: ['O serviço não está a responder neste momento', 'Os dados dos seus transportes estão seguros. Tente novamente dentro de instantes.', 'Tentar novamente'],
+  el: ['Η υπηρεσία δεν αποκρίνεται αυτή τη στιγμή', 'Τα δεδομένα των μεταφορών σας είναι ασφαλή. Δοκιμάστε ξανά σε λίγο.', 'Δοκιμάστε ξανά'],
+  bg: ['Услугата не отговаря в момента', 'Данните за вашите превози са запазени. Опитайте отново след малко.', 'Опитайте отново'],
+  hr: ['Usluga trenutačno ne odgovara', 'Podaci o vašim prijevozima su sigurni. Pokušajte ponovno za nekoliko trenutaka.', 'Pokušajte ponovno'],
+  sl: ['Storitev se trenutno ne odziva', 'Podatki o vaših prevozih so varni. Poskusite znova čez nekaj trenutkov.', 'Poskusi znova'],
+  sk: ['Služba momentálne neodpovedá', 'Údaje o vašich prepravách sú v bezpečí. Skúste to znova o chvíľu.', 'Skúsiť znova'],
+  hu: ['A szolgáltatás jelenleg nem válaszol', 'A fuvarok adatai biztonságban vannak. Kérjük, próbálja újra néhány perc múlva.', 'Újrapróbálás'],
 } as const;
 
 export type EmergencyLang = keyof typeof EMERGENCY_TEXT;

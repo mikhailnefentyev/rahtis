@@ -78,7 +78,8 @@ export async function saveSiteJobAction(_previous: SiteJobState, formData: FormD
   const buffer = Number.parseInt(String(formData.get('buffer_minutes') ?? '30'), 10);
   const termDays = Number.parseInt(String(formData.get('payment_term_days') ?? ''), 10);
 
-  if (!name || !customer || !PRICING.includes(pricing) || !isMaterialCode(material) || rateCents === null || rateCents > 10_000_000) {
+  /* Предел — как site_jobs_rate (под форинт — 20261213100200_huf_limits). */
+  if (!name || !customer || !PRICING.includes(pricing) || !isMaterialCode(material) || rateCents === null || rateCents > 1_000_000_000) {
     return { error: t.validation.required, done: false };
   }
 

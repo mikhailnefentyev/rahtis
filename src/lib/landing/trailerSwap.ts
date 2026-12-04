@@ -17,7 +17,7 @@ import type { LandingCopy } from "./types";
 const fi: LandingCopy = {
   metaTitle: "Perävaunun vaihto satamissa: keikat, kuskit, kalusto",
   metaDescription:
-    "Irtoperien vaihtoon: satamien keikat tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 15 kielellä ja rahtikirjat. Ensimmäinen auto maksutta.",
+    "Irtoperien vaihtoon: satamien keikat tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 24 kielellä ja rahtikirjat. Ensimmäinen auto maksutta.",
   eyebrow: "Perävaunun vaihto satamissa",
   title: "Irtoperät satamasta asiakkaalle ilman paperisotaa",
   lede: "Ota vaihtokeikat tarjouspöydältä satamista kuten Vuosaari, Muuga, Kapellskär, Travemünde ja Gdynia, aja omien asiakkaiden keikat ja pidä autot, kuskit ja paperit samassa paikassa. Keikoista ei peritä prosenttia.",
@@ -57,8 +57,8 @@ const fi: LandingCopy = {
       text: "Lisää asiakkaan keikka omalle autolle tai anna asiakkaan tilata suoraan autollesi. Tilaussähköpostista tulee luonnos tilauksessa mainitulle autolle. Koko hinta on sinun.",
     },
     {
-      title: "Kuljettajan sovellus 15 kielellä",
-      text: "Suomi, englanti, ruotsi, norja, tanska, viro, latvia, liettua, puola, venäjä, romania, saksa, hollanti ja ranska. Pysähdykset, saapuminen, kuvat, allekirjoitus ja rahtikirjaskanneri – myös ilman verkkoa.",
+      title: "Kuljettajan sovellus 24 kielellä",
+      text: "Suomi, englanti, ruotsi, norja, tanska, viro, latvia, liettua, puola, venäjä, romania, saksa, hollanti, ranska, tšekki, espanja, italia, portugali, kreikka, bulgaria, kroatia, sloveeni, slovakki ja unkari. Pysähdykset, saapuminen, kuvat, allekirjoitus ja rahtikirjaskanneri – myös ilman verkkoa.",
     },
     {
       title: "Perävaunut ja yhdistelmät",
@@ -88,7 +88,7 @@ const fi: LandingCopy = {
     },
     {
       q: "Millä kielellä kuski käyttää sovellusta?",
-      a: "Omallaan: sovellus toimii 15 kielellä, ja keikan viestit käännetään automaattisesti kuskin kielelle.",
+      a: "Omallaan: sovellus toimii 24 kielellä, ja keikan viestit käännetään automaattisesti kuskin kielelle.",
     },
     {
       q: "Toimiiko sovellus satamassa ilman verkkoa?",
@@ -109,7 +109,7 @@ const fi: LandingCopy = {
   teaserEyebrow: "Perävaunun vaihto",
   teaserTitle: "Irtoperät satamissa",
   teaserText:
-    "Vaihtokeikat satamista tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 15 kielellä rahtikirjaskannerilla, yhdistelmät ja työajat. Ei prosenttia keikoista.",
+    "Vaihtokeikat satamista tarjouspöydältä, omat asiakkaat, kuljettajan sovellus 24 kielellä rahtikirjaskannerilla, yhdistelmät ja työajat. Ei prosenttia keikoista.",
   teaserCta: "Lue lisää",
   footerLink: "Perävaunun vaihto satamissa",
   serviceType: "Kuljetusliikkeen työalusta perävaunujen vaihtoon",
@@ -117,7 +117,7 @@ const fi: LandingCopy = {
     "Keikat satamista ja alueelta tarjouspöydältä",
     "Omien asiakkaiden keikat ja seurantalinkki asiakkaalle",
     "Tilausluonnos sähköpostista rekisterinumeron mukaiselle autolle",
-    "Kuljettajan sovellus 15 kielellä: pysähdykset, kuvat, allekirjoitus, rahtikirjaskanneri, toimii ilman verkkoa",
+    "Kuljettajan sovellus 24 kielellä: pysähdykset, kuvat, allekirjoitus, rahtikirjaskanneri, toimii ilman verkkoa",
     "Perävaunut, yhdistelmät ja suurimmat sallitut massat maittain",
     "GPS- ja polttoaineintegraatiot",
     "Työaika, palkka ja auton kannattavuus",
@@ -127,7 +127,7 @@ const fi: LandingCopy = {
 const en: LandingCopy = {
   metaTitle: "Trailer swaps in ports: jobs, drivers, fleet",
   metaDescription:
-    "For trailer-swap carriers: port jobs from the load board, your own customers, a driver app in 15 languages, CMR notes and combinations. First truck free.",
+    "For trailer-swap carriers: port jobs from the load board, your own customers, a driver app in 24 languages, CMR notes and combinations. First truck free.",
   eyebrow: "Trailer swaps in ports",
   title: "Trailers from port to customer, without the paperwork",
   lede: "Take swap jobs from the load board in ports such as Vuosaari, Muuga, Kapellskär, Travemünde and Gdynia, run your own customers’ jobs and keep trucks, drivers and papers in one place. No percentage on any job.",
@@ -167,8 +167,8 @@ const en: LandingCopy = {
       text: "Add a customer’s job to your own truck, or let the customer order straight to it. An order e-mail becomes a draft for the truck named in the order. The whole price is yours.",
     },
     {
-      title: "Driver app in 15 languages",
-      text: "Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch and French. Stops, arrival, photos, signature and a CMR scanner – also offline.",
+      title: "Driver app in 24 languages",
+      text: "Finnish, English, Swedish, Norwegian, Danish, Estonian, Latvian, Lithuanian, Polish, Russian, Romanian, German, Dutch, French, Czech, Spanish, Italian, Portuguese, Greek, Bulgarian, Croatian, Slovenian, Slovak and Hungarian. Stops, arrival, photos, signature and a CMR scanner – also offline.",
     },
     {
       title: "Trailers and combinations",
@@ -198,7 +198,7 @@ const en: LandingCopy = {
     },
     {
       q: "What language does the driver use?",
-      a: "Their own: the app works in 15 languages, and messages on the job are translated into the driver’s language automatically.",
+      a: "Their own: the app works in 24 languages, and messages on the job are translated into the driver’s language automatically.",
     },
     {
       q: "Does the app work in the port without a connection?",
@@ -219,7 +219,7 @@ const en: LandingCopy = {
   teaserEyebrow: "Trailer swaps",
   teaserTitle: "Trailer swaps in ports",
   teaserText:
-    "Port swap jobs from the load board, your own customers, a driver app in 15 languages with a CMR scanner, combinations and working time. No percentage on jobs.",
+    "Port swap jobs from the load board, your own customers, a driver app in 24 languages with a CMR scanner, combinations and working time. No percentage on jobs.",
   teaserCta: "Read more",
   footerLink: "Trailer swaps in ports",
   serviceType: "Carrier platform for trailer swaps",
@@ -227,7 +227,7 @@ const en: LandingCopy = {
     "Load-board jobs in ports and near your trucks",
     "Own customers’ jobs and a tracking link for the customer",
     "Order draft from e-mail for the truck named by its registration plate",
-    "Driver app in 15 languages: stops, photos, signature, CMR scanner, works offline",
+    "Driver app in 24 languages: stops, photos, signature, CMR scanner, works offline",
     "Trailers, combinations and maximum weights by country",
     "GPS and fuel integrations",
     "Working time, driver pay and profit per truck",
@@ -237,7 +237,7 @@ const en: LandingCopy = {
 const sv: LandingCopy = {
   metaTitle: "Trailerbyten i hamnar: uppdrag, förare, fordon",
   metaDescription:
-    "För trailerbyten: hamnuppdrag från lastbörsen, egna kunder, förarapp på 15 språk och fraktsedlar. Första bilen gratis.",
+    "För trailerbyten: hamnuppdrag från lastbörsen, egna kunder, förarapp på 24 språk och fraktsedlar. Första bilen gratis.",
   eyebrow: "Trailerbyten i hamnar",
   title: "Trailrar från hamn till kund utan pappersexercis",
   lede: "Ta trailerbyten från lastbörsen i hamnar som Nordsjö (Vuosaari), Muuga, Kapellskär, Travemünde och Gdynia, kör dina egna kunders uppdrag och håll bilar, förare och papper på ett ställe. Ingen procentavgift på uppdragen.",
@@ -277,8 +277,8 @@ const sv: LandingCopy = {
       text: "Lägg in kundens uppdrag på din egen bil eller låt kunden beställa direkt till den. Ett ordermejl blir ett utkast för den bil som nämns i ordern. Hela priset är ditt.",
     },
     {
-      title: "Förarapp på 15 språk",
-      text: "Finska, engelska, svenska, norska, danska, estniska, lettiska, litauiska, polska, ryska, rumänska, tyska, nederländska och franska. Stopp, ankomst, foton, signatur och fraktsedelsskanner – även utan nät.",
+      title: "Förarapp på 24 språk",
+      text: "Finska, engelska, svenska, norska, danska, estniska, lettiska, litauiska, polska, ryska, rumänska, tyska, nederländska, franska, tjeckiska, spanska, italienska, portugisiska, grekiska, bulgariska, kroatiska, slovenska, slovakiska och ungerska. Stopp, ankomst, foton, signatur och fraktsedelsskanner – även utan nät.",
     },
     {
       title: "Trailrar och ekipage",
@@ -308,7 +308,7 @@ const sv: LandingCopy = {
     },
     {
       q: "Vilket språk använder föraren i appen?",
-      a: "Sitt eget: appen finns på 15 språk, och meddelanden i uppdraget översätts automatiskt till förarens språk.",
+      a: "Sitt eget: appen finns på 24 språk, och meddelanden i uppdraget översätts automatiskt till förarens språk.",
     },
     {
       q: "Fungerar appen i hamnen utan nät?",
@@ -329,7 +329,7 @@ const sv: LandingCopy = {
   teaserEyebrow: "Trailerbyten",
   teaserTitle: "Trailerbyten i hamnar",
   teaserText:
-    "Trailerbyten i hamnar från lastbörsen, egna kunder, förarapp på 15 språk med fraktsedelsskanner, ekipage och arbetstid. Ingen procentavgift på uppdragen.",
+    "Trailerbyten i hamnar från lastbörsen, egna kunder, förarapp på 24 språk med fraktsedelsskanner, ekipage och arbetstid. Ingen procentavgift på uppdragen.",
   teaserCta: "Läs mer",
   footerLink: "Trailerbyten i hamnar",
   serviceType: "Driftplattform för åkerier med trailerbyten",
@@ -337,7 +337,7 @@ const sv: LandingCopy = {
     "Uppdrag i hamnar och i området från lastbörsen",
     "Egna kunders uppdrag och spårningslänk till kunden",
     "Orderutkast från e-post till bilen med angivet registreringsnummer",
-    "Förarapp på 15 språk: stopp, foton, signatur, fraktsedelsskanner, fungerar utan nät",
+    "Förarapp på 24 språk: stopp, foton, signatur, fraktsedelsskanner, fungerar utan nät",
     "Trailrar, ekipage och högsta tillåtna bruttovikt per land",
     "GPS- och bränsleintegrationer",
     "Arbetstid, lön och bilens lönsamhet",
@@ -347,7 +347,7 @@ const sv: LandingCopy = {
 const et: LandingCopy = {
   metaTitle: "Haagisevahetus sadamates: veod, juhid, autopark",
   metaDescription:
-    "Haagisevahetuseks: sadamavedud veobörsilt, omad kliendid, juhi rakendus 15 keeles ja veoselehed. Esimene auto tasuta.",
+    "Haagisevahetuseks: sadamavedud veobörsilt, omad kliendid, juhi rakendus 24 keeles ja veoselehed. Esimene auto tasuta.",
   eyebrow: "Haagisevahetus sadamates",
   title: "Haagised sadamast kliendini ilma paberimajanduseta",
   lede: "Võta veobörsilt haagisevahetusi sellistest sadamatest nagu Vuosaari, Muuga, Kapellskär, Travemünde ja Gdynia, sõida oma klientide vedusid ning hoia autod, juhid ja paberid ühes kohas. Vedudelt protsenti ei võeta.",
@@ -387,8 +387,8 @@ const et: LandingCopy = {
       text: "Lisa kliendi vedu oma autole või lase kliendil tellida otse sinu autole. Tellimuse e-kirjast saab mustand tellimuses nimetatud autole. Kogu hind jääb sulle.",
     },
     {
-      title: "Juhi rakendus 15 keeles",
-      text: "Soome, inglise, rootsi, norra, taani, eesti, läti, leedu, poola, vene, rumeenia, saksa, hollandi ja prantsuse keel. Peatused, saabumine, fotod, allkiri ja veoselehe skanner – ka ilma võrguta.",
+      title: "Juhi rakendus 24 keeles",
+      text: "Soome, inglise, rootsi, norra, taani, eesti, läti, leedu, poola, vene, rumeenia, saksa, hollandi, prantsuse, tšehhi, hispaania, itaalia, portugali, kreeka, bulgaaria, horvaadi, sloveeni, slovaki ja ungari keel. Peatused, saabumine, fotod, allkiri ja veoselehe skanner – ka ilma võrguta.",
     },
     {
       title: "Haagised ja autorongid",
@@ -418,7 +418,7 @@ const et: LandingCopy = {
     },
     {
       q: "Mis keeles juht rakendust kasutab?",
-      a: "Oma keeles: rakendus töötab 15 keeles ja veo sõnumid tõlgitakse automaatselt juhi keelde.",
+      a: "Oma keeles: rakendus töötab 24 keeles ja veo sõnumid tõlgitakse automaatselt juhi keelde.",
     },
     {
       q: "Kas rakendus töötab sadamas ilma võrguta?",
@@ -439,7 +439,7 @@ const et: LandingCopy = {
   teaserEyebrow: "Haagisevahetus",
   teaserTitle: "Haagised sadamates",
   teaserText:
-    "Haagisevahetused sadamatest veobörsilt, omad kliendid, juhi rakendus 15 keeles koos veoselehe skanneriga, autorongid ja tööajad. Vedudelt protsenti ei võeta.",
+    "Haagisevahetused sadamatest veobörsilt, omad kliendid, juhi rakendus 24 keeles koos veoselehe skanneriga, autorongid ja tööajad. Vedudelt protsenti ei võeta.",
   teaserCta: "Loe edasi",
   footerLink: "Haagisevahetus sadamates",
   serviceType: "Vedaja tööplatvorm haagisevahetuseks",
@@ -447,7 +447,7 @@ const et: LandingCopy = {
     "Veod sadamatest ja piirkonnast veobörsilt",
     "Oma klientide veod ja jälgimislink kliendile",
     "Tellimuse mustand e-kirjast registreerimisnumbri järgi valitud autole",
-    "Juhi rakendus 15 keeles: peatused, fotod, allkiri, veoselehe skanner, töötab ilma võrguta",
+    "Juhi rakendus 24 keeles: peatused, fotod, allkiri, veoselehe skanner, töötab ilma võrguta",
     "Haagised, autorongid ja suurimad lubatud täismassid riigiti",
     "GPS- ja kütuseliidesed",
     "Tööaeg, palk ja auto tasuvus",
@@ -457,7 +457,7 @@ const et: LandingCopy = {
 const lv: LandingCopy = {
   metaTitle: "Piekabju maiņa ostās: reisi, vadītāji, autoparks",
   metaDescription:
-    "Piekabju maiņai: ostu reisi no kravu biržas, savi klienti, vadītāja lietotne 15 valodās un CMR pavadzīmes. Pirmais auto bez maksas.",
+    "Piekabju maiņai: ostu reisi no kravu biržas, savi klienti, vadītāja lietotne 24 valodās un CMR pavadzīmes. Pirmais auto bez maksas.",
   eyebrow: "Piekabju maiņa ostās",
   title: "Puspiekabes no ostas līdz klientam bez papīru kalniem",
   lede: "Ņemiet maiņas reisus no kravu biržas tādās ostās kā Vuosāri, Mūga, Kapelšēra, Travemünde un Gdiņa, veiciet savu klientu reisus un turiet auto, vadītājus un dokumentus vienuviet. Nekādu procentu no reisiem.",
@@ -497,8 +497,8 @@ const lv: LandingCopy = {
       text: "Pievienojiet klienta reisu savam auto vai ļaujiet klientam pasūtīt tieši jūsu auto. No pasūtījuma e-pasta top melnraksts pasūtījumā norādītajam auto. Visa cena ir jūsu.",
     },
     {
-      title: "Vadītāja lietotne 15 valodās",
-      text: "Somu, angļu, zviedru, norvēģu, dāņu, igauņu, latviešu, lietuviešu, poļu, krievu, rumāņu, vācu, nīderlandiešu un franču. Pieturas, ierašanās, foto, paraksts un CMR skeneris – arī bez interneta.",
+      title: "Vadītāja lietotne 24 valodās",
+      text: "Somu, angļu, zviedru, norvēģu, dāņu, igauņu, latviešu, lietuviešu, poļu, krievu, rumāņu, vācu, nīderlandiešu, franču, čehu, spāņu, itāļu, portugāļu, grieķu, bulgāru, horvātu, slovēņu, slovāku un ungāru. Pieturas, ierašanās, foto, paraksts un CMR skeneris – arī bez interneta.",
     },
     {
       title: "Puspiekabes un sastāvi",
@@ -528,7 +528,7 @@ const lv: LandingCopy = {
     },
     {
       q: "Kādā valodā vadītājs lieto lietotni?",
-      a: "Savā: lietotne darbojas 15 valodās, un reisa ziņas automātiski tiek tulkotas vadītāja valodā.",
+      a: "Savā: lietotne darbojas 24 valodās, un reisa ziņas automātiski tiek tulkotas vadītāja valodā.",
     },
     {
       q: "Vai lietotne ostā strādā bez interneta?",
@@ -549,7 +549,7 @@ const lv: LandingCopy = {
   teaserEyebrow: "Piekabju maiņa",
   teaserTitle: "Puspiekabes ostās",
   teaserText:
-    "Maiņas reisi no ostām kravu biržā, savi klienti, vadītāja lietotne 15 valodās ar CMR skeneri, sastāvi un darba laiks. Nekādu procentu no reisiem.",
+    "Maiņas reisi no ostām kravu biržā, savi klienti, vadītāja lietotne 24 valodās ar CMR skeneri, sastāvi un darba laiks. Nekādu procentu no reisiem.",
   teaserCta: "Lasīt vairāk",
   footerLink: "Piekabju maiņa ostās",
   serviceType: "Pārvadātāja darba platforma piekabju maiņai",
@@ -557,7 +557,7 @@ const lv: LandingCopy = {
     "Reisi no ostām un apkārtnes kravu biržā",
     "Savu klientu reisi un izsekošanas saite klientam",
     "Pasūtījuma melnraksts no e-pasta auto ar norādīto reģistrācijas numuru",
-    "Vadītāja lietotne 15 valodās: pieturas, foto, paraksts, CMR skeneris, strādā bez interneta",
+    "Vadītāja lietotne 24 valodās: pieturas, foto, paraksts, CMR skeneris, strādā bez interneta",
     "Puspiekabes, sastāvi un maksimālās pieļaujamās masas pa valstīm",
     "GPS un degvielas integrācijas",
     "Darba laiks, alga un auto rentabilitāte",
@@ -567,7 +567,7 @@ const lv: LandingCopy = {
 const lt: LandingCopy = {
   metaTitle: "Priekabų keitimas uostuose: reisai, vairuotojai, parkas",
   metaDescription:
-    "Priekabų keitimui: uostų reisai iš krovinių biržos, savi klientai, vairuotojo programėlė 15 kalbų ir CMR važtaraščiai. Pirmas sunkvežimis nemokamai.",
+    "Priekabų keitimui: uostų reisai iš krovinių biržos, savi klientai, vairuotojo programėlė 24 kalbomis ir CMR važtaraščiai. Pirmas sunkvežimis nemokamai.",
   eyebrow: "Priekabų keitimas uostuose",
   title: "Puspriekabės iš uosto klientui be popierių kalnų",
   lede: "Imkite keitimo reisus iš krovinių biržos tokiuose uostuose kaip Vuosaris, Mūga, Kapelšeras, Travemiundė ir Gdynė, vykdykite savo klientų reisus ir laikykite sunkvežimius, vairuotojus ir dokumentus vienoje vietoje. Jokių procentų nuo reisų.",
@@ -607,8 +607,8 @@ const lt: LandingCopy = {
       text: "Įtraukite kliento reisą savo sunkvežimiui arba leiskite klientui užsakyti tiesiai jūsų sunkvežimiui. Iš užsakymo laiško sukuriamas juodraštis užsakyme nurodytam sunkvežimiui. Visa kaina – jūsų.",
     },
     {
-      title: "Vairuotojo programėlė 15 kalbų",
-      text: "Suomių, anglų, švedų, norvegų, danų, estų, latvių, lietuvių, lenkų, rusų, rumunų, vokiečių, nyderlandų ir prancūzų. Sustojimai, atvykimas, nuotraukos, parašas ir CMR skeneris – ir be ryšio.",
+      title: "Vairuotojo programėlė 24 kalbomis",
+      text: "Suomių, anglų, švedų, norvegų, danų, estų, latvių, lietuvių, lenkų, rusų, rumunų, vokiečių, nyderlandų, prancūzų, čekų, ispanų, italų, portugalų, graikų, bulgarų, kroatų, slovėnų, slovakų ir vengrų. Sustojimai, atvykimas, nuotraukos, parašas ir CMR skeneris – ir be ryšio.",
     },
     {
       title: "Puspriekabės ir junginiai",
@@ -638,7 +638,7 @@ const lt: LandingCopy = {
     },
     {
       q: "Kokia kalba vairuotojas naudoja programėlę?",
-      a: "Savo: programėlė veikia 15 kalbų, o reiso žinutės automatiškai verčiamos į vairuotojo kalbą.",
+      a: "Savo: programėlė veikia 24 kalbomis, o reiso žinutės automatiškai verčiamos į vairuotojo kalbą.",
     },
     {
       q: "Ar programėlė uoste veikia be ryšio?",
@@ -659,7 +659,7 @@ const lt: LandingCopy = {
   teaserEyebrow: "Priekabų keitimas",
   teaserTitle: "Puspriekabės uostuose",
   teaserText:
-    "Keitimo reisai iš uostų krovinių biržoje, savi klientai, vairuotojo programėlė 15 kalbų su CMR skeneriu, junginiai ir darbo laikas. Jokių procentų nuo reisų.",
+    "Keitimo reisai iš uostų krovinių biržoje, savi klientai, vairuotojo programėlė 24 kalbomis su CMR skeneriu, junginiai ir darbo laikas. Jokių procentų nuo reisų.",
   teaserCta: "Skaityti daugiau",
   footerLink: "Priekabų keitimas uostuose",
   serviceType: "Vežėjo darbo platforma priekabų keitimui",
@@ -667,7 +667,7 @@ const lt: LandingCopy = {
     "Reisai iš uostų ir apylinkių krovinių biržoje",
     "Savų klientų reisai ir sekimo nuoroda klientui",
     "Užsakymo juodraštis iš el. laiško sunkvežimiui pagal valstybinį numerį",
-    "Vairuotojo programėlė 15 kalbų: sustojimai, nuotraukos, parašas, CMR skeneris, veikia be ryšio",
+    "Vairuotojo programėlė 24 kalbomis: sustojimai, nuotraukos, parašas, CMR skeneris, veikia be ryšio",
     "Puspriekabės, junginiai ir didžiausios leidžiamosios masės pagal šalį",
     "GPS ir kuro integracijos",
     "Darbo laikas, vairuotojo atlyginimas ir sunkvežimio pelningumas",
@@ -677,7 +677,7 @@ const lt: LandingCopy = {
 const pl: LandingCopy = {
   metaTitle: "Wymiana naczep w portach: zlecenia, kierowcy, flota",
   metaDescription:
-    "Do wymian naczep: zlecenia z portów z giełdy ładunków, własni klienci, aplikacja kierowcy w 15 językach i listy przewozowe. Pierwszy pojazd gratis.",
+    "Do wymian naczep: zlecenia z portów z giełdy ładunków, własni klienci, aplikacja kierowcy w 24 językach i listy przewozowe. Pierwszy pojazd gratis.",
   eyebrow: "Wymiana naczep w portach",
   title: "Naczepy z portu do klienta bez papierologii",
   lede: "Bierz z giełdy ładunków zlecenia wymiany naczep w portach takich jak Vuosaari, Muuga, Kapellskär, Travemünde i Gdynia, obsługuj zlecenia własnych klientów i trzymaj pojazdy, kierowców i dokumenty w jednym miejscu. Bez prowizji od przewozów.",
@@ -717,8 +717,8 @@ const pl: LandingCopy = {
       text: "Dodaj zlecenie klienta do własnego pojazdu albo pozwól klientowi zamawiać bezpośrednio do Twojego pojazdu. Z e-maila ze zleceniem powstaje szkic dla pojazdu wskazanego w zleceniu. Cała cena jest Twoja.",
     },
     {
-      title: "Aplikacja kierowcy w 15 językach",
-      text: "Fiński, angielski, szwedzki, norweski, duński, estoński, łotewski, litewski, polski, rosyjski, rumuński, niemiecki, niderlandzki i francuski. Punkty trasy, przyjazd, zdjęcia, podpis i skaner listów przewozowych – także bez zasięgu.",
+      title: "Aplikacja kierowcy w 24 językach",
+      text: "Fiński, angielski, szwedzki, norweski, duński, estoński, łotewski, litewski, polski, rosyjski, rumuński, niemiecki, niderlandzki, francuski, czeski, hiszpański, włoski, portugalski, grecki, bułgarski, chorwacki, słoweński, słowacki i węgierski. Punkty trasy, przyjazd, zdjęcia, podpis i skaner listów przewozowych – także bez zasięgu.",
     },
     {
       title: "Naczepy i zestawy",
@@ -748,7 +748,7 @@ const pl: LandingCopy = {
     },
     {
       q: "W jakim języku kierowca korzysta z aplikacji?",
-      a: "We własnym: aplikacja działa w 15 językach, a wiadomości dotyczące przewozu są automatycznie tłumaczone na język kierowcy.",
+      a: "We własnym: aplikacja działa w 24 językach, a wiadomości dotyczące przewozu są automatycznie tłumaczone na język kierowcy.",
     },
     {
       q: "Czy aplikacja działa w porcie bez zasięgu?",
@@ -769,7 +769,7 @@ const pl: LandingCopy = {
   teaserEyebrow: "Wymiana naczep",
   teaserTitle: "Naczepy w portach",
   teaserText:
-    "Zlecenia wymiany naczep w portach z giełdy ładunków, własni klienci, aplikacja kierowcy w 15 językach ze skanerem listów przewozowych, zestawy i czas pracy. Bez prowizji od przewozów.",
+    "Zlecenia wymiany naczep w portach z giełdy ładunków, własni klienci, aplikacja kierowcy w 24 językach ze skanerem listów przewozowych, zestawy i czas pracy. Bez prowizji od przewozów.",
   teaserCta: "Czytaj więcej",
   footerLink: "Wymiana naczep w portach",
   serviceType: "Platforma dla przewoźników do wymiany naczep",
@@ -777,7 +777,7 @@ const pl: LandingCopy = {
     "Zlecenia z portów i z okolicy z giełdy ładunków",
     "Zlecenia własnych klientów i link do śledzenia dla klienta",
     "Szkic zlecenia z e-maila dla pojazdu według numeru rejestracyjnego",
-    "Aplikacja kierowcy w 15 językach: punkty trasy, zdjęcia, podpis, skaner listów przewozowych, działa bez zasięgu",
+    "Aplikacja kierowcy w 24 językach: punkty trasy, zdjęcia, podpis, skaner listów przewozowych, działa bez zasięgu",
     "Naczepy, zestawy i dopuszczalne masy całkowite według kraju",
     "Integracje GPS i paliwowe",
     "Czas pracy, wynagrodzenie i rentowność pojazdu",
@@ -787,7 +787,7 @@ const pl: LandingCopy = {
 const de: LandingCopy = {
   metaTitle: "Trailertausch in Häfen: Aufträge, Fahrer, Fuhrpark",
   metaDescription:
-    "Für den Trailertausch: Hafenaufträge aus der Frachtenbörse, eigene Kunden, Fahrer-App in 15 Sprachen und Frachtbriefe. Erster Lkw kostenlos.",
+    "Für den Trailertausch: Hafenaufträge aus der Frachtenbörse, eigene Kunden, Fahrer-App in 24 Sprachen und Frachtbriefe. Erster Lkw kostenlos.",
   eyebrow: "Trailertausch in Häfen",
   title: "Auflieger vom Hafen zum Kunden – ohne Papierkram",
   lede: "Übernehmen Sie Tauschaufträge aus der Frachtenbörse in Häfen wie Vuosaari, Muuga, Kapellskär, Travemünde und Gdynia, fahren Sie die Aufträge Ihrer eigenen Kunden und behalten Sie Lkw, Fahrer und Papiere an einem Ort. Keine Prozente auf Aufträge.",
@@ -827,8 +827,8 @@ const de: LandingCopy = {
       text: "Legen Sie den Auftrag eines Kunden für Ihren eigenen Lkw an oder lassen Sie den Kunden direkt bei Ihrem Lkw bestellen. Aus einer Auftrags-E-Mail wird ein Entwurf für den im Auftrag genannten Lkw. Der volle Preis gehört Ihnen.",
     },
     {
-      title: "Fahrer-App in 15 Sprachen",
-      text: "Finnisch, Englisch, Schwedisch, Norwegisch, Dänisch, Estnisch, Lettisch, Litauisch, Polnisch, Russisch, Rumänisch, Deutsch, Niederländisch und Französisch. Stopps, Ankunft, Fotos, Unterschrift und Frachtbrief-Scanner – auch offline.",
+      title: "Fahrer-App in 24 Sprachen",
+      text: "Finnisch, Englisch, Schwedisch, Norwegisch, Dänisch, Estnisch, Lettisch, Litauisch, Polnisch, Russisch, Rumänisch, Deutsch, Niederländisch, Französisch, Tschechisch, Spanisch, Italienisch, Portugiesisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Slowakisch und Ungarisch. Stopps, Ankunft, Fotos, Unterschrift und Frachtbrief-Scanner – auch offline.",
     },
     {
       title: "Auflieger und Kombinationen",
@@ -858,7 +858,7 @@ const de: LandingCopy = {
     },
     {
       q: "In welcher Sprache nutzt der Fahrer die App?",
-      a: "In seiner eigenen: Die App gibt es in 15 Sprachen, und Nachrichten zum Auftrag werden automatisch in die Sprache des Fahrers übersetzt.",
+      a: "In seiner eigenen: Die App gibt es in 24 Sprachen, und Nachrichten zum Auftrag werden automatisch in die Sprache des Fahrers übersetzt.",
     },
     {
       q: "Funktioniert die App im Hafen ohne Netz?",
@@ -879,7 +879,7 @@ const de: LandingCopy = {
   teaserEyebrow: "Trailertausch",
   teaserTitle: "Trailertausch in Häfen",
   teaserText:
-    "Tauschaufträge in Häfen aus der Frachtenbörse, eigene Kunden, Fahrer-App in 15 Sprachen mit Frachtbrief-Scanner, Kombinationen und Arbeitszeiten. Keine Prozente auf Aufträge.",
+    "Tauschaufträge in Häfen aus der Frachtenbörse, eigene Kunden, Fahrer-App in 24 Sprachen mit Frachtbrief-Scanner, Kombinationen und Arbeitszeiten. Keine Prozente auf Aufträge.",
   teaserCta: "Mehr erfahren",
   footerLink: "Trailertausch in Häfen",
   serviceType: "Arbeitsplattform für Transportunternehmen im Trailertausch",
@@ -887,7 +887,7 @@ const de: LandingCopy = {
     "Aufträge in Häfen und in der Umgebung aus der Frachtenbörse",
     "Aufträge eigener Kunden und Tracking-Link für den Kunden",
     "Auftragsentwurf aus E-Mail für den Lkw mit dem genannten Kennzeichen",
-    "Fahrer-App in 15 Sprachen: Stopps, Fotos, Unterschrift, Frachtbrief-Scanner, funktioniert offline",
+    "Fahrer-App in 24 Sprachen: Stopps, Fotos, Unterschrift, Frachtbrief-Scanner, funktioniert offline",
     "Auflieger, Kombinationen und zulässige Gesamtgewichte je Land",
     "GPS- und Kraftstoff-Integrationen",
     "Arbeitszeit, Fahrerlohn und Rentabilität je Lkw",
@@ -897,7 +897,7 @@ const de: LandingCopy = {
 const ru: LandingCopy = {
   metaTitle: "Перецепка полуприцепов в портах: рейсы, водители, парк",
   metaDescription:
-    "Для перецепки полуприцепов: рейсы из портов с биржи грузов, свои клиенты, приложение водителя на 15 языках и накладные CMR. Первая машина бесплатно.",
+    "Для перецепки полуприцепов: рейсы из портов с биржи грузов, свои клиенты, приложение водителя на 24 языках и накладные CMR. Первая машина бесплатно.",
   eyebrow: "Перецепка полуприцепов в портах",
   title: "Полуприцепы из порта к клиенту без бумажной волокиты",
   lede: "Берите с биржи рейсы на перецепку в портах Вуосаари, Мууга, Капелльшер, Травемюнде, Гдыня и других, возите заказы своих клиентов и держите машины, водителей и документы в одном месте. Никаких процентов с рейсов.",
@@ -937,8 +937,8 @@ const ru: LandingCopy = {
       text: "Добавьте рейс клиента на свою машину или дайте клиенту заказывать напрямую на вашу машину. Письмо с заказом превращается в черновик для машины, указанной в заказе. Вся цена — ваша.",
     },
     {
-      title: "Приложение водителя на 15 языках",
-      text: "Финский, английский, шведский, норвежский, датский, эстонский, латышский, литовский, польский, русский, румынский, немецкий, нидерландский и французский. Точки маршрута, прибытие, фото, подпись и сканер накладных — и без сети.",
+      title: "Приложение водителя на 24 языках",
+      text: "Финский, английский, шведский, норвежский, датский, эстонский, латышский, литовский, польский, русский, румынский, немецкий, нидерландский, французский, чешский, испанский, итальянский, португальский, греческий, болгарский, хорватский, словенский, словацкий и венгерский. Точки маршрута, прибытие, фото, подпись и сканер накладных — и без сети.",
     },
     {
       title: "Полуприцепы и сцепки",
@@ -968,7 +968,7 @@ const ru: LandingCopy = {
     },
     {
       q: "На каком языке водитель работает в приложении?",
-      a: "На своём: приложение работает на 15 языках, а сообщения по рейсу автоматически переводятся на язык водителя.",
+      a: "На своём: приложение работает на 24 языках, а сообщения по рейсу автоматически переводятся на язык водителя.",
     },
     {
       q: "Работает ли приложение в порту без сети?",
@@ -989,7 +989,7 @@ const ru: LandingCopy = {
   teaserEyebrow: "Перецепка полуприцепов",
   teaserTitle: "Полуприцепы в портах",
   teaserText:
-    "Рейсы на перецепку в портах с биржи, свои клиенты, приложение водителя на 15 языках со сканером накладных, сцепки и рабочее время. Никаких процентов с рейсов.",
+    "Рейсы на перецепку в портах с биржи, свои клиенты, приложение водителя на 24 языках со сканером накладных, сцепки и рабочее время. Никаких процентов с рейсов.",
   teaserCta: "Подробнее",
   footerLink: "Перецепка полуприцепов в портах",
   serviceType: "Рабочая платформа перевозчика для перецепки полуприцепов",
@@ -997,7 +997,7 @@ const ru: LandingCopy = {
     "Рейсы с биржи в портах и рядом с вашими машинами",
     "Рейсы своих клиентов и ссылка отслеживания для клиента",
     "Черновик заказа из письма для машины по госномеру",
-    "Приложение водителя на 15 языках: точки маршрута, фото, подпись, сканер накладных, работает без сети",
+    "Приложение водителя на 24 языках: точки маршрута, фото, подпись, сканер накладных, работает без сети",
     "Полуприцепы, сцепки и максимальные разрешённые массы по странам",
     "Интеграции GPS и топлива",
     "Рабочее время, зарплата и рентабельность машины",
@@ -1008,7 +1008,7 @@ const ru: LandingCopy = {
 const ro: LandingCopy = {
   metaTitle: "Schimb de semiremorci în porturi: comenzi, șoferi, flotă",
   metaDescription:
-    "Pentru transportatorii care fac schimb de semiremorci: comenzi în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 15 limbi, CMR și ansambluri. Primul camion este gratuit.",
+    "Pentru transportatorii care fac schimb de semiremorci: comenzi în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 24 de limbi, CMR și ansambluri. Primul camion este gratuit.",
   eyebrow: "Schimb de semiremorci în porturi",
   title: "Semiremorci din port la client, fără hârtii",
   lede: "Preluați de pe bursa de transport comenzi de schimb de semiremorci în porturi precum Vuosaari, Muuga, Kapellskär, Travemünde și Gdynia, gestionați comenzile clienților proprii și țineți camioanele, șoferii și documentele într-un singur loc. Fără procent din nicio comandă.",
@@ -1048,8 +1048,8 @@ const ro: LandingCopy = {
       text: "Adăugați comanda unui client la propriul camion sau lăsați clientul să comande direct către acesta. Un e-mail cu comanda devine ciornă pentru camionul menționat în comandă. Întregul preț rămâne la dumneavoastră.",
     },
     {
-      title: "Aplicație pentru șoferi în 15 limbi",
-      text: "Finlandeză, engleză, suedeză, norvegiană, daneză, estonă, letonă, lituaniană, poloneză, rusă, română, germană, neerlandeză și franceză. Puncte de oprire, sosire, fotografii, semnătură și scaner CMR – și fără conexiune.",
+      title: "Aplicație pentru șoferi în 24 de limbi",
+      text: "Finlandeză, engleză, suedeză, norvegiană, daneză, estonă, letonă, lituaniană, poloneză, rusă, română, germană, neerlandeză, franceză, cehă, spaniolă, italiană, portugheză, greacă, bulgară, croată, slovenă, slovacă și maghiară. Puncte de oprire, sosire, fotografii, semnătură și scaner CMR – și fără conexiune.",
     },
     {
       title: "Semiremorci și ansambluri",
@@ -1079,7 +1079,7 @@ const ro: LandingCopy = {
     },
     {
       q: "În ce limbă lucrează șoferul?",
-      a: "În limba sa: aplicația funcționează în 15 limbi, iar mesajele din comandă sunt traduse automat în limba șoferului.",
+      a: "În limba sa: aplicația funcționează în 24 de limbi, iar mesajele din comandă sunt traduse automat în limba șoferului.",
     },
     {
       q: "Funcționează aplicația în port fără conexiune?",
@@ -1100,7 +1100,7 @@ const ro: LandingCopy = {
   teaserEyebrow: "Schimb de semiremorci",
   teaserTitle: "Schimb de semiremorci în porturi",
   teaserText:
-    "Comenzi de schimb în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 15 limbi cu scaner CMR, ansambluri și timp de lucru. Fără procent din comenzi.",
+    "Comenzi de schimb în porturi de pe bursa de transport, clienți proprii, aplicație pentru șoferi în 24 de limbi cu scaner CMR, ansambluri și timp de lucru. Fără procent din comenzi.",
   teaserCta: "Aflați mai multe",
   footerLink: "Schimb de semiremorci în porturi",
   serviceType: "Platformă pentru transportatorii care fac schimb de semiremorci",
@@ -1108,7 +1108,7 @@ const ro: LandingCopy = {
     "Comenzi de pe bursa de transport în porturi și în apropierea camioanelor dumneavoastră",
     "Comenzi ale clienților proprii și link de urmărire pentru client",
     "Ciornă de comandă din e-mail pentru camionul identificat după numărul de înmatriculare",
-    "Aplicație pentru șoferi în 15 limbi: puncte de oprire, fotografii, semnătură, scaner CMR, funcționează fără conexiune",
+    "Aplicație pentru șoferi în 24 de limbi: puncte de oprire, fotografii, semnătură, scaner CMR, funcționează fără conexiune",
     "Semiremorci, ansambluri și mase maxime pe țări",
     "Integrări GPS și de combustibil",
     "Timp de lucru, salariul șoferului și profit pe camion",
@@ -1119,7 +1119,7 @@ const ro: LandingCopy = {
 const nl: LandingCopy = {
   metaTitle: "Trailerwissels in havens: ritten, chauffeurs, wagenpark",
   metaDescription:
-    "Voor vervoerders met trailerwissels: havenritten van de vrachtbeurs, je eigen klanten, een chauffeursapp in 15 talen, CMR-vrachtbrieven en combinaties. Eerste truck gratis.",
+    "Voor vervoerders met trailerwissels: havenritten van de vrachtbeurs, je eigen klanten, een chauffeursapp in 24 talen, CMR-vrachtbrieven en combinaties. Eerste truck gratis.",
   eyebrow: "Trailerwissels in havens",
   title: "Opleggers van haven naar klant, zonder papierwerk",
   lede: "Pak wisselritten van de vrachtbeurs in havens zoals Vuosaari, Muuga, Kapellskär, Travemünde en Gdynia, rijd de ritten van je eigen klanten en houd trucks, chauffeurs en papieren op één plek. Geen percentage op welke rit dan ook.",
@@ -1159,8 +1159,8 @@ const nl: LandingCopy = {
       text: "Zet de rit van een klant op je eigen truck, of laat de klant er rechtstreeks bij bestellen. Een ordermail wordt een concept voor de truck die in de order staat. De hele prijs is voor jou.",
     },
     {
-      title: "Chauffeursapp in 15 talen",
-      text: "Fins, Engels, Zweeds, Noors, Deens, Ests, Lets, Litouws, Pools, Russisch, Roemeens, Duits, Nederlands en Frans. Stops, aankomst, foto’s, handtekening en een CMR-scanner – ook offline.",
+      title: "Chauffeursapp in 24 talen",
+      text: "Fins, Engels, Zweeds, Noors, Deens, Ests, Lets, Litouws, Pools, Russisch, Roemeens, Duits, Nederlands, Frans, Tsjechisch, Spaans, Italiaans, Portugees, Grieks, Bulgaars, Kroatisch, Sloveens, Slowaaks en Hongaars. Stops, aankomst, foto’s, handtekening en een CMR-scanner – ook offline.",
     },
     {
       title: "Opleggers en combinaties",
@@ -1190,7 +1190,7 @@ const nl: LandingCopy = {
     },
     {
       q: "In welke taal werkt de chauffeur?",
-      a: "In zijn eigen taal: de app werkt in 15 talen, en berichten over de rit worden automatisch vertaald in de taal van de chauffeur.",
+      a: "In zijn eigen taal: de app werkt in 24 talen, en berichten over de rit worden automatisch vertaald in de taal van de chauffeur.",
     },
     {
       q: "Werkt de app in de haven zonder verbinding?",
@@ -1211,7 +1211,7 @@ const nl: LandingCopy = {
   teaserEyebrow: "Trailerwissels",
   teaserTitle: "Trailerwissels in havens",
   teaserText:
-    "Wisselritten in havens van de vrachtbeurs, je eigen klanten, een chauffeursapp in 15 talen met CMR-scanner, combinaties en arbeidstijd. Geen percentage op ritten.",
+    "Wisselritten in havens van de vrachtbeurs, je eigen klanten, een chauffeursapp in 24 talen met CMR-scanner, combinaties en arbeidstijd. Geen percentage op ritten.",
   teaserCta: "Lees meer",
   footerLink: "Trailerwissels in havens",
   serviceType: "Platform voor vervoerders met trailerwissels",
@@ -1219,7 +1219,7 @@ const nl: LandingCopy = {
     "Ritten van de vrachtbeurs in havens en in de buurt van je trucks",
     "Ritten van eigen klanten en een volglink voor de klant",
     "Orderconcept uit e-mail voor de truck met het genoemde kenteken",
-    "Chauffeursapp in 15 talen: stops, foto’s, handtekening, CMR-scanner, werkt offline",
+    "Chauffeursapp in 24 talen: stops, foto’s, handtekening, CMR-scanner, werkt offline",
     "Opleggers, combinaties en maximale gewichten per land",
     "GPS- en brandstofintegraties",
     "Arbeidstijd, chauffeursloon en winst per truck",
@@ -1230,7 +1230,7 @@ const nl: LandingCopy = {
 const fr: LandingCopy = {
   metaTitle: "Échanges de remorques dans les ports : courses, chauffeurs, flotte",
   metaDescription:
-    "Pour les transporteurs d’échanges de remorques : courses portuaires sur la bourse de fret, vos propres clients, une application chauffeur en 15 langues, lettres de voiture CMR et ensembles. Premier camion gratuit.",
+    "Pour les transporteurs d’échanges de remorques : courses portuaires sur la bourse de fret, vos propres clients, une application chauffeur en 24 langues, lettres de voiture CMR et ensembles. Premier camion gratuit.",
   eyebrow: "Échanges de remorques dans les ports",
   title: "Des remorques du port au client, sans paperasse",
   lede: "Prenez des courses d’échange sur la bourse de fret dans des ports comme Vuosaari, Muuga, Kapellskär, Travemünde et Gdynia, réalisez les courses de vos propres clients et gardez camions, chauffeurs et documents au même endroit. Aucun pourcentage sur aucune course.",
@@ -1270,8 +1270,8 @@ const fr: LandingCopy = {
       text: "Affectez la course d’un client à votre propre camion, ou laissez le client commander directement pour ce camion. Un e-mail de commande devient un brouillon pour le camion indiqué dans la commande. Le prix entier vous revient.",
     },
     {
-      title: "Application chauffeur en 15 langues",
-      text: "Finnois, anglais, suédois, norvégien, danois, estonien, letton, lituanien, polonais, russe, roumain, allemand, néerlandais et français. Arrêts, arrivée, photos, signature et scanner CMR – même hors ligne.",
+      title: "Application chauffeur en 24 langues",
+      text: "Finnois, anglais, suédois, norvégien, danois, estonien, letton, lituanien, polonais, russe, roumain, allemand, néerlandais, français, tchèque, espagnol, italien, portugais, grec, bulgare, croate, slovène, slovaque et hongrois. Arrêts, arrivée, photos, signature et scanner CMR – même hors ligne.",
     },
     {
       title: "Remorques et ensembles",
@@ -1301,7 +1301,7 @@ const fr: LandingCopy = {
     },
     {
       q: "Dans quelle langue le chauffeur travaille-t-il ?",
-      a: "Dans la sienne : l’application fonctionne en 15 langues, et les messages de la course sont traduits automatiquement dans la langue du chauffeur.",
+      a: "Dans la sienne : l’application fonctionne en 24 langues, et les messages de la course sont traduits automatiquement dans la langue du chauffeur.",
     },
     {
       q: "L’application fonctionne-t-elle au port sans connexion ?",
@@ -1322,7 +1322,7 @@ const fr: LandingCopy = {
   teaserEyebrow: "Échanges de remorques",
   teaserTitle: "Échanges de remorques dans les ports",
   teaserText:
-    "Courses d’échange dans les ports sur la bourse de fret, vos propres clients, une application chauffeur en 15 langues avec scanner CMR, ensembles et temps de travail. Aucun pourcentage sur les courses.",
+    "Courses d’échange dans les ports sur la bourse de fret, vos propres clients, une application chauffeur en 24 langues avec scanner CMR, ensembles et temps de travail. Aucun pourcentage sur les courses.",
   teaserCta: "En savoir plus",
   footerLink: "Échanges de remorques dans les ports",
   serviceType: "Plateforme pour les transporteurs d’échanges de remorques",
@@ -1330,7 +1330,7 @@ const fr: LandingCopy = {
     "Courses de la bourse de fret dans les ports et près de vos camions",
     "Courses de vos propres clients et lien de suivi pour le client",
     "Brouillon de commande à partir d’un e-mail pour le camion identifié par son immatriculation",
-    "Application chauffeur en 15 langues : arrêts, photos, signature, scanner CMR, fonctionne hors ligne",
+    "Application chauffeur en 24 langues : arrêts, photos, signature, scanner CMR, fonctionne hors ligne",
     "Remorques, ensembles et poids maximaux par pays",
     "Intégrations GPS et carburant",
     "Temps de travail, salaire du chauffeur et rentabilité par camion",
@@ -1340,7 +1340,7 @@ const fr: LandingCopy = {
 const cs: LandingCopy = {
   metaTitle: "Výměny návěsů v přístavech: jízdy, řidiči, vozy",
   metaDescription:
-    "Pro dopravce s výměnami návěsů: přístavní jízdy z burzy, vlastní zákazníci, aplikace pro řidiče ve 15 jazycích, CMR a soupravy. První vozidlo zdarma.",
+    "Pro dopravce s výměnami návěsů: přístavní jízdy z burzy, vlastní zákazníci, aplikace pro řidiče ve 24 jazycích, CMR a soupravy. První vozidlo zdarma.",
   eyebrow: "Výměny návěsů v přístavech",
   title: "Návěsy z přístavu k zákazníkovi, bez papírování",
   lede: "Berte výměny návěsů z burzy nákladů v přístavech jako Vuosaari, Muuga, Kapellskär, Travemünde nebo Gdyně, jezděte pro své vlastní zákazníky a mějte kamiony, řidiče i doklady na jednom místě. Žádná procenta z žádné jízdy.",
@@ -1380,8 +1380,8 @@ const cs: LandingCopy = {
       text: "Přidejte jízdu zákazníka svému kamionu, nebo nechte zákazníka objednávat přímo u něj. E-mail s objednávkou se změní v koncept pro kamion uvedený v objednávce. Celá cena je vaše.",
     },
     {
-      title: "Aplikace pro řidiče ve 15 jazycích",
-      text: "Finština, angličtina, švédština, norština, dánština, estonština, lotyština, litevština, polština, ruština, rumunština, němčina, nizozemština a francouzština. Zastávky, příjezd, fotky, podpis a skener CMR – i offline.",
+      title: "Aplikace pro řidiče ve 24 jazycích",
+      text: "Finština, angličtina, švédština, norština, dánština, estonština, lotyština, litevština, polština, ruština, rumunština, němčina, nizozemština, francouzština, čeština, španělština, italština, portugalština, řečtina, bulharština, chorvatština, slovinština, slovenština a maďarština. Zastávky, příjezd, fotky, podpis a skener CMR – i offline.",
     },
     {
       title: "Návěsy a soupravy",
@@ -1411,7 +1411,7 @@ const cs: LandingCopy = {
     },
     {
       q: "V jakém jazyce řidič pracuje?",
-      a: "Ve svém vlastním: aplikace funguje ve 15 jazycích a zprávy k jízdě se do jazyka řidiče překládají automaticky.",
+      a: "Ve svém vlastním: aplikace funguje ve 24 jazycích a zprávy k jízdě se do jazyka řidiče překládají automaticky.",
     },
     {
       q: "Funguje aplikace v přístavu i bez připojení?",
@@ -1432,7 +1432,7 @@ const cs: LandingCopy = {
   teaserEyebrow: "Výměny návěsů",
   teaserTitle: "Výměny návěsů v přístavech",
   teaserText:
-    "Přístavní výměny z burzy nákladů, vlastní zákazníci, aplikace pro řidiče ve 15 jazycích se skenerem CMR, soupravy a pracovní doba. Žádná procenta z jízd.",
+    "Přístavní výměny z burzy nákladů, vlastní zákazníci, aplikace pro řidiče ve 24 jazycích se skenerem CMR, soupravy a pracovní doba. Žádná procenta z jízd.",
   teaserCta: "Více informací",
   footerLink: "Výměny návěsů v přístavech",
   serviceType: "Platforma pro dopravce s výměnami návěsů",
@@ -1440,10 +1440,1000 @@ const cs: LandingCopy = {
     "Jízdy z burzy nákladů v přístavech a poblíž vašich kamionů",
     "Jízdy vlastních zákazníků a odkaz pro sledování pro zákazníka",
     "Koncept zakázky z e-mailu pro kamion určený registrační značkou",
-    "Aplikace pro řidiče ve 15 jazycích: zastávky, fotky, podpis, skener CMR, funguje offline",
+    "Aplikace pro řidiče ve 24 jazycích: zastávky, fotky, podpis, skener CMR, funguje offline",
     "Návěsy, soupravy a maximální hmotnosti podle země",
     "Integrace GPS a paliva",
     "Pracovní doba, mzda řidiče a zisk na kamion",
+  ],
+};
+
+const es: LandingCopy = {
+  metaTitle: "Intercambio de semirremolques en puertos: servicios, conductores, flota",
+  metaDescription:
+    "Para transportistas de intercambio de semirremolques: servicios portuarios de la bolsa de cargas, sus propios clientes, app del conductor en 24 idiomas, CMR y conjuntos. Primer camión gratis.",
+  eyebrow: "Intercambio de semirremolques en puertos",
+  title: "Semirremolques del puerto al cliente, sin papeleo",
+  lede: "Tome servicios de intercambio de la bolsa de cargas en puertos como Vuosaari, Muuga, Kapellskär, Travemünde y Gdynia, realice los servicios de sus propios clientes y tenga camiones, conductores y documentos en un solo lugar. Sin comisión en ningún servicio.",
+  ctaApply: "Únase a RAHTIS",
+  ctaSignIn: "Iniciar sesión",
+  dayTitle: "Cómo funciona un intercambio",
+  day: [
+    {
+      title: "Entrada del servicio",
+      text: "Desde la bolsa de cargas cerca de sus camiones, de su propio cliente o de un correo de pedido. Un pedido por correo se convierte en un borrador para el camión cuya matrícula figura en él.",
+    },
+    {
+      title: "Al conductor",
+      text: "Paradas en orden en la app del conductor, con la matrícula del semirremolque. Los mensajes del servicio se traducen al idioma del conductor.",
+    },
+    {
+      title: "Recogida en el puerto",
+      text: "El conductor marca la llegada, fotografía el semirremolque y escanea la carta de porte. La app también funciona sin conexión en la zona portuaria.",
+    },
+    {
+      title: "Entrega",
+      text: "Llegada, descarga, firma y fotos de daños cuando hace falta. Su propio cliente sigue el servicio con un enlace de seguimiento.",
+    },
+    {
+      title: "Servicio cerrado",
+      text: "Tiempo de trabajo y salario estimado para el conductor, ingresos y costes en la rentabilidad del camión. Informe semanal de servicios, ganancias y documentos.",
+    },
+  ],
+  featuresTitle: "Qué obtiene",
+  features: [
+    {
+      title: "Servicios en los puertos",
+      text: "La bolsa de cargas muestra los servicios abiertos donde están sus camiones, según los kilómetros en vacío. Puertos en toda la zona de operación, por ejemplo Vuosaari y Turku, Muuga y Paldiski, Riga, Klaipėda, Kapellskär y Gotemburgo, Oslo, Copenhague, Gdynia, Travemünde y Rostock.",
+    },
+    {
+      title: "Sus propios clientes",
+      text: "Añada el servicio de un cliente a su propio camión o deje que el cliente pida directamente a él. Un correo de pedido se convierte en un borrador para el camión indicado en el pedido. El precio íntegro es suyo.",
+    },
+    {
+      title: "App del conductor en 24 idiomas",
+      text: "Finés, inglés, sueco, noruego, danés, estonio, letón, lituano, polaco, ruso, rumano, alemán, neerlandés, francés, checo, español, italiano, portugués, griego, búlgaro, croata, esloveno, eslovaco y húngaro. Paradas, llegada, fotos, firma y escáner de CMR, también sin conexión.",
+    },
+    {
+      title: "Semirremolques y conjuntos",
+      text: "Cabezas tractoras, semirremolques y chasis portacontenedores. La masa máxima del conjunto por país y la carga útil se calculan a partir de sus propios vehículos, y cada servicio se comprueba frente al conjunto.",
+    },
+    {
+      title: "GPS y combustible",
+      text: "Posición desde su propio sistema de localización, integraciones en uso piloto: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara o Webfleet; ABAX próximamente. Combustible del informe de la tarjeta de combustible, de las anotaciones del conductor y del GPS.",
+    },
+    {
+      title: "Tiempo de trabajo, salario y rentabilidad",
+      text: "Turnos y pausas desde la app; estimación del salario por kilómetro, por hora, con las tablas del convenio colectivo finlandés o como salario neto pactado. Rentabilidad por camión: ingresos menos combustible, salarios y costes fijos.",
+    },
+  ],
+  priceTitle: "Precio",
+  priceText:
+    "Primer camión gratis, cada camión adicional en uso {price} (IVA no incluido) al mes. Sin comisión en los servicios de la bolsa de cargas ni en los de sus propios clientes. Primer mes gratis.",
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    {
+      q: "¿Qué puertos conoce RAHTIS?",
+      a: "En los once países. Por ejemplo, en Finlandia Helsinki Vuosaari, Hanko, Turku y HaminaKotka; en Estonia Muuga y Paldiski; en Letonia Riga y Ventspils; en Lituania Klaipėda; en Suecia Kapellskär, Estocolmo y Gotemburgo; en Noruega Oslo; en Dinamarca Copenhague y Esbjerg; en Polonia Gdynia y Świnoujście; en Alemania Travemünde, Rostock, Kiel y las terminales de contenedores de Hamburgo; en Bélgica Amberes y Zeebrugge; y en los Países Bajos Róterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden y Ámsterdam.",
+    },
+    {
+      q: "¿Cobran una comisión por los servicios?",
+      a: "No. Ni en los servicios de la bolsa de cargas ni en los de sus propios clientes. El acuerdo se hace directamente con el cargador, que le paga a usted.",
+    },
+    {
+      q: "¿En qué idioma trabaja el conductor?",
+      a: "En el suyo: la app funciona en 24 idiomas y los mensajes del servicio se traducen automáticamente al idioma del conductor.",
+    },
+    {
+      q: "¿Funciona la app en el puerto sin conexión?",
+      a: "Sí. La llegada, las paradas, las fotos y la firma se guardan en el teléfono y se envían cuando vuelve la conexión. El escaneo de la carta de porte se convierte en PDF en el propio teléfono.",
+    },
+    {
+      q: "¿Puede un cliente pedir directamente a mi camión?",
+      a: "Sí. Su empresa tiene su propia dirección de correo para pedidos: el correo de pedido de un cliente (texto, PDF o foto) se convierte en un borrador para el camión indicado en el pedido. Un correo posterior con el mismo número de pedido aparece como un cambio que usted acepta o rechaza.",
+    },
+    {
+      q: "¿Cuánto cuesta?",
+      a: "El primer camión es gratis. Cada camión adicional en uso cuesta {price} (IVA no incluido) al mes. A partir de {from} camiones, precio bajo consulta. {discount} % de descuento si paga un año por adelantado. El primer mes es gratis.",
+    },
+  ],
+  finalTitle: "Haga su primer intercambio",
+  finalText:
+    "Añada un camión y un conductor y vea los servicios en los puertos. El primer mes es gratis.",
+  teaserEyebrow: "Intercambio de semirremolques",
+  teaserTitle: "Intercambio de semirremolques en puertos",
+  teaserText:
+    "Servicios de intercambio en puertos desde la bolsa de cargas, sus propios clientes, app del conductor en 24 idiomas con escáner de CMR, conjuntos y tiempo de trabajo. Sin comisión en los servicios.",
+  teaserCta: "Más información",
+  footerLink: "Intercambio de semirremolques en puertos",
+  serviceType: "Plataforma para transportistas de intercambio de semirremolques",
+  features_ld: [
+    "Servicios de la bolsa de cargas en puertos y cerca de sus camiones",
+    "Servicios de sus propios clientes y enlace de seguimiento para el cliente",
+    "Borrador de pedido desde el correo para el camión indicado por su matrícula",
+    "App del conductor en 24 idiomas: paradas, fotos, firma, escáner de CMR, funciona sin conexión",
+    "Semirremolques, conjuntos y masas máximas por país",
+    "Integraciones de GPS y combustible",
+    "Tiempo de trabajo, salario del conductor y rentabilidad por camión",
+  ],
+};
+
+const it: LandingCopy = {
+  metaTitle: "Cambio semirimorchi nei porti: viaggi, autisti, flotta",
+  metaDescription:
+    "Per i vettori del cambio semirimorchi: viaggi portuali dalla borsa carichi, i vostri clienti, app autista in 24 lingue, CMR e complessi veicolari. Primo camion gratis.",
+  eyebrow: "Cambio semirimorchi nei porti",
+  title: "Semirimorchi dal porto al cliente, senza scartoffie",
+  lede: "Prendete viaggi di cambio dalla borsa carichi in porti come Vuosaari, Muuga, Kapellskär, Travemünde e Gdynia, svolgete i viaggi dei vostri clienti e tenete camion, autisti e documenti in un unico posto. Nessuna percentuale su alcun viaggio.",
+  ctaApply: "Unitevi a RAHTIS",
+  ctaSignIn: "Accedi",
+  dayTitle: "Come funziona un cambio",
+  day: [
+    {
+      title: "Arriva il viaggio",
+      text: "Dalla borsa carichi vicino ai vostri camion, da un vostro cliente o da un’e-mail d’ordine. Un ordine via e-mail diventa una bozza per il camion la cui targa è indicata nell’ordine.",
+    },
+    {
+      title: "All’autista",
+      text: "Fermate in ordine nell’app autista, con la targa del semirimorchio. I messaggi sul viaggio vengono tradotti nella lingua dell’autista.",
+    },
+    {
+      title: "Ritiro in porto",
+      text: "L’autista segnala l’arrivo, fotografa il semirimorchio e scansiona la lettera di vettura. L’app funziona anche senza connessione nell’area portuale.",
+    },
+    {
+      title: "Consegna",
+      text: "Arrivo, scarico, firma e, se serve, foto dei danni. Il vostro cliente segue il viaggio tramite un link di tracciamento.",
+    },
+    {
+      title: "Viaggio chiuso",
+      text: "Orario di lavoro e retribuzione stimata per l’autista, ricavi e costi nella redditività del camion. Report settimanale di viaggi, guadagni e documenti.",
+    },
+  ],
+  featuresTitle: "Cosa ottenete",
+  features: [
+    {
+      title: "Viaggi nei porti",
+      text: "La borsa carichi mostra i viaggi aperti dove si trovano i vostri camion, in base ai chilometri a vuoto. Porti in tutta l’area operativa, ad esempio Vuosaari e Turku, Muuga e Paldiski, Riga, Klaipėda, Kapellskär e Göteborg, Oslo, Copenaghen, Gdynia, Travemünde e Rostock.",
+    },
+    {
+      title: "I vostri clienti",
+      text: "Assegnate il viaggio di un cliente al vostro camion, oppure lasciate che il cliente ordini direttamente a quel camion. Un’e-mail d’ordine diventa una bozza per il camion indicato nell’ordine. L’intero prezzo è vostro.",
+    },
+    {
+      title: "App autista in 24 lingue",
+      text: "Finlandese, inglese, svedese, norvegese, danese, estone, lettone, lituano, polacco, russo, rumeno, tedesco, olandese, francese, ceco, spagnolo, italiano, portoghese, greco, bulgaro, croato, sloveno, slovacco e ungherese. Fermate, arrivo, foto, firma e scanner CMR, anche offline.",
+    },
+    {
+      title: "Semirimorchi e complessi veicolari",
+      text: "Trattori stradali, semirimorchi e telai portacontainer. La massa massima del complesso per paese e la portata utile vengono calcolate dai vostri veicoli, e ogni viaggio viene verificato rispetto al complesso.",
+    },
+    {
+      title: "GPS e carburante",
+      text: "Posizione dal vostro sistema di localizzazione, integrazioni in uso pilota: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara o Webfleet; ABAX in arrivo. Carburante dal report della carta carburante, dalle registrazioni dell’autista e dal GPS.",
+    },
+    {
+      title: "Orario di lavoro, retribuzione e redditività",
+      text: "Turni e pause dall’app; stima della retribuzione a chilometro, a ora, con le tabelle del contratto collettivo finlandese o come netto concordato. Redditività per camion: ricavi meno carburante, retribuzioni e costi fissi.",
+    },
+  ],
+  priceTitle: "Prezzo",
+  priceText:
+    "Primo camion gratis, ogni ulteriore camion in uso {price} (IVA esclusa) al mese. Nessuna percentuale sui viaggi della borsa carichi né su quelli dei vostri clienti. Primo mese gratis.",
+  faqTitle: "Domande frequenti",
+  faq: [
+    {
+      q: "Quali porti conosce RAHTIS?",
+      a: "In tutti gli undici paesi. Ad esempio in Finlandia Helsinki Vuosaari, Hanko, Turku e HaminaKotka; in Estonia Muuga e Paldiski; in Lettonia Riga e Ventspils; in Lituania Klaipėda; in Svezia Kapellskär, Stoccolma e Göteborg; in Norvegia Oslo; in Danimarca Copenaghen ed Esbjerg; in Polonia Gdynia e Świnoujście; in Germania Travemünde, Rostock, Kiel e i terminal container di Amburgo; in Belgio Anversa e Zeebrugge; e nei Paesi Bassi Rotterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden e Amsterdam.",
+    },
+    {
+      q: "Prendete una percentuale sui viaggi?",
+      a: "No. Né sui viaggi della borsa carichi né su quelli dei vostri clienti. L’accordo si stipula direttamente con il committente, che paga voi.",
+    },
+    {
+      q: "In che lingua lavora l’autista?",
+      a: "Nella propria: l’app funziona in 24 lingue e i messaggi sul viaggio vengono tradotti automaticamente nella lingua dell’autista.",
+    },
+    {
+      q: "L’app funziona in porto senza connessione?",
+      a: "Sì. Arrivo, fermate, foto e firma vengono salvati sul telefono e inviati quando la connessione torna. La scansione della lettera di vettura viene convertita in PDF sul telefono.",
+    },
+    {
+      q: "Un cliente può ordinare direttamente al mio camion?",
+      a: "Sì. La vostra azienda ha un proprio indirizzo e-mail per gli ordini: l’e-mail d’ordine di un cliente (testo, PDF o foto) diventa una bozza per il camion indicato nell’ordine. Un’e-mail successiva con lo stesso numero d’ordine appare come una modifica che accettate o rifiutate.",
+    },
+    {
+      q: "Quanto costa?",
+      a: "Il primo camion è gratis. Ogni ulteriore camion in uso costa {price} (IVA esclusa) al mese. Da {from} camion il prezzo è su richiesta. Sconto del {discount}% pagando un anno in anticipo. Il primo mese è gratis.",
+    },
+  ],
+  finalTitle: "Fate il vostro primo cambio",
+  finalText:
+    "Aggiungete un camion e un autista e guardate i viaggi nei porti. Il primo mese è gratis.",
+  teaserEyebrow: "Cambio semirimorchi",
+  teaserTitle: "Cambio semirimorchi nei porti",
+  teaserText:
+    "Viaggi di cambio nei porti dalla borsa carichi, i vostri clienti, app autista in 24 lingue con scanner CMR, complessi veicolari e orario di lavoro. Nessuna percentuale sui viaggi.",
+  teaserCta: "Scopri di più",
+  footerLink: "Cambio semirimorchi nei porti",
+  serviceType: "Piattaforma per vettori del cambio semirimorchi",
+  features_ld: [
+    "Viaggi dalla borsa carichi nei porti e vicino ai vostri camion",
+    "Viaggi dei vostri clienti e link di tracciamento per il cliente",
+    "Bozza d’ordine dall’e-mail per il camion indicato dalla targa",
+    "App autista in 24 lingue: fermate, foto, firma, scanner CMR, funziona offline",
+    "Semirimorchi, complessi veicolari e masse massime per paese",
+    "Integrazioni GPS e carburante",
+    "Orario di lavoro, retribuzione dell’autista e redditività per camion",
+  ],
+};
+
+const pt: LandingCopy = {
+  metaTitle: "Troca de semirreboques nos portos: serviços, motoristas, frota",
+  metaDescription:
+    "Para transportadores de troca de semirreboques: serviços portuários da bolsa de cargas, os seus próprios clientes, app do motorista em 24 línguas, CMR e conjuntos. Primeiro camião grátis.",
+  eyebrow: "Troca de semirreboques nos portos",
+  title: "Semirreboques do porto ao cliente, sem papelada",
+  lede: "Aceite serviços de troca da bolsa de cargas em portos como Vuosaari, Muuga, Kapellskär, Travemünde e Gdynia, faça os serviços dos seus próprios clientes e tenha camiões, motoristas e documentos num só lugar. Sem percentagem sobre nenhum serviço.",
+  ctaApply: "Adira ao RAHTIS",
+  ctaSignIn: "Iniciar sessão",
+  dayTitle: "Como funciona uma troca",
+  day: [
+    {
+      title: "Entrada do serviço",
+      text: "Da bolsa de cargas perto dos seus camiões, de um cliente seu ou de um e-mail de encomenda. Uma encomenda por e-mail passa a rascunho para o camião cuja matrícula nela é indicada.",
+    },
+    {
+      title: "Para o motorista",
+      text: "Paragens por ordem na app do motorista, com a matrícula do semirreboque. As mensagens do serviço são traduzidas para a língua do motorista.",
+    },
+    {
+      title: "Recolha no porto",
+      text: "O motorista regista a chegada, fotografa o semirreboque e digitaliza a guia de transporte. A app também funciona sem ligação na zona portuária.",
+    },
+    {
+      title: "Entrega",
+      text: "Chegada, descarga, assinatura e fotos de danos quando necessário. O seu cliente acompanha o serviço através de um link de seguimento.",
+    },
+    {
+      title: "Serviço fechado",
+      text: "Tempo de trabalho e salário estimado para o motorista, receitas e custos na rentabilidade do camião. Relatório semanal de serviços, ganhos e documentos.",
+    },
+  ],
+  featuresTitle: "O que obtém",
+  features: [
+    {
+      title: "Serviços nos portos",
+      text: "A bolsa de cargas mostra os serviços em aberto onde estão os seus camiões, segundo os quilómetros em vazio. Portos em toda a área de operação, por exemplo Vuosaari e Turku, Muuga e Paldiski, Riga, Klaipėda, Kapellskär e Gotemburgo, Oslo, Copenhaga, Gdynia, Travemünde e Rostock.",
+    },
+    {
+      title: "Os seus próprios clientes",
+      text: "Atribua o serviço de um cliente ao seu camião ou deixe o cliente encomendar diretamente a esse camião. Um e-mail de encomenda passa a rascunho para o camião indicado na encomenda. O preço inteiro é seu.",
+    },
+    {
+      title: "App do motorista em 24 línguas",
+      text: "Finlandês, inglês, sueco, norueguês, dinamarquês, estónio, letão, lituano, polaco, russo, romeno, alemão, neerlandês, francês, checo, espanhol, italiano, português, grego, búlgaro, croata, esloveno, eslovaco e húngaro. Paragens, chegada, fotos, assinatura e digitalizador de CMR, também sem ligação.",
+    },
+    {
+      title: "Semirreboques e conjuntos",
+      text: "Tratores, semirreboques e chassis porta-contentores. O peso bruto máximo do conjunto por país e a carga útil são calculados a partir dos seus próprios veículos, e cada serviço é verificado face ao conjunto.",
+    },
+    {
+      title: "GPS e combustível",
+      text: "Posição a partir do seu próprio sistema de localização, integrações em utilização piloto: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara ou Webfleet; ABAX em breve. Combustível do relatório do cartão de combustível, dos registos do motorista e do GPS.",
+    },
+    {
+      title: "Tempo de trabalho, salário e rentabilidade",
+      text: "Turnos e pausas a partir da app; estimativa do salário por quilómetro, por hora, com as tabelas da convenção coletiva finlandesa ou como salário líquido acordado. Rentabilidade por camião: receitas menos combustível, salários e custos fixos.",
+    },
+  ],
+  priceTitle: "Preço",
+  priceText:
+    "Primeiro camião grátis, cada camião adicional em uso {price} (s/ IVA) por mês. Sem percentagem sobre os serviços da bolsa de cargas nem sobre os dos seus próprios clientes. Primeiro mês grátis.",
+  faqTitle: "Perguntas frequentes",
+  faq: [
+    {
+      q: "Que portos conhece o RAHTIS?",
+      a: "Em todos os onze países. Por exemplo, na Finlândia Helsínquia Vuosaari, Hanko, Turku e HaminaKotka; na Estónia Muuga e Paldiski; na Letónia Riga e Ventspils; na Lituânia Klaipėda; na Suécia Kapellskär, Estocolmo e Gotemburgo; na Noruega Oslo; na Dinamarca Copenhaga e Esbjerg; na Polónia Gdynia e Świnoujście; na Alemanha Travemünde, Rostock, Kiel e os terminais de contentores de Hamburgo; na Bélgica Antuérpia e Zeebrugge; e nos Países Baixos Roterdão (Maasvlakte, Europoort), Hoek van Holland, IJmuiden e Amesterdão.",
+    },
+    {
+      q: "Cobram uma percentagem sobre os serviços?",
+      a: "Não. Nem sobre os serviços da bolsa de cargas nem sobre os dos seus próprios clientes. O acordo é feito diretamente com o expedidor, que lhe paga a si.",
+    },
+    {
+      q: "Em que língua trabalha o motorista?",
+      a: "Na sua: a app funciona em 24 línguas e as mensagens do serviço são traduzidas automaticamente para a língua do motorista.",
+    },
+    {
+      q: "A app funciona no porto sem ligação?",
+      a: "Sim. A chegada, as paragens, as fotos e a assinatura ficam guardadas no telemóvel e são enviadas quando a ligação volta. A digitalização da guia de transporte é convertida em PDF no próprio telemóvel.",
+    },
+    {
+      q: "Um cliente pode encomendar diretamente ao meu camião?",
+      a: "Sim. A sua empresa tem um endereço de e-mail próprio para encomendas: o e-mail de encomenda de um cliente (texto, PDF ou foto) passa a rascunho para o camião indicado na encomenda. Um e-mail posterior com o mesmo número de encomenda aparece como uma alteração que aceita ou rejeita.",
+    },
+    {
+      q: "Quanto custa?",
+      a: "O primeiro camião é grátis. Cada camião adicional em uso custa {price} (s/ IVA) por mês. A partir de {from} camiões, preço sob consulta. {discount}% de desconto pagando um ano adiantado. O primeiro mês é grátis.",
+    },
+  ],
+  finalTitle: "Faça a sua primeira troca",
+  finalText:
+    "Adicione um camião e um motorista e veja os serviços nos portos. O primeiro mês é grátis.",
+  teaserEyebrow: "Troca de semirreboques",
+  teaserTitle: "Troca de semirreboques nos portos",
+  teaserText:
+    "Serviços de troca nos portos da bolsa de cargas, os seus próprios clientes, app do motorista em 24 línguas com digitalizador de CMR, conjuntos e tempo de trabalho. Sem percentagem sobre os serviços.",
+  teaserCta: "Saber mais",
+  footerLink: "Troca de semirreboques nos portos",
+  serviceType: "Plataforma para transportadores de troca de semirreboques",
+  features_ld: [
+    "Serviços da bolsa de cargas nos portos e perto dos seus camiões",
+    "Serviços dos seus próprios clientes e link de seguimento para o cliente",
+    "Rascunho de encomenda a partir do e-mail para o camião indicado pela matrícula",
+    "App do motorista em 24 línguas: paragens, fotos, assinatura, digitalizador de CMR, funciona sem ligação",
+    "Semirreboques, conjuntos e pesos máximos por país",
+    "Integrações de GPS e combustível",
+    "Tempo de trabalho, salário do motorista e rentabilidade por camião",
+  ],
+};
+
+const el: LandingCopy = {
+  metaTitle: "Αλλαγή ημιρυμουλκούμενων στα λιμάνια: δρομολόγια, οδηγοί, στόλος",
+  metaDescription:
+    "Για μεταφορείς με αλλαγές ημιρυμουλκούμενων: λιμενικά δρομολόγια από το χρηματιστήριο φορτίων, οι δικοί σας πελάτες, εφαρμογή οδηγού σε 24 γλώσσες, CMR και συνδυασμοί οχημάτων. Το πρώτο φορτηγό δωρεάν.",
+  eyebrow: "Αλλαγή ημιρυμουλκούμενων στα λιμάνια",
+  title: "Ημιρυμουλκούμενα από το λιμάνι στον πελάτη, χωρίς γραφειοκρατία",
+  lede: "Αναλάβετε δρομολόγια αλλαγής από το χρηματιστήριο φορτίων σε λιμάνια όπως Vuosaari, Muuga, Kapellskär, Travemünde και Gdynia, εκτελέστε τα δρομολόγια των δικών σας πελατών και κρατήστε φορτηγά, οδηγούς και έγγραφα σε ένα σημείο. Καμία προμήθεια σε κανένα δρομολόγιο.",
+  ctaApply: "Εγγραφείτε στο RAHTIS",
+  ctaSignIn: "Σύνδεση",
+  dayTitle: "Πώς γίνεται μια αλλαγή",
+  day: [
+    {
+      title: "Νέο δρομολόγιο",
+      text: "Από το χρηματιστήριο φορτίων κοντά στα φορτηγά σας, από δικό σας πελάτη ή από email παραγγελίας. Μια παραγγελία μέσω email γίνεται πρόχειρο για το φορτηγό του οποίου η πινακίδα αναφέρεται σε αυτήν.",
+    },
+    {
+      title: "Στον οδηγό",
+      text: "Στάσεις με τη σειρά στην εφαρμογή οδηγού, μαζί με την πινακίδα του ημιρυμουλκούμενου. Τα μηνύματα του δρομολογίου μεταφράζονται στη γλώσσα του οδηγού.",
+    },
+    {
+      title: "Παραλαβή στο λιμάνι",
+      text: "Ο οδηγός δηλώνει την άφιξη, φωτογραφίζει το ημιρυμουλκούμενο και σαρώνει τη φορτωτική. Η εφαρμογή λειτουργεί και χωρίς σύνδεση στον χώρο του λιμανιού.",
+    },
+    {
+      title: "Παράδοση",
+      text: "Άφιξη, εκφόρτωση, υπογραφή και, αν χρειαστεί, φωτογραφίες ζημιών. Ο δικός σας πελάτης παρακολουθεί το δρομολόγιο από έναν σύνδεσμο εντοπισμού.",
+    },
+    {
+      title: "Κλείσιμο δρομολογίου",
+      text: "Χρόνος εργασίας και εκτιμώμενη αμοιβή για τον οδηγό, έσοδα και κόστη στην κερδοφορία του φορτηγού. Εβδομαδιαία αναφορά δρομολογίων, κερδών και εγγράφων.",
+    },
+  ],
+  featuresTitle: "Τι κερδίζετε",
+  features: [
+    {
+      title: "Δρομολόγια στα λιμάνια",
+      text: "Το χρηματιστήριο φορτίων δείχνει τα ανοιχτά δρομολόγια εκεί όπου βρίσκονται τα φορτηγά σας, με βάση τα κενά χιλιόμετρα. Λιμάνια σε όλη την περιοχή δραστηριότητας, για παράδειγμα Vuosaari και Turku, Muuga και Paldiski, Ρίγα, Klaipėda, Kapellskär και Γκέτεμποργκ, Όσλο, Κοπεγχάγη, Gdynia, Travemünde και Rostock.",
+    },
+    {
+      title: "Οι δικοί σας πελάτες",
+      text: "Προσθέστε το δρομολόγιο ενός πελάτη στο δικό σας φορτηγό ή αφήστε τον πελάτη να παραγγέλνει απευθείας σε αυτό. Ένα email παραγγελίας γίνεται πρόχειρο για το φορτηγό που αναφέρεται στην παραγγελία. Ολόκληρη η τιμή είναι δική σας.",
+    },
+    {
+      title: "Εφαρμογή οδηγού σε 24 γλώσσες",
+      text: "Φινλανδικά, αγγλικά, σουηδικά, νορβηγικά, δανικά, εσθονικά, λετονικά, λιθουανικά, πολωνικά, ρωσικά, ρουμανικά, γερμανικά, ολλανδικά, γαλλικά, τσεχικά, ισπανικά, ιταλικά, πορτογαλικά, ελληνικά, βουλγαρικά, κροατικά, σλοβενικά, σλοβακικά και ουγγρικά. Στάσεις, άφιξη, φωτογραφίες, υπογραφή και σαρωτής CMR, και χωρίς σύνδεση.",
+    },
+    {
+      title: "Ημιρυμουλκούμενα και συνδυασμοί",
+      text: "Τράκτορες, ημιρυμουλκούμενα και πλαίσια μεταφοράς εμπορευματοκιβωτίων. Το μέγιστο βάρος του συνδυασμού ανά χώρα και το ωφέλιμο φορτίο υπολογίζονται από τα δικά σας οχήματα, και κάθε δρομολόγιο ελέγχεται με βάση τον συνδυασμό.",
+    },
+    {
+      title: "GPS και καύσιμα",
+      text: "Θέση από το δικό σας σύστημα εντοπισμού, ενσωματώσεις σε πιλοτική χρήση: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara ή Webfleet· το ABAX έρχεται σύντομα. Καύσιμα από την αναφορά της κάρτας καυσίμων, τις καταχωρίσεις του οδηγού και το GPS.",
+    },
+    {
+      title: "Χρόνος εργασίας, αμοιβή και κέρδος",
+      text: "Βάρδιες και διαλείμματα από την εφαρμογή· εκτίμηση αμοιβής ανά χιλιόμετρο, ανά ώρα, με τους πίνακες της φινλανδικής συλλογικής σύμβασης ή ως συμφωνημένη καθαρή αμοιβή. Κέρδος ανά φορτηγό: έσοδα μείον καύσιμα, αμοιβές και πάγια κόστη.",
+    },
+  ],
+  priceTitle: "Τιμή",
+  priceText:
+    "Το πρώτο φορτηγό δωρεάν, κάθε επιπλέον φορτηγό σε χρήση {price} (χωρίς ΦΠΑ) τον μήνα. Καμία προμήθεια στα δρομολόγια του χρηματιστηρίου φορτίων ούτε στα δρομολόγια των δικών σας πελατών. Ο πρώτος μήνας δωρεάν.",
+  faqTitle: "Συχνές ερωτήσεις",
+  faq: [
+    {
+      q: "Ποια λιμάνια γνωρίζει το RAHTIS;",
+      a: "Και στις έντεκα χώρες. Για παράδειγμα, στη Φινλανδία Ελσίνκι Vuosaari, Hanko, Turku και HaminaKotka· στην Εσθονία Muuga και Paldiski· στη Λετονία Ρίγα και Ventspils· στη Λιθουανία Klaipėda· στη Σουηδία Kapellskär, Στοκχόλμη και Γκέτεμποργκ· στη Νορβηγία Όσλο· στη Δανία Κοπεγχάγη και Esbjerg· στην Πολωνία Gdynia και Świnoujście· στη Γερμανία Travemünde, Rostock, Κίελο και οι τερματικοί σταθμοί εμπορευματοκιβωτίων του Αμβούργου· στο Βέλγιο Αμβέρσα και Zeebrugge· και στις Κάτω Χώρες Ρότερνταμ (Maasvlakte, Europoort), Hoek van Holland, IJmuiden και Άμστερνταμ.",
+    },
+    {
+      q: "Παίρνετε προμήθεια από τα δρομολόγια;",
+      a: "Όχι. Ούτε από τα δρομολόγια του χρηματιστηρίου φορτίων ούτε από τα δρομολόγια των δικών σας πελατών. Η συμφωνία γίνεται απευθείας με τον αποστολέα, ο οποίος πληρώνει εσάς.",
+    },
+    {
+      q: "Σε ποια γλώσσα δουλεύει ο οδηγός;",
+      a: "Στη δική του: η εφαρμογή λειτουργεί σε 24 γλώσσες και τα μηνύματα του δρομολογίου μεταφράζονται αυτόματα στη γλώσσα του οδηγού.",
+    },
+    {
+      q: "Λειτουργεί η εφαρμογή στο λιμάνι χωρίς σύνδεση;",
+      a: "Ναι. Η άφιξη, οι στάσεις, οι φωτογραφίες και η υπογραφή αποθηκεύονται στο τηλέφωνο και αποστέλλονται όταν επανέλθει η σύνδεση. Η σάρωση της φορτωτικής μετατρέπεται σε PDF στο τηλέφωνο.",
+    },
+    {
+      q: "Μπορεί ένας πελάτης να παραγγέλνει απευθείας στο φορτηγό μου;",
+      a: "Ναι. Η εταιρεία σας έχει δική της διεύθυνση email για παραγγελίες: το email παραγγελίας ενός πελάτη (κείμενο, PDF ή φωτογραφία) γίνεται πρόχειρο για το φορτηγό που αναφέρεται στην παραγγελία. Ένα μεταγενέστερο email με τον ίδιο αριθμό παραγγελίας εμφανίζεται ως αλλαγή που αποδέχεστε ή απορρίπτετε.",
+    },
+    {
+      q: "Πόσο κοστίζει;",
+      a: "Το πρώτο φορτηγό είναι δωρεάν. Κάθε επιπλέον φορτηγό σε χρήση κοστίζει {price} (χωρίς ΦΠΑ) τον μήνα. Από {from} φορτηγά και πάνω η τιμή δίνεται κατόπιν αιτήματος. Έκπτωση {discount}% αν πληρώσετε έναν χρόνο προκαταβολικά. Ο πρώτος μήνας είναι δωρεάν.",
+    },
+  ],
+  finalTitle: "Κάντε την πρώτη σας αλλαγή",
+  finalText:
+    "Προσθέστε ένα φορτηγό και έναν οδηγό και δείτε τα δρομολόγια στα λιμάνια. Ο πρώτος μήνας είναι δωρεάν.",
+  teaserEyebrow: "Αλλαγή ημιρυμουλκούμενων",
+  teaserTitle: "Αλλαγή ημιρυμουλκούμενων στα λιμάνια",
+  teaserText:
+    "Λιμενικά δρομολόγια αλλαγής από το χρηματιστήριο φορτίων, οι δικοί σας πελάτες, εφαρμογή οδηγού σε 24 γλώσσες με σαρωτή CMR, συνδυασμοί οχημάτων και χρόνος εργασίας. Καμία προμήθεια στα δρομολόγια.",
+  teaserCta: "Μάθετε περισσότερα",
+  footerLink: "Αλλαγή ημιρυμουλκούμενων στα λιμάνια",
+  serviceType: "Πλατφόρμα για μεταφορείς με αλλαγές ημιρυμουλκούμενων",
+  features_ld: [
+    "Δρομολόγια από το χρηματιστήριο φορτίων στα λιμάνια και κοντά στα φορτηγά σας",
+    "Δρομολόγια των δικών σας πελατών και σύνδεσμος εντοπισμού για τον πελάτη",
+    "Πρόχειρη παραγγελία από email για το φορτηγό που ορίζεται από την πινακίδα του",
+    "Εφαρμογή οδηγού σε 24 γλώσσες: στάσεις, φωτογραφίες, υπογραφή, σαρωτής CMR, λειτουργεί χωρίς σύνδεση",
+    "Ημιρυμουλκούμενα, συνδυασμοί οχημάτων και μέγιστα βάρη ανά χώρα",
+    "Ενσωματώσεις GPS και καυσίμων",
+    "Χρόνος εργασίας, αμοιβή οδηγού και κέρδος ανά φορτηγό",
+  ],
+};
+
+const bg: LandingCopy = {
+  metaTitle: "Смяна на полуремаркета в пристанища: курсове, шофьори, автопарк",
+  metaDescription:
+    "За превозвачи със смяна на полуремаркета: пристанищни курсове от борсата за товари, собствени клиенти, приложение за шофьора на 24 езика, CMR и композиции. Първият камион е безплатен.",
+  eyebrow: "Смяна на полуремаркета в пристанища",
+  title: "Полуремаркета от пристанището до клиента, без бумащина",
+  lede: "Поемайте курсове за смяна от борсата за товари в пристанища като Вуосаари, Муга, Капелшер, Травемюнде и Гдиня, изпълнявайте курсовете на собствените си клиенти и дръжте камиони, шофьори и документи на едно място. Без процент от който и да е курс.",
+  ctaApply: "Присъединете се към RAHTIS",
+  ctaSignIn: "Вход",
+  dayTitle: "Как протича една смяна",
+  day: [
+    {
+      title: "Нов курс",
+      text: "От борсата за товари близо до вашите камиони, от собствен клиент или от имейл с поръчка. Поръчка по имейл става чернова за камиона, чийто регистрационен номер е посочен в нея.",
+    },
+    {
+      title: "Към шофьора",
+      text: "Спирките по ред в приложението за шофьора, с регистрационния номер на полуремаркето. Съобщенията по курса се превеждат на езика на шофьора.",
+    },
+    {
+      title: "Вземане от пристанището",
+      text: "Шофьорът отбелязва пристигането, снима полуремаркето и сканира товарителницата. Приложението работи и без връзка в района на пристанището.",
+    },
+    {
+      title: "Доставка",
+      text: "Пристигане, разтоварване, подпис и при нужда снимки на щети. Вашият собствен клиент следи курса чрез линк за проследяване.",
+    },
+    {
+      title: "Приключен курс",
+      text: "Работно време и прогнозно възнаграждение за шофьора, приходи и разходи в рентабилността на камиона. Седмичен отчет за курсове, приходи и документи.",
+    },
+  ],
+  featuresTitle: "Какво получавате",
+  features: [
+    {
+      title: "Курсове в пристанищата",
+      text: "Борсата за товари показва отворените курсове там, където са вашите камиони, според празните километри. Пристанища в цялата зона на работа, например Вуосаари и Турку, Муга и Палдиски, Рига, Клайпеда, Капелшер и Гьотеборг, Осло, Копенхаген, Гдиня, Травемюнде и Росток.",
+    },
+    {
+      title: "Вашите собствени клиенти",
+      text: "Добавете курс на клиент към своя камион или оставете клиента да поръчва директно към него. Имейл с поръчка става чернова за камиона, посочен в поръчката. Цялата цена е ваша.",
+    },
+    {
+      title: "Приложение за шофьора на 24 езика",
+      text: "Фински, английски, шведски, норвежки, датски, естонски, латвийски, литовски, полски, руски, румънски, немски, нидерландски, френски, чешки, испански, италиански, португалски, гръцки, български, хърватски, словенски, словашки и унгарски. Спирки, пристигане, снимки, подпис и скенер за CMR – и без връзка.",
+    },
+    {
+      title: "Полуремаркета и композиции",
+      text: "Влекачи, полуремаркета и шасита за контейнери. Максималната маса на композицията по държави и полезният товар се изчисляват от собствените ви превозни средства, а всеки курс се проверява спрямо композицията.",
+    },
+    {
+      title: "GPS и гориво",
+      text: "Местоположение от собствената ви система за проследяване, интеграции в пилотна употреба: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara или Webfleet; ABAX предстои. Гориво от отчета на горивната карта, записите на шофьора и GPS.",
+    },
+    {
+      title: "Работно време, възнаграждение и печалба",
+      text: "Смени и почивки от приложението; прогноза за възнаграждението на километър, на час, по таблиците на финландския колективен трудов договор или като договорено нетно възнаграждение. Печалба на камион: приходи минус гориво, възнаграждения и постоянни разходи.",
+    },
+  ],
+  priceTitle: "Цена",
+  priceText:
+    "Първият камион е безплатен, всеки следващ използван камион – {price} (без ДДС) на месец. Без процент от курсовете от борсата и от курсовете на собствените ви клиенти. Първият месец е безплатен.",
+  faqTitle: "Често задавани въпроси",
+  faq: [
+    {
+      q: "Кои пристанища познава RAHTIS?",
+      a: "Във всичките единадесет държави. Например във Финландия Хелзинки Вуосаари, Ханко, Турку и ХаминаКотка; в Естония Муга и Палдиски; в Латвия Рига и Вентспилс; в Литва Клайпеда; в Швеция Капелшер, Стокхолм и Гьотеборг; в Норвегия Осло; в Дания Копенхаген и Есбиерг; в Полша Гдиня и Швиноуйшче; в Германия Травемюнде, Росток, Кил и контейнерните терминали в Хамбург; в Белгия Антверпен и Зеебрюге; и в Нидерландия Ротердам (Маасвлакте, Европорт), Хук ван Холанд, Еймойден и Амстердам.",
+    },
+    {
+      q: "Взимате ли процент от курсовете?",
+      a: "Не. Нито от курсовете от борсата за товари, нито от курсовете на собствените ви клиенти. Договорът се сключва директно с товародателя, който плаща на вас.",
+    },
+    {
+      q: "На какъв език работи шофьорът?",
+      a: "На своя: приложението работи на 24 езика, а съобщенията по курса се превеждат автоматично на езика на шофьора.",
+    },
+    {
+      q: "Работи ли приложението в пристанището без връзка?",
+      a: "Да. Пристигането, спирките, снимките и подписът се запазват в телефона и се изпращат, когато връзката се възстанови. Сканираната товарителница се превръща в PDF още в телефона.",
+    },
+    {
+      q: "Може ли клиент да поръчва директно към моя камион?",
+      a: "Да. Фирмата ви има собствен имейл адрес за поръчки: имейлът с поръчка от клиент (текст, PDF или снимка) става чернова за камиона, посочен в поръчката. По-късен имейл със същия номер на поръчката се показва като промяна, която приемате или отхвърляте.",
+    },
+    {
+      q: "Колко струва?",
+      a: "Първият камион е безплатен. Всеки следващ използван камион струва {price} (без ДДС) на месец. От {from} камиона нагоре цената е по запитване. {discount}% отстъпка при плащане за година напред. Първият месец е безплатен.",
+    },
+  ],
+  finalTitle: "Направете първата си смяна",
+  finalText:
+    "Добавете камион и шофьор и вижте курсовете в пристанищата. Първият месец е безплатен.",
+  teaserEyebrow: "Смяна на полуремаркета",
+  teaserTitle: "Смяна на полуремаркета в пристанища",
+  teaserText:
+    "Пристанищни курсове за смяна от борсата за товари, собствени клиенти, приложение за шофьора на 24 езика със скенер за CMR, композиции и работно време. Без процент от курсовете.",
+  teaserCta: "Научете повече",
+  footerLink: "Смяна на полуремаркета в пристанища",
+  serviceType: "Платформа за превозвачи със смяна на полуремаркета",
+  features_ld: [
+    "Курсове от борсата за товари в пристанищата и близо до вашите камиони",
+    "Курсове на собствени клиенти и линк за проследяване за клиента",
+    "Чернова на поръчка от имейл за камиона, посочен с регистрационния му номер",
+    "Приложение за шофьора на 24 езика: спирки, снимки, подпис, скенер за CMR, работи без връзка",
+    "Полуремаркета, композиции и максимални маси по държави",
+    "Интеграции за GPS и гориво",
+    "Работно време, възнаграждение на шофьора и печалба на камион",
+  ],
+};
+
+const hr: LandingCopy = {
+  metaTitle: "Zamjena poluprikolica u lukama: vožnje, vozači, vozni park",
+  metaDescription:
+    "Za prijevoznike koji mijenjaju poluprikolice: lučke vožnje s burze tereta, vlastiti klijenti, aplikacija za vozače na 24 jezika, CMR i skupovi vozila. Prvi kamion besplatno.",
+  eyebrow: "Zamjena poluprikolica u lukama",
+  title: "Poluprikolice iz luke do klijenta, bez papirologije",
+  lede: "Preuzimajte vožnje zamjene s burze tereta u lukama kao što su Vuosaari, Muuga, Kapellskär, Travemünde i Gdynia, vozite za vlastite klijente i držite kamione, vozače i dokumente na jednom mjestu. Bez postotka na bilo koju vožnju.",
+  ctaApply: "Pridružite se RAHTIS-u",
+  ctaSignIn: "Prijava",
+  dayTitle: "Kako teče zamjena",
+  day: [
+    {
+      title: "Nova vožnja",
+      text: "S burze tereta u blizini vaših kamiona, od vlastitog klijenta ili iz e-maila s narudžbom. Narudžba e-mailom postaje nacrt za kamion čija je registarska oznaka u njoj navedena.",
+    },
+    {
+      title: "Vozaču",
+      text: "Stajališta redom u aplikaciji za vozače, s registarskom oznakom poluprikolice. Poruke o vožnji prevode se na jezik vozača.",
+    },
+    {
+      title: "Preuzimanje u luci",
+      text: "Vozač označi dolazak, fotografira poluprikolicu i skenira tovarni list. Aplikacija radi i bez veze na području luke.",
+    },
+    {
+      title: "Isporuka",
+      text: "Dolazak, istovar, potpis i po potrebi fotografije oštećenja. Vaš vlastiti klijent prati vožnju putem poveznice za praćenje.",
+    },
+    {
+      title: "Zatvorena vožnja",
+      text: "Radno vrijeme i procijenjena plaća za vozača, prihodi i troškovi u profitabilnost kamiona. Tjedni izvještaj o vožnjama, zaradi i dokumentima.",
+    },
+  ],
+  featuresTitle: "Što dobivate",
+  features: [
+    {
+      title: "Vožnje u lukama",
+      text: "Burza tereta prikazuje otvorene vožnje ondje gdje su vaši kamioni, prema praznim kilometrima. Luke na cijelom području poslovanja, na primjer Vuosaari i Turku, Muuga i Paldiski, Riga, Klaipėda, Kapellskär i Göteborg, Oslo, Kopenhagen, Gdynia, Travemünde i Rostock.",
+    },
+    {
+      title: "Vaši vlastiti klijenti",
+      text: "Dodijelite vožnju klijenta svom kamionu ili neka klijent naručuje izravno na njega. E-mail s narudžbom postaje nacrt za kamion naveden u narudžbi. Cijela cijena je vaša.",
+    },
+    {
+      title: "Aplikacija za vozače na 24 jezika",
+      text: "Finski, engleski, švedski, norveški, danski, estonski, latvijski, litavski, poljski, ruski, rumunjski, njemački, nizozemski, francuski, češki, španjolski, talijanski, portugalski, grčki, bugarski, hrvatski, slovenski, slovački i mađarski. Stajališta, dolazak, fotografije, potpis i skener CMR-a – i bez veze.",
+    },
+    {
+      title: "Poluprikolice i skupovi vozila",
+      text: "Tegljači, poluprikolice i kontejnerske šasije. Najveća masa skupa vozila po zemlji i nosivost izračunavaju se iz vaših vlastitih vozila, a svaka se vožnja provjerava prema skupu vozila.",
+    },
+    {
+      title: "GPS i gorivo",
+      text: "Položaj iz vašeg vlastitog sustava praćenja, integracije u pilot-upotrebi: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara ili Webfleet; ABAX uskoro. Gorivo iz izvještaja kartice za gorivo, unosa vozača i GPS-a.",
+    },
+    {
+      title: "Radno vrijeme, plaća i dobit",
+      text: "Smjene i stanke iz aplikacije; procjena plaće po kilometru, po satu, prema tablicama finskog kolektivnog ugovora ili kao dogovorena neto plaća. Dobit po kamionu: prihodi umanjeni za gorivo, plaće i fiksne troškove.",
+    },
+  ],
+  priceTitle: "Cijena",
+  priceText:
+    "Prvi kamion besplatno, svaki daljnji kamion u upotrebi {price} (bez PDV-a) mjesečno. Bez postotka na vožnje s burze tereta i na vožnje vlastitih klijenata. Prvi mjesec besplatno.",
+  faqTitle: "Česta pitanja",
+  faq: [
+    {
+      q: "Koje luke RAHTIS poznaje?",
+      a: "U svih jedanaest zemalja. Na primjer u Finskoj Helsinki Vuosaari, Hanko, Turku i HaminaKotka; u Estoniji Muuga i Paldiski; u Latviji Riga i Ventspils; u Litvi Klaipėda; u Švedskoj Kapellskär, Stockholm i Göteborg; u Norveškoj Oslo; u Danskoj Kopenhagen i Esbjerg; u Poljskoj Gdynia i Świnoujście; u Njemačkoj Travemünde, Rostock, Kiel i kontejnerski terminali u Hamburgu; u Belgiji Antwerpen i Zeebrugge; te u Nizozemskoj Rotterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden i Amsterdam.",
+    },
+    {
+      q: "Uzimate li postotak od vožnji?",
+      a: "Ne. Ni od vožnji s burze tereta ni od vožnji vlastitih klijenata. Ugovor se sklapa izravno s naručiteljem prijevoza, koji plaća vama.",
+    },
+    {
+      q: "Na kojem jeziku vozač radi?",
+      a: "Na svojem: aplikacija radi na 24 jezika, a poruke o vožnji automatski se prevode na jezik vozača.",
+    },
+    {
+      q: "Radi li aplikacija u luci bez veze?",
+      a: "Da. Dolazak, stajališta, fotografije i potpis spremaju se na telefon i šalju kada se veza vrati. Skenirani tovarni list pretvara se u PDF na samom telefonu.",
+    },
+    {
+      q: "Može li klijent naručivati izravno na moj kamion?",
+      a: "Da. Vaša tvrtka ima vlastitu e-mail adresu za narudžbe: klijentov e-mail s narudžbom (tekst, PDF ili fotografija) postaje nacrt za kamion naveden u narudžbi. Kasniji e-mail s istim brojem narudžbe prikazuje se kao izmjena koju prihvaćate ili odbijate.",
+    },
+    {
+      q: "Koliko košta?",
+      a: "Prvi kamion je besplatan. Svaki daljnji kamion u upotrebi stoji {price} (bez PDV-a) mjesečno. Od {from} kamiona cijena je na upit. Popust od {discount} % uz plaćanje godinu dana unaprijed. Prvi mjesec je besplatan.",
+    },
+  ],
+  finalTitle: "Odradite svoju prvu zamjenu",
+  finalText:
+    "Dodajte kamion i vozača i pogledajte vožnje u lukama. Prvi mjesec je besplatan.",
+  teaserEyebrow: "Zamjena poluprikolica",
+  teaserTitle: "Zamjena poluprikolica u lukama",
+  teaserText:
+    "Lučke vožnje zamjene s burze tereta, vlastiti klijenti, aplikacija za vozače na 24 jezika sa skenerom CMR-a, skupovi vozila i radno vrijeme. Bez postotka na vožnje.",
+  teaserCta: "Saznajte više",
+  footerLink: "Zamjena poluprikolica u lukama",
+  serviceType: "Platforma za prijevoznike koji mijenjaju poluprikolice",
+  features_ld: [
+    "Vožnje s burze tereta u lukama i u blizini vaših kamiona",
+    "Vožnje vlastitih klijenata i poveznica za praćenje za klijenta",
+    "Nacrt narudžbe iz e-maila za kamion određen registarskom oznakom",
+    "Aplikacija za vozače na 24 jezika: stajališta, fotografije, potpis, skener CMR-a, radi bez veze",
+    "Poluprikolice, skupovi vozila i najveće mase po zemlji",
+    "Integracije GPS-a i goriva",
+    "Radno vrijeme, plaća vozača i dobit po kamionu",
+  ],
+};
+
+const sl: LandingCopy = {
+  metaTitle: "Menjava polpriklopnikov v pristaniščih: prevozi, vozniki, vozni park",
+  metaDescription:
+    "Za prevoznike, ki menjajo polpriklopnike: pristaniški prevozi z borze tovorov, lastne stranke, aplikacija za voznike v 24 jezikih, CMR in skupine vozil. Prvo vozilo brezplačno.",
+  eyebrow: "Menjava polpriklopnikov v pristaniščih",
+  title: "Polpriklopniki iz pristanišča do stranke, brez papirologije",
+  lede: "Prevzemajte prevoze za menjavo z borze tovorov v pristaniščih, kot so Vuosaari, Muuga, Kapellskär, Travemünde in Gdynia, opravljajte prevoze za lastne stranke ter imejte tovornjake, voznike in dokumente na enem mestu. Brez provizije na kateri koli prevoz.",
+  ctaApply: "Pridružite se RAHTIS",
+  ctaSignIn: "Prijava",
+  dayTitle: "Kako poteka menjava",
+  day: [
+    {
+      title: "Nov prevoz",
+      text: "Z borze tovorov blizu vaših tovornjakov, od lastne stranke ali iz e-pošte z naročilom. Naročilo po e-pošti postane osnutek za tovornjak, katerega registrska številka je navedena v njem.",
+    },
+    {
+      title: "Vozniku",
+      text: "Postanki po vrsti v aplikaciji za voznike, z registrsko številko polpriklopnika. Sporočila o prevozu se prevedejo v jezik voznika.",
+    },
+    {
+      title: "Prevzem v pristanišču",
+      text: "Voznik označi prihod, fotografira polpriklopnik in optično prebere tovorni list. Aplikacija deluje tudi brez povezave na območju pristanišča.",
+    },
+    {
+      title: "Dostava",
+      text: "Prihod, razkladanje, podpis in po potrebi fotografije poškodb. Vaša lastna stranka spremlja prevoz prek povezave za sledenje.",
+    },
+    {
+      title: "Zaključen prevoz",
+      text: "Delovni čas in ocenjena plača za voznika, prihodki in stroški v donosnost tovornjaka. Tedensko poročilo o prevozih, zaslužku in dokumentih.",
+    },
+  ],
+  featuresTitle: "Kaj dobite",
+  features: [
+    {
+      title: "Prevozi v pristaniščih",
+      text: "Borza tovorov prikazuje odprte prevoze tam, kjer so vaši tovornjaki, glede na prazne kilometre. Pristanišča na celotnem območju delovanja, na primer Vuosaari in Turku, Muuga in Paldiski, Riga, Klaipėda, Kapellskär in Göteborg, Oslo, København, Gdynia, Travemünde in Rostock.",
+    },
+    {
+      title: "Vaše lastne stranke",
+      text: "Dodelite prevoz stranke svojemu tovornjaku ali pustite stranki, da naroča neposredno nanj. E-pošta z naročilom postane osnutek za tovornjak, naveden v naročilu. Celotna cena je vaša.",
+    },
+    {
+      title: "Aplikacija za voznike v 24 jezikih",
+      text: "Finščina, angleščina, švedščina, norveščina, danščina, estonščina, latvijščina, litovščina, poljščina, ruščina, romunščina, nemščina, nizozemščina, francoščina, češčina, španščina, italijanščina, portugalščina, grščina, bolgarščina, hrvaščina, slovenščina, slovaščina in madžarščina. Postanki, prihod, fotografije, podpis in optični bralnik CMR – tudi brez povezave.",
+    },
+    {
+      title: "Polpriklopniki in skupine vozil",
+      text: "Vlačilci, polpriklopniki in podvozja za zabojnike. Največja masa skupine vozil po državah in nosilnost se izračunata iz vaših lastnih vozil, vsak prevoz pa se preveri glede na skupino vozil.",
+    },
+    {
+      title: "GPS in gorivo",
+      text: "Položaj iz vašega lastnega sistema za sledenje, integracije v pilotni uporabi: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara ali Webfleet; ABAX kmalu. Gorivo iz poročila plačilne kartice za gorivo, vnosov voznika in GPS.",
+    },
+    {
+      title: "Delovni čas, plača in dobiček",
+      text: "Izmene in odmori iz aplikacije; ocena plače na kilometer, na uro, po tabelah finske kolektivne pogodbe ali kot dogovorjena neto plača. Dobiček na tovornjak: prihodki minus gorivo, plače in fiksni stroški.",
+    },
+  ],
+  priceTitle: "Cena",
+  priceText:
+    "Prvo vozilo brezplačno, vsako nadaljnje vozilo v uporabi {price} (brez DDV) na mesec. Brez provizije na prevoze z borze tovorov ali na prevoze lastnih strank. Prvi mesec brezplačno.",
+  faqTitle: "Pogosta vprašanja",
+  faq: [
+    {
+      q: "Katera pristanišča pozna RAHTIS?",
+      a: "V vseh enajstih državah. Na primer na Finskem Helsinki Vuosaari, Hanko, Turku in HaminaKotka; v Estoniji Muuga in Paldiski; v Latviji Riga in Ventspils; v Litvi Klaipėda; na Švedskem Kapellskär, Stockholm in Göteborg; na Norveškem Oslo; na Danskem København in Esbjerg; na Poljskem Gdynia in Świnoujście; v Nemčiji Travemünde, Rostock, Kiel in kontejnerski terminali v Hamburgu; v Belgiji Antwerpen in Zeebrugge; ter na Nizozemskem Rotterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden in Amsterdam.",
+    },
+    {
+      q: "Ali zaračunavate provizijo od prevozov?",
+      a: "Ne. Niti od prevozov z borze tovorov niti od prevozov lastnih strank. Pogodbo sklenete neposredno z naročnikom prevoza, ki plača vam.",
+    },
+    {
+      q: "V katerem jeziku dela voznik?",
+      a: "V svojem: aplikacija deluje v 24 jezikih, sporočila o prevozu pa se samodejno prevedejo v jezik voznika.",
+    },
+    {
+      q: "Ali aplikacija v pristanišču deluje brez povezave?",
+      a: "Da. Prihod, postanki, fotografije in podpis se shranijo v telefon in pošljejo, ko se povezava vzpostavi. Optično prebrani tovorni list se v PDF pretvori kar v telefonu.",
+    },
+    {
+      q: "Ali lahko stranka naroča neposredno na moj tovornjak?",
+      a: "Da. Vaše podjetje ima lasten e-poštni naslov za naročila: strankino e-sporočilo z naročilom (besedilo, PDF ali fotografija) postane osnutek za tovornjak, naveden v naročilu. Poznejše e-sporočilo z isto številko naročila se prikaže kot sprememba, ki jo sprejmete ali zavrnete.",
+    },
+    {
+      q: "Koliko stane?",
+      a: "Prvo vozilo je brezplačno. Vsako nadaljnje vozilo v uporabi stane {price} (brez DDV) na mesec. Od {from} vozil naprej je cena po dogovoru. {discount} % popusta ob plačilu za leto vnaprej. Prvi mesec je brezplačen.",
+    },
+  ],
+  finalTitle: "Opravite svojo prvo menjavo",
+  finalText:
+    "Dodajte tovornjak in voznika ter si oglejte prevoze v pristaniščih. Prvi mesec je brezplačen.",
+  teaserEyebrow: "Menjava polpriklopnikov",
+  teaserTitle: "Menjava polpriklopnikov v pristaniščih",
+  teaserText:
+    "Pristaniški prevozi za menjavo z borze tovorov, lastne stranke, aplikacija za voznike v 24 jezikih z optičnim bralnikom CMR, skupine vozil in delovni čas. Brez provizije na prevoze.",
+  teaserCta: "Več o tem",
+  footerLink: "Menjava polpriklopnikov v pristaniščih",
+  serviceType: "Platforma za prevoznike, ki menjajo polpriklopnike",
+  features_ld: [
+    "Prevozi z borze tovorov v pristaniščih in blizu vaših tovornjakov",
+    "Prevozi lastnih strank in povezava za sledenje za stranko",
+    "Osnutek naročila iz e-pošte za tovornjak, določen z registrsko številko",
+    "Aplikacija za voznike v 24 jezikih: postanki, fotografije, podpis, optični bralnik CMR, deluje brez povezave",
+    "Polpriklopniki, skupine vozil in največje mase po državah",
+    "Integracije GPS in goriva",
+    "Delovni čas, plača voznika in dobiček na tovornjak",
+  ],
+};
+
+const sk: LandingCopy = {
+  metaTitle: "Výmeny návesov v prístavoch: jazdy, vodiči, vozový park",
+  metaDescription:
+    "Pre dopravcov s výmenami návesov: prístavné jazdy z burzy nákladov, vlastní zákazníci, aplikácia pre vodičov v 24 jazykoch, CMR a jazdné súpravy. Prvé vozidlo zadarmo.",
+  eyebrow: "Výmeny návesov v prístavoch",
+  title: "Návesy z prístavu k zákazníkovi, bez papierovania",
+  lede: "Berte výmeny návesov z burzy nákladov v prístavoch ako Vuosaari, Muuga, Kapellskär, Travemünde alebo Gdyňa, jazdite pre svojich vlastných zákazníkov a majte kamióny, vodičov aj doklady na jednom mieste. Žiadne percentá z žiadnej jazdy.",
+  ctaApply: "Pridajte sa k RAHTIS",
+  ctaSignIn: "Prihlásiť sa",
+  dayTitle: "Ako prebieha výmena",
+  day: [
+    {
+      title: "Prijatie jazdy",
+      text: "Z burzy nákladov blízko vašich kamiónov, od vlastného zákazníka alebo z e-mailu s objednávkou. Z objednávky e-mailom vznikne koncept pre kamión, ktorého evidenčné číslo je v nej uvedené.",
+    },
+    {
+      title: "Odovzdanie vodičovi",
+      text: "Zastávky v poradí v aplikácii pre vodičov, vrátane evidenčného čísla návesu. Správy k jazde sa prekladajú do jazyka vodiča.",
+    },
+    {
+      title: "Vyzdvihnutie v prístave",
+      text: "Vodič označí príchod, odfotí náves a naskenuje nákladný list. Aplikácia funguje aj bez pripojenia v areáli prístavu.",
+    },
+    {
+      title: "Doručenie",
+      text: "Príchod, vykládka, podpis a v prípade potreby fotky poškodenia. Váš vlastný zákazník sleduje jazdu cez odkaz na sledovanie.",
+    },
+    {
+      title: "Uzavretie jazdy",
+      text: "Pracovný čas a odhad mzdy pre vodiča, tržby a náklady do ziskovosti kamióna. Týždenný report jázd, zárobkov a dokladov.",
+    },
+  ],
+  featuresTitle: "Čo získate",
+  features: [
+    {
+      title: "Jazdy v prístavoch",
+      text: "Burza nákladov ukazuje voľné jazdy tam, kde sú vaše kamióny, zoradené podľa prázdnych kilometrov. Prístavy v celej oblasti pôsobnosti, napríklad Vuosaari a Turku, Muuga a Paldiski, Riga, Klaipėda, Kapellskär a Göteborg, Oslo, Kodaň, Gdyňa, Travemünde a Rostock.",
+    },
+    {
+      title: "Vaši vlastní zákazníci",
+      text: "Pridajte jazdu zákazníka svojmu kamiónu, alebo nechajte zákazníka objednávať priamo u neho. E-mail s objednávkou sa zmení na koncept pre kamión uvedený v objednávke. Celá cena je vaša.",
+    },
+    {
+      title: "Aplikácia pre vodičov v 24 jazykoch",
+      text: "Fínčina, angličtina, švédčina, nórčina, dánčina, estónčina, lotyština, litovčina, poľština, ruština, rumunčina, nemčina, holandčina, francúzština, čeština, španielčina, taliančina, portugalčina, gréčtina, bulharčina, chorvátčina, slovinčina, slovenčina a maďarčina. Zastávky, príchod, fotky, podpis a skener CMR – aj offline.",
+    },
+    {
+      title: "Návesy a jazdné súpravy",
+      text: "Ťahače, návesy a kontajnerové podvozky. Maximálna hmotnosť súpravy podľa krajiny a užitočné zaťaženie sa počítajú z vašich vlastných vozidiel a každá jazda sa so súpravou porovná.",
+    },
+    {
+      title: "GPS a palivo",
+      text: "Poloha z vášho vlastného sledovacieho systému, integrácie v pilotnej prevádzke: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara alebo Webfleet; ABAX pripravujeme. Palivo z výpisu palivovej karty, záznamov vodiča a GPS.",
+    },
+    {
+      title: "Pracovný čas, mzda a zisk",
+      text: "Zmeny a prestávky z aplikácie; odhad mzdy za kilometer, za hodinu, podľa tabuliek fínskej kolektívnej zmluvy alebo ako dohodnutá čistá mzda. Zisk na kamión: tržby mínus palivo, mzdy a fixné náklady.",
+    },
+  ],
+  priceTitle: "Cena",
+  priceText:
+    "Prvé vozidlo zadarmo, každé ďalšie používané vozidlo {price} (bez DPH) mesačne. Žiadne percentá z jázd z burzy ani z jázd pre vlastných zákazníkov. Prvý mesiac zadarmo.",
+  faqTitle: "Časté otázky",
+  faq: [
+    {
+      q: "Ktoré prístavy RAHTIS pozná?",
+      a: "Vo všetkých jedenástich krajinách. Napríklad vo Fínsku Helsinki Vuosaari, Hanko, Turku a HaminaKotka; v Estónsku Muuga a Paldiski; v Lotyšsku Riga a Ventspils; v Litve Klaipėda; vo Švédsku Kapellskär, Štokholm a Göteborg; v Nórsku Oslo; v Dánsku Kodaň a Esbjerg; v Poľsku Gdyňa a Svinoústie; v Nemecku Travemünde, Rostock, Kiel a kontajnerové terminály v Hamburgu; v Belgicku Antverpy a Zeebrugge; a v Holandsku Rotterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden a Amsterdam.",
+    },
+    {
+      q: "Beriete percentá z jázd?",
+      a: "Nie. Ani z jázd z burzy nákladov, ani z jázd pre vlastných zákazníkov. Zmluvu uzatvárate priamo s objednávateľom, ktorý platí vám.",
+    },
+    {
+      q: "V akom jazyku vodič pracuje?",
+      a: "Vo svojom vlastnom: aplikácia funguje v 24 jazykoch a správy k jazde sa do jazyka vodiča prekladajú automaticky.",
+    },
+    {
+      q: "Funguje aplikácia v prístave aj bez pripojenia?",
+      a: "Áno. Príchod, zastávky, fotky a podpis sa uložia v telefóne a odošlú sa, keď sa pripojenie obnoví. Sken nákladného listu sa prevedie do PDF priamo v telefóne.",
+    },
+    {
+      q: "Môže zákazník objednávať priamo u môjho kamióna?",
+      a: "Áno. Vaša firma má vlastnú e-mailovú adresu na objednávky: e-mail zákazníka s objednávkou (text, PDF alebo fotka) sa zmení na koncept pre kamión uvedený v objednávke. Neskorší e-mail s rovnakým číslom objednávky sa zobrazí ako zmena, ktorú prijmete alebo odmietnete.",
+    },
+    {
+      q: "Koľko to stojí?",
+      a: "Prvé vozidlo je zadarmo. Každé ďalšie používané vozidlo stojí {price} (bez DPH) mesačne. Od {from} vozidiel je cena na dopyt. Zľava {discount} % pri platbe na rok vopred. Prvý mesiac je zadarmo.",
+    },
+  ],
+  finalTitle: "Urobte svoju prvú výmenu",
+  finalText:
+    "Pridajte kamión a vodiča a pozrite si jazdy v prístavoch. Prvý mesiac je zadarmo.",
+  teaserEyebrow: "Výmeny návesov",
+  teaserTitle: "Výmeny návesov v prístavoch",
+  teaserText:
+    "Prístavné výmeny z burzy nákladov, vlastní zákazníci, aplikácia pre vodičov v 24 jazykoch so skenerom CMR, jazdné súpravy a pracovný čas. Žiadne percentá z jázd.",
+  teaserCta: "Viac informácií",
+  footerLink: "Výmeny návesov v prístavoch",
+  serviceType: "Platforma pre dopravcov s výmenami návesov",
+  features_ld: [
+    "Jazdy z burzy nákladov v prístavoch a blízko vašich kamiónov",
+    "Jazdy vlastných zákazníkov a odkaz na sledovanie pre zákazníka",
+    "Koncept objednávky z e-mailu pre kamión určený evidenčným číslom",
+    "Aplikácia pre vodičov v 24 jazykoch: zastávky, fotky, podpis, skener CMR, funguje offline",
+    "Návesy, jazdné súpravy a maximálne hmotnosti podľa krajiny",
+    "Integrácie GPS a paliva",
+    "Pracovný čas, mzda vodiča a zisk na kamión",
+  ],
+};
+
+const hu: LandingCopy = {
+  metaTitle: "Félpótkocsi-csere kikötőkben: fuvarok, sofőrök, flotta",
+  metaDescription:
+    "Félpótkocsi-cserével foglalkozó fuvarozóknak: kikötői fuvarok a fuvarbörzéről, saját ügyfelek, sofőralkalmazás 24 nyelven, CMR és járműszerelvények. Az első kamion ingyenes.",
+  eyebrow: "Félpótkocsi-csere kikötőkben",
+  title: "Félpótkocsik a kikötőből az ügyfélhez, papírmunka nélkül",
+  lede: "Vállaljon cserefuvarokat a fuvarbörzéről olyan kikötőkben, mint Vuosaari, Muuga, Kapellskär, Travemünde és Gdynia, teljesítse saját ügyfelei fuvarjait, és tartsa egy helyen a kamionokat, a sofőröket és a papírokat. Egyetlen fuvar után sincs jutalék.",
+  ctaApply: "Csatlakozzon a RAHTIS-hoz",
+  ctaSignIn: "Bejelentkezés",
+  dayTitle: "Így zajlik egy csere",
+  day: [
+    {
+      title: "Beérkező fuvar",
+      text: "A fuvarbörzéről a kamionjai közeléből, saját ügyféltől vagy megrendelő e-mailből. Az e-mailben érkező megrendelésből piszkozat lesz arra a kamionra, amelynek rendszáma szerepel benne.",
+    },
+    {
+      title: "A sofőrnek",
+      text: "A megállók sorrendben a sofőralkalmazásban, a félpótkocsi rendszámával együtt. A fuvarhoz tartozó üzeneteket a rendszer a sofőr nyelvére fordítja.",
+    },
+    {
+      title: "Felvétel a kikötőben",
+      text: "A sofőr jelzi az érkezést, lefényképezi a félpótkocsit és beszkenneli a fuvarlevelet. Az alkalmazás a kikötő területén kapcsolat nélkül is működik.",
+    },
+    {
+      title: "Kiszállítás",
+      text: "Érkezés, lerakodás, aláírás és szükség esetén fotók a sérülésekről. Saját ügyfele követési linken követi a fuvart.",
+    },
+    {
+      title: "Lezárt fuvar",
+      text: "Munkaidő és becsült bér a sofőrnek, bevételek és költségek a kamion jövedelmezőségébe. Heti jelentés a fuvarokról, a bevételekről és a dokumentumokról.",
+    },
+  ],
+  featuresTitle: "Amit kap",
+  features: [
+    {
+      title: "Fuvarok a kikötőkben",
+      text: "A fuvarbörze ott mutatja a nyitott fuvarokat, ahol a kamionjai vannak, az üres kilométerek szerint. Kikötők a teljes működési területen, például Vuosaari és Turku, Muuga és Paldiski, Riga, Klaipėda, Kapellskär és Göteborg, Oslo, Koppenhága, Gdynia, Travemünde és Rostock.",
+    },
+    {
+      title: "Saját ügyfelei",
+      text: "Rendelje egy ügyfél fuvarját saját kamionjához, vagy hagyja, hogy az ügyfél közvetlenül arra a kamionra rendeljen. A megrendelő e-mailből piszkozat lesz a megrendelésben megnevezett kamionra. A teljes ár az Öné.",
+    },
+    {
+      title: "Sofőralkalmazás 24 nyelven",
+      text: "Finn, angol, svéd, norvég, dán, észt, lett, litván, lengyel, orosz, román, német, holland, francia, cseh, spanyol, olasz, portugál, görög, bolgár, horvát, szlovén, szlovák és magyar. Megállók, érkezés, fotók, aláírás és CMR-szkenner – kapcsolat nélkül is.",
+    },
+    {
+      title: "Félpótkocsik és járműszerelvények",
+      text: "Nyerges vontatók, félpótkocsik és konténerszállító alvázak. A szerelvény országonkénti legnagyobb össztömegét és a hasznos terhelést a saját járműveiből számítjuk, és minden fuvart ellenőrzünk a szerelvényhez képest.",
+    },
+    {
+      title: "GPS és üzemanyag",
+      text: "Pozíció a saját nyomkövető rendszeréből, integrációk kísérleti használatban: Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara vagy Webfleet; az ABAX hamarosan érkezik. Üzemanyag a tankolókártya-kimutatásból, a sofőr bejegyzéseiből és a GPS-ből.",
+    },
+    {
+      title: "Munkaidő, bér és nyereség",
+      text: "Műszakok és szünetek az alkalmazásból; bérbecslés kilométer, óra, a finn kollektív szerződés táblázatai vagy megállapodott nettó bér alapján. Nyereség kamiononként: bevétel mínusz üzemanyag, bérek és állandó költségek.",
+    },
+  ],
+  priceTitle: "Ár",
+  priceText:
+    "Az első kamion ingyenes, minden további használt kamion havi {price} (áfa nélkül). Nincs jutalék sem a fuvarbörze fuvarjai, sem saját ügyfelei fuvarjai után. Az első hónap ingyenes.",
+  faqTitle: "Gyakori kérdések",
+  faq: [
+    {
+      q: "Mely kikötőket ismeri a RAHTIS?",
+      a: "Mind a tizenegy országban. Például Finnországban Helsinki Vuosaari, Hanko, Turku és HaminaKotka; Észtországban Muuga és Paldiski; Lettországban Riga és Ventspils; Litvániában Klaipėda; Svédországban Kapellskär, Stockholm és Göteborg; Norvégiában Oslo; Dániában Koppenhága és Esbjerg; Lengyelországban Gdynia és Świnoujście; Németországban Travemünde, Rostock, Kiel és a hamburgi konténerterminálok; Belgiumban Antwerpen és Zeebrugge; Hollandiában pedig Rotterdam (Maasvlakte, Europoort), Hoek van Holland, IJmuiden és Amszterdam.",
+    },
+    {
+      q: "Vesznek jutalékot a fuvarok után?",
+      a: "Nem. Sem a fuvarbörze fuvarjai, sem saját ügyfelei fuvarjai után. A megállapodás közvetlenül a megbízóval jön létre, aki Önnek fizet.",
+    },
+    {
+      q: "Milyen nyelven dolgozik a sofőr?",
+      a: "A saját nyelvén: az alkalmazás 24 nyelven működik, a fuvarhoz tartozó üzeneteket pedig a rendszer automatikusan a sofőr nyelvére fordítja.",
+    },
+    {
+      q: "Működik az alkalmazás a kikötőben kapcsolat nélkül?",
+      a: "Igen. Az érkezés, a megállók, a fotók és az aláírás a telefonon tárolódnak, és a kapcsolat helyreállásakor elküldődnek. A beszkennelt fuvarlevélből még a telefonon PDF készül.",
+    },
+    {
+      q: "Rendelhet egy ügyfél közvetlenül a kamionomra?",
+      a: "Igen. Cégének saját e-mail-címe van a megrendelésekhez: az ügyfél megrendelő e-mailjéből (szöveg, PDF vagy fotó) piszkozat lesz a megrendelésben megnevezett kamionra. Egy későbbi, azonos rendelésszámú e-mail módosításként jelenik meg, amelyet elfogad vagy elutasít.",
+    },
+    {
+      q: "Mennyibe kerül?",
+      a: "Az első kamion ingyenes. Minden további használt kamion havi {price} (áfa nélkül). {from} kamiontól az ár egyedi ajánlat szerint alakul. Egy év előre fizetése esetén {discount}% kedvezmény. Az első hónap ingyenes.",
+    },
+  ],
+  finalTitle: "Vállalja első cseréjét",
+  finalText:
+    "Adjon hozzá egy kamiont és egy sofőrt, és nézze meg a kikötői fuvarokat. Az első hónap ingyenes.",
+  teaserEyebrow: "Félpótkocsi-csere",
+  teaserTitle: "Félpótkocsi-csere kikötőkben",
+  teaserText:
+    "Kikötői cserefuvarok a fuvarbörzéről, saját ügyfelek, sofőralkalmazás 24 nyelven CMR-szkennerrel, járműszerelvények és munkaidő. Nincs jutalék a fuvarok után.",
+  teaserCta: "Tudjon meg többet",
+  footerLink: "Félpótkocsi-csere kikötőkben",
+  serviceType: "Platform félpótkocsi-cserével foglalkozó fuvarozóknak",
+  features_ld: [
+    "Fuvarbörze-fuvarok a kikötőkben és a kamionjai közelében",
+    "Saját ügyfelek fuvarjai és követési link az ügyfélnek",
+    "Megrendelés-piszkozat e-mailből a rendszám alapján megnevezett kamionra",
+    "Sofőralkalmazás 24 nyelven: megállók, fotók, aláírás, CMR-szkenner, kapcsolat nélkül is működik",
+    "Félpótkocsik, járműszerelvények és legnagyobb össztömegek országonként",
+    "GPS- és üzemanyag-integrációk",
+    "Munkaidő, sofőrbér és nyereség kamiononként",
   ],
 };
 
@@ -1461,6 +2451,15 @@ export const TRAILER_SWAP: Record<Locale, LandingCopy> = {
   ru,
   ro,
   cs,
+  es,
+  it,
+  pt,
+  el,
+  bg,
+  hr,
+  sl,
+  sk,
+  hu,
 };
 
 /** Адрес страницы: финский слаг у финского, английский у остальных. */

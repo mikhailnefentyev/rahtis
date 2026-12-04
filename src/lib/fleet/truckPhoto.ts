@@ -170,6 +170,7 @@ export function truckPhoto(make: string | null | undefined, vehicleClass: string
 /** Международный код страны на номерном знаке (Венская конвенция). */
 const PLATE_CODE: Record<string, string> = {
   FI: 'FIN', SE: 'S', NO: 'N', DK: 'DK', EE: 'EST', LV: 'LV', LT: 'LT', PL: 'PL', DE: 'D', RO: 'RO', BE: 'B', NL: 'NL', AT: 'A', LU: 'L', CZ: 'CZ', MK: 'NMK',
+  FR: 'F', ES: 'E', IT: 'I', PT: 'P', IE: 'IRL', GR: 'GR', CY: 'CY', MT: 'M', BG: 'BG', HR: 'HR', SI: 'SLO', SK: 'SK', HU: 'H',
 };
 
 export function plateCountryCode(country: string | null | undefined): string | null {

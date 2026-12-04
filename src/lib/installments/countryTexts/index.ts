@@ -132,6 +132,60 @@ export const COMMON_TEXTS: Record<Locale, InstallmentCommonCopy> = {
     paidOn: 'Splaceno {date}.',
     allPaid: 'Všechny splátky jsou zaplaceny.',
   },
+  es: {
+    payoff: 'Importe para la cancelación total hoy: {sum} (cláusula 4.6 del contrato).',
+    rateHint: '0 = sin intereses. Los intereses se facturan en una línea aparte, separados del precio; consulte su tratamiento del IVA con su asesor contable.',
+    paidOn: 'Pagado el {date}.',
+    allPaid: 'Todos los plazos están pagados.',
+  },
+  it: {
+    payoff: 'Importo per l’estinzione totale oggi: {sum} (punto 4.6 del contratto).',
+    rateHint: '0 = senza interessi. Gli interessi sono fatturati su una riga separata, distinti dal prezzo; verificate il loro trattamento IVA con il vostro commercialista.',
+    paidOn: 'Saldato il {date}.',
+    allPaid: 'Tutte le rate sono pagate.',
+  },
+  pt: {
+    payoff: 'Montante para liquidação total hoje: {sum} (cláusula 4.6 do contrato).',
+    rateHint: '0 = sem juros. Os juros são faturados numa linha separada, à parte do preço; confirme o seu tratamento em IVA com o seu contabilista.',
+    paidOn: 'Pago em {date}.',
+    allPaid: 'Todas as prestações estão pagas.',
+  },
+  el: {
+    payoff: 'Ποσό για πλήρη εξόφληση σήμερα: {sum} (όρος 4.6 της σύμβασης).',
+    rateHint: '0 = χωρίς τόκο. Ο τόκος τιμολογείται σε ξεχωριστή γραμμή, χωριστά από την τιμή· ελέγξτε τη μεταχείρισή του στον ΦΠΑ με τον λογιστή σας.',
+    paidOn: 'Εξοφλήθηκε στις {date}.',
+    allPaid: 'Όλες οι δόσεις έχουν πληρωθεί.',
+  },
+  bg: {
+    payoff: 'Сума за пълно изплащане към днешна дата: {sum} (т. 4.6 от договора).',
+    rateHint: '0 = без лихва. Лихвата се фактурира на отделен ред, отделно от цената; проверете третирането ѝ по ДДС със своя счетоводител.',
+    paidOn: 'Изплатено на {date}.',
+    allPaid: 'Всички вноски са платени.',
+  },
+  hr: {
+    payoff: 'Iznos za potpunu otplatu na današnji dan: {sum} (točka 4.6 ugovora).',
+    rateHint: '0 = bez kamata. Kamata se fakturira u zasebnoj stavci, odvojeno od cijene; njezin porezni tretman PDV-a provjerite sa svojim računovođom.',
+    paidOn: 'Otplaćeno {date}.',
+    allPaid: 'Svi obroci su plaćeni.',
+  },
+  sl: {
+    payoff: 'Znesek za celotno odplačilo na današnji dan: {sum} (točka 4.6 pogodbe).',
+    rateHint: '0 = brez obresti. Obresti se zaračunajo v ločeni postavki, ločeno od cene; njihovo obravnavo DDV preverite pri svojem računovodji.',
+    paidOn: 'Odplačano {date}.',
+    allPaid: 'Vsi obroki so plačani.',
+  },
+  sk: {
+    payoff: 'Suma na úplné splatenie k dnešnému dňu: {sum} (čl. 4.6 zmluvy).',
+    rateHint: '0 = bez úroku. Úrok sa fakturuje v samostatnom riadku, oddelene od kúpnej ceny; jeho zaobchádzanie z hľadiska DPH si overte u svojho účtovníka.',
+    paidOn: 'Splatené {date}.',
+    allPaid: 'Všetky splátky sú zaplatené.',
+  },
+  hu: {
+    payoff: 'A mai napon teljes előtörlesztéshez szükséges összeg: {sum} (a szerződés 4.6. pontja).',
+    rateHint: '0 = kamatmentes. A kamatot külön tételként, a vételártól elkülönítve számlázzuk; áfakezelését egyeztesse könyvelőjével.',
+    paidOn: 'Kifizetve: {date}.',
+    allPaid: 'Minden részlet ki van fizetve.',
+  },
 };
 
 /*
@@ -154,6 +208,15 @@ export const LEGAL_NOTICE: Record<Locale, string> = {
   nl: 'De contracttekst is door het platform opgesteld op basis van het recht van het land van de verkoper ({country}). RAHTIS is geen partij bij de verkoop en geeft geen juridisch advies – laat het contract vóór ondertekening door je eigen jurist controleren.',
   fr: 'Le texte du contrat est préparé par la plateforme sur la base du droit du pays du vendeur ({country}). RAHTIS n’est pas partie à la vente et ne donne pas de conseil juridique – faites vérifier le contrat par votre propre avocat avant de le signer.',
   cs: 'Text smlouvy připravila platforma na základě práva země prodávajícího ({country}). RAHTIS není stranou prodeje a neposkytuje právní poradenství – před podpisem si nechte smlouvu zkontrolovat vlastním advokátem.',
+  es: 'El texto del contrato lo prepara la plataforma con arreglo a la ley del país del vendedor ({country}). RAHTIS no es parte en la venta y no presta asesoramiento jurídico: haga revisar el contrato por su propio abogado antes de firmarlo.',
+  it: 'Il testo del contratto è predisposto dalla piattaforma sulla base della legge del paese del venditore ({country}). RAHTIS non è parte della vendita e non fornisce consulenza legale: fate verificare il contratto dal vostro avvocato prima della firma.',
+  pt: 'O texto do contrato é preparado pela plataforma com base na lei do país do vendedor ({country}). A RAHTIS não é parte na venda e não presta aconselhamento jurídico – peça ao seu próprio advogado que verifique o contrato antes de o assinar.',
+  el: 'Το κείμενο της σύμβασης συντάσσεται από την πλατφόρμα με βάση το δίκαιο της χώρας του πωλητή ({country}). Το RAHTIS δεν είναι μέρος της πώλησης και δεν παρέχει νομικές συμβουλές – ζητήστε από τον δικό σας δικηγόρο να ελέγξει τη σύμβαση πριν την υπογράψετε.',
+  bg: 'Текстът на договора е изготвен от платформата въз основа на правото на държавата на продавача ({country}). RAHTIS не е страна по продажбата и не дава правни съвети – преди подписване дайте договора за проверка на свой адвокат.',
+  hr: 'Tekst ugovora sastavlja platforma na temelju prava države prodavatelja ({country}). RAHTIS nije strana u prodaji i ne pruža pravne savjete – prije potpisivanja neka ugovor pregleda Vaš odvjetnik.',
+  sl: 'Besedilo pogodbe pripravi platforma na podlagi prava države prodajalca ({country}). RAHTIS ni stranka prodaje in ne daje pravnih nasvetov – pred podpisom naj pogodbo pregleda vaš odvetnik.',
+  sk: 'Text zmluvy pripravila platforma na základe práva krajiny predávajúceho ({country}). RAHTIS nie je stranou predaja a neposkytuje právne poradenstvo – pred podpisom si dajte zmluvu skontrolovať vlastným advokátom.',
+  hu: 'A szerződés szövegét a platform az eladó országának ({country}) joga alapján készíti el. A RAHTIS nem fél az adásvételben, és nem nyújt jogi tanácsadást – aláírás előtt ellenőriztesse a szerződést saját ügyvédjével.',
 };
 
 /** Страна со своими текстами кабинета; null — Финляндия и страны без текстов (им показывается основной текст). */

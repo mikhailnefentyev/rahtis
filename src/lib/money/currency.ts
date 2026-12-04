@@ -11,7 +11,7 @@
  * (таблица fx_rates). Модуль общий для сервера и браузера.
  */
 
-export const CURRENCIES = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK', 'MKD'] as const;
+export const CURRENCIES = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK', 'MKD', 'HUF'] as const;
 
 export type Currency = (typeof CURRENCIES)[number];
 
@@ -42,6 +42,9 @@ export function countryCurrency(country: string | null | undefined): Currency {
       return 'CZK';
     case 'MK':
       return 'MKD';
+    /* Венгрия (04.12.2026): форинт, курс публикует ЕЦБ. */
+    case 'HU':
+      return 'HUF';
     default:
       return 'EUR';
   }

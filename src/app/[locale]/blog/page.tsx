@@ -28,6 +28,15 @@ const OG_LOCALE: Record<string, string> = {
   ru: 'ru_RU',
   ro: 'ro_RO',
   cs: 'cs_CZ',
+  es: 'es_ES',
+  it: 'it_IT',
+  pt: 'pt_PT',
+  el: 'el_GR',
+  bg: 'bg_BG',
+  hr: 'hr_HR',
+  sl: 'sl_SI',
+  sk: 'sk_SK',
+  hu: 'hu_HU',
 };
 
 /** hreflang блога: у каждого языка свой список, x-default — финский /blog. */

@@ -1467,6 +1467,1005 @@ const cs: LandingCopy = {
   ],
 };
 
+const es: LandingCopy = {
+  metaTitle: "Para transitarios: un transportista para cada carga",
+  metaDescription:
+    "Publique un intercambio de semirremolque, un contenedor o un envío urgente una sola vez, elija un transportista verificado entre las ofertas y siga el servicio paso a paso. Gratis para transitarios.",
+  eyebrow: "RAHTIS para transitarios",
+  title: "Un transportista para cada carga – gratis",
+  lede: "Publique un intercambio de semirremolque, un transporte de contenedor o un envío urgente una sola vez. Los transportistas aprobados hacen ofertas, usted elige el vehículo y sigue el servicio paso a paso. El acuerdo se cierra directamente con el transportista y RAHTIS no cobra comisión.",
+  ctaApply: "Únase a RAHTIS",
+  ctaSignIn: "Iniciar sesión",
+  dayTitle: "Cómo funciona un servicio",
+  day: [
+    {
+      title: "Entrada del pedido",
+      text: "Escriba el servicio o reenvíe a RAHTIS el correo, el PDF o la foto del pedido del cliente. Se convierte en un borrador de pedido que usted revisa antes de publicarlo.",
+    },
+    {
+      title: "Publicar una vez",
+      text: "En la bolsa de cargas para transportistas con un vehículo aprobado adecuado, directamente a uno de sus vehículos habituales, o primero a 2–10 de sus propios vehículos y solo después a la bolsa.",
+    },
+    {
+      title: "Elegir una oferta",
+      text: "Con precio fijo pueden ofertar hasta tres transportistas; en una solicitud de presupuesto, hasta diez indican su precio. Usted ve las valoraciones, el distintivo Verificado, los viajes, la puntualidad, el vehículo y los idiomas del conductor. Sin subasta: los transportistas no ven los precios de los demás.",
+    },
+    {
+      title: "Seguir cada paso",
+      text: "Llegadas, carga, descarga y avisos de retraso en una sola vista. Los mensajes al transportista y al conductor se traducen: cada uno lee en su propio idioma.",
+    },
+    {
+      title: "Entregado",
+      text: "Carta de porte (CMR) y fotos de carga, descarga y daños en el propio servicio. Un informe semanal de todos los servicios, con informes en PDF, Excel y CSV.",
+    },
+  ],
+  featuresTitle: "Qué obtiene",
+  features: [
+    {
+      title: "Intercambios de semirremolque, contenedores, urgentes",
+      text: "Intercambios de semirremolques entre puertos, terminales y clientes. Transporte de contenedores de 20, 30, 40 y 45 pies, con comprobación del número de contenedor. Envíos urgentes en furgoneta o camión.",
+    },
+    {
+      title: "Sus vehículos habituales",
+      text: "Un camión que ya ha trabajado para usted, y cuyo transportista permite pedidos directos, puede añadirse a sus vehículos habituales. Envíele un servicio directamente u ofrézcalo primero a sus propios vehículos.",
+    },
+    {
+      title: "Pedidos desde el correo",
+      text: "Su empresa recibe una dirección propia a la que reenviar los correos de pedido de sus clientes. También puede pegar texto o subir un PDF o una foto. El pedido se convierte en un borrador: no se publica nada sin usted.",
+    },
+    {
+      title: "Cada uno en su idioma",
+      text: "Los mensajes de un servicio entre usted, el transportista y el conductor se traducen automáticamente. Un transitario finlandés, un transportista estonio y un conductor polaco se entienden.",
+    },
+    {
+      title: "Transportistas verificados",
+      text: "Cada transportista se verifica antes de su primer servicio: registro mercantil, licencia de transporte y seguro, y cada vehículo se aprueba por separado. El distintivo Verificado indica que los certificados exigidos por la ley finlandesa de responsabilidad del contratante están vigentes.",
+    },
+    {
+      title: "API y webhooks",
+      text: "Conecte su TMS o ERP: API REST y webhooks firmados, descritos en OpenAPI 3.1, con la clave en su panel. Gratis: sin cuota mensual ni precio por llamada.",
+    },
+  ],
+  priceTitle: "Precio",
+  priceText:
+    "Para los transitarios, RAHTIS es gratis: sin cuota mensual, sin porcentaje sobre los servicios y sin coste por la API. El transportista le factura directamente el precio del servicio.",
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    {
+      q: "¿Cuánto le cuesta RAHTIS a un transitario?",
+      a: "Nada. Sin cuota mensual, sin porcentaje sobre los servicios, y la API es gratuita. Los transportistas pagan una cuota mensual por cada vehículo en uso.",
+    },
+    {
+      q: "¿Con quién se cierra el acuerdo?",
+      a: "Directamente con el transportista que acepta el servicio. El transportista le factura a usted y RAHTIS no cobra comisión.",
+    },
+    {
+      q: "¿Puedo trabajar con mis propios transportistas?",
+      a: "Sí. Los camiones que han trabajado para usted pueden añadirse a sus vehículos habituales si su transportista permite pedidos directos. Envíe un servicio directamente a un camión, o primero a un grupo de 2–10 camiones y después a la bolsa de cargas.",
+    },
+    {
+      q: "¿Cómo se verifican las empresas?",
+      a: "Se verifica a todas las partes. Transportistas: registro mercantil, licencia de transporte y seguro, y una persona aprueba cada vehículo. Los transitarios se buscan en el Registro Mercantil finlandés; si la empresa no aparece allí automáticamente, antes de publicar el primer servicio se sube un extracto del registro y el seguro de responsabilidad civil del transitario. Así el transportista sabe para quién trabaja.",
+    },
+    {
+      q: "¿Y si nadie hace ofertas o un camión cancela?",
+      a: "Si el transportista elegido no confirma en 15 minutos o cancela, puede elegir la siguiente oferta; si no hay más ofertas, el servicio vuelve a la bolsa y pasa a los siguientes vehículos adecuados. Si no llega ninguna oferta, recibe un aviso y puede subir el precio o enviar el servicio directamente a un camión que conozca.",
+    },
+    {
+      q: "¿Puedo conectar RAHTIS a nuestro propio sistema?",
+      a: "Sí. Con la API REST crea y sigue servicios, y los webhooks firmados notifican los cambios de estado. La API está descrita en OpenAPI 3.1 en la documentación de la API, y la clave se crea en su panel.",
+    },
+  ],
+  finalTitle: "Publique su primer servicio",
+  finalText:
+    "Registre su empresa, publique un servicio y elija entre las ofertas. Gratis para transitarios.",
+  teaserEyebrow: "Para transitarios",
+  teaserTitle: "Transportistas para sus cargas – gratis",
+  teaserText:
+    "Publique intercambios de semirremolque, contenedores y envíos urgentes una sola vez, elija entre las ofertas de transportistas verificados y siga cada servicio paso a paso. Sin comisión.",
+  teaserCta: "Más información",
+  footerLink: "RAHTIS para transitarios",
+  serviceType: "Bolsa de cargas para transitarios",
+  features_ld: [
+    "Intercambios de semirremolque, transporte de contenedores (20–45 pies) y transporte urgente",
+    "Publicación en la bolsa de cargas, directamente a un vehículo habitual o primero a sus propios vehículos",
+    "Precio fijo con hasta tres ofertas, o solicitud de presupuesto con hasta diez",
+    "Borrador de pedido desde correo, PDF o foto",
+    "Seguimiento paso a paso, carta de porte (CMR) y fotos",
+    "Mensajes traducidos automáticamente con el transportista y el conductor",
+    "Informe semanal",
+    "API REST y webhooks firmados gratuitos",
+  ],
+};
+
+const it: LandingCopy = {
+  metaTitle: "Per spedizionieri: un vettore per ogni carico",
+  metaDescription:
+    "Pubblica una sola volta uno scambio di semirimorchio, un container o un trasporto espresso, scegli un vettore verificato tra le offerte e segui il trasporto passo dopo passo. Gratis per gli spedizionieri.",
+  eyebrow: "RAHTIS per spedizionieri",
+  title: "Un vettore per ogni carico – gratis",
+  lede: "Pubblica una sola volta uno scambio di semirimorchio, un trasporto container o un espresso. I vettori approvati fanno offerte, tu scegli il mezzo e segui il trasporto passo dopo passo. Il contratto si stipula direttamente con il vettore e RAHTIS non prende commissioni.",
+  ctaApply: "Unisciti a RAHTIS",
+  ctaSignIn: "Accedi",
+  dayTitle: "Come funziona un trasporto",
+  day: [
+    {
+      title: "Arriva l’ordine",
+      text: "Scrivi il trasporto oppure inoltra a RAHTIS l’e-mail, il PDF o la foto dell’ordine del cliente. Diventa una bozza d’ordine che controlli prima di pubblicarla.",
+    },
+    {
+      title: "Pubblica una volta",
+      text: "Sulla borsa carichi per i vettori con un mezzo approvato adatto, direttamente a uno dei tuoi mezzi abituali, oppure prima a 2–10 dei tuoi mezzi e solo dopo sulla borsa.",
+    },
+    {
+      title: "Scegli un’offerta",
+      text: "A prezzo fisso possono offrire fino a tre vettori; su richiesta di preventivo fino a dieci indicano il proprio prezzo. Vedi valutazioni, il badge Verificato, viaggi, puntualità, il mezzo e le lingue dell’autista. Nessuna asta: i vettori non vedono i prezzi degli altri.",
+    },
+    {
+      title: "Segui ogni fase",
+      text: "Arrivi, carico, scarico e avvisi di ritardo in un’unica vista. I messaggi al vettore e all’autista vengono tradotti: ognuno legge nella propria lingua.",
+    },
+    {
+      title: "Consegnato",
+      text: "Lettera di vettura (CMR) e foto di carico, scarico e danni sul trasporto. Un report settimanale di tutti i trasporti, con report in PDF, Excel e CSV.",
+    },
+  ],
+  featuresTitle: "Cosa ottieni",
+  features: [
+    {
+      title: "Scambi di semirimorchio, container, espresso",
+      text: "Scambi di semirimorchi tra porti, terminal e clienti. Trasporto container da 20, 30, 40 e 45 piedi, con controllo del numero del container. Trasporti espressi con furgone o camion.",
+    },
+    {
+      title: "I tuoi mezzi abituali",
+      text: "Un camion che ha già lavorato per te, e il cui vettore consente ordini diretti, può essere aggiunto ai tuoi mezzi abituali. Inviagli un trasporto direttamente o offrilo prima ai tuoi mezzi.",
+    },
+    {
+      title: "Ordini dall’e-mail",
+      text: "La tua azienda riceve un indirizzo dedicato a cui inoltrare le e-mail d’ordine dei clienti. Puoi anche incollare un testo o caricare un PDF o una foto. L’ordine diventa una bozza: senza di te non si pubblica nulla.",
+    },
+    {
+      title: "Ognuno nella propria lingua",
+      text: "I messaggi di un trasporto tra te, il vettore e l’autista vengono tradotti automaticamente. Uno spedizioniere finlandese, un vettore estone e un autista polacco si capiscono.",
+    },
+    {
+      title: "Vettori verificati",
+      text: "Ogni vettore viene verificato prima del primo trasporto: registro delle imprese, licenza di trasporto e assicurazione, e ogni mezzo viene approvato separatamente. Il badge Verificato indica che i documenti richiesti dalla legge finlandese sulla responsabilità del committente sono validi.",
+    },
+    {
+      title: "API e webhook",
+      text: "Collega il tuo TMS o ERP: API REST e webhook firmati, descritti in OpenAPI 3.1, chiave dalla tua dashboard. Gratis: nessun canone mensile e nessun costo per chiamata.",
+    },
+  ],
+  priceTitle: "Prezzo",
+  priceText:
+    "Per gli spedizionieri RAHTIS è gratuito: nessun canone mensile, nessuna percentuale sui trasporti e nessun costo per l’API. Il vettore ti fattura direttamente il prezzo del trasporto.",
+  faqTitle: "Domande frequenti",
+  faq: [
+    {
+      q: "Quanto costa RAHTIS a uno spedizioniere?",
+      a: "Niente. Nessun canone mensile, nessuna percentuale sui trasporti, e l’API è gratuita. I vettori pagano un canone mensile per ogni mezzo in uso.",
+    },
+    {
+      q: "Con chi si stipula il contratto?",
+      a: "Direttamente con il vettore che accetta il trasporto. Il vettore ti fattura e RAHTIS non prende commissioni.",
+    },
+    {
+      q: "Posso usare i miei vettori?",
+      a: "Sì. I camion che hanno lavorato per te possono essere aggiunti ai tuoi mezzi abituali, se il loro vettore consente ordini diretti. Invia un trasporto direttamente a un camion, oppure prima a un gruppo di 2–10 camion e poi alla borsa carichi.",
+    },
+    {
+      q: "Come vengono verificate le aziende?",
+      a: "Ogni parte viene verificata. Vettori: registro delle imprese, licenza di trasporto e assicurazione, e una persona approva ogni mezzo. Gli spedizionieri vengono cercati nel Registro delle imprese finlandese; se l’azienda non viene trovata automaticamente, prima di pubblicare il primo trasporto carica una visura camerale e l’assicurazione di responsabilità dello spedizioniere. Così il vettore sa per chi lavora.",
+    },
+    {
+      q: "E se nessuno fa offerte o un camion annulla?",
+      a: "Se il vettore scelto non conferma entro 15 minuti o annulla, puoi scegliere l’offerta successiva; se non ci sono altre offerte, il trasporto torna sulla borsa e passa ai mezzi adatti successivi. Se non arrivano offerte, ricevi un avviso e puoi alzare il prezzo o inviare il trasporto direttamente a un camion che conosci.",
+    },
+    {
+      q: "Posso collegare RAHTIS al nostro sistema?",
+      a: "Sì. Con l’API REST crei e segui i trasporti, e i webhook firmati segnalano i cambi di stato. L’API è descritta in OpenAPI 3.1 nella documentazione API, e la chiave si crea nella tua dashboard.",
+    },
+  ],
+  finalTitle: "Pubblica il tuo primo trasporto",
+  finalText:
+    "Registra la tua azienda, pubblica un trasporto e scegli tra le offerte. Gratis per gli spedizionieri.",
+  teaserEyebrow: "Per spedizionieri",
+  teaserTitle: "Vettori per i tuoi carichi – gratis",
+  teaserText:
+    "Pubblica una sola volta scambi di semirimorchio, container e trasporti espressi, scegli tra le offerte di vettori verificati e segui ogni trasporto passo dopo passo. Senza commissioni.",
+  teaserCta: "Scopri di più",
+  footerLink: "RAHTIS per spedizionieri",
+  serviceType: "Borsa carichi per spedizionieri",
+  features_ld: [
+    "Scambi di semirimorchio, trasporto container (20–45 piedi) e trasporto espresso",
+    "Pubblicazione sulla borsa carichi, direttamente a un mezzo abituale o prima ai propri mezzi",
+    "Prezzo fisso con fino a tre offerte, o richiesta di preventivo con fino a dieci",
+    "Bozza d’ordine da e-mail, PDF o foto",
+    "Monitoraggio passo dopo passo, lettera di vettura (CMR) e foto",
+    "Messaggi tradotti automaticamente con il vettore e l’autista",
+    "Report settimanale",
+    "API REST e webhook firmati gratuiti",
+  ],
+};
+
+const pt: LandingCopy = {
+  metaTitle: "Para transitários: um transportador para cada carga",
+  metaDescription:
+    "Publique uma troca de semirreboque, um contentor ou um serviço expresso uma só vez, escolha um transportador verificado entre as propostas e acompanhe o serviço passo a passo. Gratuito para transitários.",
+  eyebrow: "RAHTIS para transitários",
+  title: "Um transportador para cada carga – grátis",
+  lede: "Publique uma troca de semirreboque, um transporte de contentor ou um serviço expresso uma só vez. Os transportadores aprovados fazem propostas, escolhe o veículo e acompanha o serviço passo a passo. O acordo é feito diretamente com o transportador e a RAHTIS não cobra comissão.",
+  ctaApply: "Aderir à RAHTIS",
+  ctaSignIn: "Iniciar sessão",
+  dayTitle: "Como funciona um serviço",
+  day: [
+    {
+      title: "Entrada da encomenda",
+      text: "Escreva o serviço ou reencaminhe para a RAHTIS o e-mail, o PDF ou a fotografia da encomenda do cliente. Passa a ser um rascunho de encomenda que verifica antes de publicar.",
+    },
+    {
+      title: "Publicar uma vez",
+      text: "Na bolsa de cargas para transportadores com um veículo aprovado adequado, diretamente para um dos seus veículos habituais, ou primeiro para 2–10 dos seus próprios veículos e só depois para a bolsa.",
+    },
+    {
+      title: "Escolher uma proposta",
+      text: "Com preço fixo podem propor até três transportadores; num pedido de orçamento, até dez indicam o seu preço. Vê avaliações, o selo Verificado, viagens, pontualidade, o veículo e as línguas do motorista. Sem leilão: os transportadores não veem os preços uns dos outros.",
+    },
+    {
+      title: "Acompanhar cada passo",
+      text: "Chegadas, carga, descarga e alertas de atraso numa só vista. As mensagens para o transportador e o motorista são traduzidas – cada um lê na sua própria língua.",
+    },
+    {
+      title: "Entregue",
+      text: "Guia de transporte (CMR) e fotografias de carga, descarga e danos no próprio serviço. Um relatório semanal de todos os serviços, com relatórios em PDF, Excel e CSV.",
+    },
+  ],
+  featuresTitle: "O que obtém",
+  features: [
+    {
+      title: "Trocas de semirreboque, contentores, expresso",
+      text: "Trocas de semirreboques entre portos, terminais e clientes. Transporte de contentores de 20, 30, 40 e 45 pés, com verificação do número do contentor. Serviços expresso de carrinha ou camião.",
+    },
+    {
+      title: "Os seus veículos habituais",
+      text: "Um camião que já trabalhou para si, e cujo transportador permite encomendas diretas, pode ser adicionado aos seus veículos habituais. Envie-lhe um serviço diretamente ou ofereça-o primeiro aos seus próprios veículos.",
+    },
+    {
+      title: "Encomendas por e-mail",
+      text: "A sua empresa recebe um endereço próprio para onde reencaminhar os e-mails de encomenda dos clientes. Também pode colar texto ou carregar um PDF ou uma fotografia. A encomenda passa a rascunho – nada é publicado sem si.",
+    },
+    {
+      title: "Cada um na sua língua",
+      text: "As mensagens de um serviço entre si, o transportador e o motorista são traduzidas automaticamente. Um transitário finlandês, um transportador estónio e um motorista polaco entendem-se.",
+    },
+    {
+      title: "Transportadores verificados",
+      text: "Cada transportador é verificado antes do primeiro serviço: registo comercial, licença de transporte e seguro, e cada veículo é aprovado separadamente. O selo Verificado mostra que os documentos exigidos pela lei finlandesa de responsabilidade do contratante estão válidos.",
+    },
+    {
+      title: "API e webhooks",
+      text: "Ligue o seu TMS ou ERP: API REST e webhooks assinados, descritos em OpenAPI 3.1, com a chave no seu painel. Gratuito – sem mensalidade e sem preço por chamada.",
+    },
+  ],
+  priceTitle: "Preço",
+  priceText:
+    "Para transitários, a RAHTIS é gratuita: sem mensalidade, sem percentagem sobre os serviços e sem custo pela API. O transportador fatura-lhe diretamente o preço do serviço.",
+  faqTitle: "Perguntas frequentes",
+  faq: [
+    {
+      q: "Quanto custa a RAHTIS a um transitário?",
+      a: "Nada. Sem mensalidade, sem percentagem sobre os serviços, e a API é gratuita. Os transportadores pagam uma mensalidade por cada veículo em uso.",
+    },
+    {
+      q: "Com quem é feito o acordo?",
+      a: "Diretamente com o transportador que aceita o serviço. O transportador fatura-lhe e a RAHTIS não cobra comissão.",
+    },
+    {
+      q: "Posso usar os meus próprios transportadores?",
+      a: "Sim. Os camiões que trabalharam para si podem ser adicionados aos seus veículos habituais, se o transportador permitir encomendas diretas. Envie um serviço diretamente para um camião, ou primeiro para um grupo de 2–10 camiões e depois para a bolsa de cargas.",
+    },
+    {
+      q: "Como são verificadas as empresas?",
+      a: "Todas as partes são verificadas. Transportadores: registo comercial, licença de transporte e seguro, e uma pessoa aprova cada veículo. Os transitários são procurados no Registo Comercial finlandês; se a empresa não for encontrada automaticamente, antes de publicar o primeiro serviço carrega uma certidão do registo e o seguro de responsabilidade do transitário. Assim, o transportador sabe para quem trabalha.",
+    },
+    {
+      q: "E se ninguém fizer propostas ou um camião cancelar?",
+      a: "Se o transportador escolhido não confirmar em 15 minutos ou cancelar, pode escolher a proposta seguinte; se não houver outras propostas, o serviço volta à bolsa e passa aos veículos adequados seguintes. Se não chegarem propostas, recebe um aviso e pode subir o preço ou enviar o serviço diretamente a um camião que conhece.",
+    },
+    {
+      q: "Posso ligar a RAHTIS ao nosso próprio sistema?",
+      a: "Sim. Com a API REST cria e acompanha serviços, e os webhooks assinados comunicam as mudanças de estado. A API está descrita em OpenAPI 3.1 na documentação da API, e a chave é criada no seu painel.",
+    },
+  ],
+  finalTitle: "Publique o seu primeiro serviço",
+  finalText:
+    "Registe a sua empresa, publique um serviço e escolha entre as propostas. Gratuito para transitários.",
+  teaserEyebrow: "Para transitários",
+  teaserTitle: "Transportadores para as suas cargas – grátis",
+  teaserText:
+    "Publique trocas de semirreboque, contentores e serviços expresso uma só vez, escolha entre propostas de transportadores verificados e acompanhe cada serviço passo a passo. Sem comissão.",
+  teaserCta: "Saber mais",
+  footerLink: "RAHTIS para transitários",
+  serviceType: "Bolsa de cargas para transitários",
+  features_ld: [
+    "Trocas de semirreboque, transporte de contentores (20–45 pés) e transporte expresso",
+    "Publicação na bolsa de cargas, diretamente para um veículo habitual ou primeiro para os próprios veículos",
+    "Preço fixo com até três propostas, ou pedido de orçamento com até dez",
+    "Rascunho de encomenda a partir de e-mail, PDF ou fotografia",
+    "Acompanhamento passo a passo, guia de transporte (CMR) e fotografias",
+    "Mensagens traduzidas automaticamente com o transportador e o motorista",
+    "Relatório semanal",
+    "API REST e webhooks assinados gratuitos",
+  ],
+};
+
+const el: LandingCopy = {
+  metaTitle: "Για διαμεταφορείς: ένας μεταφορέας για κάθε φορτίο",
+  metaDescription:
+    "Δημοσιεύστε μία φορά μια αλλαγή ημιρυμουλκούμενου, ένα εμπορευματοκιβώτιο ή μια επείγουσα μεταφορά, επιλέξτε ελεγμένο μεταφορέα από τις προσφορές και παρακολουθήστε τη μεταφορά βήμα προς βήμα. Δωρεάν για διαμεταφορείς.",
+  eyebrow: "RAHTIS για διαμεταφορείς",
+  title: "Ένας μεταφορέας για κάθε φορτίο – δωρεάν",
+  lede: "Δημοσιεύστε μία φορά μια αλλαγή ημιρυμουλκούμενου, μια μεταφορά εμπορευματοκιβωτίου ή μια επείγουσα μεταφορά. Εγκεκριμένοι μεταφορείς κάνουν προσφορές, εσείς επιλέγετε το όχημα και παρακολουθείτε τη μεταφορά βήμα προς βήμα. Η συμφωνία γίνεται απευθείας με τον μεταφορέα και η RAHTIS δεν παίρνει προμήθεια.",
+  ctaApply: "Εγγραφείτε στη RAHTIS",
+  ctaSignIn: "Σύνδεση",
+  dayTitle: "Πώς γίνεται μια μεταφορά",
+  day: [
+    {
+      title: "Λήψη παραγγελίας",
+      text: "Πληκτρολογήστε τη μεταφορά ή προωθήστε στη RAHTIS το e-mail, το PDF ή τη φωτογραφία της παραγγελίας του πελάτη. Γίνεται πρόχειρη παραγγελία, την οποία ελέγχετε πριν από τη δημοσίευση.",
+    },
+    {
+      title: "Δημοσίευση μία φορά",
+      text: "Στην πλατφόρμα φορτίων για μεταφορείς με κατάλληλο εγκεκριμένο όχημα, απευθείας σε ένα από τα τακτικά σας οχήματα ή πρώτα σε 2–10 δικά σας οχήματα και μόνο μετά στην πλατφόρμα.",
+    },
+    {
+      title: "Επιλογή προσφοράς",
+      text: "Σε σταθερή τιμή μπορούν να κάνουν προσφορά έως τρεις μεταφορείς· σε αίτημα προσφοράς τιμής έως δέκα δηλώνουν την τιμή τους. Βλέπετε αξιολογήσεις, το σήμα Επαληθευμένος, δρομολόγια, συνέπεια χρόνου, το όχημα και τις γλώσσες του οδηγού. Χωρίς δημοπρασία: οι μεταφορείς δεν βλέπουν τις τιμές των άλλων.",
+    },
+    {
+      title: "Παρακολούθηση κάθε βήματος",
+      text: "Αφίξεις, φόρτωση, εκφόρτωση και ειδοποιήσεις καθυστέρησης σε μία προβολή. Τα μηνύματα προς τον μεταφορέα και τον οδηγό μεταφράζονται – ο καθένας διαβάζει στη γλώσσα του.",
+    },
+    {
+      title: "Παραδόθηκε",
+      text: "Φορτωτική (CMR) και φωτογραφίες φόρτωσης, εκφόρτωσης και ζημιών στη μεταφορά. Εβδομαδιαία αναφορά όλων των μεταφορών, με αναφορές σε PDF, Excel και CSV.",
+    },
+  ],
+  featuresTitle: "Τι κερδίζετε",
+  features: [
+    {
+      title: "Αλλαγές ημιρυμουλκούμενων, εμπορευματοκιβώτια, επείγουσες",
+      text: "Αλλαγές ημιρυμουλκούμενων μεταξύ λιμανιών, τερματικών σταθμών και πελατών. Μεταφορά εμπορευματοκιβωτίων 20, 30, 40 και 45 ποδών, με έλεγχο του αριθμού του εμπορευματοκιβωτίου. Επείγουσες μεταφορές με βαν ή φορτηγό.",
+    },
+    {
+      title: "Τα τακτικά σας οχήματα",
+      text: "Ένα φορτηγό που έχει ήδη κάνει δρομολόγια για εσάς, και του οποίου ο μεταφορέας επιτρέπει απευθείας παραγγελίες, μπορεί να προστεθεί στα τακτικά σας οχήματα. Στείλτε του μια μεταφορά απευθείας ή προσφέρετέ τη πρώτα στα δικά σας οχήματα.",
+    },
+    {
+      title: "Παραγγελίες από e-mail",
+      text: "Η εταιρεία σας αποκτά δική της διεύθυνση, στην οποία προωθείτε τα e-mail παραγγελιών των πελατών. Μπορείτε επίσης να επικολλήσετε κείμενο ή να ανεβάσετε PDF ή φωτογραφία. Η παραγγελία γίνεται πρόχειρη – τίποτα δεν δημοσιεύεται χωρίς εσάς.",
+    },
+    {
+      title: "Ο καθένας στη γλώσσα του",
+      text: "Τα μηνύματα μιας μεταφοράς ανάμεσα σε εσάς, τον μεταφορέα και τον οδηγό μεταφράζονται αυτόματα. Ένας Φινλανδός διαμεταφορέας, ένας Εσθονός μεταφορέας και ένας Πολωνός οδηγός καταλαβαίνουν ο ένας τον άλλον.",
+    },
+    {
+      title: "Ελεγμένοι μεταφορείς",
+      text: "Κάθε μεταφορέας ελέγχεται πριν από την πρώτη του μεταφορά: εμπορικό μητρώο, άδεια μεταφορών και ασφάλιση, και κάθε όχημα εγκρίνεται χωριστά. Το σήμα Επαληθευμένος δείχνει ότι τα έγγραφα που απαιτεί ο φινλανδικός νόμος για την ευθύνη του αναθέτοντα είναι σε ισχύ.",
+    },
+    {
+      title: "API και webhooks",
+      text: "Συνδέστε το TMS ή το ERP σας: REST API και υπογεγραμμένα webhooks, περιγεγραμμένα σε OpenAPI 3.1, με κλειδί από τον πίνακα ελέγχου σας. Δωρεάν – χωρίς μηνιαία συνδρομή και χωρίς χρέωση ανά κλήση.",
+    },
+  ],
+  priceTitle: "Τιμή",
+  priceText:
+    "Για τους διαμεταφορείς η RAHTIS είναι δωρεάν: χωρίς μηνιαία συνδρομή, χωρίς ποσοστό επί των μεταφορών και χωρίς χρέωση για το API. Ο μεταφορέας σάς τιμολογεί απευθείας την τιμή της μεταφοράς.",
+  faqTitle: "Συχνές ερωτήσεις",
+  faq: [
+    {
+      q: "Πόσο κοστίζει η RAHTIS σε έναν διαμεταφορέα;",
+      a: "Τίποτα. Χωρίς μηνιαία συνδρομή, χωρίς ποσοστό επί των μεταφορών, και το API είναι δωρεάν. Οι μεταφορείς πληρώνουν μηνιαία συνδρομή για κάθε όχημα σε χρήση.",
+    },
+    {
+      q: "Με ποιον γίνεται η συμφωνία;",
+      a: "Απευθείας με τον μεταφορέα που αναλαμβάνει τη μεταφορά. Ο μεταφορέας σάς τιμολογεί και η RAHTIS δεν παίρνει προμήθεια.",
+    },
+    {
+      q: "Μπορώ να χρησιμοποιώ τους δικούς μου μεταφορείς;",
+      a: "Ναι. Φορτηγά που έχουν κάνει δρομολόγια για εσάς μπορούν να προστεθούν στα τακτικά σας οχήματα, αν ο μεταφορέας τους επιτρέπει απευθείας παραγγελίες. Στείλτε μια μεταφορά απευθείας σε ένα φορτηγό ή πρώτα σε μια ομάδα 2–10 φορτηγών και μετά στην πλατφόρμα φορτίων.",
+    },
+    {
+      q: "Πώς ελέγχονται οι εταιρείες;",
+      a: "Ελέγχεται κάθε πλευρά. Μεταφορείς: εμπορικό μητρώο, άδεια μεταφορών και ασφάλιση, και ένας άνθρωπος εγκρίνει κάθε όχημα. Οι διαμεταφορείς αναζητούνται στο φινλανδικό Εμπορικό Μητρώο· αν η εταιρεία δεν βρεθεί εκεί αυτόματα, πριν από τη δημοσίευση της πρώτης μεταφοράς ανεβάζει απόσπασμα μητρώου και ασφάλιση αστικής ευθύνης διαμεταφορέα. Έτσι ο μεταφορέας ξέρει για ποιον δουλεύει.",
+    },
+    {
+      q: "Τι γίνεται αν κανείς δεν κάνει προσφορά ή ένα φορτηγό ακυρώσει;",
+      a: "Αν ο επιλεγμένος μεταφορέας δεν επιβεβαιώσει μέσα σε 15 λεπτά ή ακυρώσει, μπορείτε να επιλέξετε την επόμενη προσφορά· αν δεν υπάρχουν άλλες προσφορές, η μεταφορά επιστρέφει στην πλατφόρμα και πηγαίνει στα επόμενα κατάλληλα οχήματα. Αν δεν έρθουν προσφορές, λαμβάνετε ειδοποίηση και μπορείτε να αυξήσετε την τιμή ή να στείλετε τη μεταφορά απευθείας σε ένα φορτηγό που γνωρίζετε.",
+    },
+    {
+      q: "Μπορώ να συνδέσω τη RAHTIS με το δικό μας σύστημα;",
+      a: "Ναι. Με το REST API δημιουργείτε και παρακολουθείτε μεταφορές, και τα υπογεγραμμένα webhooks αναφέρουν τις αλλαγές κατάστασης. Το API περιγράφεται σε OpenAPI 3.1 στην τεκμηρίωση του API, και το κλειδί δημιουργείται στον πίνακα ελέγχου σας.",
+    },
+  ],
+  finalTitle: "Δημοσιεύστε την πρώτη σας μεταφορά",
+  finalText:
+    "Εγγράψτε την εταιρεία σας, δημοσιεύστε μια μεταφορά και επιλέξτε από τις προσφορές. Δωρεάν για διαμεταφορείς.",
+  teaserEyebrow: "Για διαμεταφορείς",
+  teaserTitle: "Μεταφορείς για τα φορτία σας – δωρεάν",
+  teaserText:
+    "Δημοσιεύστε μία φορά αλλαγές ημιρυμουλκούμενων, εμπορευματοκιβώτια και επείγουσες μεταφορές, επιλέξτε από προσφορές ελεγμένων μεταφορέων και παρακολουθήστε κάθε μεταφορά βήμα προς βήμα. Χωρίς προμήθεια.",
+  teaserCta: "Μάθετε περισσότερα",
+  footerLink: "RAHTIS για διαμεταφορείς",
+  serviceType: "Πλατφόρμα φορτίων για διαμεταφορείς",
+  features_ld: [
+    "Αλλαγές ημιρυμουλκούμενων, μεταφορά εμπορευματοκιβωτίων (20–45 πόδια) και επείγουσες μεταφορές",
+    "Δημοσίευση στην πλατφόρμα φορτίων, απευθείας σε τακτικό όχημα ή πρώτα στα δικά σας οχήματα",
+    "Σταθερή τιμή με έως τρεις προσφορές ή αίτημα προσφοράς τιμής με έως δέκα",
+    "Πρόχειρη παραγγελία από e-mail, PDF ή φωτογραφία",
+    "Παρακολούθηση βήμα προς βήμα, φορτωτική (CMR) και φωτογραφίες",
+    "Αυτόματα μεταφρασμένα μηνύματα με τον μεταφορέα και τον οδηγό",
+    "Εβδομαδιαία αναφορά",
+    "Δωρεάν REST API και υπογεγραμμένα webhooks",
+  ],
+};
+
+const bg: LandingCopy = {
+  metaTitle: "За спедитори: превозвач за всеки товар",
+  metaDescription:
+    "Публикувайте веднъж смяна на полуремарке, контейнер или експресен превоз, изберете проверен превозвач от офертите и следете превоза стъпка по стъпка. Безплатно за спедитори.",
+  eyebrow: "RAHTIS за спедитори",
+  title: "Превозвач за всеки товар – безплатно",
+  lede: "Публикувайте веднъж смяна на полуремарке, контейнерен или експресен превоз. Одобрените превозвачи правят оферти, вие избирате превозното средство и следите превоза стъпка по стъпка. Договорът се сключва директно с превозвача, а RAHTIS не взема комисиона.",
+  ctaApply: "Присъединете се към RAHTIS",
+  ctaSignIn: "Вход",
+  dayTitle: "Как протича един превоз",
+  day: [
+    {
+      title: "Постъпване на поръчката",
+      text: "Въведете превоза или препратете към RAHTIS имейла, PDF файла или снимката на поръчката от клиента. От нея се създава чернова на поръчка, която проверявате преди публикуване.",
+    },
+    {
+      title: "Публикуване веднъж",
+      text: "На борсата за товари за превозвачи с подходящо одобрено превозно средство, директно към едно от постоянните ви превозни средства или първо към 2–10 от собствените ви превозни средства и едва след това на борсата.",
+    },
+    {
+      title: "Избор на оферта",
+      text: "При фиксирана цена могат да предложат до трима превозвачи; при запитване за цена до десет посочват своята цена. Виждате оценки, значката Проверен, курсове, точност, превозното средство и езиците на шофьора. Без търг: превозвачите не виждат цените на другите.",
+    },
+    {
+      title: "Следене на всяка стъпка",
+      text: "Пристигания, товарене, разтоварване и известия за закъснение в един изглед. Съобщенията до превозвача и шофьора се превеждат – всеки чете на своя език.",
+    },
+    {
+      title: "Доставено",
+      text: "Товарителница (CMR) и снимки от товаренето, разтоварването и щетите към превоза. Седмичен отчет за всички превози, с отчети в PDF, Excel и CSV.",
+    },
+  ],
+  featuresTitle: "Какво получавате",
+  features: [
+    {
+      title: "Смени на полуремаркета, контейнери, експрес",
+      text: "Смени на полуремаркета между пристанища, терминали и клиенти. Контейнерни превози 20, 30, 40 и 45 фута с проверка на номера на контейнера. Експресни превози с ван или камион.",
+    },
+    {
+      title: "Вашите постоянни превозни средства",
+      text: "Камион, който вече е возил за вас и чийто превозвач разрешава директни поръчки, може да бъде добавен към постоянните ви превозни средства. Изпратете му превоз директно или го предложете първо на собствените си превозни средства.",
+    },
+    {
+      title: "Поръчки от имейл",
+      text: "Вашата фирма получава собствен адрес, на който препращате имейлите с поръчки от клиенти. Можете също да поставите текст или да качите PDF или снимка. Поръчката става чернова – нищо не се публикува без вас.",
+    },
+    {
+      title: "Всеки на своя език",
+      text: "Съобщенията по превоза между вас, превозвача и шофьора се превеждат автоматично. Финландски спедитор, естонски превозвач и полски шофьор се разбират помежду си.",
+    },
+    {
+      title: "Проверени превозвачи",
+      text: "Всеки превозвач се проверява преди първия си превоз: търговски регистър, лиценз за превоз и застраховка, а всяко превозно средство се одобрява отделно. Значката Проверен показва, че документите по финландския закон за отговорността на възложителя са валидни.",
+    },
+    {
+      title: "API и webhooks",
+      text: "Свържете своята TMS или ERP система: REST API и подписани webhooks, описани в OpenAPI 3.1, с ключ от вашето табло. Безплатно – без месечна такса и без цена на заявка.",
+    },
+  ],
+  priceTitle: "Цена",
+  priceText:
+    "За спедиторите RAHTIS е безплатен: без месечна такса, без процент от превозите и без такса за API. Превозвачът ви фактурира директно цената на превоза.",
+  faqTitle: "Често задавани въпроси",
+  faq: [
+    {
+      q: "Колко струва RAHTIS на един спедитор?",
+      a: "Нищо. Без месечна такса, без процент от превозите, а API е безплатен. Превозвачите плащат месечна такса за всяко използвано превозно средство.",
+    },
+    {
+      q: "С кого се сключва договорът?",
+      a: "Директно с превозвача, който поема превоза. Превозвачът ви издава фактура, а RAHTIS не взема комисиона.",
+    },
+    {
+      q: "Мога ли да работя със собствените си превозвачи?",
+      a: "Да. Камиони, които са возили за вас, могат да бъдат добавени към постоянните ви превозни средства, ако техният превозвач разрешава директни поръчки. Изпратете превоза директно към един камион или първо към група от 2–10 камиона и след това на борсата за товари.",
+    },
+    {
+      q: "Как се проверяват фирмите?",
+      a: "Проверява се всяка страна. Превозвачи: търговски регистър, лиценз за превоз и застраховка, а всяко превозно средство се одобрява от човек. Спедиторите се търсят във финландския Търговски регистър; ако фирмата не бъде намерена там автоматично, преди публикуването на първия превоз тя качва извлечение от регистъра и застраховка „Отговорност на спедитора“. Така превозвачът знае за кого вози.",
+    },
+    {
+      q: "Какво става, ако никой не предложи или камион откаже?",
+      a: "Ако избраният превозвач не потвърди до 15 минути или откаже, можете да изберете следващата оферта; ако няма други оферти, превозът се връща на борсата и отива към следващите подходящи превозни средства. Ако не постъпят оферти, получавате известие и можете да повишите цената или да изпратите превоза директно на камион, който познавате.",
+    },
+    {
+      q: "Мога ли да свържа RAHTIS с нашата собствена система?",
+      a: "Да. С REST API създавате и следите превози, а подписаните webhooks съобщават за промени в статуса. API е описан в OpenAPI 3.1 в документацията на API, а ключът се създава във вашето табло.",
+    },
+  ],
+  finalTitle: "Публикувайте първия си превоз",
+  finalText:
+    "Регистрирайте фирмата си, публикувайте превоз и изберете от офертите. Безплатно за спедитори.",
+  teaserEyebrow: "За спедитори",
+  teaserTitle: "Превозвачи за вашите товари – безплатно",
+  teaserText:
+    "Публикувайте веднъж смени на полуремаркета, контейнери и експресни превози, изберете от офертите на проверени превозвачи и следете всеки превоз стъпка по стъпка. Без комисиона.",
+  teaserCta: "Научете повече",
+  footerLink: "RAHTIS за спедитори",
+  serviceType: "Борса за товари за спедитори",
+  features_ld: [
+    "Смени на полуремаркета, контейнерни превози (20–45 фута) и експресни превози",
+    "Публикуване на борсата за товари, директно към постоянно превозно средство или първо към собствените превозни средства",
+    "Фиксирана цена с до три оферти или запитване за цена с до десет",
+    "Чернова на поръчка от имейл, PDF или снимка",
+    "Следене стъпка по стъпка, товарителница (CMR) и снимки",
+    "Автоматично превеждани съобщения с превозвача и шофьора",
+    "Седмичен отчет",
+    "Безплатен REST API и подписани webhooks",
+  ],
+};
+
+const hr: LandingCopy = {
+  metaTitle: "Za špeditere: prijevoznik za svaki teret",
+  metaDescription:
+    "Objavite zamjenu poluprikolice, kontejner ili hitni prijevoz samo jednom, odaberite provjerenog prijevoznika među ponudama i pratite prijevoz korak po korak. Za špeditere besplatno.",
+  eyebrow: "RAHTIS za špeditere",
+  title: "Prijevoznik za svaki teret – besplatno",
+  lede: "Objavite zamjenu poluprikolice, kontejnerski ili hitni prijevoz samo jednom. Odobreni prijevoznici šalju ponude, vi birate vozilo i pratite prijevoz korak po korak. Ugovor sklapate izravno s prijevoznikom, a RAHTIS ne uzima proviziju.",
+  ctaApply: "Pridružite se RAHTIS-u",
+  ctaSignIn: "Prijava",
+  dayTitle: "Kako teče prijevoz",
+  day: [
+    {
+      title: "Zaprimanje naloga",
+      text: "Upišite prijevoz ili proslijedite RAHTIS-u e-poruku, PDF ili fotografiju narudžbe kupca. Od nje nastaje nacrt naloga koji provjerite prije objave.",
+    },
+    {
+      title: "Objava jednom",
+      text: "Na burzu tereta prijevoznicima s odgovarajućim odobrenim vozilom, izravno jednom od vaših stalnih vozila ili najprije 2–10 vaših vlastitih vozila i tek zatim na burzu.",
+    },
+    {
+      title: "Odabir ponude",
+      text: "Uz fiksnu cijenu ponudu mogu dati do tri prijevoznika; uz upit za cijenu do deset njih navodi svoju cijenu. Vidite ocjene, oznaku Provjereno, broj vožnji, točnost, vozilo i jezike vozača. Bez dražbe: prijevoznici ne vide tuđe cijene.",
+    },
+    {
+      title: "Praćenje svakog koraka",
+      text: "Dolasci, utovar, istovar i upozorenja o kašnjenju na jednom mjestu. Poruke prijevozniku i vozaču se prevode – svatko čita na svojem jeziku.",
+    },
+    {
+      title: "Isporučeno",
+      text: "Teretni list (CMR) i fotografije utovara, istovara i oštećenja uz prijevoz. Tjedno izvješće o svim prijevozima te izvješća u PDF, Excel i CSV formatu.",
+    },
+  ],
+  featuresTitle: "Što dobivate",
+  features: [
+    {
+      title: "Zamjene poluprikolica, kontejneri, hitno",
+      text: "Zamjene poluprikolica između luka, terminala i kupaca. Kontejnerski prijevoz od 20, 30, 40 i 45 stopa s provjerom broja kontejnera. Hitni prijevozi kombijem ili kamionom.",
+    },
+    {
+      title: "Vaša stalna vozila",
+      text: "Kamion koji je već vozio za vas, a čiji prijevoznik dopušta izravne naloge, možete dodati među stalna vozila. Pošaljite mu prijevoz izravno ili ga najprije ponudite svojim vlastitim vozilima.",
+    },
+    {
+      title: "Nalozi iz e-pošte",
+      text: "Vaša tvrtka dobiva vlastitu adresu na koju prosljeđujete e-poruke s narudžbama kupaca. Možete i zalijepiti tekst ili učitati PDF ili fotografiju. Narudžba postaje nacrt – bez vas se ništa ne objavljuje.",
+    },
+    {
+      title: "Svatko na svojem jeziku",
+      text: "Poruke uz prijevoz između vas, prijevoznika i vozača automatski se prevode. Finski špediter, estonski prijevoznik i poljski vozač razumiju se.",
+    },
+    {
+      title: "Provjereni prijevoznici",
+      text: "Svaki prijevoznik provjerava se prije prvog prijevoza: sudski registar, licencija za prijevoz i osiguranje, a svako se vozilo odobrava zasebno. Oznaka Provjereno pokazuje da su dokumenti propisani finskim zakonom o odgovornosti naručitelja valjani.",
+    },
+    {
+      title: "API i webhookovi",
+      text: "Povežite svoj TMS ili ERP: REST API i potpisani webhookovi, opisani u OpenAPI 3.1, ključ u vašoj nadzornoj ploči. Besplatno – bez mjesečne naknade i bez cijene po pozivu.",
+    },
+  ],
+  priceTitle: "Cijena",
+  priceText:
+    "Za špeditere je RAHTIS besplatan: bez mjesečne naknade, bez postotka od prijevoza i bez naknade za API. Prijevoznik vam izravno fakturira cijenu prijevoza.",
+  faqTitle: "Česta pitanja",
+  faq: [
+    {
+      q: "Koliko RAHTIS košta špeditera?",
+      a: "Ništa. Bez mjesečne naknade, bez postotka od prijevoza, a API je besplatan. Prijevoznici plaćaju mjesečnu naknadu za svako vozilo u upotrebi.",
+    },
+    {
+      q: "S kim se sklapa ugovor?",
+      a: "Izravno s prijevoznikom koji preuzme prijevoz. Prijevoznik vam izdaje račun, a RAHTIS ne uzima proviziju.",
+    },
+    {
+      q: "Mogu li koristiti vlastite prijevoznike?",
+      a: "Da. Kamione koji su vozili za vas možete dodati među stalna vozila ako njihov prijevoznik dopušta izravne naloge. Pošaljite prijevoz izravno jednom kamionu ili najprije skupini od 2–10 kamiona, a zatim na burzu tereta.",
+    },
+    {
+      q: "Kako se provjeravaju tvrtke?",
+      a: "Provjerava se svaka strana. Prijevoznici: sudski registar, licencija za prijevoz i osiguranje, a svako vozilo odobrava čovjek. Špediteri se traže u finskom trgovačkom registru; ako tvrtka ondje nije automatski pronađena, prije objave prvog prijevoza učitava izvadak iz registra i osiguranje od odgovornosti špeditera. Tako prijevoznik zna za koga vozi.",
+    },
+    {
+      q: "Što ako nitko ne pošalje ponudu ili kamion otkaže?",
+      a: "Ako odabrani prijevoznik ne potvrdi u roku od 15 minuta ili otkaže, možete odabrati sljedeću ponudu; ako drugih ponuda nema, prijevoz se vraća na burzu i ide sljedećim odgovarajućim vozilima. Ako ne stigne nijedna ponuda, dobivate obavijest i možete povisiti cijenu ili poslati prijevoz izravno kamionu koji poznajete.",
+    },
+    {
+      q: "Mogu li povezati RAHTIS s našim sustavom?",
+      a: "Da. Putem REST API-ja stvarate i pratite prijevoze, a potpisani webhookovi javljaju promjene statusa. API je opisan u OpenAPI 3.1 u dokumentaciji API-ja, a ključ izrađujete u svojoj nadzornoj ploči.",
+    },
+  ],
+  finalTitle: "Objavite svoj prvi prijevoz",
+  finalText:
+    "Registrirajte tvrtku, objavite prijevoz i odaberite među ponudama. Za špeditere besplatno.",
+  teaserEyebrow: "Za špeditere",
+  teaserTitle: "Prijevoznici za vaše terete – besplatno",
+  teaserText:
+    "Objavite zamjene poluprikolica, kontejnere i hitne prijevoze samo jednom, odaberite među ponudama provjerenih prijevoznika i pratite svaki prijevoz korak po korak. Bez provizije.",
+  teaserCta: "Saznajte više",
+  footerLink: "RAHTIS za špeditere",
+  serviceType: "Burza tereta za špeditere",
+  features_ld: [
+    "Zamjene poluprikolica, kontejnerski prijevoz (20–45 stopa) i hitni prijevoz",
+    "Objava na burzi tereta, izravno stalnom vozilu ili najprije vlastitim vozilima",
+    "Fiksna cijena s do tri ponude ili upit za cijenu s do deset ponuda",
+    "Nacrt naloga iz e-pošte, PDF-a ili fotografije",
+    "Praćenje korak po korak, teretni list (CMR) i fotografije",
+    "Automatski prevedene poruke s prijevoznikom i vozačem",
+    "Tjedno izvješće",
+    "Besplatan REST API i potpisani webhookovi",
+  ],
+};
+
+const sl: LandingCopy = {
+  metaTitle: "Za špediterje: prevoznik za vsak tovor",
+  metaDescription:
+    "Menjavo polpriklopnika, zabojnik ali hitri prevoz objavite samo enkrat, med ponudbami izberite preverjenega prevoznika in spremljajte prevoz korak za korakom. Za špediterje brezplačno.",
+  eyebrow: "RAHTIS za špediterje",
+  title: "Prevoznik za vsak tovor – brezplačno",
+  lede: "Menjavo polpriklopnika, prevoz zabojnika ali hitri prevoz objavite samo enkrat. Odobreni prevozniki pošljejo ponudbe, vi izberete vozilo in prevoz spremljate korak za korakom. Pogodbo sklenete neposredno s prevoznikom, RAHTIS pa ne zaračuna provizije.",
+  ctaApply: "Pridružite se RAHTIS",
+  ctaSignIn: "Prijava",
+  dayTitle: "Kako poteka prevoz",
+  day: [
+    {
+      title: "Prejem naročila",
+      text: "Prevoz vpišite ali v RAHTIS posredujte e-poštno sporočilo, PDF ali fotografijo naročila stranke. Iz njega nastane osnutek naročila, ki ga pred objavo preverite.",
+    },
+    {
+      title: "Objava enkrat",
+      text: "Na borzo tovora prevoznikom z ustreznim odobrenim vozilom, neposredno enemu od vaših stalnih vozil ali najprej 2–10 vašim lastnim vozilom in šele nato na borzo.",
+    },
+    {
+      title: "Izbira ponudbe",
+      text: "Pri fiksni ceni lahko ponudbo oddajo največ trije prevozniki; pri povpraševanju po ceni jo navede do deset prevoznikov. Vidite ocene, oznako Preverjeno, število voženj, točnost, vozilo in jezike voznika. Brez dražbe: prevozniki ne vidijo cen drugih.",
+    },
+    {
+      title: "Spremljanje vsakega koraka",
+      text: "Prihodi, nakladanje, razkladanje in opozorila o zamudah v enem pogledu. Sporočila prevozniku in vozniku se prevajajo – vsak bere v svojem jeziku.",
+    },
+    {
+      title: "Dostavljeno",
+      text: "Tovorni list (CMR) in fotografije nakladanja, razkladanja in poškodb kar pri prevozu. Tedensko poročilo o vseh prevozih ter poročila v PDF, Excel in CSV.",
+    },
+  ],
+  featuresTitle: "Kaj dobite",
+  features: [
+    {
+      title: "Menjave polpriklopnikov, zabojniki, hitri prevozi",
+      text: "Menjave polpriklopnikov med pristanišči, terminali in strankami. Prevoz zabojnikov 20, 30, 40 in 45 čevljev s preverjanjem številke zabojnika. Hitri prevozi s kombijem ali tovornjakom.",
+    },
+    {
+      title: "Vaša stalna vozila",
+      text: "Tovornjak, ki je že vozil za vas in katerega prevoznik dovoljuje neposredna naročila, lahko dodate med stalna vozila. Prevoz mu pošljite neposredno ali ga najprej ponudite svojim lastnim vozilom.",
+    },
+    {
+      title: "Naročila iz e-pošte",
+      text: "Vaše podjetje dobi svoj naslov, na katerega posredujete e-poštna naročila strank. Lahko tudi prilepite besedilo ali naložite PDF ali fotografijo. Naročilo postane osnutek – brez vas se nič ne objavi.",
+    },
+    {
+      title: "Vsak v svojem jeziku",
+      text: "Sporočila pri prevozu med vami, prevoznikom in voznikom se samodejno prevajajo. Finski špediter, estonski prevoznik in poljski voznik se razumejo.",
+    },
+    {
+      title: "Preverjeni prevozniki",
+      text: "Vsak prevoznik je pred prvim prevozom preverjen: poslovni register, licenca za prevoz in zavarovanje, vsako vozilo pa se odobri posebej. Oznaka Preverjeno pomeni, da so dokumenti po finskem zakonu o odgovornosti naročnika veljavni.",
+    },
+    {
+      title: "API in webhooki",
+      text: "Povežite svoj TMS ali ERP: REST API in podpisani webhooki, opisani v OpenAPI 3.1, ključ v vaši nadzorni plošči. Brezplačno – brez mesečne naročnine in brez cene na klic.",
+    },
+  ],
+  priceTitle: "Cena",
+  priceText:
+    "Za špediterje je RAHTIS brezplačen: brez mesečne naročnine, brez odstotka od prevozov in brez plačila za API. Prevoznik vam neposredno zaračuna ceno prevoza.",
+  faqTitle: "Pogosta vprašanja",
+  faq: [
+    {
+      q: "Koliko RAHTIS stane špediterja?",
+      a: "Nič. Brez mesečne naročnine, brez odstotka od prevozov, API pa je brezplačen. Prevozniki plačujejo mesečno naročnino za vsako vozilo v uporabi.",
+    },
+    {
+      q: "S kom se sklene pogodba?",
+      a: "Neposredno s prevoznikom, ki prevzame prevoz. Prevoznik vam izstavi račun, RAHTIS pa ne zaračuna provizije.",
+    },
+    {
+      q: "Ali lahko uporabljam svoje prevoznike?",
+      a: "Da. Tovornjake, ki so vozili za vas, lahko dodate med stalna vozila, če njihov prevoznik dovoljuje neposredna naročila. Prevoz pošljite neposredno enemu tovornjaku ali najprej skupini 2–10 tovornjakov in nato na borzo tovora.",
+    },
+    {
+      q: "Kako se preverjajo podjetja?",
+      a: "Preveri se vsaka stran. Prevozniki: poslovni register, licenca za prevoz in zavarovanje, vsako vozilo pa odobri človek. Špediterje poiščemo v finskem poslovnem registru; če podjetja tam samodejno ne najdemo, pred objavo prvega prevoza naloži izpisek iz registra in zavarovanje odgovornosti špediterja. Tako prevoznik ve, za koga vozi.",
+    },
+    {
+      q: "Kaj če nihče ne odda ponudbe ali tovornjak odpove?",
+      a: "Če izbrani prevoznik ne potrdi v 15 minutah ali odpove, lahko izberete naslednjo ponudbo; če drugih ponudb ni, se prevoz vrne na borzo in gre naslednjim ustreznim vozilom. Če ponudb ni, prejmete obvestilo in lahko zvišate ceno ali prevoz pošljete neposredno tovornjaku, ki ga poznate.",
+    },
+    {
+      q: "Ali lahko RAHTIS povežem z našim sistemom?",
+      a: "Da. Prek REST API ustvarjate in spremljate prevoze, podpisani webhooki pa sporočajo spremembe stanja. API je opisan v OpenAPI 3.1 v dokumentaciji API, ključ pa ustvarite v svoji nadzorni plošči.",
+    },
+  ],
+  finalTitle: "Objavite svoj prvi prevoz",
+  finalText:
+    "Registrirajte podjetje, objavite prevoz in izberite med ponudbami. Za špediterje brezplačno.",
+  teaserEyebrow: "Za špediterje",
+  teaserTitle: "Prevozniki za vaše tovore – brezplačno",
+  teaserText:
+    "Menjave polpriklopnikov, zabojnike in hitre prevoze objavite samo enkrat, izberite med ponudbami preverjenih prevoznikov in vsak prevoz spremljajte korak za korakom. Brez provizije.",
+  teaserCta: "Več o tem",
+  footerLink: "RAHTIS za špediterje",
+  serviceType: "Borza tovora za špediterje",
+  features_ld: [
+    "Menjave polpriklopnikov, prevoz zabojnikov (20–45 čevljev) in hitri prevozi",
+    "Objava na borzi tovora, neposredno stalnemu vozilu ali najprej lastnim vozilom",
+    "Fiksna cena z do tremi ponudbami ali povpraševanje po ceni z do desetimi",
+    "Osnutek naročila iz e-pošte, PDF-ja ali fotografije",
+    "Spremljanje korak za korakom, tovorni list (CMR) in fotografije",
+    "Samodejno prevedena sporočila s prevoznikom in voznikom",
+    "Tedensko poročilo",
+    "Brezplačen REST API in podpisani webhooki",
+  ],
+};
+
+const sk: LandingCopy = {
+  metaTitle: "Pre špeditérov: dopravca pre každý náklad",
+  metaDescription:
+    "Zadajte výmenu návesu, kontajner alebo expres raz, vyberte si overeného dopravcu z ponúk a sledujte prepravu krok za krokom. Pre špeditérov zadarmo.",
+  eyebrow: "RAHTIS pre špeditérov",
+  title: "Dopravca pre každý náklad – zadarmo",
+  lede: "Zadajte výmenu návesu, kontajnerovú alebo expresnú prepravu len raz. Schválení dopravcovia pošlú ponuky, vy vyberiete vozidlo a sledujete prepravu krok za krokom. Zmluvu uzatvárate priamo s dopravcom a RAHTIS si neberie žiadnu províziu.",
+  ctaApply: "Pripojte sa k RAHTIS",
+  ctaSignIn: "Prihlásiť sa",
+  dayTitle: "Ako prebieha preprava",
+  day: [
+    {
+      title: "Prijatie zákazky",
+      text: "Zákazku napíšte alebo do RAHTIS prepošlite e-mail, PDF či fotku objednávky od zákazníka. Vznikne z nej koncept zákazky, ktorý pred zverejnením skontrolujete.",
+    },
+    {
+      title: "Zverejnenie raz",
+      text: "Na burzu nákladov dopravcom s vhodným schváleným vozidlom, priamo jednému z vašich stálych vozidiel, alebo najprv 2–10 vašim vlastným vozidlám a až potom na burzu.",
+    },
+    {
+      title: "Výber ponuky",
+      text: "Pri pevnej cene môžu ponúknuť až traja dopravcovia, pri dopyte na cenu až desať dopravcov uvedie svoju cenu. Vidíte hodnotenia, odznak Overené, počet jázd, dochvíľnosť, vozidlo a jazyky vodiča. Žiadna aukcia: dopravcovia nevidia ceny ostatných.",
+    },
+    {
+      title: "Sledovanie každého kroku",
+      text: "Príjazdy, nakládka, vykládka a upozornenia na meškanie v jednom prehľade. Správy dopravcovi a vodičovi sa prekladajú – každý číta vo svojom jazyku.",
+    },
+    {
+      title: "Doručené",
+      text: "Nákladný list CMR a fotky z nakládky, vykládky a poškodení priamo pri preprave. Týždenný report všetkých prepráv a výkazy v PDF, Exceli a CSV.",
+    },
+  ],
+  featuresTitle: "Čo získate",
+  features: [
+    {
+      title: "Výmeny návesov, kontajnery, expres",
+      text: "Výmeny návesov medzi prístavmi, terminálmi a zákazníkmi. Kontajnerová preprava 20, 30, 40 a 45 stôp s kontrolou čísla kontajnera. Expresné prepravy dodávkou alebo nákladným vozidlom.",
+    },
+    {
+      title: "Vaše stále vozidlá",
+      text: "Kamión, ktorý už pre vás jazdil a ktorého dopravca povoľuje priame zákazky, si môžete pridať medzi stále vozidlá. Pošlite mu prepravu priamo alebo ju najprv ponúknite svojim vlastným vozidlám.",
+    },
+    {
+      title: "Zákazky z e-mailu",
+      text: "Vaša firma dostane vlastnú adresu, na ktorú preposielate e-maily s objednávkami od zákazníkov. Môžete tiež vložiť text alebo nahrať PDF či fotku. Z objednávky vznikne koncept – bez vás sa nič nezverejní.",
+    },
+    {
+      title: "Každý vo svojom jazyku",
+      text: "Správy k preprave medzi vami, dopravcom a vodičom sa automaticky prekladajú. Fínsky špeditér, estónsky dopravca a poľský vodič si rozumejú.",
+    },
+    {
+      title: "Overení dopravcovia",
+      text: "Každý dopravca je pred prvou prepravou preverený: obchodný register, licencia na cestnú dopravu a poistenie, a každé vozidlo sa schvaľuje zvlášť. Odznak Overené ukazuje, že doklady podľa fínskeho zákona o zodpovednosti objednávateľa sú platné.",
+    },
+    {
+      title: "API a webhooky",
+      text: "Prepojte svoj TMS alebo ERP: REST API a podpísané webhooky, popísané v OpenAPI 3.1, kľúč nájdete v prehľade. Zadarmo – bez mesačného poplatku a bez ceny za volanie.",
+    },
+  ],
+  priceTitle: "Cena",
+  priceText:
+    "Pre špeditérov je RAHTIS zadarmo: žiadny mesačný poplatok, žiadne percentá z prepráv a žiadny poplatok za API. Dopravca vám fakturuje priamo cenu prepravy.",
+  faqTitle: "Časté otázky",
+  faq: [
+    {
+      q: "Koľko RAHTIS stojí špeditéra?",
+      a: "Nič. Žiadny mesačný poplatok, žiadne percentá z prepráv a API je zadarmo. Dopravcovia platia mesačný poplatok za každé používané vozidlo.",
+    },
+    {
+      q: "S kým uzatváram zmluvu?",
+      a: "Priamo s dopravcom, ktorý prepravu prevezme. Dopravca vám vystaví faktúru a RAHTIS si neberie žiadnu províziu.",
+    },
+    {
+      q: "Môžem využívať svojich vlastných dopravcov?",
+      a: "Áno. Kamióny, ktoré pre vás jazdili, môžete pridať medzi stále vozidlá, ak ich dopravca povoľuje priame zákazky. Pošlite prepravu priamo jednému kamiónu alebo najprv skupine 2–10 kamiónov a potom na burzu nákladov.",
+    },
+    {
+      q: "Ako sa firmy preverujú?",
+      a: "Preveruje sa každá strana. Dopravcovia: obchodný register, licencia na cestnú dopravu a poistenie, a každé vozidlo schvaľuje človek. Špeditéri sa overujú vo fínskom obchodnom registri; ak tam firma nie je automaticky dohľadaná, pred zverejnením prvej prepravy nahrá výpis z registra a poistenie zodpovednosti špeditéra. Dopravca tak vie, pre koho jazdí.",
+    },
+    {
+      q: "Čo ak nikto neponúkne alebo kamión zruší?",
+      a: "Ak vybraný dopravca do 15 minút nepotvrdí alebo zruší, môžete vybrať ďalšiu ponuku; keď iné ponuky nie sú, preprava sa vráti na burzu a ide ďalším vhodným vozidlám. Ak neprídu žiadne ponuky, dostanete upozornenie a môžete zvýšiť cenu alebo poslať prepravu priamo kamiónu, ktorý poznáte.",
+    },
+    {
+      q: "Môžem RAHTIS prepojiť s naším systémom?",
+      a: "Áno. Cez REST API prepravy vytvárate a sledujete, podpísané webhooky hlásia zmeny stavu. API je popísané v OpenAPI 3.1 v dokumentácii API a kľúč si vytvoríte v prehľade.",
+    },
+  ],
+  finalTitle: "Zverejnite svoju prvú prepravu",
+  finalText:
+    "Zaregistrujte firmu, zverejnite prepravu a vyberte si z ponúk. Pre špeditérov zadarmo.",
+  teaserEyebrow: "Pre špeditérov",
+  teaserTitle: "Dopravcovia pre vaše náklady – zadarmo",
+  teaserText:
+    "Zadajte výmeny návesov, kontajnery a expresné prepravy raz, vyberte si z ponúk overených dopravcov a sledujte každú prepravu krok za krokom. Bez provízie.",
+  teaserCta: "Viac informácií",
+  footerLink: "RAHTIS pre špeditérov",
+  serviceType: "Burza nákladov pre špeditérov",
+  features_ld: [
+    "Výmeny návesov, kontajnerová preprava (20–45 stôp) a expresná preprava",
+    "Zverejnenie na burze nákladov, priamo stálemu vozidlu alebo najprv vlastným vozidlám",
+    "Pevná cena s až tromi ponukami alebo dopyt na cenu s až desiatimi",
+    "Koncept zákazky z e-mailu, PDF alebo fotky",
+    "Sledovanie krok za krokom, nákladný list CMR a fotky",
+    "Automaticky prekladané správy s dopravcom a vodičom",
+    "Týždenný report",
+    "Bezplatné REST API a podpísané webhooky",
+  ],
+};
+
+const hu: LandingCopy = {
+  metaTitle: "Szállítmányozóknak: fuvarozó minden rakományhoz",
+  metaDescription:
+    "Tegye közzé egyszer a félpótkocsi-cserét, a konténert vagy az expresszfuvart, válasszon ellenőrzött fuvarozót az ajánlatok közül, és kövesse a fuvart lépésről lépésre. Szállítmányozóknak ingyenes.",
+  eyebrow: "RAHTIS szállítmányozóknak",
+  title: "Fuvarozó minden rakományhoz – ingyen",
+  lede: "Tegye közzé egyszer a félpótkocsi-cserét, a konténerfuvart vagy az expresszfuvart. A jóváhagyott fuvarozók ajánlatot tesznek, Ön kiválasztja a járművet, és lépésről lépésre követi a fuvart. A megállapodás közvetlenül a fuvarozóval jön létre, a RAHTIS nem számít fel jutalékot.",
+  ctaApply: "Csatlakozzon a RAHTIS-hoz",
+  ctaSignIn: "Bejelentkezés",
+  dayTitle: "Így zajlik egy fuvar",
+  day: [
+    {
+      title: "Beérkezik a megrendelés",
+      text: "Írja be a fuvart, vagy továbbítsa a RAHTIS-nak az ügyfél megrendelő e-mailjét, PDF-jét vagy fotóját. Ebből megrendelés-tervezet lesz, amelyet közzététel előtt ellenőriz.",
+    },
+    {
+      title: "Közzététel egyszer",
+      text: "A fuvarbörzére a megfelelő jóváhagyott járművel rendelkező fuvarozóknak, közvetlenül az egyik állandó járművének, vagy először 2–10 saját járművének, és csak utána a börzére.",
+    },
+    {
+      title: "Ajánlat kiválasztása",
+      text: "Fix árnál legfeljebb három fuvarozó tehet ajánlatot; árajánlatkérésnél legfeljebb tíz adja meg az árát. Látja az értékeléseket, az Ellenőrzött jelvényt, a fuvarok számát, a pontosságot, a járművet és a sofőr nyelveit. Nincs licit: a fuvarozók nem látják egymás árait.",
+    },
+    {
+      title: "Minden lépés követése",
+      text: "Érkezések, rakodás, lerakodás és késési értesítések egy nézetben. A fuvarozónak és a sofőrnek írt üzenetek fordítva érkeznek – mindenki a saját nyelvén olvas.",
+    },
+    {
+      title: "Kiszállítva",
+      text: "Fuvarlevél (CMR) és fotók a rakodásról, a lerakodásról és a sérülésekről a fuvarnál. Heti jelentés az összes fuvarról, kimutatások PDF, Excel és CSV formátumban.",
+    },
+  ],
+  featuresTitle: "Amit kap",
+  features: [
+    {
+      title: "Félpótkocsi-cserék, konténerek, expressz",
+      text: "Félpótkocsi-cserék kikötők, terminálok és ügyfelek között. 20, 30, 40 és 45 láb konténerek fuvarozása a konténerszám ellenőrzésével. Expresszfuvarok kisteherautóval vagy tehergépkocsival.",
+    },
+    {
+      title: "Az Ön állandó járművei",
+      text: "Az a kamion, amely már fuvarozott Önnek, és amelynek fuvarozója engedélyezi a közvetlen megrendeléseket, felvehető az állandó járművei közé. Küldje neki közvetlenül a fuvart, vagy ajánlja fel először saját járműveinek.",
+    },
+    {
+      title: "Megrendelések e-mailből",
+      text: "Cége saját címet kap, amelyre továbbíthatja az ügyfelek megrendelő e-mailjeit. Szöveget is beilleszthet, vagy feltölthet egy PDF-et vagy fotót. A megrendelésből tervezet lesz – Ön nélkül semmi sem kerül közzétételre.",
+    },
+    {
+      title: "Mindenki a saját nyelvén",
+      text: "A fuvarhoz tartozó üzenetek Ön, a fuvarozó és a sofőr között automatikusan fordítódnak. Egy finn szállítmányozó, egy észt fuvarozó és egy lengyel sofőr megérti egymást.",
+    },
+    {
+      title: "Ellenőrzött fuvarozók",
+      text: "Minden fuvarozót ellenőrzünk az első fuvar előtt: cégjegyzék, fuvarozási engedély és biztosítás, és minden járművet külön hagyunk jóvá. Az Ellenőrzött jelvény azt mutatja, hogy a megrendelő felelősségéről szóló finn törvény szerinti igazolások érvényesek.",
+    },
+    {
+      title: "API és webhookok",
+      text: "Kösse össze TMS- vagy ERP-rendszerével: REST API és aláírt webhookok, OpenAPI 3.1 leírással, a kulcs az irányítópulton. Ingyenes – nincs havidíj és nincs hívásonkénti díj.",
+    },
+  ],
+  priceTitle: "Ár",
+  priceText:
+    "Szállítmányozóknak a RAHTIS ingyenes: nincs havidíj, nincs százalék a fuvarok után, és az API sem kerül pénzbe. A fuvarozó közvetlenül Önnek számlázza a fuvar árát.",
+  faqTitle: "Gyakori kérdések",
+  faq: [
+    {
+      q: "Mennyibe kerül a RAHTIS egy szállítmányozónak?",
+      a: "Semmibe. Nincs havidíj, nincs százalék a fuvarok után, és az API ingyenes. A fuvarozók havidíjat fizetnek minden használt járműért.",
+    },
+    {
+      q: "Kivel jön létre a megállapodás?",
+      a: "Közvetlenül azzal a fuvarozóval, amely elvállalja a fuvart. A fuvarozó Önnek számláz, a RAHTIS nem számít fel jutalékot.",
+    },
+    {
+      q: "Használhatom a saját fuvarozóimat?",
+      a: "Igen. Az Önnek már fuvarozó kamionok felvehetők az állandó járművei közé, ha fuvarozójuk engedélyezi a közvetlen megrendeléseket. Küldje a fuvart közvetlenül egy kamionnak, vagy először egy 2–10 kamionból álló csoportnak, majd a fuvarbörzére.",
+    },
+    {
+      q: "Hogyan ellenőrzik a cégeket?",
+      a: "Minden felet ellenőrzünk. Fuvarozók: cégjegyzék, fuvarozási engedély és biztosítás, és minden járművet ember hagy jóvá. A szállítmányozókat a finn cégjegyzékben keressük; ha a cég ott nem található meg automatikusan, az első fuvar közzététele előtt feltölti a cégkivonatot és a szállítmányozói felelősségbiztosítást. Így a fuvarozó tudja, kinek fuvaroz.",
+    },
+    {
+      q: "Mi történik, ha senki sem tesz ajánlatot, vagy egy kamion visszamondja?",
+      a: "Ha a kiválasztott fuvarozó 15 percen belül nem erősít meg, vagy visszamondja, választhatja a következő ajánlatot; ha nincs más ajánlat, a fuvar visszakerül a börzére, és a következő megfelelő járművekhez jut. Ha nem érkezik ajánlat, értesítést kap, és emelheti az árat, vagy közvetlenül egy ismert kamionnak küldheti a fuvart.",
+    },
+    {
+      q: "Összeköthetem a RAHTIS-t a saját rendszerünkkel?",
+      a: "Igen. A REST API-val fuvarokat hozhat létre és követhet, az aláírt webhookok pedig jelzik az állapotváltozásokat. Az API leírása OpenAPI 3.1 formátumban az API-dokumentációban található, a kulcsot az irányítópulton hozhatja létre.",
+    },
+  ],
+  finalTitle: "Tegye közzé első fuvarját",
+  finalText:
+    "Regisztrálja cégét, tegyen közzé egy fuvart, és válasszon az ajánlatok közül. Szállítmányozóknak ingyenes.",
+  teaserEyebrow: "Szállítmányozóknak",
+  teaserTitle: "Fuvarozók a rakományaihoz – ingyen",
+  teaserText:
+    "Tegye közzé egyszer a félpótkocsi-cseréket, konténereket és expresszfuvarokat, válasszon ellenőrzött fuvarozók ajánlatai közül, és kövessen minden fuvart lépésről lépésre. Jutalék nélkül.",
+  teaserCta: "Tudjon meg többet",
+  footerLink: "RAHTIS szállítmányozóknak",
+  serviceType: "Fuvarbörze szállítmányozóknak",
+  features_ld: [
+    "Félpótkocsi-cserék, konténerfuvarozás (20–45 láb) és expresszfuvarozás",
+    "Közzététel a fuvarbörzén, közvetlenül egy állandó járműnek vagy először a saját járműveknek",
+    "Fix ár legfeljebb három ajánlattal, vagy árajánlatkérés legfeljebb tízzel",
+    "Megrendelés-tervezet e-mailből, PDF-ből vagy fotóból",
+    "Lépésről lépésre követés, fuvarlevél (CMR) és fotók",
+    "Automatikusan fordított üzenetek a fuvarozóval és a sofőrrel",
+    "Heti jelentés",
+    "Ingyenes REST API és aláírt webhookok",
+  ],
+};
+
 export const FORWARDERS: Record<Locale, LandingCopy> = {
   fi,
   en,
@@ -1481,6 +2480,15 @@ export const FORWARDERS: Record<Locale, LandingCopy> = {
   ru,
   ro,
   cs,
+  es,
+  it,
+  pt,
+  el,
+  bg,
+  hr,
+  sl,
+  sk,
+  hu,
 };
 
 /** Адрес страницы: финский слаг у финского, английский у остальных. */

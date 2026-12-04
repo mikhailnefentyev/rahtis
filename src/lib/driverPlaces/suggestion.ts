@@ -76,9 +76,13 @@ export function correctionIsEmpty(p: CorrectionPayload): boolean {
   return p.price === 'UNKNOWN' && !p.price_text && p.adr === 'UNKNOWN' && !p.closed && !p.comment;
 }
 
-/** Точка в пределах карты (как ограничение driver_places). */
+/**
+ * Точка в пределах карты (как ограничение driver_places и проверка в
+ * public.driver_place_suggest, 20261213100000_eu_countries): широта 27…72
+ * (Канары, Мадейра, Кипр), долгота −32…35 (Азоры, восток Кипра).
+ */
 export function pointOk(lat: number, lon: number): boolean {
-  return Number.isFinite(lat) && Number.isFinite(lon) && lat >= 34 && lat <= 72 && lon >= -11 && lon <= 34;
+  return Number.isFinite(lat) && Number.isFinite(lon) && lat >= 27 && lat <= 72 && lon >= -32 && lon <= 35;
 }
 
 /*

@@ -544,7 +544,7 @@ export function parseTime(value: unknown): string | null {
 }
 
 /* Валюты сумм — как CURRENCIES в src/lib/money/currency.ts (и домен currency_code в базе). */
-const REPORT_CURRENCIES: readonly string[] = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK', 'MKD'];
+const REPORT_CURRENCIES: readonly string[] = ['EUR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'CZK', 'MKD', 'HUF'];
 
 /** Валюта строки отчёта: код ISO из разбора; пусто или незнакомо — валюта компании. */
 export function reportCurrency(value: unknown, fallback: string): string {
@@ -592,7 +592,8 @@ export function normalizeReport(
       station: text(item.station, 120),
       product,
       quantity: Math.round(quantity * 100) / 100,
-      amount_cents: amount != null && amount >= 0 && amount < 100000 ? Math.round(amount * 100) : null,
+      /* Как fuel_entries_amount: до 10 000 000 в валюте чека (форинты — 20261213100000_eu_countries). */
+      amount_cents: amount != null && amount >= 0 && amount < 10_000_000 ? Math.round(amount * 100) : null,
       currency: rowCurrency,
       odometer_km: odometer != null && odometer > 0 && odometer < 5000000 ? Math.round(odometer) : null,
       vehicle_id: (plate && byPlate.get(plateKey(plate))) || (cardRef && byCard.get(cardRef)) || null,

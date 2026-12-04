@@ -332,6 +332,20 @@ export const INSTALLMENT_COUNTRIES: Record<CountryCode, InstallmentCountryEntry>
   CZ: CLOSED,
   /* Северная Македония (04.12.2026): шаблона договора по македонскому праву нет. */
   MK: CLOSED,
+  /* 13 стран ЕС (04.12.2026): страны платформы, рассрочка закрыта — шаблонов договора по их праву нет. */
+  FR: CLOSED,
+  ES: CLOSED,
+  IT: CLOSED,
+  PT: CLOSED,
+  IE: CLOSED,
+  GR: CLOSED,
+  CY: CLOSED,
+  MT: CLOSED,
+  BG: CLOSED,
+  HR: CLOSED,
+  SI: CLOSED,
+  SK: CLOSED,
+  HU: CLOSED,
 };
 
 /**

@@ -112,7 +112,8 @@ export function buildDetailsPatch(
   const perKm = read('rate_per_km');
   if (perKm !== null) {
     const cents = parseMoney(perKm.trim());
-    if (!cents || cents <= 0 || cents > 100000) return { error: 'positive' };
+    /* Как orders_rate_per_km (под форинт — 20261213100200_huf_limits). */
+    if (!cents || cents <= 0 || cents > 10_000_000) return { error: 'positive' };
     patch.rate_per_km_cents = cents;
   }
 

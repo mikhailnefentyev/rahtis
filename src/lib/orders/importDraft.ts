@@ -281,7 +281,8 @@ export function normalizeDraft(
   let rate = '';
   let currency: string | null = null;
   let foreignPrice: string | null = null;
-  if (price && price > 0 && price < 1_000_000) {
+  /* Предел — как orders_rate_positive (20 000 000 в валюте заказа: рейс в форинтах — миллионы). */
+  if (price && price > 0 && price < 20_000_000) {
     if (accepted.includes(priceCurrency)) {
       rate = decimal(price);
       currency = priceCurrency;

@@ -854,7 +854,7 @@ export const fr = {
       'Propres clients et commandes directes, lien de suivi pour le client',
       'Bourse de fret pour les échanges de remorques, les conteneurs et le transport express',
       'Terrassement et camions-bennes : chargements pesés, documents de transfert de déchets finlandais, heures et factures depuis le chantier',
-      'Application chauffeur en 15 langues, fonctionne hors ligne',
+      'Application chauffeur en 24 langues, fonctionne hors ligne',
       'Temps de travail et estimation de salaire (pas une paie) : au kilomètre, en pourcentage de la valeur de la course, au taux horaire, selon les barèmes de la convention collective finlandaise (TES) ou un salaire net convenu',
       'Lettre de voiture électronique (CMR), photos et signature',
       'Suivi de la course étape par étape avec alertes de retard et de temps d’attente',
@@ -1381,7 +1381,7 @@ export const fr = {
       'Après une course, l’application indique ce qu’elle a rapporté et où en est le mois. Les chiffres sont une estimation selon le modèle choisi par le transporteur ou les barèmes de la convention collective, pas une fiche de paie.',
     ai9: 'La langue du chauffeur',
     ai9Text:
-      'L’application utilise la langue du téléphone : finnois, anglais, estonien, russe, suédois, letton, lituanien, polonais, norvégien, danois, roumain, allemand, néerlandais et français. Vous pouvez aussi choisir la langue dans votre profil.',
+      'L’application utilise la langue du téléphone : finnois, anglais, estonien, russe, suédois, letton, lituanien, polonais, norvégien, danois, roumain, allemand, néerlandais, français, tchèque, espagnol, italien, portugais, grec, bulgare, croate, slovène, slovaque et hongrois. Vous pouvez aussi choisir la langue dans votre profil.',
 
     servicesEyebrow: 'Le service se développe par étapes',
     servicesTitle: "Échanges de remorques, conteneurs, express et bennes — tout est opérationnel",

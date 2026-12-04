@@ -133,6 +133,17 @@ async function loadPack(locale: DriverLocale): Promise<DriverPack> {
     /* Чешский (03.12.2026, Чехия) — срез словаря платформы. */
     case 'cs':
       return packOf(await getDictionary('cs'));
+    /* Языки стран ЕС (04.12.2026) — срезы словарей платформы. */
+    case 'es':
+    case 'it':
+    case 'pt':
+    case 'el':
+    case 'bg':
+    case 'hr':
+    case 'sl':
+    case 'sk':
+    case 'hu':
+      return packOf(await getDictionary(locale));
     default:
       return packOf(await getDictionary('fi'));
   }

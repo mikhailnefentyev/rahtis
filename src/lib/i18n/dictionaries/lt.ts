@@ -840,7 +840,7 @@ export const lt = {
       'Savi klientai ir tiesioginiai užsakymai, sekimo nuoroda klientui',
       'Krovinių birža priekaboms, konteineriams ir skubiems pervežimams',
       'Žemės darbai ir savivarčiai: pasverti kroviniai, Suomijos atliekų lydraščiai, valandos ir sąskaitos iš objekto',
-      'Vairuotojo programėlė 15 kalbų, veikia ir be ryšio',
+      'Vairuotojo programėlė 24 kalbomis, veikia ir be ryšio',
       'Darbo laikas ir apytikslis darbo užmokestis (ne darbo užmokesčio apskaita): už kilometrą, procentas nuo reiso kainos, valandinis įkainis, Suomijos kolektyvinės sutarties (TES) lentelės arba sutartas grynasis atlyginimas',
       'Elektroninis važtaraštis (CMR), nuotraukos ir parašas',
       'Pervežimo sekimas etapais, vėlavimo ir prastovos įspėjimai',
@@ -1328,7 +1328,7 @@ export const lt = {
       'Po reiso programėlė parodo, kiek už jį uždirbta ir kiek susidarė per mėnesį. Tai apytikslis skaičiavimas pagal vežėjo pasirinktą modelį arba kolektyvinės sutarties lenteles, o ne atlyginimo lapelis.',
     ai9: 'Vairuotojo gimtoji kalba',
     ai9Text:
-      'Programėlė kalba telefono kalba: suomių, anglų, estų, rusų, švedų, latvių, lietuvių, lenkų, norvegų, danų, rumunų, vokiečių, nyderlandų ir prancūzų. Kalbą galima pasirinkti ir profilyje.',
+      'Programėlė kalba telefono kalba: suomių, anglų, estų, rusų, švedų, latvių, lietuvių, lenkų, norvegų, danų, rumunų, vokiečių, nyderlandų, prancūzų, čekų, ispanų, italų, portugalų, graikų, bulgarų, kroatų, slovėnų, slovakų ir vengrų. Kalbą galima pasirinkti ir profilyje.',
 
     servicesEyebrow: 'Paslauga auga etapais',
     servicesTitle: "Priekabų keitimas, konteineriai, skubūs pervežimai ir savivarčiai – viskas jau veikia",

@@ -265,7 +265,13 @@ test('исправление без изменений не отправляет
   assert.equal(correctionIsEmpty(cleanCorrection({ adr: 'NOT_ALLOWED' })), false);
   assert.equal(correctionIsEmpty(cleanCorrection({ closed: true })), false);
   assert.equal(pointOk(60.2, 24.9), true);
-  assert.equal(pointOk(30, 24.9), false);
+  /* Канары, Азоры, восток Кипра — в пределах (20261213100000_eu_countries); за краем — нет. */
+  assert.equal(pointOk(28.1, -15.4), true);
+  assert.equal(pointOk(37.7, -25.7), true);
+  assert.equal(pointOk(35.6, 34.5), true);
+  assert.equal(pointOk(26, 24.9), false);
+  assert.equal(pointOk(60.2, -33), false);
+  assert.equal(pointOk(60.2, 36), false);
   assert.equal(pointOk(Number.NaN, 24.9), false);
 });
 

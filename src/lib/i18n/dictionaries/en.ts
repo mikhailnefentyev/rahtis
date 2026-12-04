@@ -857,7 +857,7 @@ export const en = {
       'Own customers and direct orders, tracking link for the customer',
       'Freight exchange (load board) for trailer swaps, containers and express transport',
       'Earthworks and tipper trucks: weighed loads, Finnish waste transfer documents, hours and invoices from the worksite',
-      'Driver app in 15 languages, works offline',
+      'Driver app in 24 languages, works offline',
       'Working time and a pay estimate (not payroll): per kilometre, percentage of job value, hourly rate, Finnish collective agreement (TES) tables or agreed net pay',
       'Electronic consignment note (CMR), photos and signature',
       'Step-by-step job tracking with delay and waiting-time alerts',
@@ -1384,7 +1384,7 @@ export const en = {
       'After a job the app shows what it came to and where the month now stands. The figures are an estimate from the model the carrier chose or from the collective agreement tables, not a payslip.',
     ai9: 'The driver\'s own language',
     ai9Text:
-      'The app uses the phone’s language: Finnish, English, Estonian, Russian, Swedish, Latvian, Lithuanian, Polish, Norwegian, Danish, Romanian, German, Dutch and French. You can also pick the language in your profile.',
+      'The app uses the phone’s language: Finnish, English, Estonian, Russian, Swedish, Latvian, Lithuanian, Polish, Norwegian, Danish, Romanian, German, Dutch, French, Czech, Spanish, Italian, Portuguese, Greek, Bulgarian, Croatian, Slovenian, Slovak and Hungarian. You can also pick the language in your profile.',
 
     servicesEyebrow: 'The service grows in stages',
     servicesTitle: "Trailer swaps, containers, express and tippers — all up and running",

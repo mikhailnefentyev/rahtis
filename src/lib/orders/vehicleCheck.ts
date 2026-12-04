@@ -59,6 +59,7 @@ const COUNTRY_SIGNS = new Set([
   'FIN', 'FI', 'S', 'SE', 'N', 'NO', 'DK', 'EST', 'EE', 'LV', 'LT', 'PL', 'D', 'DE', 'NL', 'B', 'BE',
   'F', 'FR', 'CZ', 'SK', 'H', 'HU', 'A', 'AT', 'RUS', 'RU', 'BY', 'UA', 'RO', 'BG', 'I', 'IT', 'E', 'ES',
   'GB', 'UK', 'IRL', 'IE', 'CH', 'L', 'LU', 'SLO', 'SI', 'HR', 'P', 'PT', 'GR', 'TR', 'MD', 'KZ', 'NMK', 'MK',
+  'CY', 'M', 'MT',
 ]);
 
 /** Номер для сравнения: только буквы и цифры, верхний регистр (как app.plate_key). */

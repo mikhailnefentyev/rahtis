@@ -840,7 +840,7 @@ export const lv = {
       'Savi klienti un tiešie pasūtījumi, izsekošanas saite klientam',
       'Kravu birža (piedāvājumu tabula) piekabju maiņai, konteineriem un ekspresa pārvadājumiem',
       'Zemes darbi un pašizgāzēji: svērtās kravas, Somijas atkritumu pavadzīmes, stundas un rēķini no objekta',
-      'Vadītāja lietotne 15 valodās, darbojas bez interneta',
+      'Vadītāja lietotne 24 valodās, darbojas bez interneta',
       'Darba laiks un algas aplēse (nevis algu aprēķins): par kilometru, procenti no reisa cenas, stundas likme, Somijas darba koplīguma (TES) tabulas vai norunāta neto alga',
       'Elektroniskā pavadzīme (CMR), foto un paraksts',
       'Reisa izsekošana pa posmiem ar brīdinājumiem par kavēšanos un gaidīšanu',
@@ -1328,7 +1328,7 @@ export const lv = {
       'Pēc reisa lietotne parāda, cik par to nopelnīts un cik sanāk mēnesī kopā. Tā ir aplēse pēc pārvadātāja izvēlētā modeļa vai darba koplīguma tabulām, nevis algas lapiņa.',
     ai9: 'Vadītāja dzimtā valoda',
     ai9Text:
-      'Lietotne runā telefona valodā: somu, angļu, igauņu, krievu, zviedru, latviešu, lietuviešu, poļu, norvēģu, dāņu, rumāņu, vācu, nīderlandiešu un franču. Valodu var izvēlēties arī profilā.',
+      'Lietotne runā telefona valodā: somu, angļu, igauņu, krievu, zviedru, latviešu, lietuviešu, poļu, norvēģu, dāņu, rumāņu, vācu, nīderlandiešu, franču, čehu, spāņu, itāļu, portugāļu, grieķu, bulgāru, horvātu, slovēņu, slovāku un ungāru. Valodu var izvēlēties arī profilā.',
 
     servicesEyebrow: 'Pakalpojums aug pa posmiem',
     servicesTitle: "Piekabju maiņa, konteineri, steidzami pārvadājumi un pašizgāzēji – viss jau darbojas",

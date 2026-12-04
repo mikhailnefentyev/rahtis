@@ -840,7 +840,7 @@ export const sv = {
       'Egna kunder och direktorder, spårningslänk till kunden',
       'Lastbörs för trailerbyten, containrar och expresstransporter',
       'Markarbeten och tippbilar: vägda lass, finska transportdokument för avfall, timmar och fakturor från arbetsplatsen',
-      'Förarapp på 15 språk, fungerar offline',
+      'Förarapp på 24 språk, fungerar offline',
       'Arbetstid och löneuppskattning (ingen löneberäkning): per kilometer, procent av uppdragets pris, timlön, tabellerna i det finska kollektivavtalet (TES) eller avtalad nettolön',
       'Elektronisk fraktsedel (CMR), foton och signatur',
       'Uppföljning av uppdraget steg för steg med larm om förseningar och väntetid',
@@ -1328,7 +1328,7 @@ export const sv = {
       'Efter ett uppdrag visar appen vad det blev och var månaden står just nu. Siffrorna är en uppskattning utifrån den modell åkeriet valt eller kollektivavtalets tabeller, inte en lönespecifikation.',
     ai9: 'Förarens eget språk',
     ai9Text:
-      'Appen talar telefonens språk: finska, engelska, estniska, ryska, svenska, lettiska, litauiska, polska, norska, danska, rumänska, tyska, nederländska och franska. Språket kan också väljas i profilen.',
+      'Appen talar telefonens språk: finska, engelska, estniska, ryska, svenska, lettiska, litauiska, polska, norska, danska, rumänska, tyska, nederländska, franska, tjeckiska, spanska, italienska, portugisiska, grekiska, bulgariska, kroatiska, slovenska, slovakiska och ungerska. Språket kan också väljas i profilen.',
 
     servicesEyebrow: 'Tjänsten växer i etapper',
     servicesTitle: "Trailerbyten, containrar, expressfrakt och tippbilar — allt redan i drift",

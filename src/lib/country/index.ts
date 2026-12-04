@@ -18,7 +18,10 @@
  * только справочно).
  */
 
-export type CountryCode = 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ' | 'MK';
+export type CountryCode =
+  | 'FI' | 'SE' | 'NO' | 'DK' | 'EE' | 'LV' | 'LT' | 'PL' | 'DE' | 'RO' | 'BE' | 'NL' | 'AT' | 'LU' | 'CZ' | 'MK'
+  /* 13 стран ЕС (04.12.2026): исследования docs/countries/{fr,es,it,pt,ie,gr,cy,mt,bg,hr,si,sk,hu}.md, раздел 12. */
+  | 'FR' | 'ES' | 'IT' | 'PT' | 'IE' | 'GR' | 'CY' | 'MT' | 'BG' | 'HR' | 'SI' | 'SK' | 'HU';
 
 export type RegistryKind =
   /** Финский PRH/YTJ: открытые данные, название, ALV, ennakkoperintä. */
@@ -37,7 +40,7 @@ export type CountryPack = {
   /** Часовой пояс точек маршрута в этой стране (простой, опоздания, «сегодня» у точки). */
   timeZone: string;
   /** Местная валюта — справочно: деньги на платформе в евро. */
-  currency: 'EUR' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'RON' | 'CZK' | 'MKD';
+  currency: 'EUR' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'RON' | 'CZK' | 'MKD' | 'HUF';
   /** Обычная ставка НДС страны, базисные пункты — справочно, для подсказок и отчётов. */
   vatStandardBps: number;
   /** Номер компании, по которому она уникальна на платформе. */
@@ -139,17 +142,20 @@ function validPlNip(s: string): boolean {
   return r !== 10 && r === Number(s[9]);
 }
 
-/** Немецкий USt-IdNr (цифровая часть): 9 цифр, ISO 7064 MOD 11,10. */
-function validDeUstId(s: string): boolean {
-  if (!/^\d{9}$/.test(s) || s[0] === '0') return false;
+/** ISO 7064 MOD 11,10: последняя цифра — контрольная к остальным (немецкий USt-IdNr, хорватский OIB). */
+function iso7064Mod1110(s: string): boolean {
   let p = 10;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < s.length - 1; i++) {
     let sum = (Number(s[i]) + p) % 10;
     if (sum === 0) sum = 10;
     p = (2 * sum) % 11;
   }
-  const check = (11 - p) % 10;
-  return check === Number(s[8]);
+  return (11 - p) % 10 === Number(s[s.length - 1]);
+}
+
+/** Немецкий USt-IdNr (цифровая часть): 9 цифр, ISO 7064 MOD 11,10. */
+function validDeUstId(s: string): boolean {
+  return /^\d{9}$/.test(s) && s[0] !== '0' && iso7064Mod1110(s);
 }
 
 /**
@@ -270,6 +276,212 @@ export function validCzVat(vat: string): boolean {
   /* Остаток по 11 по цифрам: десятизначное число укладывается в double без потерь. */
   const n = Number(d);
   return n % 11 === 0 || (Number(d.slice(0, 9)) % 11 === 10 && d[9] === '0');
+}
+
+/*
+ * --- 13 стран ЕС (04.12.2026). Алгоритмы — из исследований
+ * docs/countries/*.md, раздел 12. Где официального описания нет, формула
+ * сверена на действующих номерах (VIES valid) — так и помечено. ---
+ */
+
+/**
+ * Французский SIREN: 9 цифр, Луна. Сверено: EDF 552081317 (VIES valid
+ * как FR03552081317). Из SIRET (14 цифр) берутся первые 9.
+ */
+export function validFrSiren(s: string): boolean {
+  return /^\d{9}$/.test(s) && s !== '000000000' && luhn(s);
+}
+
+/** Ключ французского n° TVA: (12 + 3 × (SIREN mod 97)) mod 97, две цифры. */
+function frVatKey(siren: string): string {
+  return String((12 + 3 * (Number(siren) % 97)) % 97).padStart(2, '0');
+}
+
+/**
+ * Французский n° TVA: FR + ключ (2 знака) + SIREN. Цифровой ключ
+ * проверяется формулой; буквенные ключи бывают у части номеров — их
+ * формат и алгоритм не подтверждены (04.12.2026), решает VIES.
+ */
+export function validFrVat(vat: string): boolean {
+  const m = /^FR([0-9A-HJ-NP-Z]{2})(\d{9})$/.exec(vat);
+  if (!m || !validFrSiren(m[2])) return false;
+  return /^\d{2}$/.test(m[1]) ? m[1] === frVatKey(m[2]) : true;
+}
+
+const ES_DNI_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+
+/**
+ * Испанский NIF. Юрлицо (бывш. CIF): буква формы + 7 цифр + контрольный
+ * знак; цифры 1, 3, 5, 7 удваиваются (сумма цифр произведения), 2, 4, 6 —
+ * как есть, c = (10 − сумма mod 10) mod 10; у N, P, Q, R, S, W контроль —
+ * буква «JABCDEFGHI»[c], у A, B, E, H — цифра c, у прочих — любая из двух.
+ * Официального текста формулы нет — сверено на Telefónica A28015865 и
+ * Mercadona A46103834 (VIES valid). Автономы: DNI (8 цифр + буква mod 23)
+ * и NIE (X/Y/Z = 0/1/2 + 7 цифр + буква) — не подтверждено (04.12.2026).
+ */
+export function validEsNif(s: string): boolean {
+  if (/^\d{8}[A-Z]$/.test(s)) return ES_DNI_LETTERS[Number(s.slice(0, 8)) % 23] === s[8];
+  if (/^[XYZ]\d{7}[A-Z]$/.test(s)) return ES_DNI_LETTERS[Number(`${'XYZ'.indexOf(s[0])}${s.slice(1, 8)}`) % 23] === s[8];
+  const m = /^([ABCDEFGHJNPQRSUVW])(\d{7})([0-9A-J])$/.exec(s);
+  if (!m) return false;
+  let sum = 0;
+  for (let i = 0; i < 7; i++) {
+    const n = Number(m[2][i]);
+    sum += i % 2 === 0 ? Math.floor((2 * n) / 10) + ((2 * n) % 10) : n;
+  }
+  const c = (10 - (sum % 10)) % 10;
+  const letter = 'JABCDEFGHI'[c];
+  if ('NPQRSW'.includes(m[1])) return m[3] === letter;
+  if ('ABEH'.includes(m[1])) return m[3] === String(c);
+  return m[3] === String(c) || m[3] === letter;
+}
+
+/** Итальянская Partita IVA: 11 цифр, Луна. Сверено: 00905811006, 07516911000 (VIES valid). */
+export function validItPiva(s: string): boolean {
+  return /^\d{11}$/.test(s) && s !== '00000000000' && luhn(s);
+}
+
+/**
+ * Португальский NIPC/NIF: 9 цифр, веса 9…2, остаток по 11 меньше 2 → 0,
+ * иначе 11 − остаток. Сверено: EDP 500697256, Jerónimo Martins 500100144,
+ * Galp 504499777 (VIES valid); допустимые первые цифры (не 0 и не 4) — не
+ * подтверждено (04.12.2026).
+ */
+export function validPtNif(s: string): boolean {
+  if (!/^[1-35-9]\d{8}$/.test(s)) return false;
+  const r = weighted(s, [9, 8, 7, 6, 5, 4, 3, 2]) % 11;
+  return (r < 2 ? 0 : 11 - r) === Number(s[8]);
+}
+
+/**
+ * Ирландский VAT: IE + 7 цифр + контрольная буква (+ вторая буква у
+ * номеров с 2013 г.). Веса 8…2 на цифры, плюс 9 × вторая буква (A=1…I=9,
+ * W или нет — 0); остаток по 23: 0 → W, 1…22 → A…V. Сверено: IE6388047V,
+ * IE3668997OH (VIES valid). Старый вид (буква, «+» или «*» на 2-й позиции)
+ * проверяется только по виду — не подтверждено (04.12.2026).
+ */
+export function validIeVat(vat: string): boolean {
+  const m = /^IE(\d{7})([A-W])([A-IW]?)$/.exec(vat);
+  if (!m) return /^IE\d[A-Z+*]\d{5}[A-W]$/.test(vat);
+  const second = m[3] && m[3] !== 'W' ? m[3].charCodeAt(0) - 64 : 0;
+  const r = (weighted(m[1], [8, 7, 6, 5, 4, 3, 2]) + 9 * second) % 23;
+  return (r === 0 ? 'W' : String.fromCharCode(64 + r)) === m[2];
+}
+
+/**
+ * Греческий ΑΦΜ: 9 цифр; сумма d[i]·2^(8−i) по первым восьми, (mod 11)
+ * mod 10 — девятая. Официального описания нет — сверено на ΟΤΕ 094019245,
+ * 094014201, 090000045 (VIES valid). В VIES Греция — «EL».
+ */
+export function validGrAfm(s: string): boolean {
+  if (!/^\d{9}$/.test(s) || s === '000000000') return false;
+  return (weighted(s, [256, 128, 64, 32, 16, 8, 4, 2]) % 11) % 10 === Number(s[8]);
+}
+
+/* Кипр: замена цифр на 1-й, 3-й, 5-й и 7-й позициях. */
+const CY_ODD = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21];
+
+/**
+ * Кипрский ΑΦΤ / TIC: 8 цифр + контрольная буква — цифры на 1-й, 3-й, 5-й,
+ * 7-й позициях по таблице CY_ODD, прочие как есть, сумма mod 26 → буква.
+ * Сверено на CY10000463Y (VIES valid). Первая цифра 0, 1, 3, 4, 5, 9 и
+ * запрет начала «12» — не подтверждено (04.12.2026).
+ */
+export function validCyTic(s: string): boolean {
+  if (!/^[013459]\d{7}[A-Z]$/.test(s) || s.startsWith('12')) return false;
+  let sum = 0;
+  for (let i = 0; i < 8; i++) sum += i % 2 === 0 ? CY_ODD[Number(s[i])] : Number(s[i]);
+  return String.fromCharCode(65 + (sum % 26)) === s[8];
+}
+
+/**
+ * Мальтийский VAT: MT + 8 цифр без нуля в начале; веса 3,4,6,7,8,9,10,1,
+ * сумма делится на 37 (как в python-stdnum). Сверено на GO p.l.c
+ * MT12826209 (VIES valid); официального описания нет (04.12.2026).
+ */
+export function validMtVat(vat: string): boolean {
+  const m = /^MT([1-9]\d{7})$/.exec(vat);
+  return !!m && weighted(m[1], [3, 4, 6, 7, 8, 9, 10, 1]) % 37 === 0;
+}
+
+/**
+ * Болгарский ЕИК (BULSTAT): 9 цифр; остаток по 11 суммы с весами 1…8, при
+ * остатке 10 — с весами 3…10 (снова 10 → 0). Сверено: Виваком 831642181,
+ * Йеттел 130460283 (второй путь), VIES valid. У 13-значного ЕИК (филиал)
+ * проверяется только первая часть — хвост не подтверждён (04.12.2026).
+ */
+export function validBgEik(s: string): boolean {
+  if (!/^\d{9}(\d{4})?$/.test(s)) return false;
+  let r = weighted(s, [1, 2, 3, 4, 5, 6, 7, 8]) % 11;
+  if (r === 10) {
+    r = weighted(s, [3, 4, 5, 6, 7, 8, 9, 10]) % 11;
+    if (r === 10) r = 0;
+  }
+  return r === Number(s[8]);
+}
+
+/** Болгарский ДДС номер: BG + ЕИК (9 цифр); 10 цифр (ЕГН/ЛНЧ физлица) — только вид, не подтверждено (04.12.2026). */
+export function validBgVat(vat: string): boolean {
+  const m = /^BG(\d{9,10})$/.exec(vat);
+  if (!m) return false;
+  return m[1].length === 9 ? validBgEik(m[1]) : true;
+}
+
+/** Хорватский OIB: 11 цифр, ISO 7064 MOD 11,10. Сверено: Hrvatski Telekom 81793146560 (VIES valid). */
+export function validHrOib(s: string): boolean {
+  return /^\d{11}$/.test(s) && iso7064Mod1110(s);
+}
+
+/**
+ * Словенская davčna številka: 8 цифр, первая не 0; веса 8…2 на семь,
+ * контрольная 11 − остаток по 11 (10 → 0; остаток 0 — номер недопустим).
+ * Сверено: 80267432, 82646716 (VIES valid).
+ */
+export function validSiTax(s: string): boolean {
+  if (!/^[1-9]\d{7}$/.test(s)) return false;
+  const c = 11 - (weighted(s, [8, 7, 6, 5, 4, 3, 2]) % 11);
+  return c !== 11 && (c === 10 ? 0 : c) === Number(s[7]);
+}
+
+/** Словацкое IČO: тот же вид и та же контрольная, что у чешского. Сверено: Slovak Telekom 35763469. */
+export function validSkIco(s: string): boolean {
+  return validCzIco(s);
+}
+
+/**
+ * Словацкий IČ DPH: SK + 10 цифр, всё число делится на 11. Официальной
+ * формулы нет — сверено на SK2020273893 (Slovak Telekom) и SK2020372541
+ * (Prima banka), VIES valid; не подтверждено (04.12.2026).
+ */
+export function validSkVat(vat: string): boolean {
+  const m = /^SK([1-9]\d{9})$/.exec(vat);
+  /* Десятизначное число укладывается в double без потерь. */
+  return !!m && Number(m[1]) % 11 === 0;
+}
+
+/**
+ * Венгерский törzsszám — первые 8 цифр adószám: веса 9,7,3,1,9,7,3,
+ * контрольная (10 − сумма mod 10) mod 10. Сверено: Magyar Telekom
+ * 10773381 (VIES valid), MOL 10625790.
+ */
+export function validHuTorzsszam(s: string): boolean {
+  if (!/^\d{8}$/.test(s)) return false;
+  return (10 - (weighted(s, [9, 7, 3, 1, 9, 7, 3]) % 10)) % 10 === Number(s[7]);
+}
+
+/**
+ * Венгерский adószám: törzsszám-код НДС-округ, «10773381-2-44». Код НДС
+ * 1–5 и округ из двух цифр — по памяти, не подтверждено (04.12.2026).
+ */
+export function validHuAdoszam(s: string): boolean {
+  const m = /^(\d{8})-[1-5]-\d{2}$/.exec(s);
+  return !!m && validHuTorzsszam(m[1]);
+}
+
+/** Венгерский közösségi adószám: HU + törzsszám. */
+export function validHuVat(vat: string): boolean {
+  const m = /^HU(\d{8})$/.exec(vat);
+  return !!m && validHuTorzsszam(m[1]);
 }
 
 export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
@@ -712,6 +924,366 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     driverLanguage: 'EN',
     sample: { plate: 'SK 1234 AB', city: 'Skopje', address: 'ul. Partizanska 12, 1000 Skopje', place: 'Tabanovce, granichen premin (Srbija)', person: 'Goran Petrovski', email: 'goran@primer.mk', company: 'Vardar Trans DOOEL' },
   },
+  /*
+   * 13 стран ЕС (04.12.2026, решение владельца): включены и на витрине,
+   * номер НДС проверяется в VIES. Исследования — docs/countries/{код}.md,
+   * раздел 12. Примеры в подсказках вымышлены (кроме номеров компаний);
+   * виды номерных знаков не подтверждены.
+   */
+  FR: {
+    code: 'FR',
+    eu: true,
+    timeZone: 'Europe/Paris',
+    currency: 'EUR',
+    vatStandardBps: 2000,
+    businessId: {
+      label: 'SIREN',
+      example: '552081317',
+      isValid: validFrSiren,
+      /* «552 081 317»; из SIRET (14 цифр) — первые 9; из n° TVA «FR03552081317» — SIREN. */
+      normalize: (raw) => {
+        const d = digits(raw);
+        if (d.length === 14) return d.slice(0, 9);
+        if (d.length === 11 && /^\s*FR/i.test(raw)) return d.slice(2);
+        return d;
+      },
+    },
+    /* n° TVA intracommunautaire = FR + ключ + SIREN (у entrepreneur individuel тоже). */
+    vatFromBusinessId: (id) => `FR${frVatKey(id)}${id}`,
+    vatIsValid: validFrVat,
+    registry: 'VIES',
+    registryUrl: (id) => `https://annuaire-entreprises.data.gouv.fr/entreprise/${encodeURIComponent(id)}`,
+    phonePrefix: '+33',
+    /* 5 цифр; диапазоны (Корсика, DOM) не подтверждены (04.12.2026). */
+    postcode: /\b\d{5}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'FR',
+    sample: { plate: 'AB-123-CD', city: 'Lyon', address: '12 rue de la République, 69002 Lyon', place: 'Port de Gennevilliers (HAROPA)', person: 'Julien Martin', email: 'julien.martin@exemple.fr', company: 'Transports Morel SARL' },
+  },
+  ES: {
+    code: 'ES',
+    eu: true,
+    timeZone: 'Europe/Madrid',
+    currency: 'EUR',
+    vatStandardBps: 2100,
+    businessId: {
+      /* NIF юрлица (бывш. CIF); у автономо — DNI или NIE. */
+      label: 'NIF',
+      example: 'A28015865',
+      isValid: validEsNif,
+      normalize: (raw) => {
+        const v = raw.replace(/[\s.-]/g, '').toUpperCase();
+        return v.length === 11 && v.startsWith('ES') ? v.slice(2) : v;
+      },
+    },
+    /* VIES для ES отвечает только valid/invalid, без названия и адреса. */
+    vatFromBusinessId: (id) => `ES${id}`,
+    vatIsValid: (vat) => vat.startsWith('ES') && validEsNif(vat.slice(2)),
+    /* Registro Mercantil платный — бесплатной карточки по NIF нет. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+34',
+    /* Первые две цифры — провинция 01–52 (не подтверждено, 04.12.2026). */
+    postcode: /\b(?:0[1-9]|[1-4]\d|5[0-2])\d{3}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'ES',
+    sample: { plate: '1234 BCD', city: 'Zaragoza', address: 'Calle de Alfonso I 12, 50003 Zaragoza', place: 'Puerto de Valencia, terminal de contenedores', person: 'Javier García López', email: 'javier@ejemplo.es', company: 'Transportes Hermanos Ruiz S.L.' },
+  },
+  IT: {
+    code: 'IT',
+    eu: true,
+    timeZone: 'Europe/Rome',
+    currency: 'EUR',
+    vatStandardBps: 2200,
+    businessId: {
+      label: 'Partita IVA',
+      example: '00905811006',
+      isValid: validItPiva,
+      normalize: (raw) => digits(raw),
+    },
+    vatFromBusinessId: (id) => `IT${id}`,
+    vatIsValid: (vat) => vat.startsWith('IT') && validItPiva(vat.slice(2)),
+    /* Открытой ссылки на карточку Registro Imprese по номеру нет. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+39',
+    postcode: /\b\d{5}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'IT',
+    sample: { plate: 'AB 123 CD', city: 'Milano', address: 'Via Roma 12, 20121 Milano', place: 'Interporto Quadrante Europa, Verona', person: 'Marco Rossi', email: 'marco@esempio.it', company: 'Trasporti Bianchi S.r.l.' },
+  },
+  PT: {
+    code: 'PT',
+    eu: true,
+    timeZone: 'Europe/Lisbon',
+    currency: 'EUR',
+    /* Материк 23 % (Мадейра 22 %, Азоры 16 % — не различаются). */
+    vatStandardBps: 2300,
+    businessId: {
+      label: 'NIPC / NIF',
+      example: '500697256',
+      isValid: validPtNif,
+      normalize: (raw) => digits(raw),
+    },
+    /* VIES для PT отдаёт название и адрес. */
+    vatFromBusinessId: (id) => `PT${id}`,
+    vatIsValid: (vat) => vat.startsWith('PT') && validPtNif(vat.slice(2)),
+    /* Certidão permanente — только по коду доступа от компании. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+351',
+    postcode: /\b\d{4}-\d{3}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'PT',
+    sample: { plate: 'AA-12-BC', city: 'Porto', address: 'Rua de Santa Catarina 120, 4000-442 Porto', place: 'Porto de Leixões, terminal de contentores', person: 'João Silva', email: 'joao@exemplo.pt', company: 'Transportes Ferreira & Filhos, Lda.' },
+  },
+  IE: {
+    code: 'IE',
+    eu: true,
+    timeZone: 'Europe/Dublin',
+    currency: 'EUR',
+    vatStandardBps: 2300,
+    businessId: {
+      /*
+       * Номер компании в CRO: до 6 цифр, контрольной нет. У sole trader
+       * его нет — такой перевозчик пока подать заявку не может.
+       */
+      label: 'CRO number',
+      example: '368047',
+      isValid: (s) => /^\d{1,6}$/.test(s) && Number(s) > 0,
+      normalize: (raw) => digits(raw),
+    },
+    /* VAT из номера CRO не выводится — спрашивается в заявке. */
+    vatFromBusinessId: null,
+    vatIsValid: validIeVat,
+    /* CORE (core.cro.ie) — шаблона ссылки на карточку нет. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+353',
+    /* Eircode «D04 E5W5» (вид не подтверждён, 04.12.2026). */
+    postcode: /\b(?:[AC-FHKNPRTV-Y]\d{2}|D6W) ?[0-9AC-FHKNPRTV-Y]{4}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'EN',
+    sample: { plate: '261-D-12345', city: 'Dublin', address: 'Gordon House, Barrow Street, Dublin 4, D04 E5W5', place: 'Dublin Port, Alexandra Road', person: 'Seán Murphy', email: 'sean.murphy@sampla.ie', company: 'Murphy Haulage Ltd' },
+  },
+  GR: {
+    code: 'GR',
+    eu: true,
+    timeZone: 'Europe/Athens',
+    currency: 'EUR',
+    vatStandardBps: 2400,
+    businessId: {
+      label: 'ΑΦΜ (Αριθμός Φορολογικού Μητρώου)',
+      example: '094019245',
+      isValid: validGrAfm,
+      normalize: (raw) => digits(raw),
+    },
+    /* В VIES Греция — «EL», не «GR». */
+    vatFromBusinessId: (id) => `EL${id}`,
+    vatIsValid: (vat) => vat.startsWith('EL') && validGrAfm(vat.slice(2)),
+    /* ΓΕΜΗ (publicity.businessportal.gr) — поиск вручную, шаблон карточки не подтверждён. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+30',
+    /* «151 24 Μαρούσι»: 3 + 2 цифры перед названием места (пробел — не подтверждено). */
+    postcode: /\b\d{3}\s?\d{2}(?=\s+[A-Za-zΆ-ώἀ-῿])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'EL',
+    /* Номер латиницей: буквы греческого знака совпадают по виду с латинскими, а номера сравниваются (normalizePlate, app.plate_key) только по латинице. */
+    sample: { plate: 'IKB-1234', city: 'Θεσσαλονίκη', address: 'Λεωφόρος Κηφισίας 99, 151 24 Μαρούσι', place: 'Πειραιάς, σταθμός εμπορευματοκιβωτίων (PCT)', person: 'Γιώργος Παπαδόπουλος', email: 'giorgos@paradeigma.gr', company: 'Παπαδόπουλος Μεταφορές Μ.Ι.Κ.Ε.' },
+  },
+  CY: {
+    code: 'CY',
+    eu: true,
+    timeZone: 'Asia/Nicosia',
+    currency: 'EUR',
+    vatStandardBps: 1900,
+    businessId: {
+      label: 'ΑΦΤ / TIC',
+      example: '10000463Y',
+      isValid: validCyTic,
+      normalize: (raw) => raw.replace(/[\s.-]/g, '').toUpperCase().replace(/^CY(?=\d)/, ''),
+    },
+    /* Номер НДС = CY + ΑΦΤ — «обычно совпадает», не подтверждено (04.12.2026); последнее слово за VIES. */
+    vatFromBusinessId: (id) => `CY${id}`,
+    vatIsValid: (vat) => vat.startsWith('CY') && validCyTic(vat.slice(2)),
+    /* DRCOR — поиск на форме, прямой ссылки на карточку нет. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+357',
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zΆ-ώἀ-῿])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'EL',
+    sample: { plate: 'KXA 123', city: 'Λεμεσός', address: 'Λεωφόρος Καντάρας 65, 1027 Λευκωσία', place: 'Λιμάνι Λεμεσού, τερματικός σταθμός εμπορευματοκιβωτίων', person: 'Ανδρέας Γεωργίου', email: 'andreas@paradeigma.com.cy', company: 'Georgiou Transport Ltd' },
+  },
+  MT: {
+    code: 'MT',
+    eu: true,
+    timeZone: 'Europe/Malta',
+    currency: 'EUR',
+    vatStandardBps: 1800,
+    businessId: {
+      /* Номер MBR: C у компаний, P у партнёрств; контрольной нет. Пример (GO p.l.c) — из объявления биржи, в MBR не сверен (04.12.2026). */
+      label: 'Company Registration Number (MBR)',
+      example: 'C 22334',
+      isValid: (s) => /^[CP]\d{1,6}$/.test(s),
+      normalize: (raw) => raw.replace(/[\s.-]/g, '').toUpperCase(),
+    },
+    /* VAT из номера MBR не выводится — спрашивается в заявке. */
+    vatFromBusinessId: null,
+    vatIsValid: validMtVat,
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+356',
+    /* «MRS 1000», «VLT 1117»: 2–3 буквы и 4 цифры (вид — по вторичным источникам). */
+    postcode: /\b[A-Z]{2,3}\s?\d{4}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'EN',
+    sample: { plate: 'ABC 123', city: 'Marsa', address: 'Triq il-Port 10, Marsa MRS 1000', place: 'Malta Freeport, Birżebbuġa', person: 'Joseph Borg', email: 'joseph@ezempju.com.mt', company: 'Borg Haulage Ltd' },
+  },
+  BG: {
+    code: 'BG',
+    eu: true,
+    timeZone: 'Europe/Sofia',
+    /* Евро с 1.1.2026 (1 € = 1,95583 лв.). */
+    currency: 'EUR',
+    vatStandardBps: 2000,
+    businessId: {
+      label: 'ЕИК',
+      example: '831642181',
+      isValid: validBgEik,
+      normalize: (raw) => digits(raw),
+    },
+    /* ДДС номер = BG + ЕИК (у 13-значного — первые 9, не подтверждено). */
+    vatFromBusinessId: (id) => `BG${id.slice(0, 9)}`,
+    vatIsValid: validBgVat,
+    /* Търговски регистър — шаблон карточки по ЕИК не подтверждён. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+359',
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zА-Яа-яЁё])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'BG',
+    /* Номер латиницей: буквы знака общие у кириллицы и латиницы, номера сравниваются по латинице. */
+    sample: { plate: 'CA 1234 BH', city: 'Пловдив', address: 'бул. Цариградско шосе 115, 1784 София', place: 'Пристанище Варна-Запад', person: 'Георги Иванов', email: 'georgi@primer.bg', company: 'Иванов Транс ЕООД' },
+  },
+  HR: {
+    code: 'HR',
+    eu: true,
+    timeZone: 'Europe/Zagreb',
+    currency: 'EUR',
+    vatStandardBps: 2500,
+    businessId: {
+      label: 'OIB',
+      example: '81793146560',
+      isValid: validHrOib,
+      normalize: (raw) => digits(raw),
+    },
+    vatFromBusinessId: (id) => `HR${id}`,
+    vatIsValid: (vat) => vat.startsWith('HR') && validHrOib(vat.slice(2)),
+    /* sudreg.pravosudje.hr — поиск вручную, прямой ссылки нет. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+385',
+    postcode: /\b\d{5}\b/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'HR',
+    sample: { plate: 'ZG 1234-AB', city: 'Zagreb', address: 'Radnička cesta 21, 10000 Zagreb', place: 'Rijeka, kontejnerski terminal Brajdica', person: 'Ivan Horvat', email: 'ivan@primjer.hr', company: 'Prijevoz Kovačević d.o.o.' },
+  },
+  SI: {
+    code: 'SI',
+    eu: true,
+    timeZone: 'Europe/Ljubljana',
+    currency: 'EUR',
+    vatStandardBps: 2200,
+    businessId: {
+      /* Davčna številka; matična številka (10 цифр) не спрашивается. */
+      label: 'Davčna številka',
+      example: '80267432',
+      isValid: validSiTax,
+      normalize: (raw) => digits(raw),
+    },
+    vatFromBusinessId: (id) => `SI${id}`,
+    vatIsValid: (vat) => vat.startsWith('SI') && validSiTax(vat.slice(2)),
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+386',
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zÀ-ž])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'SL',
+    sample: { plate: 'LJ 12-ABC', city: 'Ljubljana', address: 'Tržaška cesta 12, 1000 Ljubljana', place: 'Luka Koper, kontejnerski terminal', person: 'Janez Novak', email: 'janez@primer.si', company: 'Prevozi Kovač d.o.o.' },
+  },
+  SK: {
+    code: 'SK',
+    eu: true,
+    timeZone: 'Europe/Bratislava',
+    currency: 'EUR',
+    vatStandardBps: 2300,
+    businessId: {
+      label: 'IČO',
+      example: '35763469',
+      isValid: validSkIco,
+      /* Номера короче 8 цифр — с нулями слева, как у CZ. */
+      normalize: (raw) => {
+        const d = digits(raw);
+        return d.length > 0 && d.length < 8 ? d.padStart(8, '0') : d;
+      },
+    },
+    /* IČ DPH = SK + DIČ (10 цифр) — из IČO не выводится, спрашивается в заявке. */
+    vatFromBusinessId: null,
+    vatIsValid: validSkVat,
+    registry: 'VIES',
+    registryUrl: (id) => `https://www.orsr.sk/hladaj_ico.asp?ICO=${encodeURIComponent(id)}&SID=0`,
+    phonePrefix: '+421',
+    /* «817 62 Bratislava»: 3 + 2 цифры перед названием места. */
+    postcode: /\b\d{3}\s?\d{2}(?=\s+[A-Za-zÀ-ž])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'SK',
+    sample: { plate: 'BA123AB', city: 'Bratislava', address: 'Bajkalská 28, 817 62 Bratislava', place: 'Dobrá, terminál intermodálnej prepravy', person: 'Peter Horváth', email: 'peter@priklad.sk', company: 'Doprava Kováč s.r.o.' },
+  },
+  /* Венгрия: рабочая валюта — форинт (курс публикует ЕЦБ). */
+  HU: {
+    code: 'HU',
+    eu: true,
+    timeZone: 'Europe/Budapest',
+    currency: 'HUF',
+    vatStandardBps: 2700,
+    businessId: {
+      label: 'Adószám',
+      example: '10773381-2-44',
+      isValid: validHuAdoszam,
+      /* «10773381244», «HU 10773381-2-44» → «10773381-2-44». */
+      normalize: (raw) => {
+        const d = digits(raw);
+        return d.length === 11 ? `${d.slice(0, 8)}-${d[8]}-${d.slice(9)}` : raw.trim();
+      },
+    },
+    /* HU + törzsszám; у групп НДС свой номер (не подтверждено, 04.12.2026) — VIES ответит «не найден», оператор проверит сам. */
+    vatFromBusinessId: (id) => `HU${id.slice(0, 8)}`,
+    vatIsValid: validHuVat,
+    /* e-cegjegyzek.hu — поиск вручную, ссылки на карточку нет. */
+    registry: 'VIES',
+    registryUrl: null,
+    phonePrefix: '+36',
+    /* «1097 Budapest»: индекс перед городом. */
+    postcode: /\b[1-9]\d{3}(?=\s+[A-Za-zÀ-ž])/,
+    enabled: true,
+    marketed: true,
+    driverLanguage: 'HU',
+    sample: { plate: 'AA AB-123', city: 'Budapest', address: '1097 Budapest, Könyves Kálmán körút 36.', place: 'Budapest, BILK konténerterminál', person: 'Nagy László', email: 'laszlo@pelda.hu', company: 'Kovács Fuvar Kft.' },
+  },
 };
 
 export const COUNTRY_CODES = Object.keys(COUNTRY_PACKS) as CountryCode[];
@@ -815,12 +1387,14 @@ export function phonePrefixForLocale(locale: string | null | undefined): string 
   /* Норвежский водитель — nb/nn, в пакете язык записан как NO. */
   const lang = two === 'NB' || two === 'NN' ? 'NO' : two;
   /*
-   * Нидерландский — язык и Нидерландов, и Бельгии: nl → +31. Французский
-   * своей страны в пакетах не имеет, кроме Бельгии: fr → +32 (25.11.2026).
+   * Нидерландский — язык и Нидерландов, и Бельгии: nl → +31. Французский —
+   * Франции: fr → +33 (с 04.12.2026; до Франции был Бельгии, +32).
+   * Греческий — Греции, не Кипра: el → +30.
    */
   if (lang === 'NL') return COUNTRY_PACKS.NL.phonePrefix;
-  if (lang === 'FR') return COUNTRY_PACKS.BE.phonePrefix;
-  /* Английский — язык водителя по умолчанию у стран без своего языка (MK с 04.12.2026), не признак страны. */
+  if (lang === 'FR') return COUNTRY_PACKS.FR.phonePrefix;
+  if (lang === 'EL') return COUNTRY_PACKS.GR.phonePrefix;
+  /* Английский — язык водителя по умолчанию у стран без своего языка (MK, IE, MT с 04.12.2026), не признак страны. */
   if (lang === 'EN') return COUNTRY_PACKS.FI.phonePrefix;
   const code = COUNTRY_CODES.find((c) => COUNTRY_PACKS[c].driverLanguage === lang);
   return code ? COUNTRY_PACKS[code].phonePrefix : COUNTRY_PACKS.FI.phonePrefix;
@@ -831,11 +1405,15 @@ export function phonePrefixForLocale(locale: string | null | undefined): string 
  * «+40 0722 123 456» → «+40722123456», «0035804012345» → «+3584012345».
  * Только для кодов стран пакетов: у них «0» — префикс внутренней связи,
  * в международном номере его нет. Пробелы, скобки, дефисы убираются.
+ * Кроме Италии: там «0» стационарного номера — часть номера (+39 06 …).
+ * У Венгрии внутренний префикс — «06»: «+36 06 30 …» → «+3630…» (04.12.2026).
  */
 export function normalizeIntlPhone(raw: string): string {
   let phone = raw.replace(/[\s().-]/g, '');
   if (phone.startsWith('00')) phone = `+${phone.slice(2)}`;
+  if (phone.startsWith('+3606')) return `+36${phone.slice(5)}`;
   for (const c of COUNTRY_CODES) {
+    if (c === 'IT') continue;
     const prefix = COUNTRY_PACKS[c].phonePrefix;
     if (phone.startsWith(`${prefix}0`)) return prefix + phone.slice(prefix.length).replace(/^0+/, '');
   }
@@ -897,6 +1475,7 @@ export function vatNumberFor(country: string, businessId: string, entered: strin
   if (pack.vatFromBusinessId) return pack.vatFromBusinessId(businessId);
   const v = (entered ?? '').replace(/[\s.-]/g, '').toUpperCase();
   if (!v) return null;
-  /* Греция в VIES — EL, но здесь её нет; прочие — по коду страны. */
-  return v.startsWith(pack.code) ? v : `${pack.code}${v}`;
+  /* Греция в VIES — EL (её номер выводится из ΑΦΜ, но и введённый — с EL); прочие — по коду страны. */
+  const prefix = pack.code === 'GR' ? 'EL' : pack.code;
+  return v.startsWith(prefix) ? v : `${prefix}${v}`;
 }

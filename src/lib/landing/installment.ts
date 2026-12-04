@@ -10,6 +10,15 @@ import { calc as ro } from './installmentI18n/ro';
 import { calc as nl } from './installmentI18n/nl';
 import { calc as fr } from './installmentI18n/fr';
 import { calc as cs } from './installmentI18n/cs';
+import { calc as es } from './installmentI18n/es';
+import { calc as it } from './installmentI18n/it';
+import { calc as pt } from './installmentI18n/pt';
+import { calc as el } from './installmentI18n/el';
+import { calc as bg } from './installmentI18n/bg';
+import { calc as hr } from './installmentI18n/hr';
+import { calc as sl } from './installmentI18n/sl';
+import { calc as sk } from './installmentI18n/sk';
+import { calc as hu } from './installmentI18n/hu';
 
 /**
  * Открытая страница «Kuorma-auton osamaksukauppa» с калькулятором
@@ -360,7 +369,7 @@ const en: InstallmentCopy = {
   finalText: 'RAHTIS is a transport management system and freight exchange. Fleet, maintenance, drivers, fuel and truck profitability in one place.',
 };
 
-const BY_LOCALE: Record<Locale, InstallmentCopy> = { fi, en, sv, et, lv, lt, pl, de, nl, fr, ru, ro, cs };
+const BY_LOCALE: Record<Locale, InstallmentCopy> = { fi, en, sv, et, lv, lt, pl, de, nl, fr, ru, ro, cs, es, it, pt, el, bg, hr, sl, sk, hu };
 
 export function installmentCopy(locale: Locale): InstallmentCopy {
   return BY_LOCALE[locale] ?? en;

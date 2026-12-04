@@ -204,7 +204,7 @@ function agreedCountryRates(text: string): Record<string, number> | null | 'bad'
     const amount = String((row as { amount?: unknown })?.amount ?? '').trim();
     if (!country && !amount) continue;
     const value = amountCents(amount);
-    if (!/^[A-Z]{2}$/.test(country) || country in out || value == null || value < 1 || value > 1000000) return 'bad';
+    if (!/^[A-Z]{2}$/.test(country) || country in out || value == null || value < 1 || value > 100000000) return 'bad';
     out[country] = value;
   }
   return Object.keys(out).length ? out : null;
@@ -269,7 +269,8 @@ export async function savePayProfileAction(
     third_country_driver: AGREED_MODELS.includes(model) && formData.get('third_country_driver') != null,
   };
 
-  if ((row.bonus_per_km_cents ?? 0) > 100000 || (row.bonus_trip_bps ?? 0) > 10000) {
+  /* Пределы — как driver_pay_profiles_bonus (×100 под форинт, 20261213100200_huf_limits). */
+  if ((row.bonus_per_km_cents ?? 0) > 10000000 || (row.bonus_trip_bps ?? 0) > 10000) {
     return { error: t.validation.positiveNumber, done: false };
   }
 
@@ -278,12 +279,12 @@ export async function savePayProfileAction(
     if (rates === 'bad') return { error: t.agreed.badRates, done: false };
     row.agreed_country_day_cents = rates;
   }
-  /* Пределы — как ограничение базы driver_pay_profiles_agreed_amounts. */
+  /* Пределы — как ограничение базы driver_pay_profiles_agreed_amounts (под форинт — 20261213100200_huf_limits). */
   if (
-    (row.agreed_day_cents ?? 0) > 1000000 ||
-    (row.agreed_home_day_cents ?? 0) > 1000000 ||
-    (row.agreed_monthly_cents ?? 0) > 100000000 ||
-    (row.agreed_trip_cents ?? 0) > 10000000
+    (row.agreed_day_cents ?? 0) > 100000000 ||
+    (row.agreed_home_day_cents ?? 0) > 100000000 ||
+    (row.agreed_monthly_cents ?? 0) > 1000000000 ||
+    (row.agreed_trip_cents ?? 0) > 1000000000
   ) {
     return { error: t.validation.positiveNumber, done: false };
   }
@@ -670,8 +671,9 @@ function parseRates(raw: string): RateRow[] | null {
     const day = amountCents(String(r.day ?? ''));
     const hotelRaw = String(r.hotel ?? '').trim();
     const hotel = hotelRaw ? amountCents(hotelRaw) : null;
-    if (!/^[A-Z]{2}$/.test(country) || !isCurrency(r.currency) || day == null || day > 1000000) return null;
-    if (hotelRaw && (hotel == null || hotel > 10000000)) return null;
+    /* Пределы — как allowance_rates_amounts (под форинт — 20261213100200_huf_limits). */
+    if (!/^[A-Z]{2}$/.test(country) || !isCurrency(r.currency) || day == null || day > 100000000) return null;
+    if (hotelRaw && (hotel == null || hotel > 1000000000)) return null;
     if (rows.some((x) => x.country === country)) return null;
     rows.push({ country, currency: r.currency, day_cents: day, hotel_limit_cents: hotel });
   }

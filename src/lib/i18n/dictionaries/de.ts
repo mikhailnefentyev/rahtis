@@ -840,7 +840,7 @@ export const de = {
       'Eigene Kunden und Direktaufträge, Tracking-Link für den Kunden',
       'Frachtenbörse für Trailertausch, Container und Expressfahrten',
       'Erdbau und Kipper: gewogene Fuhren, finnische Abfall-Transportdokumente, Stunden und Rechnungen von der Baustelle',
-      'Fahrer-App in 15 Sprachen, funktioniert offline',
+      'Fahrer-App in 24 Sprachen, funktioniert offline',
       'Arbeitszeit und Lohnschätzung (keine Lohnabrechnung): pro Kilometer, Prozent vom Auftragspreis, Stundenlohn, Tabellen des finnischen Tarifvertrags (TES) oder vereinbarter Nettolohn',
       'Elektronischer Frachtbrief, Fotos und Unterschrift',
       'Transport Schritt für Schritt verfolgen, Warnungen bei Verspätung und Standzeit',
@@ -1328,7 +1328,7 @@ export const de = {
       'Nach jedem Auftrag zeigt die App, was er eingebracht hat und wie hoch die Monatssumme inzwischen ist. Die Zahlen sind eine Schätzung nach dem Modell, das das Transportunternehmen gewählt hat, oder nach Tariftabelle – keine Lohnabrechnung.',
     ai9: 'Die eigene Sprache des Fahrers',
     ai9Text:
-      'Die App spricht die Sprache des Handys: Finnisch, Englisch, Estnisch, Russisch, Schwedisch, Lettisch, Litauisch, Polnisch, Norwegisch, Dänisch, Rumänisch, Deutsch, Niederländisch und Französisch. Die Sprache lässt sich auch im Profil selbst wählen.',
+      'Die App spricht die Sprache des Handys: Finnisch, Englisch, Estnisch, Russisch, Schwedisch, Lettisch, Litauisch, Polnisch, Norwegisch, Dänisch, Rumänisch, Deutsch, Niederländisch, Französisch, Tschechisch, Spanisch, Italienisch, Portugiesisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Slowakisch und Ungarisch. Die Sprache lässt sich auch im Profil selbst wählen.',
 
     servicesEyebrow: 'Der Service wächst in Etappen',
     servicesTitle: "Trailertausch, Container, Expressfahrten und Kipper — alles in Betrieb",

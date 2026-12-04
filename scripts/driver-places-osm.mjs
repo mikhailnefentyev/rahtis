@@ -21,6 +21,7 @@ import {
 export const MAP_COUNTRIES = new Set([
   'FI', 'SE', 'NO', 'DK', 'EE', 'LV', 'LT', 'PL', 'DE', 'RO', 'BE', 'NL', 'AT', 'LU', 'CZ',
   'FR', 'ES', 'IT', 'GR', 'BG', 'HR', 'SI', 'HU', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK',
+  'PT', 'IE', 'CY', 'MT', 'SK',
 ]);
 
 /* Соседи, чтобы точку у границы не приписать стране карты по ошибке. */
