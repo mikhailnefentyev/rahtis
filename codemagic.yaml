@@ -1,0 +1,53 @@
+# Облачная сборка приложения водителя RAHTIS Kuljettaja для iPhone (Mac не нужен).
+# Запуск вручную в Codemagic → готовая сборка уходит в TestFlight.
+#
+# Один раз в Codemagic (Team settings):
+#  1. Integrations → Developer Portal → ключ App Store Connect API с именем «RAHTIS ASC»
+#     (Issuer ID, Key ID, файл .p8).
+#  2. Code signing identities → iOS certificates → Generate certificate (тип Apple Distribution),
+#     iOS provisioning profiles → Fetch profiles (App Store, eu.rahtis.driver).
+#  3. Environment variables, группа «rahtis_ios»:
+#       GOOGLE_SERVICE_INFO_PLIST — GoogleService-Info.plist из Firebase в base64 (secret)
+#       APP_STORE_APPLE_ID        — числовой Apple ID приложения из App Store Connect
+workflows:
+  ios-driver:
+    name: RAHTIS Kuljettaja — iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: RAHTIS ASC
+    environment:
+      groups:
+        - rahtis_ios
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: eu.rahtis.driver
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Зависимости
+        working_directory: mobile
+        script: npm ci
+      - name: Firebase для iOS
+        script: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "Нет GOOGLE_SERVICE_INFO_PLIST: без него Xcode-проект не соберётся"; exit 1
+          fi
+          echo "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > mobile/ios/App/App/GoogleService-Info.plist
+      - name: Capacitor sync
+        working_directory: mobile
+        script: npx cap sync ios
+      - name: Профили подписи
+        script: xcode-project use-profiles --project mobile/ios/App/App.xcodeproj
+      - name: Номер сборки
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          cd mobile/ios/App && agvtool new-version -all $((LATEST + 1))
+      - name: Сборка .ipa
+        script: xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

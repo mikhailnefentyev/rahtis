@@ -6,3 +6,6 @@ ios/App/App/GoogleService-Info.plist
 *.jks
 *.keystore
 keystore.properties
+# Ключи Apple (.p8), сервисные аккаунты и прочее — только локально.
+secrets/
+*.p8
