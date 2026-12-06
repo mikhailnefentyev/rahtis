@@ -12158,6 +12158,21 @@ export type Database = {
           photo_path: string
         }[]
       }
+      retention_expense_candidates: {
+        Args: { p_limit?: number }
+        Returns: {
+          id: string
+          storage_path: string
+        }[]
+      }
+      retention_incident_candidates: {
+        Args: { p_limit?: number }
+        Returns: {
+          id: string
+          photos: string[]
+        }[]
+      }
+      retention_purge_place_ratings: { Args: { p_limit?: number }; Returns: number }
       retention_fuel_candidates: {
         Args: { p_limit?: number }
         Returns: {

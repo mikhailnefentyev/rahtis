@@ -1,5 +1,5 @@
 import { bearerMatches } from '@/lib/auth/bearer';
-import { purgeExpiredDefects, purgeExpiredFuel, purgeExpiredTripPhotos, purgeFleetOrphans, purgeOldInspections, purgeOldSpaceReports } from '@/lib/retention/photos';
+import { purgeExpiredDefects, purgeExpiredExpenses, purgeExpiredFuel, purgeExpiredIncidents, purgeExpiredTripPhotos, purgeFleetOrphans, purgeOldInspections, purgeOldPlaceRatings, purgeOldSpaceReports } from '@/lib/retention/photos';
 import { purgeOldEmailDrafts, purgeOldSignInDevices } from '@/lib/retention/signIns';
 
 /**
@@ -34,10 +34,14 @@ export async function POST(request: Request) {
   const fleetOrphans = await purgeFleetOrphans();
   /* Осмотры машин водителями — 24 месяца с осмотра (15.11.2026). */
   const inspections = await purgeOldInspections();
+  /* Приложение водителя (07.12.2026): расходы с чеками — 24 мес., аварии с фото — 6 лет, оценки площадок — 24 мес. */
+  const expenses = await purgeExpiredExpenses();
+  const incidents = await purgeExpiredIncidents();
+  const placeRatings = await purgeOldPlaceRatings();
   /* Устройства входа старше 12 месяцев — тем же ежедневным запуском (6.11.2026). */
   const signIns = await purgeOldSignInDevices();
   /* Черновики из писем старше 30 дней (6.11.2026). */
   const emailDrafts = await purgeOldEmailDrafts();
-  const failed = result.errors.length > 0 || fuel.errors.length > 0 || defects.errors.length > 0 || fleetOrphans.errors.length > 0 || spaceReports.errors.length > 0 || inspections.errors.length > 0 || signIns.errors.length > 0 || emailDrafts.errors.length > 0;
-  return Response.json({ ...result, fuel, defects, spaceReports, fleetOrphans, inspections, signIns, emailDrafts }, { status: failed ? 207 : 200 });
+  const failed = result.errors.length > 0 || fuel.errors.length > 0 || defects.errors.length > 0 || fleetOrphans.errors.length > 0 || spaceReports.errors.length > 0 || inspections.errors.length > 0 || signIns.errors.length > 0 || emailDrafts.errors.length > 0 || expenses.errors.length > 0 || incidents.errors.length > 0 || placeRatings.errors.length > 0;
+  return Response.json({ ...result, fuel, defects, spaceReports, fleetOrphans, inspections, expenses, incidents, placeRatings, signIns, emailDrafts }, { status: failed ? 207 : 200 });
 }

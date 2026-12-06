@@ -223,3 +223,93 @@ export async function purgeOldSpaceReports(): Promise<PhotoRetentionResult> {
 
   return result;
 }
+
+/**
+ * Расходы водителей с фото чеков — 24 месяца с даты расхода (решение
+ * владельца 07.12.2026, политика 2.33 и 8.4). Чеки лежат в
+ * fuel-docs/{компания}/expenses/. Копия суммы в vehicle_costs — учёт
+ * затрат машины перевозчика без чека — остаётся.
+ */
+export async function purgeExpiredExpenses(): Promise<PhotoRetentionResult> {
+  const admin = createAdminClient();
+  const result: PhotoRetentionResult = { candidates: 0, removed: 0, errors: [] };
+
+  for (let round = 0; round < MAX_ROUNDS; round += 1) {
+    const { data: rows, error } = await admin.rpc('retention_expense_candidates', { p_limit: BATCH });
+    if (error) {
+      result.errors.push(error.message);
+      break;
+    }
+    if (!rows || rows.length === 0) break;
+    result.candidates += rows.length;
+
+    const paths = rows.map((row) => row.storage_path).filter((path): path is string => Boolean(path));
+    if (paths.length > 0) {
+      const { error: storageError } = await admin.storage.from('fuel-docs').remove(paths);
+      if (storageError) {
+        result.errors.push(storageError.message);
+        break;
+      }
+    }
+
+    const { error: deleteError } = await admin.from('driver_expenses').delete().in('id', rows.map((row) => row.id));
+    if (deleteError) {
+      result.errors.push(deleteError.message);
+      break;
+    }
+    result.removed += rows.length;
+
+    if (rows.length < BATCH) break;
+  }
+
+  return result;
+}
+
+/**
+ * Отчёты об авариях и «чуть не случилось» с фото — шесть лет с конца года
+ * события (решение владельца 07.12.2026, политика 2.34 и 8.4): как
+ * документы рейса, нужны страховой и в спорах. Фото — в incident-docs.
+ */
+export async function purgeExpiredIncidents(): Promise<PhotoRetentionResult> {
+  const admin = createAdminClient();
+  const result: PhotoRetentionResult = { candidates: 0, removed: 0, errors: [] };
+
+  for (let round = 0; round < MAX_ROUNDS; round += 1) {
+    const { data: rows, error } = await admin.rpc('retention_incident_candidates', { p_limit: BATCH });
+    if (error) {
+      result.errors.push(error.message);
+      break;
+    }
+    if (!rows || rows.length === 0) break;
+    result.candidates += rows.length;
+
+    const paths = rows.flatMap((row) => row.photos ?? []).filter(Boolean);
+    if (paths.length > 0) {
+      const { error: storageError } = await admin.storage.from('incident-docs').remove(paths);
+      if (storageError) {
+        result.errors.push(storageError.message);
+        break;
+      }
+    }
+
+    const { error: deleteError } = await admin.from('driver_incidents').delete().in('id', rows.map((row) => row.id));
+    if (deleteError) {
+      result.errors.push(deleteError.message);
+      break;
+    }
+    result.removed += rows.length;
+
+    if (rows.length < BATCH) break;
+  }
+
+  return result;
+}
+
+/**
+ * Оценки площадок водителями — 24 месяца с последней правки (решение
+ * владельца 07.12.2026, политика 2.35 и 8.4). Файлов нет — одной командой.
+ */
+export async function purgeOldPlaceRatings(): Promise<{ removed: number; errors: string[] }> {
+  const { data, error } = await createAdminClient().rpc('retention_purge_place_ratings', { p_limit: 2000 });
+  return { removed: data ?? 0, errors: error ? [error.message] : [] };
+}
