@@ -388,6 +388,9 @@ export async function applyDriverEventAction(formData: FormData): Promise<EventR
     case 'INCIDENT_PHOTO':
       result = await addIncidentPhoto(formData);
       break;
+    case 'PLACE_RATING':
+      result = await ratePlace(formData);
+      break;
     default:
       result = { status: 'rejected' };
   }
@@ -609,6 +612,29 @@ async function addIncident(formData: FormData): Promise<EventResult> {
 
   const supabase = await createClient();
   const { error } = await supabase.rpc('driver_incident_add', {
+    p_data: data as Json,
+    p_at: str(formData, 'pressed_at') || undefined,
+    p_event_id: eventId,
+  });
+  return outcome(error);
+}
+
+/** Оценка площадки, где водитель был (06.12.2026, этап 8): звёзды, туалет, стоянка, отзыв. */
+async function ratePlace(formData: FormData): Promise<EventResult> {
+  const eventId = str(formData, 'event_id').toLowerCase();
+  const stopId = str(formData, 'stop_id').toLowerCase();
+  if (!UUID.test(eventId) || !UUID.test(stopId)) return { status: 'rejected' };
+
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(str(formData, 'data') || '{}');
+  } catch {
+    return { status: 'rejected' };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('driver_place_rate', {
+    p_stop: stopId,
     p_data: data as Json,
     p_at: str(formData, 'pressed_at') || undefined,
     p_event_id: eventId,

@@ -10778,6 +10778,8 @@ export type Database = {
       driver_assistant_state: { Args: never; Returns: Json }
       driver_assistant_ask: { Args: { p_text: string }; Returns: Json }
       agent_driver_day: { Args: { p_conversation_id: string; p_token: string }; Returns: Json }
+      driver_place_rate: { Args: { p_at?: string; p_data: Json; p_event_id?: string; p_stop: string }; Returns: undefined }
+      driver_place_info: { Args: { p_stops: string[] }; Returns: Json }
       carrier_incident_handle: { Args: { p_done: boolean; p_id: string; p_note?: string }; Returns: undefined }
       driver_inspection_add: {
         Args: { p_at?: string; p_data: Json; p_event_id?: string }

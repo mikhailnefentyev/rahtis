@@ -18,7 +18,7 @@ import type { DeliveryState } from './outboxPolicy';
  * INSPECTION — ежедневный осмотр машины перед выездом.
  * SPACE — свободное место в кузове со слов водителя (с фото кузова или без).
  */
-export type OutboxKind = 'SHIFT' | 'ARRIVE' | 'COMPLETE' | 'UPLOAD' | 'SITE' | 'FUEL' | 'DEFECT' | 'INSPECTION' | 'SPACE' | 'EXPENSE' | 'INCIDENT' | 'INCIDENT_PHOTO';
+export type OutboxKind = 'SHIFT' | 'ARRIVE' | 'COMPLETE' | 'UPLOAD' | 'SITE' | 'FUEL' | 'DEFECT' | 'INSPECTION' | 'SPACE' | 'EXPENSE' | 'INCIDENT' | 'INCIDENT_PHOTO' | 'PLACE_RATING';
 
 export type OutboxEvent = {
   /** Идентификатор действия: по нему сервер отличает повтор от нового. */

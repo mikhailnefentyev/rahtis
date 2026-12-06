@@ -23,6 +23,7 @@ import { SpaceReport } from '../../SpaceReport';
 import { getSpaceContext } from '@/lib/driverApp/space';
 import { askSpaceAfter, spaceStopsLeft } from '@/lib/driverApp/spaceStops';
 import { PunctualityChip } from '../../PunctualityChip';
+import { PlaceRate } from './PlaceRate';
 
 /**
  * Задание водителя.
@@ -60,12 +61,15 @@ export default async function DriverTaskPage({
    * пустой машины спрашивать не о чем (сквозной прогон 24.11.2026).
    */
   const sharesBody = spaceStopsLeft(task, tasks);
-  const [photos, { data: changeRows }, { data: tripTrailers }, space] = await Promise.all([
+  const [photos, { data: changeRows }, { data: tripTrailers }, space, { data: placeRows }] = await Promise.all([
     running ? getTripPhotos(task.id) : Promise.resolve([]),
     active ? supabase.rpc('driver_route_changes', { p_order_id: task.id }) : Promise.resolve({ data: [] }),
     running && checkStopId ? supabase.rpc('driver_trip_trailers') : Promise.resolve({ data: [] }),
     sharesBody ? getSpaceContext(task.id) : Promise.resolve(null),
+    /* Что известно о площадках точек (этап 8): оценки водителей, туалет, стоянка, обычное время. */
+    supabase.rpc('driver_place_info', { p_stops: task.stops.map((s) => s.id) }),
   ]);
+  const places = (placeRows ?? {}) as unknown as Record<string, PlaceInfo>;
   const routeChanges: DriverRouteChange[] = (changeRows ?? []).map((r) => ({
     id: r.id,
     kind: r.kind,
@@ -150,6 +154,7 @@ export default async function DriverTaskPage({
             hasCmr={hasCmr}
             plates={stop.id === checkStopId ? plates : null}
             askSpace={Boolean(space) && askSpaceAfter(task, tasks, stop)}
+            place={places[stop.id] ?? null}
           />
         ))}
       </ol>
@@ -185,6 +190,27 @@ export default async function DriverTaskPage({
  */
 const INSPECT = new Set(['PICKUP', 'DELIVERY', 'TRAILER_RETURN']);
 
+type PlaceInfo = {
+  ratings: number;
+  score: number | null;
+  toilet: number | null;
+  parking: number | null;
+  minutes: number | null;
+  mine: number | null;
+};
+
+/** Сводка площадки одной строкой: оценка, обычное время на месте, туалет, стоянка. */
+function PlaceLine({ place, labels, decimal }: { place: PlaceInfo; decimal: (n: number) => string; labels: { onSite: string; wcYes: string; wcNo: string; parkingYes: string; parkingNo: string } }) {
+  const parts = [
+    place.score != null ? `★ ${decimal(place.score)} (${place.ratings})` : null,
+    place.minutes != null ? labels.onSite.replace('{n}', String(place.minutes)) : null,
+    place.toilet != null ? (place.toilet >= 0.5 ? labels.wcYes : labels.wcNo) : null,
+    place.parking != null ? (place.parking >= 0.5 ? labels.parkingYes : labels.parkingNo) : null,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
+  return <p className="mt-0.5 text-[14px] text-ink-muted">{parts.join(' · ')}</p>;
+}
+
 
 function confirmationAt(role: string, unit: boolean): 'load' | 'unload' | null {
   if (role === 'EXTRA_LOAD' || (role === 'PICKUP' && !unit)) return 'load';
@@ -202,6 +228,7 @@ async function StopItem({
   hasCmr,
   plates,
   askSpace,
+  place,
 }: {
   task: DriverTask;
   photos: TripPhoto[];
@@ -217,6 +244,8 @@ async function StopItem({
    * точка — погрузка или выгрузка и у машины впереди ещё есть такие.
    */
   askSpace: boolean;
+  /** Сводка площадки по оценкам водителей и времени визитов (этап 8). */
+  place: PlaceInfo | null;
 }) {
   const { t, m, f } = await getDriverI18n(locale);
   const done = Boolean(stop.completed_at);
@@ -267,11 +296,15 @@ async function StopItem({
           <p className="mt-0.5 text-[14px] text-ink-muted">{f.decimal(task.ldm)} LDM</p>
         )}
 
+        {!done && place && <PlaceLine place={place} labels={t.driverApp.placeRating} decimal={f.decimal} />}
+
         {done && stop.completed_at && (
           <p className="mt-1 text-[15px] font-semibold text-ok">
             {t.driverApp.stopDone} {stopDateTime(f, stop.completed_at, stop.country)}
           </p>
         )}
+        {/* Оценить площадку — после выполненной точки, пока рейс не закрыт (этап 8). */}
+        {done && !task.closed_at && <PlaceRate stopId={stop.id} mine={place?.mine ?? null} />}
 
         {running && !done && (
           <>
