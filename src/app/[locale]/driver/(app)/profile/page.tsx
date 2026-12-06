@@ -80,7 +80,7 @@ export default async function DriverProfile({ params }: { params: Promise<{ loca
       <ProfileGroup title={d.settings}>
         <ProfileRow icon={Icons.language} title={d.language} trailing={<LanguagePicker current={driver.app_language} />} />
         <ProfileRow icon={Icons.training} title={t.training.title} hint={d.trainingHint} href={`/${locale}/driver/training`} />
-        <ProfileRow icon={Icons.privacy} title={d.privacy} href={`/${locale}/tietosuoja`} />
+        <ProfileRow icon={Icons.privacy} title={d.privacy} href={`/${locale}/driver/profile/privacy`} />
       </ProfileGroup>
 
       <PushSetup onlyWhenOn />
