@@ -129,8 +129,10 @@ export default async function DriverHome({
         <QuickTile href={`/${locale}/driver/defect`} icon={<WrenchIcon />} label={t.defectDriver.entry} />
         {/* Авария или «чуть не случилось» (06.12.2026): отчёт с фото — перевозчику и для страховой. */}
         <QuickTile href={`/${locale}/driver/incident`} icon={<AlertIcon />} label={t.driverApp.incident.title} />
-        {/* Плиток чётное число — с осмотром; без него тренажёр на всю ширину. */}
-        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection?.vehicle ? undefined : 'col-span-2'} />
+        {/* Документы для проверки на дороге (06.12.2026): удостоверения, лицензия, страховка, машина, CMR. */}
+        <QuickTile href={`/${locale}/driver/documents`} icon={<FolderIcon />} label={t.driverApp.roadDocs.tile} />
+        {/* Плиток чётное число — без осмотра; с ним тренажёр на всю ширину. */}
+        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection?.vehicle ? 'col-span-2' : undefined} />
       </div>
 
       <TaskTabs showDone={showDone} />
@@ -367,6 +369,16 @@ function AlertIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
       <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
       <path d="M12 9v4M12 17h.01" />
+    </svg>
+  );
+}
+
+/** Документы для проверки: папка. */
+function FolderIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+      <path d="M8 14h8" />
     </svg>
   );
 }

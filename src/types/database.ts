@@ -10771,6 +10771,7 @@ export type Database = {
         Returns: string
       }
       driver_incident_list: { Args: never; Returns: Json }
+      driver_documents: { Args: never; Returns: Json }
       carrier_incident_handle: { Args: { p_done: boolean; p_id: string; p_note?: string }; Returns: undefined }
       driver_inspection_add: {
         Args: { p_at?: string; p_data: Json; p_event_id?: string }

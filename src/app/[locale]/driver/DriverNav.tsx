@@ -41,6 +41,7 @@ export function DriverNav({ unread }: { unread: number }) {
         pathname.startsWith(`${base}/fuel`) ||
         pathname.startsWith(`${base}/expense`) ||
         pathname.startsWith(`${base}/incident`) ||
+        pathname.startsWith(`${base}/documents`) ||
         pathname.startsWith(`${base}/defect`) ||
         pathname.startsWith(`${base}/inspection`),
     },
