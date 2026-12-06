@@ -3898,6 +3898,9 @@ export const hr = {
     suggest: 'Predložite poboljšanje',
     suggestHint: 'Što bi vam olakšalo posao? Čitamo svaki prijedlog.',
     version: 'Verzija',
+    stopOnTime: 'Na vrijeme',
+    stopLateBy: 'Kašnjenje',
+    stopArrivedLate: 'Stigao s kašnjenjem',
     expense: {
       title: 'Troškovi',
       lede: 'Parkiranje, cestarine, trajekti, pranje i kazne. Fotografirajte račun i tvrtka odmah vidi trošak.',

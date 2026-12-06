@@ -154,6 +154,9 @@ export const da = {
     suggest: 'Foreslå en forbedring',
     suggestHint: 'Hvad ville gøre dit arbejde lettere? Vi læser hvert forslag.',
     version: 'Version',
+    stopOnTime: 'Til tiden',
+    stopLateBy: 'Forsinket',
+    stopArrivedLate: 'Ankom forsinket',
     expense: {
       title: 'Udlæg',
       lede: 'Parkering, vejafgifter, færger, vask og bøder. Tag et billede af kvitteringen, så ser firmaet udlægget med det samme.',

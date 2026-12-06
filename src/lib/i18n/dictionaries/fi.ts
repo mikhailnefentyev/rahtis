@@ -4023,6 +4023,9 @@ export const fi = {
     suggest: 'Ehdota parannusta',
     suggestHint: 'Mikä helpottaisi työtäsi? Luemme jokaisen ehdotuksen.',
     version: 'Versio',
+    stopOnTime: 'Aikataulussa',
+    stopLateBy: 'Myöhässä',
+    stopArrivedLate: 'Saapui myöhässä',
     expense: {
       title: 'Kulut',
       lede: 'Pysäköinti, tiemaksut, lautat, pesu ja sakot. Kuvaa kuitti, niin kuljetusliike näkee kulun heti.',

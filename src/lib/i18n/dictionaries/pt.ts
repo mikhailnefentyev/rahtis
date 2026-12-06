@@ -3898,6 +3898,9 @@ export const pt = {
     suggest: 'Sugerir uma melhoria',
     suggestHint: 'O que facilitaria o seu trabalho? Lemos todas as sugestões.',
     version: 'Versão',
+    stopOnTime: 'A horas',
+    stopLateBy: 'Atraso',
+    stopArrivedLate: 'Chegou com atraso',
     expense: {
       title: 'Despesas',
       lede: 'Estacionamento, portagens, ferries, lavagem e multas. Fotografe o recibo e a empresa vê a despesa logo.',

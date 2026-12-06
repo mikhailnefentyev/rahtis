@@ -22,6 +22,7 @@ import { EtaReport } from '../../EtaReport';
 import { SpaceReport } from '../../SpaceReport';
 import { getSpaceContext } from '@/lib/driverApp/space';
 import { askSpaceAfter, spaceStopsLeft } from '@/lib/driverApp/spaceStops';
+import { PunctualityChip } from '../../PunctualityChip';
 
 /**
  * Задание водителя.
@@ -184,6 +185,7 @@ export default async function DriverTaskPage({
  */
 const INSPECT = new Set(['PICKUP', 'DELIVERY', 'TRAILER_RETURN']);
 
+
 function confirmationAt(role: string, unit: boolean): 'load' | 'unload' | null {
   if (role === 'EXTRA_LOAD' || (role === 'PICKUP' && !unit)) return 'load';
   if (role === 'DELIVERY' || role === 'EXTRA_UNLOAD') return 'unload';
@@ -252,10 +254,17 @@ async function StopItem({
         </p>
 
         {stop.scheduled_date && (
-          <p className="mt-1 text-[15px]">
-            {t.driverApp.window}: {f.date(`${stop.scheduled_date}T12:00:00Z`)}
-            {stop.scheduled_time ? ` · ${stop.scheduled_time.slice(0, 5)}` : ''}
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px]">
+            <span>
+              {t.driverApp.window}: {f.date(`${stop.scheduled_date}T12:00:00Z`)}
+              {stop.scheduled_time ? ` · ${stop.scheduled_time.slice(0, 5)}` : ''}
+            </span>
+            {!done && <PunctualityChip stop={stop} labels={t.driverApp} />}
           </p>
+        )}
+        {/* Груз точки одной строкой, как у DFDS: вес и погрузочные метры — до ворот, а не на воротах. */}
+        {!done && task.ldm != null && stop.role !== 'DELIVERY' && stop.role !== 'EXTRA_UNLOAD' && (
+          <p className="mt-0.5 text-[14px] text-ink-muted">{f.decimal(task.ldm)} LDM</p>
         )}
 
         {done && stop.completed_at && (

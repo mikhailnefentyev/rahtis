@@ -3903,6 +3903,9 @@ export const nl = {
     suggest: 'Verbetering voorstellen',
     suggestHint: 'Wat zou je werk makkelijker maken? We lezen elk voorstel.',
     version: 'Versie',
+    stopOnTime: 'Op tijd',
+    stopLateBy: 'Te laat',
+    stopArrivedLate: 'Te laat aangekomen',
     expense: {
       title: 'Onkosten',
       lede: 'Parkeren, tol, veerboten, wassen en boetes. Maak een foto van de bon en het bedrijf ziet de kosten meteen.',

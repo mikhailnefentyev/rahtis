@@ -21,6 +21,7 @@ import { TaskTabs } from './TaskTabs';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import { createClient } from '@/lib/supabase/server';
 import type { SiteState } from './site/SiteScreen';
+import { PunctualityChip } from './PunctualityChip';
 
 /**
  * Главный экран водителя: смена и задания.
@@ -208,9 +209,13 @@ async function TaskCard({
               {addressWithCity(stop.address, stop.city)}
             </p>
             {stop.scheduled_date && (
-              <p className="mt-0.5 text-[15px] text-ink-muted">
-                {f.date(`${stop.scheduled_date}T12:00:00Z`)}
-                {stop.scheduled_time ? ` · ${stop.scheduled_time.slice(0, 5)}` : ''}
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-ink-muted">
+                <span>
+                  {f.date(`${stop.scheduled_date}T12:00:00Z`)}
+                  {stop.scheduled_time ? ` · ${stop.scheduled_time.slice(0, 5)}` : ''}
+                </span>
+                {/* Успевает ли — только на идущем рейсе: у принятого заранее «опоздание» ещё ничего не значит. */}
+                {task.status === 'IN_PROGRESS' && !stop.completed_at && <PunctualityChip stop={stop} labels={t.driverApp} />}
               </p>
             )}
           </div>

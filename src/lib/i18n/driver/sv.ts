@@ -154,6 +154,9 @@ export const sv = {
     suggest: 'Föreslå en förbättring',
     suggestHint: 'Vad skulle göra ditt arbete enklare? Vi läser varje förslag.',
     version: 'Version',
+    stopOnTime: 'I tid',
+    stopLateBy: 'Försenad',
+    stopArrivedLate: 'Kom fram försenad',
     expense: {
       title: 'Utlägg',
       lede: 'Parkering, vägavgifter, färjor, tvätt och böter. Fota kvittot så ser åkeriet utlägget direkt.',

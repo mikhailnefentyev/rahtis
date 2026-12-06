@@ -3898,6 +3898,9 @@ export const es = {
     suggest: 'Sugerir una mejora',
     suggestHint: '¿Qué le facilitaría el trabajo? Leemos todas las sugerencias.',
     version: 'Versión',
+    stopOnTime: 'A tiempo',
+    stopLateBy: 'Retraso',
+    stopArrivedLate: 'Llegó con retraso',
     expense: {
       title: 'Gastos',
       lede: 'Aparcamiento, peajes, ferris, lavado y multas. Fotografíe el tique y la empresa ve el gasto al momento.',

@@ -3898,6 +3898,9 @@ export const sk = {
     suggest: 'Navrhnúť vylepšenie',
     suggestHint: 'Čo by vám uľahčilo prácu? Čítame každý návrh.',
     version: 'Verzia',
+    stopOnTime: 'Načas',
+    stopLateBy: 'Meškanie',
+    stopArrivedLate: 'Prišiel s meškaním',
     expense: {
       title: 'Výdavky',
       lede: 'Parkovanie, mýto, trajekty, umývanie a pokuty. Odfoťte bloček a dopravca výdavok uvidí hneď.',

@@ -3898,6 +3898,9 @@ export const hu = {
     suggest: 'Javaslat küldése',
     suggestHint: 'Mi könnyítené meg a munkáját? Minden javaslatot elolvasunk.',
     version: 'Verzió',
+    stopOnTime: 'Időben',
+    stopLateBy: 'Késés',
+    stopArrivedLate: 'Késéssel érkezett',
     expense: {
       title: 'Költségek',
       lede: 'Parkolás, útdíj, komp, mosás és bírság. Fotózza le a blokkot, és a cég azonnal látja a költséget.',

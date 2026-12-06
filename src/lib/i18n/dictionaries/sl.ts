@@ -3898,6 +3898,9 @@ export const sl = {
     suggest: 'Predlagajte izboljšavo',
     suggestHint: 'Kaj bi vam olajšalo delo? Preberemo vsak predlog.',
     version: 'Različica',
+    stopOnTime: 'Pravočasno',
+    stopLateBy: 'Zamuda',
+    stopArrivedLate: 'Prispel z zamudo',
     expense: {
       title: 'Stroški',
       lede: 'Parkiranje, cestnine, trajekti, pranje in kazni. Fotografirajte račun in podjetje strošek takoj vidi.',

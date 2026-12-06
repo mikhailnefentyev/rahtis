@@ -3759,6 +3759,9 @@ export const lt = {
     suggest: 'Pasiūlyti patobulinimą',
     suggestHint: 'Kas palengvintų jūsų darbą? Perskaitome kiekvieną pasiūlymą.',
     version: 'Versija',
+    stopOnTime: 'Laiku',
+    stopLateBy: 'Vėluoja',
+    stopArrivedLate: 'Atvyko pavėlavęs',
     expense: {
       title: 'Išlaidos',
       lede: 'Stovėjimas, kelių mokesčiai, keltai, plovimas ir baudos. Nufotografuokite čekį, ir vežėjas išlaidas pamatys iš karto.',

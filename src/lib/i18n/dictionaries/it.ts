@@ -3898,6 +3898,9 @@ export const it = {
     suggest: 'Suggerisci un miglioramento',
     suggestHint: 'Cosa renderebbe più facile il tuo lavoro? Leggiamo ogni suggerimento.',
     version: 'Versione',
+    stopOnTime: 'In orario',
+    stopLateBy: 'Ritardo',
+    stopArrivedLate: 'Arrivato in ritardo',
     expense: {
       title: 'Spese',
       lede: 'Parcheggio, pedaggi, traghetti, lavaggio e multe. Fotografa lo scontrino e l’azienda vede subito la spesa.',

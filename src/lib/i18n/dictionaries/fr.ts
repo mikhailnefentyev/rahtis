@@ -3904,6 +3904,9 @@ export const fr = {
     suggest: 'Proposer une amélioration',
     suggestHint: 'Qu’est-ce qui faciliterait votre travail ? Nous lisons chaque proposition.',
     version: 'Version',
+    stopOnTime: 'À l’heure',
+    stopLateBy: 'En retard de',
+    stopArrivedLate: 'Arrivé en retard de',
     expense: {
       title: 'Frais',
       lede: 'Stationnement, péages, ferries, lavage et amendes. Photographiez le reçu : l’entreprise voit la dépense tout de suite.',

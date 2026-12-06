@@ -154,6 +154,9 @@ export const nb = {
     suggest: 'Foreslå en forbedring',
     suggestHint: 'Hva ville gjort jobben din enklere? Vi leser hvert forslag.',
     version: 'Versjon',
+    stopOnTime: 'I rute',
+    stopLateBy: 'Forsinket',
+    stopArrivedLate: 'Kom fram forsinket',
     expense: {
       title: 'Utlegg',
       lede: 'Parkering, bompenger, ferjer, vask og bøter. Ta bilde av kvitteringen, så ser firmaet utlegget med en gang.',

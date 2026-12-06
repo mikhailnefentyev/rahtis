@@ -3907,6 +3907,9 @@ export const en = {
     suggest: 'Suggest an improvement',
     suggestHint: 'What would make your work easier? We read every suggestion.',
     version: 'Version',
+    stopOnTime: 'On time',
+    stopLateBy: 'Late by',
+    stopArrivedLate: 'Arrived late by',
     expense: {
       title: 'Expenses',
       lede: 'Parking, tolls, ferries, washes and fines. Snap the receipt and your company sees the expense straight away.',

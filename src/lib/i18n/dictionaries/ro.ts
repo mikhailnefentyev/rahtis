@@ -3900,6 +3900,9 @@ export const ro = {
     suggest: 'Propuneți o îmbunătățire',
     suggestHint: 'Ce v-ar ușura munca? Citim fiecare propunere.',
     version: 'Versiune',
+    stopOnTime: 'La timp',
+    stopLateBy: 'Întârziere',
+    stopArrivedLate: 'A sosit cu întârziere',
     expense: {
       title: 'Cheltuieli',
       lede: 'Parcare, taxe de drum, feriboturi, spălătorie și amenzi. Fotografiați bonul și firma vede cheltuiala imediat.',

@@ -3757,6 +3757,9 @@ export const de = {
     suggest: 'Verbesserung vorschlagen',
     suggestHint: 'Was würde Ihre Arbeit erleichtern? Wir lesen jeden Vorschlag.',
     version: 'Version',
+    stopOnTime: 'Pünktlich',
+    stopLateBy: 'Verspätung',
+    stopArrivedLate: 'Mit Verspätung angekommen',
     expense: {
       title: 'Auslagen',
       lede: 'Parken, Maut, Fähren, Wäsche und Bußgelder. Beleg fotografieren – das Unternehmen sieht die Auslage sofort.',

@@ -3759,6 +3759,9 @@ export const et = {
     suggest: 'Soovita parendust',
     suggestHint: 'Mis teeks su töö lihtsamaks? Loeme iga ettepanekut.',
     version: 'Versioon',
+    stopOnTime: 'Graafikus',
+    stopLateBy: 'Hilineb',
+    stopArrivedLate: 'Saabus hilinemisega',
     expense: {
       title: 'Kulud',
       lede: 'Parkimine, teemaksud, praamid, pesu ja trahvid. Pildista tšekk ja vedaja näeb kulu kohe.',

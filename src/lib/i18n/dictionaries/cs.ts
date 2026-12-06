@@ -3904,6 +3904,9 @@ export const cs = {
     suggest: 'Navrhnout vylepšení',
     suggestHint: 'Co by vám usnadnilo práci? Čteme každý návrh.',
     version: 'Verze',
+    stopOnTime: 'Včas',
+    stopLateBy: 'Zpoždění',
+    stopArrivedLate: 'Přijel se zpožděním',
     expense: {
       title: 'Výdaje',
       lede: 'Parkování, mýto, trajekty, mytí a pokuty. Vyfoťte účtenku a dopravce výdaj uvidí hned.',

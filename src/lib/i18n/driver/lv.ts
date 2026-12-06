@@ -154,6 +154,9 @@ export const lv = {
     suggest: 'Ieteikt uzlabojumu',
     suggestHint: 'Kas atvieglotu jūsu darbu? Mēs izlasām katru ieteikumu.',
     version: 'Versija',
+    stopOnTime: 'Laikā',
+    stopLateBy: 'Kavējas',
+    stopArrivedLate: 'Ieradās ar kavējumu',
     expense: {
       title: 'Izdevumi',
       lede: 'Stāvvieta, ceļa nodevas, prāmji, mazgāšana un sodi. Nofotografējiet čeku, un pārvadātājs izdevumu redzēs uzreiz.',

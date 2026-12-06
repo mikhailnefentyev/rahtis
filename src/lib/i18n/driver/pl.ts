@@ -154,6 +154,9 @@ export const pl = {
     suggest: 'Zaproponuj ulepszenie',
     suggestHint: 'Co ułatwiłoby Ci pracę? Czytamy każdą propozycję.',
     version: 'Wersja',
+    stopOnTime: 'Na czas',
+    stopLateBy: 'Spóźnienie',
+    stopArrivedLate: 'Przyjazd ze spóźnieniem',
     expense: {
       title: 'Wydatki',
       lede: 'Parking, opłaty drogowe, promy, myjnia i mandaty. Zrób zdjęcie paragonu, a firma od razu zobaczy wydatek.',
