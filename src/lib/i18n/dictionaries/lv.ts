@@ -3757,6 +3757,12 @@ export const lv = {
     suggest: 'Ieteikt uzlabojumu',
     suggestHint: 'Kas atvieglotu jūsu darbu? Mēs izlasām katru ieteikumu.',
     version: 'Versija',
+    lockScreen: {
+      planned: 'Plānots',
+      eta: 'Aptuveni',
+      arrived: 'Uz vietas',
+      channel: 'Nākamā pietura',
+    },
     placeRating: {
       title: 'Kāda bija šī vieta?',
       hint: 'Tavs vērtējums palīdz citiem vadītājiem. Tavu vārdu nerāda.',

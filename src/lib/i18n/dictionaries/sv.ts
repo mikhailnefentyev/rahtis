@@ -3758,6 +3758,12 @@ export const sv = {
     suggest: 'Föreslå en förbättring',
     suggestHint: 'Vad skulle göra ditt arbete enklare? Vi läser varje förslag.',
     version: 'Version',
+    lockScreen: {
+      planned: 'Planerat',
+      eta: 'Beräknat',
+      arrived: 'På plats',
+      channel: 'Nästa stopp',
+    },
     placeRating: {
       title: 'Hur var platsen?',
       hint: 'Ditt betyg hjälper andra förare. Ditt namn visas inte.',

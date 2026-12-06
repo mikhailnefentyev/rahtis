@@ -37,6 +37,12 @@ workflows:
       - name: Capacitor sync
         working_directory: mobile
         script: npx cap sync ios
+      - name: Виджет Live Activity
+        # Следующая точка на экране блокировки (этап 7): расширение NextStopWidget в Xcode-проекте.
+        # Профиль подписи нужен и для него: App ID eu.rahtis.driver.NextStopWidget + профиль App Store.
+        script: |
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --user-install
+          ruby mobile/ios/scripts/add_widget_target.rb
       - name: Профили подписи
         script: xcode-project use-profiles --project mobile/ios/App/App.xcodeproj
       - name: Номер сборки

@@ -154,6 +154,12 @@ export const lt = {
     suggest: 'Pasiūlyti patobulinimą',
     suggestHint: 'Kas palengvintų jūsų darbą? Perskaitome kiekvieną pasiūlymą.',
     version: 'Versija',
+    lockScreen: {
+      planned: 'Planas',
+      eta: 'Numatoma',
+      arrived: 'Vietoje',
+      channel: 'Kitas sustojimas',
+    },
     placeRating: {
       title: 'Kokia buvo ši vieta?',
       hint: 'Tavo įvertinimas padeda kitiems vairuotojams. Tavo vardas nerodomas.',

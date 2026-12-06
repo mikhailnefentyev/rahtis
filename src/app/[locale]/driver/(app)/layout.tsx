@@ -6,6 +6,7 @@ import { DriverNav } from '../DriverNav';
 import { NotLinked } from '../NotLinked';
 import { ScrollArea } from '../ScrollArea';
 import { OutboxBanner, OutboxProvider } from '../OutboxProvider';
+import { NextStopSync } from '../NextStopSync';
 
 /**
  * Рабочая часть приложения водителя: задания, заработок, карта, сообщения,
@@ -29,6 +30,8 @@ export default async function DriverAppLayout({
 
   return (
     <OutboxProvider driverId={driver.id}>
+      {/* Следующая точка рейса на экране блокировки телефона (этап 7; только в приложении из магазинов). */}
+      <NextStopSync locale={locale} />
       {/*
         * Экран по высоте телефона: прокручивается середина, меню — нижняя
         * строка. См. ScrollArea: на iPhone закреплённое меню уезжало.

@@ -3903,6 +3903,12 @@ export const nl = {
     suggest: 'Verbetering voorstellen',
     suggestHint: 'Wat zou je werk makkelijker maken? We lezen elk voorstel.',
     version: 'Versie',
+    lockScreen: {
+      planned: 'Gepland',
+      eta: 'Verwacht',
+      arrived: 'Ter plaatse',
+      channel: 'Volgende stop',
+    },
     placeRating: {
       title: 'Hoe was deze locatie?',
       hint: 'Je beoordeling helpt andere chauffeurs. Je naam wordt niet getoond.',

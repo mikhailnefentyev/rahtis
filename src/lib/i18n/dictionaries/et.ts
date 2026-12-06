@@ -3759,6 +3759,12 @@ export const et = {
     suggest: 'Soovita parendust',
     suggestHint: 'Mis teeks su töö lihtsamaks? Loeme iga ettepanekut.',
     version: 'Versioon',
+    lockScreen: {
+      planned: 'Plaan',
+      eta: 'Hinnang',
+      arrived: 'Kohal',
+      channel: 'Järgmine peatus',
+    },
     placeRating: {
       title: 'Milline see koht oli?',
       hint: 'Hinnang aitab teisi juhte. Sinu nime ei näidata.',

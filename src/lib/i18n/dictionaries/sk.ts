@@ -3898,6 +3898,12 @@ export const sk = {
     suggest: 'Navrhnúť vylepšenie',
     suggestHint: 'Čo by vám uľahčilo prácu? Čítame každý návrh.',
     version: 'Verzia',
+    lockScreen: {
+      planned: 'Plán',
+      eta: 'Odhad',
+      arrived: 'Na mieste',
+      channel: 'Ďalšia zastávka',
+    },
     placeRating: {
       title: 'Aké bolo toto miesto?',
       hint: 'Vaše hodnotenie pomáha ostatným vodičom. Vaše meno sa nezobrazuje.',

@@ -3898,6 +3898,12 @@ export const hr = {
     suggest: 'Predložite poboljšanje',
     suggestHint: 'Što bi vam olakšalo posao? Čitamo svaki prijedlog.',
     version: 'Verzija',
+    lockScreen: {
+      planned: 'Plan',
+      eta: 'Procjena',
+      arrived: 'Na lokaciji',
+      channel: 'Sljedeće stajalište',
+    },
     placeRating: {
       title: 'Kakva je bila ova lokacija?',
       hint: 'Vaša ocjena pomaže drugim vozačima. Vaše ime se ne prikazuje.',

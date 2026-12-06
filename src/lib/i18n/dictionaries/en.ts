@@ -3907,6 +3907,12 @@ export const en = {
     suggest: 'Suggest an improvement',
     suggestHint: 'What would make your work easier? We read every suggestion.',
     version: 'Version',
+    lockScreen: {
+      planned: 'Planned',
+      eta: 'ETA',
+      arrived: 'On site',
+      channel: 'Next stop',
+    },
     placeRating: {
       title: 'How was this place?',
       hint: 'Your rating helps other drivers. Your name is not shown.',

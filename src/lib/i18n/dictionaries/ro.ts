@@ -3900,6 +3900,12 @@ export const ro = {
     suggest: 'Propuneți o îmbunătățire',
     suggestHint: 'Ce v-ar ușura munca? Citim fiecare propunere.',
     version: 'Versiune',
+    lockScreen: {
+      planned: 'Planificat',
+      eta: 'Estimat',
+      arrived: 'La fața locului',
+      channel: 'Următoarea oprire',
+    },
     placeRating: {
       title: 'Cum a fost locul acesta?',
       hint: 'Nota ta îi ajută pe alți șoferi. Numele tău nu este afișat.',

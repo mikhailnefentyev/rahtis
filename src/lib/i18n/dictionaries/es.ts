@@ -3898,6 +3898,12 @@ export const es = {
     suggest: 'Sugerir una mejora',
     suggestHint: '¿Qué le facilitaría el trabajo? Leemos todas las sugerencias.',
     version: 'Versión',
+    lockScreen: {
+      planned: 'Previsto',
+      eta: 'Llegada est.',
+      arrived: 'En el sitio',
+      channel: 'Próxima parada',
+    },
     placeRating: {
       title: '¿Qué tal fue este lugar?',
       hint: 'Su valoración ayuda a otros conductores. Su nombre no se muestra.',

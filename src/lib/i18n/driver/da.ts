@@ -154,6 +154,12 @@ export const da = {
     suggest: 'Foreslå en forbedring',
     suggestHint: 'Hvad ville gøre dit arbejde lettere? Vi læser hvert forslag.',
     version: 'Version',
+    lockScreen: {
+      planned: 'Planlagt',
+      eta: 'Forventet',
+      arrived: 'På stedet',
+      channel: 'Næste stop',
+    },
     placeRating: {
       title: 'Hvordan var dette sted?',
       hint: 'Din vurdering hjælper andre chauffører. Dit navn vises ikke.',

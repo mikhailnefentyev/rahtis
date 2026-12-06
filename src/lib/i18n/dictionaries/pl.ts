@@ -3756,6 +3756,12 @@ export const pl = {
     suggest: 'Zaproponuj ulepszenie',
     suggestHint: 'Co ułatwiłoby Ci pracę? Czytamy każdą propozycję.',
     version: 'Wersja',
+    lockScreen: {
+      planned: 'Plan',
+      eta: 'Przyjazd ok.',
+      arrived: 'Na miejscu',
+      channel: 'Następny postój',
+    },
     placeRating: {
       title: 'Jak było w tym miejscu?',
       hint: 'Twoja ocena pomaga innym kierowcom. Twoje imię nie jest pokazywane.',

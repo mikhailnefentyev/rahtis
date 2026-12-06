@@ -3898,6 +3898,12 @@ export const hu = {
     suggest: 'Javaslat küldése',
     suggestHint: 'Mi könnyítené meg a munkáját? Minden javaslatot elolvasunk.',
     version: 'Verzió',
+    lockScreen: {
+      planned: 'Tervezett',
+      eta: 'Várható',
+      arrived: 'A helyszínen',
+      channel: 'Következő megálló',
+    },
     placeRating: {
       title: 'Milyen volt ez a hely?',
       hint: 'Az értékelésed segít más sofőröknek. A neved nem jelenik meg.',

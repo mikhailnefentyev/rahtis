@@ -3904,6 +3904,12 @@ export const fr = {
     suggest: 'Proposer une amélioration',
     suggestHint: 'Qu’est-ce qui faciliterait votre travail ? Nous lisons chaque proposition.',
     version: 'Version',
+    lockScreen: {
+      planned: 'Prévu',
+      eta: 'Arrivée est.',
+      arrived: 'Sur place',
+      channel: 'Prochain arrêt',
+    },
     placeRating: {
       title: 'Comment était ce site ?',
       hint: 'Votre note aide les autres conducteurs. Votre nom n\'est pas affiché.',

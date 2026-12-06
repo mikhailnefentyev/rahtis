@@ -3904,6 +3904,12 @@ export const cs = {
     suggest: 'Navrhnout vylepšení',
     suggestHint: 'Co by vám usnadnilo práci? Čteme každý návrh.',
     version: 'Verze',
+    lockScreen: {
+      planned: 'Plán',
+      eta: 'Odhad',
+      arrived: 'Na místě',
+      channel: 'Další zastávka',
+    },
     placeRating: {
       title: 'Jaké to bylo místo?',
       hint: 'Vaše hodnocení pomáhá ostatním řidičům. Vaše jméno se nezobrazuje.',

@@ -4023,6 +4023,12 @@ export const fi = {
     suggest: 'Ehdota parannusta',
     suggestHint: 'Mikä helpottaisi työtäsi? Luemme jokaisen ehdotuksen.',
     version: 'Versio',
+    lockScreen: {
+      planned: 'Suunniteltu',
+      eta: 'Arvio',
+      arrived: 'Perillä',
+      channel: 'Seuraava piste',
+    },
     placeRating: {
       title: 'Millainen paikka oli?',
       hint: 'Arvio auttaa muita kuljettajia. Nimeäsi ei näytetä.',
