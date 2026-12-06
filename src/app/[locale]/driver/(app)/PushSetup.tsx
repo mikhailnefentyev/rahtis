@@ -130,7 +130,7 @@ async function nativeState(platform: 'ios' | 'android', locale: string): Promise
  * compact — карточка на главном экране: показывается, только пока
  * уведомления не включены, и не мешает, когда включены.
  */
-export function PushSetup({ compact = false }: { compact?: boolean }) {
+export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: boolean; onlyWhenOn?: boolean }) {
   const { t, locale } = useI18n();
   const [state, setState] = useState<State>('loading');
   const [busy, setBusy] = useState(false);
@@ -254,6 +254,12 @@ export function PushSetup({ compact = false }: { compact?: boolean }) {
    * заказы до него не дойдут.
    */
   if (compact && state === 'on') return null;
+  /*
+   * Профиль (06.12.2026): сверху — compact, пока уведомления не работают;
+   * в настройках — только включённые, чтобы их можно было выключить. Без
+   * этого при выключенных кнопка «Включить» стояла на экране дважды.
+   */
+  if (onlyWhenOn && state !== 'on') return null;
 
   return (
     <section
