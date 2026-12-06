@@ -66,6 +66,47 @@ type MapHandle = {
 /* Карточки, уже полученные с сервера: повторное нажатие — без запроса. */
 const cards = new Map<string, PlaceCardData>();
 
+/*
+ * Справочник точек (07.12.2026): страница даёт адрес с версией, список
+ * берётся один раз. Повторное открытие вкладки — из памяти, после
+ * перезапуска — из кэша телефона (ответ помечен immutable), без связи —
+ * из сохранённой копии в Cache Storage.
+ */
+const loaded = new Map<string, Place[]>();
+const PLACES_CACHE = 'rahtis-driver-places';
+
+async function fetchPlaces(src: string): Promise<Place[]> {
+  const hit = loaded.get(src);
+  if (hit) return hit;
+  let rows: WirePlace[] | null = null;
+  try {
+    const response = await fetch(src, { credentials: 'same-origin' });
+    if (!response.ok) throw new Error(String(response.status));
+    if ('caches' in window) {
+      const copy = response.clone();
+      void caches
+        .open(PLACES_CACHE)
+        .then(async (cache) => {
+          /* Хранится одна версия: старые адреса убираются. */
+          for (const key of await cache.keys()) await cache.delete(key);
+          await cache.put(src, copy);
+        })
+        .catch(() => {});
+    }
+    rows = (await response.json()) as WirePlace[];
+  } catch {
+    if ('caches' in window) {
+      const cache = await caches.open(PLACES_CACHE).catch(() => null);
+      const saved = (await cache?.match(src)) ?? (await cache?.keys().then((keys) => (keys[0] ? cache.match(keys[0]) : undefined)));
+      if (saved) rows = (await saved.json()) as WirePlace[];
+    }
+  }
+  if (!rows) throw new Error('places unavailable');
+  const places = rows.map(fromWire);
+  loaded.set(src, places);
+  return places;
+}
+
 /**
  * Карта точек для водителя: поиск, фильтры, карта, карточка выбранной
  * точки, предложение новой точки и ближайшие к водителю.
@@ -73,9 +114,27 @@ const cards = new Map<string, PlaceCardData>();
  * Точки — один слой GeoJSON с кластерами: тысячи маркеров DOM на
  * телефоне тормозили бы, слой на канве — нет.
  */
-export function PlacesMap({ rows, mine }: { rows: WirePlace[]; mine: MySuggestion[] }) {
+export function PlacesMap({ src, mine }: { src: string; mine: MySuggestion[] }) {
   const { t, m, f } = useI18n();
-  const places = useMemo(() => rows.map(fromWire), [rows]);
+  const [state, setState] = useState<{ src: string; places: Place[] | null; failed: boolean }>(() => ({
+    src,
+    places: loaded.get(src) ?? null,
+    failed: false,
+  }));
+  useEffect(() => {
+    if (loaded.has(src)) return;
+    let cancelled = false;
+    fetchPlaces(src).then(
+      (list) => !cancelled && setState({ src, places: list, failed: false }),
+      () => !cancelled && setState({ src, places: null, failed: true }),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+  const current = state.src === src ? state : { src, places: loaded.get(src) ?? null, failed: false };
+  const places = useMemo(() => current.places ?? [], [current.places]);
+  const listLoading = !current.places && !current.failed;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapHandle | null>(null);
   const [ready, setReady] = useState(false);
@@ -323,8 +382,9 @@ export function PlacesMap({ rows, mine }: { rows: WirePlace[]; mine: MySuggestio
         </p>
       )}
 
-      <p className="text-[13px] text-ink-muted">{m('places.count', { count: visible.length })}</p>
-
+      <p className="text-[13px] text-ink-muted">
+        {listLoading ? t.places.loading : current.failed ? t.places.loadFailed : m('places.count', { count: visible.length })}
+      </p>
       {selected && (
         <PlaceCard
           key={selected.id}
