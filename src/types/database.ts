@@ -3244,6 +3244,81 @@ export type Database = {
           },
         ]
       }
+      driver_incidents: {
+        Row: {
+          can_drive: boolean | null
+          company_id: string
+          created_at: string
+          description: string
+          driver_id: string | null
+          event_id: string | null
+          handled_at: string | null
+          handled_by: string | null
+          handled_note: string | null
+          id: string
+          injuries: boolean
+          kind: string
+          lat: number | null
+          lon: number | null
+          occurred_at: string
+          order_id: string | null
+          other_party: Json | null
+          photos: string[]
+          place: string | null
+          police: boolean
+          vehicle_id: string | null
+          witnesses: string | null
+        }
+        Insert: {
+          can_drive?: boolean | null
+          company_id: string
+          created_at?: string
+          description: string
+          driver_id?: string | null
+          event_id?: string | null
+          handled_at?: string | null
+          handled_by?: string | null
+          handled_note?: string | null
+          id?: string
+          injuries?: boolean
+          kind: string
+          lat?: number | null
+          lon?: number | null
+          occurred_at: string
+          order_id?: string | null
+          other_party?: Json | null
+          photos?: string[]
+          place?: string | null
+          police?: boolean
+          vehicle_id?: string | null
+          witnesses?: string | null
+        }
+        Update: {
+          can_drive?: boolean | null
+          company_id?: string
+          created_at?: string
+          description?: string
+          driver_id?: string | null
+          event_id?: string | null
+          handled_at?: string | null
+          handled_by?: string | null
+          handled_note?: string | null
+          id?: string
+          injuries?: boolean
+          kind?: string
+          lat?: number | null
+          lon?: number | null
+          occurred_at?: string
+          order_id?: string | null
+          other_party?: Json | null
+          photos?: string[]
+          place?: string | null
+          police?: boolean
+          vehicle_id?: string | null
+          witnesses?: string | null
+        }
+        Relationships: []
+      }
       driver_expenses: {
         Row: {
           amount_cents: number
@@ -10687,6 +10762,16 @@ export type Database = {
       driver_expense_state: { Args: never; Returns: Json }
       carrier_driver_expenses: { Args: { p_from: string; p_to: string }; Returns: Json }
       carrier_expense_reimburse: { Args: { p_done: boolean; p_id: string }; Returns: undefined }
+      driver_incident_add: {
+        Args: { p_at?: string; p_data: Json; p_event_id?: string }
+        Returns: string
+      }
+      driver_incident_photo_add: {
+        Args: { p_event_id?: string; p_incident_event: string; p_path?: string }
+        Returns: string
+      }
+      driver_incident_list: { Args: never; Returns: Json }
+      carrier_incident_handle: { Args: { p_done: boolean; p_id: string; p_note?: string }; Returns: undefined }
       driver_inspection_add: {
         Args: { p_at?: string; p_data: Json; p_event_id?: string }
         Returns: Json

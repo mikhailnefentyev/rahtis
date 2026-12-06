@@ -205,6 +205,8 @@ function navigation(
             { href: `/${locale}/carrier/fuel`, label: t.fuel.nav, icon: 'fuel' },
             /* Расходы водителей из приложения: стоянки, дороги, паромы — с чеками (06.12.2026). */
             { href: `/${locale}/carrier/expenses`, label: t.driverApp.expense.carrierTitle, icon: 'billing' },
+            /* Аварии и «чуть не случилось» от водителей (06.12.2026). */
+            { href: `/${locale}/carrier/incidents`, label: t.driverApp.incident.carrierTitle, icon: 'incidents' },
             { href: `/${locale}/carrier/parts`, label: t.parts.nav, icon: 'parts' },
           ],
         },

@@ -127,7 +127,10 @@ export default async function DriverHome({
         <QuickTile href={`/${locale}/driver/expense`} icon={<ReceiptIcon />} label={t.driverApp.expense.title} />
         {/* Дефект машины — у машины, одной кнопкой: перевозчик узнаёт сразу, а не на следующей смене. */}
         <QuickTile href={`/${locale}/driver/defect`} icon={<WrenchIcon />} label={t.defectDriver.entry} />
-        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection?.vehicle ? 'col-span-2' : undefined} />
+        {/* Авария или «чуть не случилось» (06.12.2026): отчёт с фото — перевозчику и для страховой. */}
+        <QuickTile href={`/${locale}/driver/incident`} icon={<AlertIcon />} label={t.driverApp.incident.title} />
+        {/* Плиток чётное число — с осмотром; без него тренажёр на всю ширину. */}
+        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection?.vehicle ? undefined : 'col-span-2'} />
       </div>
 
       <TaskTabs showDone={showDone} />
@@ -354,6 +357,16 @@ function WrenchIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
       <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8a2.8 2.8 0 0 1-4-4l8-8-1.3-1.3a4 4 0 0 0-5-5L13 5z" />
+    </svg>
+  );
+}
+
+/** Авария или опасный случай: треугольник с восклицательным знаком. */
+function AlertIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
+      <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 9v4M12 17h.01" />
     </svg>
   );
 }

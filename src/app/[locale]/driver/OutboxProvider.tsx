@@ -20,8 +20,10 @@ type Outbox = {
    * Записать действие и отправить. false — действие не принято вовсе
    * (файл слишком тяжёлый; очередь недоступна, а напрямую не ушло):
    * экран не должен вести себя так, будто оно сохранено.
+   * id — свой идентификатор действия, когда на него ссылаются следующие
+   * (фото к отчёту об аварии); без него — новый.
    */
-  enqueue: (kind: OutboxKind, fields: Record<string, string>, blob?: Blob) => Promise<boolean>;
+  enqueue: (kind: OutboxKind, fields: Record<string, string>, blob?: Blob, id?: string) => Promise<boolean>;
   dismissRejected: () => void;
   dismissProblem: () => void;
 };
@@ -228,7 +230,7 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
   }, [driverId, locale, reload, router]);
 
   const enqueue = useCallback(
-    async (kind: OutboxKind, fields: Record<string, string>, blob?: Blob) => {
+    async (kind: OutboxKind, fields: Record<string, string>, blob?: Blob, id?: string) => {
       setProblem(false);
 
       /*
@@ -242,7 +244,7 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
       }
 
       const event: OutboxEvent = {
-        id: crypto.randomUUID(),
+        id: id ?? crypto.randomUUID(),
         kind,
         fields,
         blob,

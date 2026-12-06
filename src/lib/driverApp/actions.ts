@@ -382,6 +382,12 @@ export async function applyDriverEventAction(formData: FormData): Promise<EventR
     case 'EXPENSE':
       result = await addExpense(formData);
       break;
+    case 'INCIDENT':
+      result = await addIncident(formData);
+      break;
+    case 'INCIDENT_PHOTO':
+      result = await addIncidentPhoto(formData);
+      break;
     default:
       result = { status: 'rejected' };
   }
@@ -582,6 +588,62 @@ async function addExpense(formData: FormData): Promise<EventResult> {
   const result = outcome(error);
   if (result.status === 'rejected' && receipt && created) await createAdminClient().storage.from('fuel-docs').remove([receipt]);
   return result;
+}
+
+/**
+ * Авария или «чуть не случилось» (06.12.2026, этап 4). Сам отчёт — без
+ * фото: фото идут следом отдельными действиями INCIDENT_PHOTO (в очереди
+ * одно фото на действие), и база находит отчёт по идентификатору этого
+ * действия. Уведомление перевозчику пишет функция базы.
+ */
+async function addIncident(formData: FormData): Promise<EventResult> {
+  const eventId = str(formData, 'event_id').toLowerCase();
+  if (!UUID.test(eventId)) return { status: 'rejected' };
+
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(str(formData, 'data') || '{}');
+  } catch {
+    return { status: 'rejected' };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('driver_incident_add', {
+    p_data: data as Json,
+    p_at: str(formData, 'pressed_at') || undefined,
+    p_event_id: eventId,
+  });
+  return outcome(error);
+}
+
+/**
+ * Одно фото к отчёту: в incident-docs/<компания>/<действие отчёта>/<действие фото>,
+ * без перезаписи; повтор после обрыва находит файл и только дописывает ссылку.
+ * Компанию называет база, проверив, что отчёт — этого водителя.
+ */
+async function addIncidentPhoto(formData: FormData): Promise<EventResult> {
+  const eventId = str(formData, 'event_id').toLowerCase();
+  const incident = str(formData, 'incident_event').toLowerCase();
+  const file = formData.get('file');
+  if (!UUID.test(eventId) || !UUID.test(incident) || !(file instanceof File) || file.size === 0) return { status: 'rejected' };
+  if (file.size > 10 * 1024 * 1024 || !PHOTO_TYPES.includes(file.type)) return { status: 'rejected' };
+
+  const supabase = await createClient();
+  const { data: company, error: lookupError } = await supabase.rpc('driver_incident_photo_add', { p_incident_event: incident });
+  if (lookupError || !company) return outcome(lookupError);
+
+  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+  const path = `${company}/${incident}/${eventId}.${ext}`;
+  const { error: uploadError } = await createAdminClient()
+    .storage.from('incident-docs')
+    .upload(path, file, { contentType: file.type, upsert: false });
+  if (uploadError) {
+    const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
+    if (!exists) return { status: 'retry' };
+  }
+
+  const { error } = await supabase.rpc('driver_incident_photo_add', { p_incident_event: incident, p_path: path, p_event_id: eventId });
+  return outcome(error);
 }
 
 /**
