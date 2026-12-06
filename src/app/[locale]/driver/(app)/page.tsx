@@ -122,9 +122,11 @@ export default async function DriverHome({
           />
         )}
         <QuickTile href={`/${locale}/driver/fuel`} icon={<FuelIcon />} label={t.fuelDriver.entry} />
+        {/* Расходы (06.12.2026): стоянка, дорога, паром — с чеком, рядом с заправкой. */}
+        <QuickTile href={`/${locale}/driver/expense`} icon={<ReceiptIcon />} label={t.driverApp.expense.title} />
         {/* Дефект машины — у машины, одной кнопкой: перевозчик узнаёт сразу, а не на следующей смене. */}
         <QuickTile href={`/${locale}/driver/defect`} icon={<WrenchIcon />} label={t.defectDriver.entry} />
-        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection?.vehicle ? undefined : 'col-span-2'} />
+        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection?.vehicle ? 'col-span-2' : undefined} />
       </div>
 
       <TaskTabs showDone={showDone} />
@@ -347,6 +349,16 @@ function WrenchIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
       <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8a2.8 2.8 0 0 1-4-4l8-8-1.3-1.3a4 4 0 0 0-5-5L13 5z" />
+    </svg>
+  );
+}
+
+/** Расходы: чек с зубчатым краем. */
+function ReceiptIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
+      <path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21V3Z" />
+      <path d="M9 8h6M9 12h6M9 16h3" />
     </svg>
   );
 }

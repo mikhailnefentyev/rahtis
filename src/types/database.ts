@@ -3244,6 +3244,72 @@ export type Database = {
           },
         ]
       }
+      driver_expenses: {
+        Row: {
+          amount_cents: number
+          category: string
+          company_id: string
+          cost_id: string | null
+          country: string | null
+          created_at: string
+          currency: string
+          driver_id: string | null
+          event_id: string | null
+          id: string
+          note: string | null
+          paid_by: string
+          receipt_path: string | null
+          reimbursed_at: string | null
+          reimbursed_by: string | null
+          spent_at: string
+          vat_cents: number | null
+          vehicle_id: string | null
+          vendor: string | null
+        }
+        Insert: {
+          amount_cents?: number
+          category?: string
+          company_id?: string
+          cost_id?: string | null
+          country?: string | null
+          created_at?: string
+          currency?: string
+          driver_id?: string | null
+          event_id?: string | null
+          id?: string
+          note?: string | null
+          paid_by?: string
+          receipt_path?: string | null
+          reimbursed_at?: string | null
+          reimbursed_by?: string | null
+          spent_at?: string
+          vat_cents?: number | null
+          vehicle_id?: string | null
+          vendor?: string | null
+        }
+        Update: {
+          amount_cents?: number
+          category?: string
+          company_id?: string
+          cost_id?: string | null
+          country?: string | null
+          created_at?: string
+          currency?: string
+          driver_id?: string | null
+          event_id?: string | null
+          id?: string
+          note?: string | null
+          paid_by?: string
+          receipt_path?: string | null
+          reimbursed_at?: string | null
+          reimbursed_by?: string | null
+          spent_at?: string
+          vat_cents?: number | null
+          vehicle_id?: string | null
+          vendor?: string | null
+        }
+        Relationships: []
+      }
       drivers: {
         Row: {
           app_language: string | null
@@ -10614,6 +10680,13 @@ export type Database = {
         Returns: undefined
       }
       driver_fuel_state: { Args: never; Returns: Json }
+      driver_expense_add: {
+        Args: { p_at?: string; p_data: Json; p_event_id?: string }
+        Returns: undefined
+      }
+      driver_expense_state: { Args: never; Returns: Json }
+      carrier_driver_expenses: { Args: { p_from: string; p_to: string }; Returns: Json }
+      carrier_expense_reimburse: { Args: { p_done: boolean; p_id: string }; Returns: undefined }
       driver_inspection_add: {
         Args: { p_at?: string; p_data: Json; p_event_id?: string }
         Returns: Json

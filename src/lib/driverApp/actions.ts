@@ -379,6 +379,9 @@ export async function applyDriverEventAction(formData: FormData): Promise<EventR
     case 'SPACE':
       result = await addSpaceReport(formData);
       break;
+    case 'EXPENSE':
+      result = await addExpense(formData);
+      break;
     default:
       result = { status: 'rejected' };
   }
@@ -524,6 +527,59 @@ async function addFuel(formData: FormData): Promise<EventResult> {
 
   const result = outcome(error);
   /* Убираем только файл, который положил этот запрос: чужой (прежний) чек не трогаем. */
+  if (result.status === 'rejected' && receipt && created) await createAdminClient().storage.from('fuel-docs').remove([receipt]);
+  return result;
+}
+
+/**
+ * Расход водителя (06.12.2026): стоянка, дорога, паром, мойка, штраф.
+ * Та же схема, что у заправки: чек — служебным ключом в папку компании
+ * (fuel-docs/<компания>/expenses), без перезаписи, имя — идентификатор
+ * действия; строка — функцией базы под сессией водителя.
+ */
+async function addExpense(formData: FormData): Promise<EventResult> {
+  const eventId = str(formData, 'event_id');
+  if (!/^[0-9a-f-]{36}$/i.test(eventId)) return { status: 'rejected' };
+
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(str(formData, 'data') || '{}');
+  } catch {
+    return { status: 'rejected' };
+  }
+
+  const supabase = await createClient();
+  const file = formData.get('file');
+  let receipt: string | null = null;
+  let created = false;
+
+  if (file instanceof File && file.size > 0) {
+    if (file.size > 10 * 1024 * 1024 || !PHOTO_TYPES.includes(file.type)) return { status: 'rejected' };
+    const { data: state, error: stateError } = await supabase.rpc('driver_expense_state');
+    if (stateError) return outcome(stateError);
+    const company = (state as { company_id?: string } | null)?.company_id;
+    if (!company) return { status: 'rejected' };
+
+    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+    receipt = `${company}/expenses/${eventId}.${ext}`;
+    const { error: uploadError } = await createAdminClient()
+      .storage.from('fuel-docs')
+      .upload(receipt, file, { contentType: file.type, upsert: false });
+    if (uploadError) {
+      const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
+      if (!exists) return { status: 'retry' };
+    } else {
+      created = true;
+    }
+  }
+
+  const { error } = await supabase.rpc('driver_expense_add', {
+    p_data: { ...data, receipt_path: receipt } as Json,
+    p_at: str(formData, 'pressed_at') || undefined,
+    p_event_id: eventId,
+  });
+
+  const result = outcome(error);
   if (result.status === 'rejected' && receipt && created) await createAdminClient().storage.from('fuel-docs').remove([receipt]);
   return result;
 }

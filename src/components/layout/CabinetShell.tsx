@@ -203,6 +203,8 @@ function navigation(
             { href: `/${locale}/carrier/gps`, label: t.gps.nav, icon: 'gps' },
             { href: `/${locale}/carrier/maintenance`, label: t.maintenance.nav, icon: 'maintenance' },
             { href: `/${locale}/carrier/fuel`, label: t.fuel.nav, icon: 'fuel' },
+            /* Расходы водителей из приложения: стоянки, дороги, паромы — с чеками (06.12.2026). */
+            { href: `/${locale}/carrier/expenses`, label: t.driverApp.expense.carrierTitle, icon: 'billing' },
             { href: `/${locale}/carrier/parts`, label: t.parts.nav, icon: 'parts' },
           ],
         },
