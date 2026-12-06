@@ -111,6 +111,18 @@ export default async function DriverHome({
         заправка — у колонки одной кнопкой, тренажёр — в свободную минуту.
         Задания и смена остаются главным на экране.
       */}
+      {/* Ассистент (06.12.2026): строка «спросить» над плитками, как поиск, — текстом или голосом. */}
+      <Link
+        href={`/${locale}/driver/assistant`}
+        className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 text-[16px] text-ink-muted shadow-sm active:bg-line/40"
+      >
+        <SparkIcon />
+        <span className="min-w-0 flex-1 truncate">{t.driverApp.assistant.entry}</span>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+          <MicSmallIcon />
+        </span>
+      </Link>
+
       <div className="grid grid-cols-2 gap-3">
         {/* Осмотр перед выездом — первым: с него начинается день. Смена идёт, а осмотра нет — плитка подсвечена. */}
         {inspection?.vehicle && (
@@ -369,6 +381,25 @@ function AlertIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
       <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
       <path d="M12 9v4M12 17h.01" />
+    </svg>
+  );
+}
+
+/** Ассистент: искра. */
+function SparkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6 shrink-0 text-accent">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+      <path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16Z" />
+    </svg>
+  );
+}
+
+function MicSmallIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-5">
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
     </svg>
   );
 }

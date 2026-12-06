@@ -33,6 +33,8 @@ const TOOLS = {
    * говорит, какие инструменты есть, а кому они положены, решает база.
    */
   sql: { fn: 'agent_sql', args: ['query', 'limit'] },
+  /* День водителя (06.12.2026): только водительский тред, только его рейсы, без денег. */
+  my_day: { fn: 'agent_driver_day', args: [] },
 } as const;
 
 type ToolName = keyof typeof TOOLS;

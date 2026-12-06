@@ -108,7 +108,7 @@ export async function prepareDispatch(
     .from('conversations')
     .update({ dispatch_token: token, pending_since: new Date().toISOString() })
     .eq('id', conversationId)
-    .select('id, company_id, audience, channel')
+    .select('id, company_id, audience, channel, driver_id')
     .single();
 
   if (error || !conversation) {
@@ -130,7 +130,7 @@ export async function prepareDispatch(
    * идентификатору вернул бы ошибку, из-за которой вопрос не ушёл бы в
    * воркфлоу вовсе.
    */
-  const [{ data: company }, { data: message }] = await Promise.all([
+  const [{ data: company }, { data: message }, { data: driver }] = await Promise.all([
     conversation.company_id
       ? admin
           .from('companies')
@@ -139,6 +139,10 @@ export async function prepareDispatch(
           .single()
       : Promise.resolve({ data: null }),
     admin.from('messages').select('body, sender_user_id, created_at').eq('id', messageId).single(),
+    /* Тред водителя (этап 6): имя — в наставление, язык приложения — запасным языком ответа. */
+    conversation.driver_id
+      ? admin.from('drivers').select('full_name, app_language').eq('id', conversation.driver_id).single()
+      : Promise.resolve({ data: null }),
   ]);
 
   /*
@@ -185,6 +189,7 @@ export async function prepareDispatch(
       agentSystemPrompt({
         audience: conversation.audience,
         companyName: company?.name ?? null,
+        driverName: driver?.full_name ?? null,
       }),
       (earlier ?? []).reverse(),
     ),
@@ -198,7 +203,7 @@ export async function prepareDispatch(
      * язык не определить, и тогда нужен запасной. Финский по умолчанию
      * отвечал бы датчанину по-фински на его же вопрос без слов.
      */
-    locale: emailLocaleOf(company?.language),
+    locale: driver?.app_language || emailLocaleOf(company?.language),
   });
 
   return { url, secret, body, conversationId: conversation.id };

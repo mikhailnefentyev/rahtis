@@ -2251,6 +2251,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           dispatch_token: string | null
+          driver_id: string | null
           external_ref: string | null
           id: string
           last_message_at: string
@@ -2265,6 +2266,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           dispatch_token?: string | null
+          driver_id?: string | null
           external_ref?: string | null
           id?: string
           last_message_at?: string
@@ -2279,6 +2281,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           dispatch_token?: string | null
+          driver_id?: string | null
           external_ref?: string | null
           id?: string
           last_message_at?: string
@@ -10772,6 +10775,9 @@ export type Database = {
       }
       driver_incident_list: { Args: never; Returns: Json }
       driver_documents: { Args: never; Returns: Json }
+      driver_assistant_state: { Args: never; Returns: Json }
+      driver_assistant_ask: { Args: { p_text: string }; Returns: Json }
+      agent_driver_day: { Args: { p_conversation_id: string; p_token: string }; Returns: Json }
       carrier_incident_handle: { Args: { p_done: boolean; p_id: string; p_note?: string }; Returns: undefined }
       driver_inspection_add: {
         Args: { p_at?: string; p_data: Json; p_event_id?: string }
