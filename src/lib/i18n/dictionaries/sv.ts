@@ -827,7 +827,7 @@ export const sv = {
   seo: {
     homeTitle: 'Lastbörs och TMS: trailerbyten, containrar, express',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Lastbörs och transportledning för åkerier: fordon, förare, fraktsedlar och direktorder. Trailerbyten, containrar och express i 9 länder.',
+    homeMeta: 'Lastbörs och transportledning för åkerier: fordon, förare, fraktsedlar och direktorder. Trailerbyten, containrar och express i 29 länder.',
     applyTitle: 'Anslut som åkeri eller uppdragsgivare',
     termsTitle: 'Användarvillkor för åkerier och uppdragsgivare',
     privacyTitle: 'Integritetspolicy: hur personuppgifter behandlas',
