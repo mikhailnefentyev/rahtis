@@ -153,8 +153,12 @@ export function DriverTabs({
               aria-hidden={!active || undefined}
               className={cn(
                 'absolute inset-0 overflow-y-auto overscroll-contain',
-                /* visibility, а не display: скрытая вкладка сохраняет прокрутку. */
-                !active && 'invisible',
+                /*
+                 * visibility, а не display: скрытая вкладка сохраняет прокрутку.
+                 * И прозрачность: подпись карты MapLibre сама ставит себе
+                 * visibility: visible и просвечивала поверх «Рейсов» (07.12.2026).
+                 */
+                !active && 'invisible opacity-0',
               )}
             >
               <div className="mx-auto w-full max-w-lg px-4 pt-[max(env(safe-area-inset-top),16px)] pb-6">
@@ -171,7 +175,7 @@ export function DriverTabs({
         <div
           inert={Boolean(shown)}
           aria-hidden={shown ? true : undefined}
-          className={cn('absolute inset-0 flex flex-col', shown && 'invisible')}
+          className={cn('absolute inset-0 flex flex-col', shown && 'invisible opacity-0')}
         >
           <ScrollArea>
             <div className="mx-auto w-full max-w-lg px-4 pt-[max(env(safe-area-inset-top),16px)] pb-6">
