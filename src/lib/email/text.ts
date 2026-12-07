@@ -28,10 +28,12 @@ export type EmailLocale = 'fi' | 'en';
 /**
  * Язык переписки: финский — по-фински, любой другой (английский,
  * шведский, польский…) — по-английски: писем на других языках нет.
- * Пустой — по-фински, как было до языков интерфейса.
+ * Пустой — по-английски (владелец, 07.12.2026): компании теперь со всей
+ * Европы, и неизвестный язык вероятнее не финский. Финские компании
+ * получают 'fi' явно — из финской формы заявки или реквизитов.
  */
 export function emailLocaleOf(language: string | null | undefined): EmailLocale {
-  return !language || language === 'fi' ? 'fi' : 'en';
+  return language === 'fi' ? 'fi' : 'en';
 }
 
 type Texts = {
@@ -332,7 +334,7 @@ const fi: Texts = {
 
   operatorInvite: {
     SHIPPER: {
-      subject: 'RAHTIS huolitsijoille — kuljetusliikkeet ja kuormat samassa järjestelmässä, maksuton',
+      subject: 'RAHTIS huolitsijoille — kuljetusliikkeet ja kuormat yhdessä, maksuton',
       heading: 'Löydätte kuljetusliikkeen ja myytte kuorman yhdellä julkaisulla',
       preheader: 'Julkaisette kuljetuksen alueen hyväksytyille kuljetusliikkeille tai suoraan omille kumppaneillenne — tarjoukset, eteneminen, kuvat ja rahtikirja samassa näkymässä.',
       body: 'RAHTIS on kuljetusten hallintajärjestelmä kuljetusliikkeille ja huolitsijoille kaikkialla Euroopassa. Huolitsijana julkaisette asiakkaidenne kuljetukset kerran: ne menevät alueen hyväksytyille kuljetusliikkeille tai suoraan omille kuljetuskumppaneillenne. Perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
@@ -347,7 +349,7 @@ const fi: Texts = {
       button: 'Hae mukaan',
     },
     CARRIER: {
-      subject: 'RAHTIS — kuljetusten hallinta ja rahtipörssi kuljetusliikkeelle, ensimmäinen kuukausi maksutta',
+      subject: 'RAHTIS — kuljetusten hallinta ja rahtipörssi, ensimmäinen kuukausi maksutta',
       heading: 'Kalusto hallintaan, vapaat autot ajoon',
       preheader: 'Kalusto, kuljettajat ja omat asiakkaat yhdessä paikassa — ja keikkoja tarjouspöydältä, kun auto on vapaana.',
       body: 'RAHTIS on kuljetusten hallintajärjestelmä ja rahtipörssi, joka toimii kaikkialla Euroopassa. Hallitsette kalustoa, kuljettajia ja omia asiakkaitanne samassa paikassa ja saatte keikkoja tarjouspöydältä, kun auto on vapaana: perävaunujen vaihdot, kontit sekä pakettiauto- ja kuorma-autokuljetukset.',
@@ -616,7 +618,7 @@ const en: Texts = {
       button: 'Apply',
     },
     CARRIER: {
-      subject: 'RAHTIS – transport management and freight exchange for haulage companies, first month free',
+      subject: 'RAHTIS for hauliers – transport management and freight exchange, first month free',
       heading: 'Your fleet under control, idle trucks back on the road',
       preheader: 'Fleet, drivers and your own customers in one place – plus jobs from the load board when a truck is free.',
       body: 'RAHTIS is a transport management system and freight exchange covering all of Europe. You manage your fleet, drivers and customers in one place and pick up jobs from the load board when a truck is free: trailer swaps, containers, and van and truck loads.',

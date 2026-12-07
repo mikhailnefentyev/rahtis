@@ -232,7 +232,7 @@ export function RequisitesForm({
               */}
             <Field label={t.requisites.language} hint={t.requisites.languageHint} required>
               {(p) => (
-                <Select {...p} name="language" required defaultValue={company.language ?? 'fi'}>
+                <Select {...p} name="language" required defaultValue={company.language ?? 'en'}>
                   <option value="fi">Suomi</option>
                   <option value="en">English</option>
                 </Select>

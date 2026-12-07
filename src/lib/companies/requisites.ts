@@ -110,7 +110,7 @@ export async function saveRequisitesAction(
      * «de» отвергла бы база отказом на весь патч — а вместе с ним и
      * реквизиты, которые человек как раз заполнял.
      */
-    language: text(formData, 'language') === 'en' ? 'en' : 'fi',
+    language: text(formData, 'language') === 'fi' ? 'fi' : 'en',
     vat_number: vat,
 
     billing_street: isCarrier || sameAddress ? null : text(formData, 'billing_street'),
