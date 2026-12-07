@@ -12,16 +12,18 @@
 | Код входа | 246810 (многоразовый, до 2099 года, только у этого водителя) |
 | Машина | DEMO-101, Volvo FH |
 
-Каждую ночь в 01:30 UTC `app.app_review_demo_reset()` пересоздаёт два рейса:
-- Helsinki → Tampere, сегодня, **в пути** (IN_PROGRESS);
-- Turku → Oulu, завтра, **ждёт ответа водителя** (AWAIT_DRIVER).
+`app.app_review_demo_reset()` создаёт два рейса со временем от момента сброса (миграция 20261215130000):
+- Helsinki → Tampere, **в пути** (IN_PROGRESS): погрузка через 3 часа, выгрузка через 8 — опоздания проверяющий не увидит;
+- Turku → Oulu, завтра 07:00–18:00, **ждёт ответа водителя** (AWAIT_DRIVER).
+
+Раз в полчаса cron `rahtis-app-review-demo` вызывает `app.app_review_demo_tick()`: пересоздаёт рейсы, когда до ближайшей точки меньше 30 минут или открытых рейсов не осталось, — но не раньше чем через 30 минут после последнего действия с ними (не мешает идущей проверке).
 
 Ограничения:
 - одновременно — один телефон: новый вход гасит прежний (как у всех водителей);
 - 5 неверных попыток кода за 15 минут — пауза;
 - «Delete my account» удаляет только вход; демо-водитель остаётся, и код снова пускает.
 
-Сбросить вручную (если проверяющий всё прошёл, а ночь ещё не наступила):
+Сбросить вручную сразу:
 `select app.app_review_demo_reset();` в SQL-редакторе Supabase.
 
 ## Notes for the reviewer (App Store Connect → App Review Information; Google Play → App access)
@@ -47,5 +49,5 @@ What to try:
 5. Profile → Delete my account removes the sign-in; the same code works again for
    the review.
 
-Demo jobs are reset every night. Location is used only while the app is open,
+Demo jobs are recreated automatically about every 2–3 hours when nobody is using them. Location is used only while the app is open,
 when a stop is marked arrived or done.
