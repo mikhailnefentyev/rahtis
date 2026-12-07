@@ -2271,3 +2271,84 @@
     transform: scaleX(0);
   }
 }
+
+/*
+ * ── Плитка со значком (07.12.2026, см. IconTile.tsx) ─────────────────
+ * Перелив из светлого в насыщенный тон по диагонали, блик сверху и тень
+ * того же цвета: плитка стоит над карточкой, а не нарисована на ней.
+ */
+.icon-tile {
+  --tile-from: #18b4dd;
+  --tile-to: #0d647f;
+  --tile-glow: 13 100 127;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--tile-from), var(--tile-to));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08),
+    0 8px 18px -8px rgb(var(--tile-glow) / 0.75);
+}
+.icon-tile[data-size='sm'] {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.icon-tile[data-size='lg'] {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+.icon-tile[data-tone='live'] {
+  --tile-from: #7b7ff0;
+  --tile-to: #4448cf;
+  --tile-glow: 68 72 207;
+}
+.icon-tile[data-tone='attention'] {
+  --tile-from: #a77ce8;
+  --tile-to: #7c4bcc;
+  --tile-glow: 124 75 204;
+}
+.icon-tile[data-tone='hazard'] {
+  --tile-from: #ffb238;
+  --tile-to: #e07400;
+  --tile-glow: 224 116 0;
+}
+.icon-tile[data-tone='danger'] {
+  --tile-from: #ef6a5c;
+  --tile-to: #b93429;
+  --tile-glow: 185 52 41;
+}
+.icon-tile[data-tone='ok'] {
+  --tile-from: #3fbf7a;
+  --tile-to: #1a7a48;
+  --tile-glow: 26 122 72;
+}
+.icon-tile[data-tone='warn'] {
+  --tile-from: #f0b03c;
+  --tile-to: #b97a12;
+  --tile-glow: 143 94 12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon-tile {
+    transition:
+      transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+      box-shadow 0.35s ease;
+  }
+  .group:hover .icon-tile {
+    transform: translateY(-3px) rotate(-6deg);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -1px 0 rgb(0 0 0 / 0.08),
+      0 14px 24px -10px rgb(var(--tile-glow) / 0.85);
+  }
+  .group:active .icon-tile {
+    transform: scale(0.94);
+  }
+}

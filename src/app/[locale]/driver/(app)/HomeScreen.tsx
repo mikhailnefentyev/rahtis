@@ -5,6 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
+import { IconTile, type IconTileTone } from '@/components/ui/IconTile';
+import { FolderOpen, GasPump, GraduationCap, ListChecks, Microphone, Receipt, Siren, Sparkle, Wrench, type Icon } from '@/components/ui/icons';
 import type { DriverSpaceContext } from '@/lib/driverApp/space';
 import { acceptTaskAction } from '@/lib/driverApp/actions';
 import { useDriverMe, useDriverRefresh } from '@/lib/driverApp/query';
@@ -14,7 +16,6 @@ import { cn } from '@/lib/cn';
 import { useI18n } from '@/lib/i18n/provider';
 import { stopTitle, unitLabel } from '@/lib/orders/haul';
 import { addressWithCity } from '@/lib/orders/stopTime';
-import { GaugeIcon } from '../training/icons';
 import { DriverSkeleton } from '../DriverSkeleton';
 import { DeclineTask } from './DeclineTask';
 import { DriverInbox } from './DriverInbox';
@@ -104,10 +105,10 @@ export function HomeScreen() {
         href={`/${locale}/driver/assistant`}
         className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 text-[16px] text-ink-muted shadow-sm active:bg-line/40"
       >
-        <SparkIcon />
+        <Sparkle aria-hidden size={24} weight="duotone" className="shrink-0 text-attention" />
         <span className="min-w-0 flex-1 truncate">{t.driverApp.assistant.entry}</span>
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
-          <MicSmallIcon />
+          <Microphone aria-hidden size={20} weight="duotone" />
         </span>
       </Link>
 
@@ -116,23 +117,24 @@ export function HomeScreen() {
         {inspection.hasVehicle && (
           <QuickTile
             href={`/${locale}/driver/inspection`}
-            icon={<CheckIcon />}
+            icon={ListChecks}
+            tone="ok"
             label={t.defectDriver.inspection.entry}
             note={inspectedAt ? `${t.defectDriver.inspection.doneAt} ${f.time(inspectedAt)}` : t.defectDriver.inspection.notToday}
             attention={!inspectedAt && !!driver.shift}
           />
         )}
-        <QuickTile href={`/${locale}/driver/fuel`} icon={<FuelIcon />} label={t.fuelDriver.entry} />
+        <QuickTile href={`/${locale}/driver/fuel`} icon={GasPump} tone="hazard" label={t.fuelDriver.entry} />
         {/* Расходы (06.12.2026): стоянка, дорога, паром — с чеком, рядом с заправкой. */}
-        <QuickTile href={`/${locale}/driver/expense`} icon={<ReceiptIcon />} label={t.driverApp.expense.title} />
+        <QuickTile href={`/${locale}/driver/expense`} icon={Receipt} tone="accent" label={t.driverApp.expense.title} />
         {/* Дефект машины — у машины, одной кнопкой: перевозчик узнаёт сразу, а не на следующей смене. */}
-        <QuickTile href={`/${locale}/driver/defect`} icon={<WrenchIcon />} label={t.defectDriver.entry} />
+        <QuickTile href={`/${locale}/driver/defect`} icon={Wrench} tone="live" label={t.defectDriver.entry} />
         {/* Авария или «чуть не случилось» (06.12.2026): отчёт с фото — перевозчику и для страховой. */}
-        <QuickTile href={`/${locale}/driver/incident`} icon={<AlertIcon />} label={t.driverApp.incident.title} />
+        <QuickTile href={`/${locale}/driver/incident`} icon={Siren} tone="danger" label={t.driverApp.incident.title} />
         {/* Документы для проверки на дороге (06.12.2026): удостоверения, лицензия, страховка, машина, CMR. */}
-        <QuickTile href={`/${locale}/driver/documents`} icon={<FolderIcon />} label={t.driverApp.roadDocs.tile} />
+        <QuickTile href={`/${locale}/driver/documents`} icon={FolderOpen} tone="accent" label={t.driverApp.roadDocs.tile} />
         {/* Плиток чётное число — без осмотра; с ним тренажёр на всю ширину. */}
-        <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection.hasVehicle ? 'col-span-2' : undefined} />
+        <QuickTile href={`/${locale}/driver/training`} icon={GraduationCap} tone="attention" label={t.training.title} className={inspection.hasVehicle ? 'col-span-2' : undefined} />
       </div>
 
       <TaskTabs showDone={showDone} onChange={setShowDone} />
@@ -315,13 +317,16 @@ function SiteJobCard({ job }: { job: SiteState['jobs'][number] }) {
 function QuickTile({
   href,
   icon,
+  tone = 'accent',
   label,
   note,
   attention,
   className,
 }: {
   href: string;
-  icon: React.ReactNode;
+  icon: Icon;
+  /** Цвет плитки по смыслу действия (см. IconTile). */
+  tone?: IconTileTone;
   label: string;
   note?: string;
   attention?: boolean;
@@ -331,97 +336,17 @@ function QuickTile({
     <Link
       href={href}
       className={cn(
-        'flex min-h-20 flex-col items-start justify-between gap-2 rounded-card border bg-surface px-4 py-3',
+        'group flex min-h-20 flex-col items-start justify-between gap-2.5 rounded-card border bg-surface px-4 py-3 shadow-sm transition-colors active:bg-line/30',
         attention ? 'border-warn/60 bg-warn/5' : 'border-line',
         className,
       )}
     >
-      <span className={cn('flex size-10 items-center justify-center rounded-control', attention ? 'bg-warn/15 text-warn' : 'bg-accent-wash text-accent')}>{icon}</span>
+      {/* Цветная плитка (07.12.2026): действие находится глазами по цвету, не читая подпись. Ждёт внимания — жёлтая. */}
+      <IconTile icon={icon} tone={attention ? 'warn' : tone} size="sm" />
       <span className="flex flex-col gap-0.5">
         <span className="text-[16px] leading-tight font-semibold">{label}</span>
         {note && <span className={cn('text-[13px] leading-tight', attention ? 'font-semibold text-warn' : 'text-ink-muted')}>{note}</span>}
       </span>
     </Link>
-  );
-}
-
-/** Осмотр перед выездом: планшет с галочкой. */
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
-      <rect x="5" y="4" width="14" height="17" rx="2" />
-      <path d="M9 4.5V3h6v1.5" />
-      <path d="m9 13 2 2 4-4" />
-    </svg>
-  );
-}
-
-/** Дефект и обслуживание: гаечный ключ. */
-function WrenchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
-      <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8a2.8 2.8 0 0 1-4-4l8-8-1.3-1.3a4 4 0 0 0-5-5L13 5z" />
-    </svg>
-  );
-}
-
-/** Авария или опасный случай: треугольник с восклицательным знаком. */
-function AlertIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
-      <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9v4M12 17h.01" />
-    </svg>
-  );
-}
-
-/** Ассистент: искра. */
-function SparkIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6 shrink-0 text-accent">
-      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
-      <path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16Z" />
-    </svg>
-  );
-}
-
-function MicSmallIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-5">
-      <rect x="9" y="3" width="6" height="11" rx="3" />
-      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-    </svg>
-  );
-}
-
-/** Документы для проверки: папка. */
-function FolderIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-      <path d="M8 14h8" />
-    </svg>
-  );
-}
-
-/** Расходы: чек с зубчатым краем. */
-function ReceiptIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
-      <path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21V3Z" />
-      <path d="M9 8h6M9 12h6M9 16h3" />
-    </svg>
-  );
-}
-
-/** Заправка: колонка с пистолетом. */
-function FuelIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6">
-      <path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" />
-      <path d="M3 21h12" />
-      <path d="M7 8h4" />
-      <path d="M14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3" />
-    </svg>
   );
 }

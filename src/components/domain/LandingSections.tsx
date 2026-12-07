@@ -1,5 +1,21 @@
 import { blogPath } from '@/lib/blog/paths';
 import Image from 'next/image';
+import { IconTile } from '@/components/ui/IconTile';
+import {
+  ArrowCounterClockwise,
+  Buildings,
+  CalendarX,
+  FileText,
+  Handshake,
+  Package,
+  Path,
+  SealCheck,
+  SteeringWheel,
+  Timer,
+  Truck,
+  TruckTrailer,
+  Warning,
+} from '@/components/ui/icons';
 import { Registered } from '@/components/layout/Registered';
 import { ConsentSettingsLink } from '@/components/layout/AnalyticsConsent';
 import { SocialLinks } from '@/components/layout/SocialLinks';
@@ -201,9 +217,9 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
-            { eyebrow: l.helpCargo, title: l.helpCargoTitle, text: l.helpCargoText },
-            { eyebrow: l.helpTruck, title: l.helpTruckTitle, text: l.helpTruckText },
-            { eyebrow: l.helpDriver, title: l.helpDriverTitle, text: l.helpDriverText },
+            { eyebrow: l.helpCargo, title: l.helpCargoTitle, text: l.helpCargoText, icon: Package, tone: 'accent' as const },
+            { eyebrow: l.helpTruck, title: l.helpTruckTitle, text: l.helpTruckText, icon: Truck, tone: 'live' as const },
+            { eyebrow: l.helpDriver, title: l.helpDriverTitle, text: l.helpDriverText, icon: SteeringWheel, tone: 'attention' as const },
           ].map((card) => (
             /*
               * Кромка сверху и акцентный надзаголовок.
@@ -213,8 +229,10 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
               * только прочитав. Цвет здесь не украшение, а граница —
               * он говорит, где начинается следующая карточка.
               */
-            <Card key={card.title} className="border-t-2 border-t-accent">
+            <Card key={card.title} className="group border-t-2 border-t-accent">
               <CardBody>
+                {/* Плитка со значком (07.12.2026): у каждой карточки свой цвет — их различают с первого взгляда. */}
+                <IconTile icon={card.icon} tone={card.tone} className="mb-4" />
                 <p className="label-micro" data-accent>
                   {card.eyebrow}
                 </p>
@@ -246,23 +264,30 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
             {
+              icon: Buildings,
+              tone: 'accent' as const,
               eyebrow: l.shipperEyebrow,
               title: l.shipperTitle,
               lines: [l.shipper2, l.shipper3, l.shipper4, l.shipper5, l.shipper6, l.shipper7],
             },
             {
+              icon: TruckTrailer,
+              tone: 'live' as const,
               eyebrow: l.carrierEyebrow,
               title: l.carrierTitle,
               lines: [l.carrier2, l.carrier3, l.carrier4, l.carrier5, l.carrier6, l.carrier7],
             },
             {
+              icon: Handshake,
+              tone: 'hazard' as const,
               eyebrow: l.ownEyebrow,
               title: l.ownTitle,
               lines: [l.own1, l.own2, l.own3, l.own4, l.own5, l.own6],
             },
           ].map((role) => (
-            <Card key={role.title}>
+            <Card key={role.title} className="group">
               <CardBody className="flex flex-col gap-3.5 p-6">
+                <IconTile icon={role.icon} tone={role.tone} size="lg" className="mb-1" />
                 <p className="label-micro">{role.eyebrow}</p>
                 <h3 className="text-[20px] font-semibold tracking-tight">{role.title}</h3>
                 {/*
@@ -304,10 +329,10 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
           {/* Нумерация здесь не украшение: это настоящая последовательность. */}
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: '01', title: l.step1, text: l.step1Text },
-              { n: '02', title: l.step2, text: l.step2Text },
-              { n: '03', title: l.step3, text: l.step3Text },
-              { n: '04', title: l.step4, text: l.step4Text },
+              { n: '01', title: l.step1, text: l.step1Text, icon: SealCheck },
+              { n: '02', title: l.step2, text: l.step2Text, icon: Truck },
+              { n: '03', title: l.step3, text: l.step3Text, icon: Path },
+              { n: '04', title: l.step4, text: l.step4Text, icon: FileText },
             ].map((step) => (
               /*
                 * Номер был набран одиннадцатым кеглем и терялся среди
@@ -315,11 +340,15 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
                 * эта секция, поэтому номер стал размером с заголовок,
                 * а полоса слева повторяет его цветом.
                 */
-              <Card key={step.n} className="border-l-2 border-l-accent">
+              <Card key={step.n} className="group border-l-2 border-l-accent">
                 <CardBody>
-                  <Mono className="text-[26px] leading-none font-bold tracking-[0.02em] text-accent">
-                    {step.n}
-                  </Mono>
+                  {/* Номер остаётся главным; значок справа подсказывает, о чём шаг. */}
+                  <div className="flex items-center justify-between gap-3">
+                    <Mono className="text-[26px] leading-none font-bold tracking-[0.02em] text-accent">
+                      {step.n}
+                    </Mono>
+                    <IconTile icon={step.icon} size="sm" />
+                  </div>
                   <h3 className="mt-3 text-[18px] font-semibold">{step.title}</h3>
                   <p className="mt-1.5 text-[16px] text-ink-muted">{step.text}</p>
                 </CardBody>
@@ -339,14 +368,15 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
 
         <div className="mt-8 grid gap-3.5 md:grid-cols-2">
           {[
-            { when: l.fault1, then: l.fault1Text, tone: 'bg-warn' },
-            { when: l.fault2, then: l.fault2Text, tone: 'bg-live' },
-            { when: l.fault3, then: l.fault3Text, tone: 'bg-danger' },
-            { when: l.fault4, then: l.fault4Text, tone: 'bg-ok' },
+            { when: l.fault1, then: l.fault1Text, tone: 'warn' as const, icon: Timer },
+            { when: l.fault2, then: l.fault2Text, tone: 'live' as const, icon: CalendarX },
+            { when: l.fault3, then: l.fault3Text, tone: 'danger' as const, icon: Warning },
+            { when: l.fault4, then: l.fault4Text, tone: 'ok' as const, icon: ArrowCounterClockwise },
           ].map((fault) => (
-            <Card key={fault.when}>
-              <CardBody className="grid grid-cols-[3px_1fr] items-start gap-3.5">
-                <span className={`h-full rounded-[2px] ${fault.tone}`} aria-hidden />
+            <Card key={fault.when} className="group">
+              {/* Цветная полоска стала плиткой того же тона (07.12.2026): тон тот же, но сразу видно, какой это сбой. */}
+              <CardBody className="grid grid-cols-[40px_1fr] items-start gap-4">
+                <IconTile icon={fault.icon} tone={fault.tone} size="sm" />
                 <span>
                   {/*
                     * Четырнадцать, как во всех двухколоночных секциях.

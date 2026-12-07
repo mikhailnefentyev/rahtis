@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Bug, GraduationCap, IdentificationCard, Lightbulb, ShieldCheck, Translate } from '@/components/ui/icons';
 
 /**
  * Строка меню профиля: значок, название, пояснение и «›» — как у Bolt и
@@ -68,51 +69,14 @@ function Chevron() {
   );
 }
 
-const svg = {
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  className: 'size-5',
-};
+/* Значки строк — Phosphor двутоном (07.12.2026): живее контура, но в один цвет с кружком. */
+const glyph = { size: 22, weight: 'duotone' as const };
 
 export const Icons = {
-  language: (
-    <svg {...svg}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5Z" />
-    </svg>
-  ),
-  card: (
-    <svg {...svg}>
-      <rect x="3.5" y="6" width="17" height="12" rx="2" />
-      <circle cx="9" cy="11" r="1.75" />
-      <path d="M6.5 15.5c.5-1.3 1.4-2 2.5-2s2 .7 2.5 2M14 10h3.5M14 13h3.5" />
-    </svg>
-  ),
-  training: (
-    <svg {...svg}>
-      <path d="M3 9 12 4.5 21 9l-9 4.5L3 9Z" />
-      <path d="M7 11v4.5c1.3 1.3 3 2 5 2s3.7-.7 5-2V11M21 9v5" />
-    </svg>
-  ),
-  privacy: (
-    <svg {...svg}>
-      <path d="M12 3.5 5 6.5v5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9v-5l-7-3Z" />
-      <path d="m9.5 12 1.8 1.8 3.4-3.6" />
-    </svg>
-  ),
-  bug: (
-    <svg {...svg}>
-      <path d="M12 8.5v.01M12 11.5v4" strokeWidth={2} />
-      <circle cx="12" cy="12" r="8.5" />
-    </svg>
-  ),
-  idea: (
-    <svg {...svg}>
-      <path d="M9 17.5h6M10 20.5h4M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.7.5 1.3 1.4 1.3 2.3v.3h4v-.3c0-.9.6-1.8 1.3-2.3A5.5 5.5 0 0 0 12 3.5Z" />
-    </svg>
-  ),
+  language: <Translate {...glyph} />,
+  card: <IdentificationCard {...glyph} />,
+  training: <GraduationCap {...glyph} />,
+  privacy: <ShieldCheck {...glyph} />,
+  bug: <Bug {...glyph} />,
+  idea: <Lightbulb {...glyph} />,
 };

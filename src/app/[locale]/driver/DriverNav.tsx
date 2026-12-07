@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ChatsCircle, ClipboardText, MapTrifold, UserCircle, Wallet } from '@/components/ui/icons';
 import { cn } from '@/lib/cn';
 import { useDriverMe } from '@/lib/driverApp/query';
 import { useI18n } from '@/lib/i18n/provider';
@@ -40,7 +41,7 @@ export function DriverNav() {
     {
       href: base,
       label: t.driverApp.nav.tasks,
-      icon: TasksIcon,
+      icon: ClipboardText,
       active:
         pathname === base ||
         pathname.startsWith(`${base}/task`) ||
@@ -53,16 +54,16 @@ export function DriverNav() {
         pathname.startsWith(`${base}/defect`) ||
         pathname.startsWith(`${base}/inspection`),
     },
-    { href: `${base}/earnings`, label: t.driverApp.nav.earnings, icon: EarningsIcon, active: pathname.startsWith(`${base}/earnings`) },
-    { href: `${base}/map`, label: t.driverApp.nav.map, icon: MapIcon, active: pathname.startsWith(`${base}/map`) },
+    { href: `${base}/earnings`, label: t.driverApp.nav.earnings, icon: Wallet,active: pathname.startsWith(`${base}/earnings`) },
+    { href: `${base}/map`, label: t.driverApp.nav.map, icon: MapTrifold,active: pathname.startsWith(`${base}/map`) },
     {
       href: `${base}/inbox`,
       label: t.driverApp.nav.inbox,
-      icon: InboxIcon,
+      icon: ChatsCircle,
       active: pathname.startsWith(`${base}/inbox`),
       badge: unread,
     },
-    { href: `${base}/profile`, label: t.driverApp.nav.profile, icon: ProfileIcon, active: pathname.startsWith(`${base}/profile`) },
+    { href: `${base}/profile`, label: t.driverApp.nav.profile, icon: UserCircle,active: pathname.startsWith(`${base}/profile`) },
   ];
 
   return (
@@ -107,7 +108,20 @@ export function DriverNav() {
                 )}
               />
               <span className="relative flex h-7 items-center justify-center">
-                <Icon />
+                {/*
+                  * Значки Phosphor (07.12.2026): контур у остальных пунктов,
+                  * заливка у выбранного — как вкладки iOS, Bolt и Revolut;
+                  * выбранный пункт видно и без цвета. Лёгкий «пружинный»
+                  * подскок при выборе — отклик на нажатие.
+                  */}
+                <Icon
+                  aria-hidden
+                  weight={active ? 'fill' : 'regular'}
+                  className={cn(
+                    'size-[26px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.3,1.6,0.5,1)]',
+                    active && 'scale-110',
+                  )}
+                />
                 {badge ? (
                   <span className="absolute -top-1.5 left-[calc(50%+6px)] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-sm bg-danger px-1 font-mono text-[11px] leading-none font-semibold text-white ring-2 ring-night">
                     {badge > 99 ? '99+' : badge}
@@ -154,67 +168,4 @@ function useTyping(): boolean {
   }, []);
 
   return typing;
-}
-
-/* Значки: встроенный SVG, штрих 1,75 px — строже, чем 2 px. Скрыты от чтения с экрана — рядом подпись. */
-const base = {
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  'aria-hidden': true,
-  className: 'size-6',
-};
-
-/** Задания: планшет со списком. */
-function TasksIcon() {
-  return (
-    <svg {...base}>
-      <rect x="5" y="4" width="14" height="17" rx="2" />
-      <path d="M9 4.5V3h6v1.5" />
-      <path d="M9 10h6M9 14h6M9 18h3" />
-    </svg>
-  );
-}
-
-/** Заработок: кошелёк. */
-function EarningsIcon() {
-  return (
-    <svg {...base}>
-      <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" />
-      <rect x="4" y="8" width="16" height="11" rx="2" />
-      <path d="M16 13.5h.01" strokeWidth={3} />
-    </svg>
-  );
-}
-
-/** Карта: метка места. */
-function MapIcon() {
-  return (
-    <svg {...base}>
-      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  );
-}
-
-/** Сообщения: облачко. */
-function InboxIcon() {
-  return (
-    <svg {...base}>
-      <path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1.2-4.2A7.5 7.5 0 1 1 20 12.5Z" />
-    </svg>
-  );
-}
-
-/** Профиль: человек. */
-function ProfileIcon() {
-  return (
-    <svg {...base}>
-      <circle cx="12" cy="8" r="3.5" />
-      <path d="M5 20a7 7 0 0 1 14 0" />
-    </svg>
-  );
 }

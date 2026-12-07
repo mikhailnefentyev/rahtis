@@ -36,7 +36,8 @@ export function SideNav({ groups, home }: { groups: NavGroup[]; home: string }) 
               const on = active(item.href);
               return (
                 <Link key={item.href} href={item.href} aria-current={on ? 'page' : undefined} className="cab-nav__link">
-                  <NavIcon name={item.icon} />
+                  {/* Выбранный раздел — заливкой, как вкладки в iOS: видно и без цвета. */}
+                  <NavIcon name={item.icon} weight={on ? 'fill' : 'duotone'} />
                   <span className="truncate">{item.label}</span>
                   {item.count ? <span className="cab-nav__count">{item.count > 99 ? '99+' : item.count}</span> : null}
                 </Link>
@@ -91,7 +92,7 @@ export function TabBar({
             aria-current={active(item.href) ? 'page' : undefined}
             className="cab-tabbar__link"
           >
-            <NavIcon name={item.icon} className="size-5" />
+            <NavIcon name={item.icon} className="size-[22px]" weight={active(item.href) ? 'fill' : 'regular'} />
             <span>{item.short ?? item.label}</span>
             {item.count ? <span className="cab-tabbar__dot" aria-hidden /> : null}
           </Link>
@@ -103,7 +104,7 @@ export function TabBar({
           aria-current={!inPrimary ? 'page' : undefined}
           onClick={() => setOpen(true)}
         >
-          <NavIcon name="menu" className="size-5" />
+          <NavIcon name="menu" className="size-[22px]" weight={open || !inPrimary ? 'bold' : 'regular'} />
           <span>{menuLabel}</span>
         </button>
       </nav>
