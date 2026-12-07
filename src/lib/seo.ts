@@ -125,6 +125,8 @@ export const SOCIAL_PROFILES = [
   { name: 'Facebook', url: 'https://www.facebook.com/rahtiseu' },
   { name: 'Reddit', url: 'https://www.reddit.com/user/RAHTIS/' },
   { name: 'TikTok', url: 'https://www.tiktok.com/@rahtis.eu' },
+  /* Канал с роликами RAHTIS (владелец, 07.12.2026). */
+  { name: 'YouTube', url: 'https://www.youtube.com/@RAHTISeu' },
 ] as const;
 
 /**
