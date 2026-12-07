@@ -1,16 +1,22 @@
+'use client';
+
 import Link from 'next/link';
 import { ackRouteChangesAction } from '@/lib/driverApp/actions';
-import { getDriverI18n } from '@/lib/driverApp/i18n';
-import type { Locale } from '@/lib/i18n';
-import { loadDriverInbox } from '@/lib/inbox/driver';
+import { useDriverRefresh } from '@/lib/driverApp/query';
+import type { InboxItem } from '@/lib/inbox/rank';
+import { useI18n } from '@/lib/i18n/provider';
 
 /**
  * «Требует действия» водителя (6.11.2026): только то, чего нет на
  * карточках заданий, — правки маршрута без «Nähty» и смена, оставшаяся
  * открытой со вчерашнего дня. Кнопки крупные, под палец.
+ *
+ * Пункты собирает сервер (loadDriverInbox в /api/driver/home), рисует
+ * телефон — во вкладке «Рейсы» (07.12.2026).
  */
-export async function DriverInbox({ locale }: { locale: Locale }) {
-  const [{ items }, { t, f }] = await Promise.all([loadDriverInbox(locale), getDriverI18n(locale)]);
+export function DriverInbox({ items }: { items: InboxItem[] }) {
+  const { t, f, locale } = useI18n();
+  const refresh = useDriverRefresh();
   if (items.length === 0) return null;
   const d = t.driverApp;
 
@@ -35,7 +41,12 @@ export async function DriverInbox({ locale }: { locale: Locale }) {
                   >
                     {d.open}
                   </Link>
-                  <form action={ackRouteChangesAction}>
+                  <form
+                    action={async (formData) => {
+                      await ackRouteChangesAction(formData);
+                      refresh();
+                    }}
+                  >
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="order_id" value={item.op.orderId} />
                     <button type="submit" className="h-12 w-full rounded-control bg-accent text-[16px] font-semibold text-accent-ink">

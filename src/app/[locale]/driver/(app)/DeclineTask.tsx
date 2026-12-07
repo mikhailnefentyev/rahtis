@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useDriverRefresh } from '@/lib/driverApp/query';
 import { declineTaskAction } from '@/lib/driverApp/actions';
 
 /**
@@ -22,6 +23,7 @@ export function DeclineTask({
   labels: { decline: string; confirm: string; yes: string };
 }) {
   const [asking, setAsking] = useState(false);
+  const refresh = useDriverRefresh();
 
   if (!asking) {
     return (
@@ -36,7 +38,13 @@ export function DeclineTask({
   }
 
   return (
-    <form action={declineTaskAction} className="flex flex-col gap-2 rounded-control border border-danger/40 p-3">
+    <form
+      action={async (formData) => {
+        await declineTaskAction(formData);
+        /* Рейс уходит из вкладки сразу, не дожидаясь следующего обновления (07.12.2026). */
+        refresh();
+      }}
+      className="flex flex-col gap-2 rounded-control border border-danger/40 p-3">
       <p className="text-[15px] text-ink">{labels.confirm}</p>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="order_id" value={orderId} />

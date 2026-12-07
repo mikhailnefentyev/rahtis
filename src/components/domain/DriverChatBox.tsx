@@ -25,6 +25,7 @@ export function DriverChatBox({
   variant,
   className,
   onRead,
+  active = true,
 }: {
   driverId: string | null;
   lang: string;
@@ -32,6 +33,12 @@ export function DriverChatBox({
   className?: string;
   /** Кабинет: после чтения обновить счётчики в списке. */
   onRead?: () => void;
+  /**
+   * Видна ли переписка (07.12.2026): вкладка «Сообщения» приложения
+   * водителя остаётся в памяти скрытой. Скрытая не опрашивает сервер — и
+   * не отмечает прочитанным то, чего водитель не видел.
+   */
+  active?: boolean;
 }) {
   const { t, f } = useI18n();
   const c = t.driverApp;
@@ -55,17 +62,18 @@ export function DriverChatBox({
   }, [driverId, lang, onRead]);
 
   useEffect(() => {
-    let active = true;
+    if (!active) return;
+    let alive = true;
     const tick = () => {
-      if (active) void load();
+      if (alive) void load();
     };
     tick();
     const timer = setInterval(tick, POLL_MS);
     return () => {
-      active = false;
+      alive = false;
       clearInterval(timer);
     };
-  }, [load]);
+  }, [active, load]);
 
   /* Новое сообщение — список прокручивается вниз; чтение старых не дёргается. */
   useEffect(() => {

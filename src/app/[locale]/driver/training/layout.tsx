@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn';
 import { getDriverI18n } from '@/lib/driverApp/i18n';
 import { getDriver } from '@/lib/driverApp/session';
 import { isLocale } from '@/lib/i18n';
+import { DriverQueryProvider } from '@/lib/driverApp/query';
 import { DriverNav } from '../DriverNav';
 import { ScrollArea } from '../ScrollArea';
 
@@ -50,9 +51,12 @@ export default async function TrainingLayout({
   if (!driver) return body;
 
   return (
-    <div className="flex h-dvh flex-col">
-      <ScrollArea>{body}</ScrollArea>
-      <DriverNav unread={driver.unread} />
-    </div>
+    /* Меню берёт счётчик сообщений из данных в телефоне (query.tsx) — тот же источник, что у вкладок. */
+    <DriverQueryProvider driverId={driver.id} me={driver}>
+      <div className="flex h-dvh flex-col">
+        <ScrollArea>{body}</ScrollArea>
+        <DriverNav />
+      </div>
+    </DriverQueryProvider>
   );
 }

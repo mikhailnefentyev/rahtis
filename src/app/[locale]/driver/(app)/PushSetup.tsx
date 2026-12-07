@@ -118,6 +118,30 @@ async function nativeState(platform: 'ios' | 'android', locale: string): Promise
   return 'on';
 }
 
+/*
+ * Блок стоит сразу на нескольких экранах (вкладки «Рейсы» и «Профиль»
+ * держатся в памяти, 07.12.2026): одновременные сверки при открытии идут
+ * одним запросом. Иначе две копии могли бы гасить и выпускать токен
+ * Firebase наперегонки.
+ */
+const PUSH_STATE_EVENT = 'rahtis-push-state';
+
+let nativeCheck: Promise<State> | null = null;
+function nativeStateOnce(platform: 'ios' | 'android', locale: string): Promise<State> {
+  nativeCheck ??= nativeState(platform, locale).finally(() => {
+    nativeCheck = null;
+  });
+  return nativeCheck;
+}
+
+let webSync: Promise<boolean> | null = null;
+function syncSubscriptionOnce(subscription: PushSubscription, locale: string): Promise<boolean> {
+  webSync ??= syncSubscription(subscription, locale).finally(() => {
+    webSync = null;
+  });
+  return webSync;
+}
+
 /**
  * Включить push-уведомления на этом телефоне.
  *
@@ -140,7 +164,7 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
     (async () => {
       const platform = nativePlatform();
       if (platform) {
-        const next = await nativeState(platform, locale);
+        const next = await nativeStateOnce(platform, locale);
         if (active) setState(next);
         return;
       }
@@ -152,7 +176,7 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
       else {
         const registration = await navigator.serviceWorker.getRegistration();
         const subscription = await registration?.pushManager.getSubscription();
-        next = subscription && (await syncSubscription(subscription, locale)) ? 'on' : 'off';
+        next = subscription && (await syncSubscriptionOnce(subscription, locale)) ? 'on' : 'off';
       }
       if (active) setState(next);
     })().catch(() => active && setState('unsupported'));
@@ -161,6 +185,18 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
     };
   }, [locale]);
 
+  /* Включили или выключили в другой копии блока (другая вкладка в памяти) — показываем то же. */
+  useEffect(() => {
+    const onChange = (event: Event) => setState((event as CustomEvent<State>).detail);
+    window.addEventListener(PUSH_STATE_EVENT, onChange);
+    return () => window.removeEventListener(PUSH_STATE_EVENT, onChange);
+  }, []);
+
+  function announce(next: State) {
+    setState(next);
+    window.dispatchEvent(new CustomEvent<State>(PUSH_STATE_EVENT, { detail: next }));
+  }
+
   async function enable() {
     setBusy(true);
     const platform = nativePlatform();
@@ -168,15 +204,15 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
       try {
         const { receive } = await FirebaseMessaging.requestPermissions();
         if (receive !== 'granted') {
-          setState(receive === 'denied' ? 'denied' : 'off');
+          announce(receive === 'denied' ? 'denied' : 'off');
           return;
         }
         await ensureAndroidChannel(t.driverApp.pushTitle);
         const ok = await registerNativeToken(platform, locale);
         if (ok) syncedAt = Date.now();
-        setState(ok ? 'on' : 'off');
+        announce(ok ? 'on' : 'off');
       } catch {
-        setState('off');
+        announce('off');
       } finally {
         setBusy(false);
       }
@@ -185,7 +221,7 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        setState(permission === 'denied' ? 'denied' : 'off');
+        announce(permission === 'denied' ? 'denied' : 'off');
         return;
       }
 
@@ -202,9 +238,9 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
       if (ok) syncedAt = Date.now();
       /* Сервер не сохранил — подписка в браузере снимается, иначе при следующем открытии экран сказал бы «включены». */
       else await subscription.unsubscribe().catch(() => {});
-      setState(ok ? 'on' : 'off');
+      announce(ok ? 'on' : 'off');
     } catch {
-      setState('off');
+      announce('off');
     } finally {
       setBusy(false);
     }
@@ -223,7 +259,7 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
         await FirebaseMessaging.deleteToken().catch(() => {});
         rememberNativeToken(null);
         syncedAt = 0;
-        setState('off');
+        announce('off');
       } finally {
         setBusy(false);
       }
@@ -239,7 +275,7 @@ export function PushSetup({ compact = false, onlyWhenOn = false }: { compact?: b
         await subscription.unsubscribe();
       }
       syncedAt = 0;
-      setState('off');
+      announce('off');
     } finally {
       setBusy(false);
     }

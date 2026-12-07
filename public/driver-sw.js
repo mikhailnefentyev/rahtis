@@ -185,14 +185,21 @@ self.addEventListener('push', (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(data.title || 'RAHTIS', {
-      body: data.body || '',
-      icon: '/app-icon-192.png',
-      badge: '/icon.png',
-      tag: data.tag,
-      renotify: Boolean(data.tag),
-      data: { url: data.url || '/driver' },
-    }),
+    Promise.all([
+      self.registration.showNotification(data.title || 'RAHTIS', {
+        body: data.body || '',
+        icon: '/app-icon-192.png',
+        badge: '/icon.png',
+        tag: data.tag,
+        renotify: Boolean(data.tag),
+        data: { url: data.url || '/driver' },
+      }),
+      /* Открытое приложение обновляет данные вкладок сразу (07.12.2026, LiveUpdates). */
+      self.clients
+        .matchAll({ type: 'window' })
+        .then((windows) => windows.forEach((client) => client.postMessage({ type: 'rahtis-push' })))
+        .catch(() => {}),
+    ]),
   );
 });
 

@@ -3,6 +3,7 @@
 import { useRef, useTransition } from 'react';
 import { Select } from '@/components/ui';
 import { setDriverLanguageAction } from '@/lib/driverApp/actions';
+import { useDriverRefresh } from '@/lib/driverApp/query';
 import { DRIVER_LOCALES, DRIVER_LOCALE_NAMES } from '@/lib/i18n/driver';
 import { useI18n } from '@/lib/i18n/provider';
 
@@ -18,6 +19,7 @@ export function LanguagePicker({ current }: { current: string | null }) {
   const { t, locale } = useI18n();
   const form = useRef<HTMLFormElement>(null);
   const [pending, start] = useTransition();
+  const refresh = useDriverRefresh();
 
   return (
     <form ref={form} action={setDriverLanguageAction} className="flex items-center gap-2">
@@ -27,7 +29,14 @@ export function LanguagePicker({ current }: { current: string | null }) {
         defaultValue={current ?? ''}
         disabled={pending}
         aria-label={t.driverApp.language}
-        onChange={() => start(() => form.current?.requestSubmit())}
+        /* Новый язык — новый словарь с сервера и заново собранные данные вкладок. */
+        onChange={() =>
+          start(async () => {
+            if (!form.current) return;
+            await setDriverLanguageAction(new FormData(form.current));
+            refresh();
+          })
+        }
         /* 16 px: мельче — iPhone увеличивает страницу при нажатии, и нижнее меню уезжает. */
         className="h-11 w-44 text-[16px]"
       >

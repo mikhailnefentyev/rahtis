@@ -37,6 +37,8 @@ interface FirebaseMessagingPlugin {
   deleteToken(): Promise<void>;
   createChannel(channel: { id: string; name: string; importance?: 1 | 2 | 3 | 4 | 5; sound?: string }): Promise<void>;
   addListener(event: 'tokenReceived', listener: (event: { token: string }) => void): Promise<PluginListenerHandle>;
+  /* Push пришёл, пока приложение открыто: вкладки обновляют данные (07.12.2026). */
+  addListener(event: 'notificationReceived', listener: (event: { notification: Notification }) => void): Promise<PluginListenerHandle>;
   addListener(
     event: 'notificationActionPerformed',
     listener: (event: { actionId: string; notification: Notification }) => void,

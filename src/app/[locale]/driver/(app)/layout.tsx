@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation';
 import { FlashNotice } from '@/components/layout/FlashNotice';
+import { DriverQueryProvider } from '@/lib/driverApp/query';
 import { getDriver } from '@/lib/driverApp/session';
 import { isLocale } from '@/lib/i18n';
 import { DriverNav } from '../DriverNav';
 import { NotLinked } from '../NotLinked';
-import { ScrollArea } from '../ScrollArea';
+import { DriverTabs } from '../DriverTabs';
+import { LiveUpdates } from '../LiveUpdates';
 import { OutboxBanner, OutboxProvider } from '../OutboxProvider';
 import { NextStopSync } from '../NextStopSync';
 
@@ -29,23 +31,31 @@ export default async function DriverAppLayout({
   if (!driver) return <NotLinked locale={locale} />;
 
   return (
-    <OutboxProvider driverId={driver.id}>
-      {/* Следующая точка рейса на экране блокировки телефона (этап 7; только в приложении из магазинов). */}
-      <NextStopSync locale={locale} />
-      {/*
-        * Экран по высоте телефона: прокручивается середина, меню — нижняя
-        * строка. См. ScrollArea: на iPhone закреплённое меню уезжало.
-        */}
-      <div className="flex h-dvh flex-col">
-        <ScrollArea>
-          <div className="mx-auto w-full max-w-lg px-4 pt-[max(env(safe-area-inset-top),16px)] pb-6">
-            <OutboxBanner />
-            <FlashNotice />
+    /* Данные вкладок — в телефоне, с фоновым обновлением (07.12.2026, query.tsx). */
+    <DriverQueryProvider driverId={driver.id} me={driver}>
+      <OutboxProvider driverId={driver.id}>
+        <LiveUpdates />
+        {/* Следующая точка рейса на экране блокировки телефона (этап 7; только в приложении из магазинов). */}
+        <NextStopSync />
+        {/*
+          * Экран по высоте телефона: прокручивается середина, меню — нижняя
+          * строка. См. ScrollArea: на iPhone закреплённое меню уезжало.
+          * Вкладки рисуются в телефоне и переключаются сразу (DriverTabs).
+          */}
+        <div className="flex h-dvh flex-col">
+          <DriverTabs
+            banner={
+              <>
+                <OutboxBanner />
+                <FlashNotice />
+              </>
+            }
+          >
             {children}
-          </div>
-        </ScrollArea>
-        <DriverNav unread={driver.unread} />
-      </div>
-    </OutboxProvider>
+          </DriverTabs>
+          <DriverNav />
+        </div>
+      </OutboxProvider>
+    </DriverQueryProvider>
   );
 }

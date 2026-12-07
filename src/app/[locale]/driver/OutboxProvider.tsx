@@ -1,10 +1,10 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { applyDriverEventAction } from '@/lib/driverApp/actions';
 import { allEvents, deleteEvent, putEvent, type OutboxEvent, type OutboxKind } from '@/lib/driverApp/outbox';
 import { afterFailure, blobFits, reloadedRecently } from '@/lib/driverApp/outboxPolicy';
+import { useDriverRefresh } from '@/lib/driverApp/query';
 import { useI18n } from '@/lib/i18n/provider';
 
 type Outbox = {
@@ -126,7 +126,8 @@ export function useOutbox(): Outbox {
  */
 export function OutboxProvider({ driverId, children }: { driverId: string; children: React.ReactNode }) {
   const { locale } = useI18n();
-  const router = useRouter();
+  /* Отметки ушли — обновить и данные вкладок в телефоне, и серверную часть экрана (07.12.2026). */
+  const refresh = useDriverRefresh();
   const [pending, setPending] = useState<OutboxEvent[]>([]);
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
   const [sending, setSending] = useState(false);
@@ -226,8 +227,8 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
       window.location.reload();
       return;
     }
-    if (applied || signIn) router.refresh();
-  }, [driverId, locale, reload, router]);
+    if (applied || signIn) refresh();
+  }, [driverId, locale, reload, refresh]);
 
   const enqueue = useCallback(
     async (kind: OutboxKind, fields: Record<string, string>, blob?: Blob, id?: string) => {
@@ -270,10 +271,10 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
         }
         if (status === 'ok' || status === 'rejected') {
           if (status === 'rejected') setRejected((n) => n + 1);
-          router.refresh();
+          refresh();
           return true;
         }
-        if (status === 'signin') router.refresh();
+        if (status === 'signin') refresh();
         setProblem(true);
         return false;
       }
@@ -282,7 +283,7 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
       void flush();
       return true;
     },
-    [driverId, flush, locale, reload, router],
+    [driverId, flush, locale, reload, refresh],
   );
 
   useEffect(() => {

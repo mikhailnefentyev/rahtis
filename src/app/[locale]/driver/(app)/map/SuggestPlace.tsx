@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from 'react';
 import { cn } from '@/lib/cn';
+import { useDriverRefresh } from '@/lib/driverApp/query';
 import { useI18n } from '@/lib/i18n/provider';
 import { compressPhoto } from '@/lib/driverApp/photo';
 import { suggestPlaceAction, type SuggestResult } from '@/lib/driverApp/placesActions';
@@ -163,6 +164,7 @@ export function SuggestPlace({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [pending, start] = useTransition();
+  const refresh = useDriverRefresh();
 
   /* Точка с карты важнее GPS: водитель выбрал её сам. */
   const point = picked ?? gps ?? null;
@@ -235,6 +237,8 @@ export function SuggestPlace({
         setDone(true);
         setOpen(false);
         reset();
+        /* Своё предложение — сразу в списке «Мои предложения» (07.12.2026). */
+        refresh();
       } else setError(errorText(result));
     });
   };
@@ -439,6 +443,7 @@ export function CorrectionButton({ place }: { place: Place }) {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [pending, start] = useTransition();
+  const refresh = useDriverRefresh();
 
   if (done) {
     return <p className="col-span-2 rounded-control border border-ok/40 bg-ok/10 px-3 py-2.5 text-[15px] font-semibold text-ok">{s.thanks}</p>;
@@ -467,7 +472,10 @@ export function CorrectionButton({ place }: { place: Place }) {
         JSON.stringify({ price, price_text: price === 'PAID' ? priceText : '', adr, closed, comment }),
       );
       const result = await suggestPlaceAction(form);
-      if (result.ok) setDone(true);
+      if (result.ok) {
+        setDone(true);
+        refresh();
+      }
       else setError(result.error === 'invalid' ? s.correctEmpty : errorText(result));
     });
   };

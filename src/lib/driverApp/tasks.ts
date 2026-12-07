@@ -69,7 +69,5 @@ export const getDriverTasks = cache(async (): Promise<DriverTask[]> => {
   return (data ?? []) as unknown as DriverTask[];
 });
 
-/** Следующая непройденная точка — по ней строится главная кнопка задания. */
-export function nextStop(task: DriverTask): DriverStop | null {
-  return task.stops.find((s) => !s.completed_at) ?? null;
-}
+/* Следующая точка — в stops.ts: её считает и телефон (07.12.2026). */
+export { nextStop } from './stops';

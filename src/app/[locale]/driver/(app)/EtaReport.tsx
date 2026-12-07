@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { stopTimeZone } from '@/lib/country';
+import { useDriverRefresh } from '@/lib/driverApp/query';
 import { reportStopEtaAction, type DriverEtaState } from '@/lib/driverApp/actions';
 import { checkEta, etaFromTime, etaPlus, wallTime, ETA_STEPS_MIN } from '@/lib/driverApp/etaReport';
 import { useI18n } from '@/lib/i18n/provider';
@@ -39,6 +40,7 @@ export function EtaReport({
   current: EtaValue;
 }) {
   const { online, pending } = useOutbox();
+  const refresh = useDriverRefresh();
   /* Отметка прибытия или точки ещё в очереди — база пока считает следующей другую точку. */
   const marksQueued = pending.some((event) => event.kind === 'ARRIVE' || event.kind === 'COMPLETE');
 
@@ -47,7 +49,10 @@ export function EtaReport({
     form.set('locale', locale);
     form.set('stop_id', stopId);
     form.set('eta', etaAt);
-    return reportStopEtaAction(form);
+    const result = await reportStopEtaAction(form);
+    /* Время прибытия — сразу на карточке рейса во вкладке (07.12.2026). */
+    if (result.ok) refresh();
+    return result;
   }
 
   return (

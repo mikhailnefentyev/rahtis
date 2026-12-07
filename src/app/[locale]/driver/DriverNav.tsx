@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { useDriverMe } from '@/lib/driverApp/query';
 import { useI18n } from '@/lib/i18n/provider';
+import { plainClick, tabHref, tabOf, useDriverTabs } from './driverTabsNav';
 
 /**
  * Нижняя навигация приложения водителя.
@@ -23,11 +25,16 @@ import { useI18n } from '@/lib/i18n/provider';
  * отличается не только цветом — яркая линия сверху и белые значок с
  * подписью видны и на солнце, и тому, кто плохо различает цвета.
  */
-export function DriverNav({ unread }: { unread: number }) {
+export function DriverNav() {
   const { t, locale } = useI18n();
-  const pathname = usePathname();
+  const routePath = usePathname();
   const base = `/${locale}/driver`;
   const typing = useTyping();
+  /* Непрочитанные — из данных в телефоне: push и «прочитано» меняют значок сразу. */
+  const unread = useDriverMe()?.unread ?? 0;
+  /* Вкладка, нажатая только что, подсвечивается сразу, не дожидаясь сервера (07.12.2026). */
+  const tabs = useDriverTabs();
+  const pathname = tabs?.shown && tabOf(routePath, base) !== tabs.shown ? tabHref(base, tabs.shown) : routePath;
 
   const items = [
     {
@@ -79,6 +86,10 @@ export function DriverNav({ unread }: { unread: number }) {
           <li key={href} className="min-w-0 flex-1">
             <Link
               href={href}
+              onClick={(event) => {
+                if (!plainClick(event)) return;
+                if (tabs?.open(href)) event.preventDefault();
+              }}
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'relative flex h-[64px] flex-col items-center justify-center gap-1 transition-colors duration-150',

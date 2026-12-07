@@ -52,11 +52,14 @@ export function DriverCertificates({
   rows,
   today,
   variant,
+  onChange,
 }: {
   driverId: string;
   rows: CertificateRow[];
   today: string;
   variant: 'app' | 'cabinet';
+  /** Сохранили или удалили — приложение водителя обновляет свои данные (07.12.2026). */
+  onChange?: () => void;
 }) {
   const { t, f, locale } = useI18n();
   const texts = t.certificates;
@@ -65,7 +68,10 @@ export function DriverCertificates({
   const [state, action, pending] = useActionState<CertificateState, FormData>(
     async (previous, formData) => {
       const result = await saveCertificateAction(previous, formData);
-      if (result.done) setOpen(false);
+      if (result.done) {
+        setOpen(false);
+        onChange?.();
+      }
       return result;
     },
     { error: null, done: false },
@@ -110,7 +116,12 @@ export function DriverCertificates({
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
                     <Badge tone={s.tone}>{texts[s.key]}</Badge>
-                    <form action={deleteCertificateAction}>
+                    <form
+                      action={async (formData) => {
+                        await deleteCertificateAction(formData);
+                        onChange?.();
+                      }}
+                    >
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={row.id} />
                       <input type="hidden" name="driver_id" value={driverId} />

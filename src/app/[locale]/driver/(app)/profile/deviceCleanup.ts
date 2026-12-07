@@ -3,6 +3,7 @@
 import { nativePushUnsubscribeAction, pushUnsubscribeAction } from '@/lib/driverApp/actions';
 import { FirebaseMessaging, isNativeApp, rememberNativeToken, rememberedNativeToken } from '@/lib/driverApp/native';
 import { clearEvents } from '@/lib/driverApp/outbox';
+import { clearDriverData } from '@/lib/driverApp/query';
 
 /**
  * Чистка телефона перед выходом или удалением аккаунта.
@@ -46,6 +47,8 @@ export async function cleanupDevice() {
 
   try {
     await clearEvents();
+    /* Данные вкладок в телефоне (query.tsx): рейсы, сообщения, заработок. */
+    await clearDriverData();
     if ('caches' in window) {
       for (const key of await caches.keys()) await caches.delete(key);
     }

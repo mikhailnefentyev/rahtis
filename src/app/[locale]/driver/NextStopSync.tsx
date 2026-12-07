@@ -1,21 +1,28 @@
+'use client';
+
 import { stopTimeZone } from '@/lib/country';
 import { operationsInstant } from '@/lib/dates';
-import { getDriverI18n } from '@/lib/driverApp/i18n';
 import type { NextStopPayload } from '@/lib/driverApp/nextStop';
-import { getDriverTasks } from '@/lib/driverApp/tasks';
-import type { Locale } from '@/lib/i18n';
+import { useI18n } from '@/lib/i18n/provider';
 import { addressWithCity } from '@/lib/orders/stopTime';
 import { stopTitle } from '@/lib/orders/haul';
+import { useHomeData } from './(app)/homeData';
 import { NextStopNative } from './NextStopNative';
 
 /**
  * Следующая точка идущего рейса — для экрана блокировки (06.12.2026, этап 7).
  * Подписи готовятся здесь, на языке водителя: у виджета своих словарей нет.
- * Задания берутся тем же кэшированным запросом, что и у страниц.
+ *
+ * С 07.12.2026 — из данных вкладки «Рейсы» в телефоне, а не отдельным
+ * запросом сервера на каждом переходе. Пока данных нет (первый запуск,
+ * ещё грузится), карточку не трогаем: иначе она гасла бы на каждом запуске.
  */
-export async function NextStopSync({ locale }: { locale: Locale }) {
-  const [tasks, { t }] = await Promise.all([getDriverTasks(), getDriverI18n(locale)]);
-  const task = tasks.find((x) => x.status === 'IN_PROGRESS');
+export function NextStopSync() {
+  const { t } = useI18n();
+  const data = useHomeData();
+  if (!data) return null;
+
+  const task = data.tasks.find((x) => x.status === 'IN_PROGRESS');
   const index = task ? task.stops.findIndex((s) => !s.completed_at) : -1;
   if (!task || index < 0) return <NextStopNative payload={null} />;
 
