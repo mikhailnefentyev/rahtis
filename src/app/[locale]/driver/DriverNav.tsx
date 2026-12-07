@@ -86,6 +86,8 @@ export function DriverNav() {
           <li key={href} className="min-w-0 flex-1">
             <Link
               href={href}
+              /* Во вкладках экраны в телефоне — страницу с сервера заранее не грузим; в тренажёре (вкладок нет) — как обычная ссылка. */
+              prefetch={tabs ? false : undefined}
               onClick={(event) => {
                 if (!plainClick(event)) return;
                 if (tabs?.open(href)) event.preventDefault();

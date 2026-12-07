@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { TruckPhoto } from '@/components/domain/TruckPhoto';
 import type { DriverSpaceContext } from '@/lib/driverApp/space';
@@ -39,7 +40,9 @@ export function HomeScreen() {
   const { t, f, locale } = useI18n();
   const driver = useDriverMe();
   const data = useHomeData();
-  const showDone = useSearchParams().get('tab') === 'done';
+  /* ?tab=done — только с какой половины начать; дальше переключение в телефоне, адрес не меняется (смену адреса Next грузит с сервера). */
+  const asked = useSearchParams().get('tab') === 'done';
+  const [showDone, setShowDone] = useState(asked);
 
   if (!driver || !data) return <DriverSkeleton />;
 
@@ -132,7 +135,7 @@ export function HomeScreen() {
         <QuickTile href={`/${locale}/driver/training`} icon={<GaugeIcon />} label={t.training.title} className={inspection.hasVehicle ? 'col-span-2' : undefined} />
       </div>
 
-      <TaskTabs showDone={showDone} />
+      <TaskTabs showDone={showDone} onChange={setShowDone} />
 
       {visible.length === 0 && siteJobs.length === 0 ? (
         <p className="py-12 text-center text-[17px] text-ink-muted">{t.driverApp.noTasks}</p>

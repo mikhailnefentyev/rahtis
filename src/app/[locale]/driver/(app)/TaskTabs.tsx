@@ -8,12 +8,11 @@ import { useI18n } from '@/lib/i18n/provider';
  * (15.11.2026: капсулы читались игрушечно). Цель — во всю ширину половины
  * и 48 px высотой, под палец в перчатке.
  *
- * Переключение — в телефоне, без сервера (07.12.2026): адрес меняется
- * (?tab=done), и экран «Рейсы» читает его через useSearchParams.
+ * Переключение — в телефоне (07.12.2026): адрес не меняется, иначе Next
+ * загружал бы страницу с сервера, а без сети перезагружал приложение.
  */
-export function TaskTabs({ showDone }: { showDone: boolean }) {
-  const { t, locale } = useI18n();
-  const base = `/${locale}/driver`;
+export function TaskTabs({ showDone, onChange }: { showDone: boolean; onChange: (done: boolean) => void }) {
+  const { t } = useI18n();
 
   const tab = (active: boolean) =>
     cn(
@@ -21,20 +20,14 @@ export function TaskTabs({ showDone }: { showDone: boolean }) {
       active ? 'border-accent font-semibold text-ink' : 'border-transparent font-medium text-ink-muted',
     );
 
-  const go = (done: boolean) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    window.history.replaceState(null, '', done ? `${base}?tab=done` : base);
-  };
-
   return (
-    <div className="flex border-b border-line">
-      <a href={base} onClick={go(false)} className={tab(!showDone)} aria-current={!showDone ? 'page' : undefined}>
+    <div role="tablist" className="flex border-b border-line">
+      <button type="button" role="tab" aria-selected={!showDone} onClick={() => onChange(false)} className={tab(!showDone)}>
         {t.driverApp.tabActive}
-      </a>
-      <a href={`${base}?tab=done`} onClick={go(true)} className={tab(showDone)} aria-current={showDone ? 'page' : undefined}>
+      </button>
+      <button type="button" role="tab" aria-selected={showDone} onClick={() => onChange(true)} className={tab(showDone)}>
         {t.driverApp.tabDone}
-      </a>
+      </button>
     </div>
   );
 }

@@ -161,7 +161,18 @@ export function DriverQueryProvider({
   return (
     <PersistQueryClientProvider
       client={client}
-      persistOptions={{ persister, maxAge: MAX_AGE, buster: BUSTER }}
+      persistOptions={{
+        persister,
+        maxAge: MAX_AGE,
+        buster: BUSTER,
+        /*
+         * Сохраняется всё, у чего есть данные, — и после неудачного
+         * обновления. По умолчанию библиотека хранит только удачные: без связи
+         * фоновые обновления падали, и сохранённое стиралось как раз тогда,
+         * когда нужно (проверено 07.12.2026).
+         */
+        dehydrateOptions: { shouldDehydrateQuery: (query) => query.state.data !== undefined },
+      }}
     >
       {children}
     </PersistQueryClientProvider>

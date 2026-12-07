@@ -50,10 +50,11 @@ export default async function DriverAppLayout({
                 <FlashNotice />
               </>
             }
+            /* Меню — внутри вкладок: нажатие переключает их само, без перехода Next. */
+            nav={<DriverNav />}
           >
             {children}
           </DriverTabs>
-          <DriverNav />
         </div>
       </OutboxProvider>
     </DriverQueryProvider>

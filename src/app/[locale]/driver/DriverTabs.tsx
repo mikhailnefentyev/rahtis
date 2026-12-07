@@ -11,7 +11,16 @@ import { HomeScreen } from './(app)/HomeScreen';
 import { InboxScreen } from './(app)/inbox/InboxScreen';
 import { MapScreen } from './(app)/map/MapScreen';
 import { ProfileScreen } from './(app)/profile/ProfileScreen';
-import { TabActiveContext, TabsContext, tabOf, type TabId, type Tabs } from './driverTabsNav';
+import {
+  hashTab,
+  pushTabUrl,
+  TabActiveContext,
+  TabsContext,
+  tabOf,
+  useLocationHash,
+  type TabId,
+  type Tabs,
+} from './driverTabsNav';
 import { ScrollArea } from './ScrollArea';
 
 /**
@@ -24,10 +33,10 @@ import { ScrollArea } from './ScrollArea';
  * прокруткой, как в приложениях DFDS и Logiapp.
  *
  * Адреса те же (/fi/driver/inbox…): push, ссылки и «назад» работают как
- * раньше. Между вкладками адрес меняется без сервера (history.pushState —
- * Next подхватывает его в usePathname). С внутреннего экрана (рейс,
- * заправка) на вкладку — обычный переход Next, но вкладка показывается
- * сразу, не дожидаясь ответа: страница вкладки на сервере пустая.
+ * раньше. Между вкладками меняется только метка после # (#profile) — без
+ * сервера и без сети. С внутреннего экрана (рейс, заправка) на вкладку —
+ * обычный переход Next, но вкладка показывается сразу, не дожидаясь ответа:
+ * страница вкладки на сервере пустая.
  *
  * Внутренние экраны (рейс, заправка, политика…) — с сервера, как раньше
  * (children).
@@ -50,13 +59,26 @@ const DATA: Record<TabId, readonly string[]> = {
   profile: driverKeys.profile,
 };
 
-export function DriverTabs({ banner, children }: { banner: React.ReactNode; children: React.ReactNode }) {
+export function DriverTabs({
+  banner,
+  nav,
+  children,
+}: {
+  banner: React.ReactNode;
+  /** Нижнее меню: внутри, чтобы его нажатия шли сюда (useDriverTabs), а не обычным переходом Next. */
+  nav: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const { locale } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const base = `/${locale}/driver`;
 
-  const routeTab = tabOf(pathname, base);
+  /* Вкладка пути (/fi/driver/inbox), а поверх неё — метка #profile, если она поставлена на этом же пути. */
+  const pathTab = tabOf(pathname, base);
+  const location = useLocationHash();
+  const marked = location && location.path === pathname ? hashTab(location.hash) : null;
+  const routeTab = pathTab ? (marked ?? pathTab) : null;
   /* Нажатие на вкладку с внутреннего экрана: показываем сразу, адрес догонит. */
   const [pending, setPending] = useState<TabId | null>(null);
   /* Адрес сменился — нажатие исполнено (или водитель ушёл в другое место): ждать больше нечего. */
@@ -82,8 +104,9 @@ export function DriverTabs({ banner, children }: { banner: React.ReactNode; chil
   const client = useQueryClient();
   useEffect(() => {
     if (!shown) return;
-    void client.refetchQueries({ queryKey: DATA[shown], stale: true, type: 'active' });
-    void client.refetchQueries({ queryKey: driverKeys.me, stale: true, type: 'active' });
+    /* cancelRefetch: false — запрос, уже идущий при первом открытии, не обрывается и не повторяется. */
+    void client.refetchQueries({ queryKey: DATA[shown], stale: true, type: 'active' }, { cancelRefetch: false });
+    void client.refetchQueries({ queryKey: driverKeys.me, stale: true, type: 'active' }, { cancelRefetch: false });
   }, [client, shown]);
 
   const open = useCallback(
@@ -94,23 +117,24 @@ export function DriverTabs({ banner, children }: { banner: React.ReactNode; chil
       /* Нажатие на открытую вкладку — наверх, как в приложениях телефона. */
       if (target === shown) {
         panes.current.get(target)?.scrollTo({ top: 0, behavior: 'smooth' });
-        if (pathname !== href) window.history.pushState(null, '', href);
         return true;
       }
 
       if (routeTab) {
-        /* С вкладки на вкладку — без сервера. */
-        window.history.pushState(null, '', href);
+        /* С вкладки на вкладку — меняется только метка после #, без сервера. */
+        /* Строка запроса (?month=) остаётся: её смену Next тоже грузил бы с сервера. */
+        const here = window.location.pathname + window.location.search;
+        pushTabUrl(target === pathTab ? here : `${here}#${target}`);
       } else {
         setPending(target);
         router.push(href);
       }
       return true;
     },
-    [base, pathname, routeTab, router, shown],
+    [base, pathTab, routeTab, router, shown],
   );
 
-  const tabs = useMemo<Tabs>(() => ({ shown, open }), [shown, open]);
+  const tabs = useMemo<Tabs>(() => ({ shown, open, base }), [shown, open, base]);
 
   return (
     <TabsContext.Provider value={tabs}>
@@ -157,6 +181,7 @@ export function DriverTabs({ banner, children }: { banner: React.ReactNode; chil
           </ScrollArea>
         </div>
       </div>
+      {nav}
     </TabsContext.Provider>
   );
 }
