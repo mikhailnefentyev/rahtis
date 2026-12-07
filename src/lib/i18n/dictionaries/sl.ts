@@ -832,9 +832,9 @@ export const sl = {
     schedules: { MANUAL: 'Ko pritisnem Pošlji', WEEKLY: 'Vsak teden (pon.)', BIWEEKLY: 'Vsak drugi teden (pon.)' },
   },
   seo: {
-    homeTitle: 'Borza tovora in TMS: menjava polpriklopnikov, zabojniki',
+    homeTitle: 'TMS in borza tovora: menjava polpriklopnikov, zabojniki',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Borza tovora in upravljanje prevozov za prevoznike: vozni park, vozniki, CMR in neposredna naročila. Menjava polpriklopnikov, zabojniki, ekspresni prevozi.',
+    homeMeta: 'Upravljanje prevozov in borza tovora za prevoznike: vozni park, vozniki, CMR in neposredna naročila. Menjava polpriklopnikov, zabojniki, ekspresni prevozi.',
     applyTitle: 'Pridružite se kot prevoznik ali naročnik',
     termsTitle: 'Pogoji uporabe za prevoznike in naročnike',
     privacyTitle: 'Obvestilo o zasebnosti: obdelava osebnih podatkov',

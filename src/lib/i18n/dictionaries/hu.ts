@@ -832,9 +832,9 @@ export const hu = {
     schedules: { MANUAL: 'Amikor a Küldés gombra kattintok', WEEKLY: 'Hetente (hétfő)', BIWEEKLY: 'Kéthetente (hétfő)' },
   },
   seo: {
-    homeTitle: 'Fuvarbörze és TMS: pótkocsicsere, konténerek',
+    homeTitle: 'TMS és fuvarbörze: pótkocsicsere, konténerek',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Fuvarbörze és fuvarszervezés fuvarozóknak: flotta, sofőrök, CMR és közvetlen megrendelések. Pótkocsicsere, konténerek és expresszfuvar.',
+    homeMeta: 'Fuvarszervezés és fuvarbörze fuvarozóknak: flotta, sofőrök, CMR és közvetlen megrendelések. Pótkocsicsere, konténerek és expresszfuvar.',
     applyTitle: 'Csatlakozzon fuvarozóként vagy megbízóként',
     termsTitle: 'Felhasználási feltételek fuvarozóknak és megbízóknak',
     privacyTitle: 'Adatvédelmi tájékoztató: a személyes adatok kezelése',

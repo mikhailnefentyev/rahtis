@@ -825,9 +825,9 @@ export const sv = {
     schedules: { MANUAL: 'När jag trycker på Skicka', WEEKLY: 'Varje vecka (mån)', BIWEEKLY: 'Varannan vecka (mån)' },
   },
   seo: {
-    homeTitle: 'Lastbörs och TMS: trailerbyten, containrar, express',
+    homeTitle: 'TMS och lastbörs: trailerbyten, containrar, express',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Lastbörs och transportledning för åkerier: fordon, förare, fraktsedlar och direktorder. Trailerbyten, containrar och express i 29 länder.',
+    homeMeta: 'Transportledning och lastbörs för åkerier: fordon, förare, fraktsedlar och direktorder. Trailerbyten, containrar och express i 29 länder.',
     applyTitle: 'Anslut som åkeri eller uppdragsgivare',
     termsTitle: 'Användarvillkor för åkerier och uppdragsgivare',
     privacyTitle: 'Integritetspolicy: hur personuppgifter behandlas',

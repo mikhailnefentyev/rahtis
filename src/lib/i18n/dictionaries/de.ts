@@ -825,9 +825,9 @@ export const de = {
     schedules: { MANUAL: 'Manuell über „Senden“', WEEKLY: 'Jede Woche (Mo)', BIWEEKLY: 'Jede zweite Woche (Mo)' },
   },
   seo: {
-    homeTitle: 'Frachtenbörse und TMS: Trailertausch und Container',
+    homeTitle: 'TMS und Frachtenbörse: Trailertausch und Container',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Frachtenbörse und Transportmanagement für Transportunternehmen: Fuhrpark, Fahrer, Frachtbriefe und Direktaufträge. Trailertausch, Container und Expressfahrten.',
+    homeMeta: 'Transportmanagement und Frachtenbörse für Transportunternehmen: Fuhrpark, Fahrer, Frachtbriefe und Direktaufträge. Trailertausch, Container und Expressfahrten.',
     applyTitle: 'Als Transportunternehmen oder Auftraggeber registrieren',
     termsTitle: 'Nutzungsbedingungen für Transportunternehmen und Auftraggeber',
     privacyTitle: 'Datenschutzhinweise: Umgang mit personenbezogenen Daten',

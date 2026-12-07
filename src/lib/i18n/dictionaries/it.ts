@@ -832,9 +832,9 @@ export const it = {
     schedules: { MANUAL: 'Quando premo Invia', WEEKLY: 'Ogni settimana (lun)', BIWEEKLY: 'Ogni due settimane (lun)' },
   },
   seo: {
-    homeTitle: 'Borsa carichi e TMS: scambi semirimorchi, container',
+    homeTitle: 'TMS e borsa carichi: scambi semirimorchi, container',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Borsa carichi e gestione trasporti per vettori: flotta, autisti, CMR e ordini diretti. Scambi di semirimorchi, container e trasporti espressi.',
+    homeMeta: 'Gestione trasporti e borsa carichi per vettori: flotta, autisti, CMR e ordini diretti. Scambi di semirimorchi, container e trasporti espressi.',
     applyTitle: 'Registrati come vettore o committente',
     termsTitle: 'Condizioni di servizio per vettori e committenti',
     privacyTitle: 'Informativa sulla privacy: trattamento dei dati personali',

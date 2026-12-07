@@ -841,9 +841,9 @@ export const en = {
     schedules: { MANUAL: 'When I press Send', WEEKLY: 'Every week (Mon)', BIWEEKLY: 'Every other week (Mon)' },
   },
   seo: {
-    homeTitle: 'Freight exchange and TMS: trailer swaps, containers',
+    homeTitle: 'TMS and freight exchange: trailer swaps, containers',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Freight exchange and transport management for carriers: fleet, drivers, CMR notes and direct orders. Trailer swaps, containers and express transport.',
+    homeMeta: 'Transport management and freight exchange for carriers: fleet, drivers, CMR notes and direct orders. Trailer swaps, containers and express transport.',
     applyTitle: 'Join as a carrier or shipper',
     termsTitle: 'Terms of service for carriers and shippers',
     privacyTitle: 'Privacy notice: how personal data is handled',

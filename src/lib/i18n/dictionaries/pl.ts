@@ -825,9 +825,9 @@ export const pl = {
     schedules: { MANUAL: 'Po kliknięciu „Wyślij”', WEEKLY: 'Co tydzień (pn)', BIWEEKLY: 'Co drugi tydzień (pn)' },
   },
   seo: {
-    homeTitle: 'Giełda ładunków i TMS: wymiany naczep, kontenery',
+    homeTitle: 'TMS i giełda ładunków: wymiany naczep, kontenery',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Giełda ładunków i system TMS dla przewoźników: flota, kierowcy, listy przewozowe i zlecenia bezpośrednie. Wymiany naczep, kontenery i transport ekspresowy.',
+    homeMeta: 'System TMS i giełda ładunków dla przewoźników: flota, kierowcy, listy przewozowe i zlecenia bezpośrednie. Wymiany naczep, kontenery i transport ekspresowy.',
     applyTitle: 'Dołącz jako przewoźnik lub zleceniodawca',
     termsTitle: 'Regulamin dla przewoźników i zleceniodawców',
     privacyTitle: 'Polityka prywatności: jak przetwarzamy dane osobowe',

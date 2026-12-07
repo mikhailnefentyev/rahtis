@@ -832,9 +832,9 @@ export const es = {
     schedules: { MANUAL: 'Cuando pulse Enviar', WEEKLY: 'Cada semana (lun.)', BIWEEKLY: 'Cada dos semanas (lun.)' },
   },
   seo: {
-    homeTitle: 'Bolsa de cargas y TMS: semirremolques, contenedores',
+    homeTitle: 'TMS y bolsa de cargas: semirremolques, contenedores',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Bolsa de cargas y gestión del transporte para transportistas: flota, conductores, CMR y pedidos directos. Semirremolques, contenedores y urgentes.',
+    homeMeta: 'Gestión del transporte y bolsa de cargas para transportistas: flota, conductores, CMR y pedidos directos. Semirremolques, contenedores y urgentes.',
     applyTitle: 'Únase como transportista o cargador',
     termsTitle: 'Condiciones del servicio para transportistas y cargadores',
     privacyTitle: 'Aviso de privacidad: cómo se tratan los datos personales',

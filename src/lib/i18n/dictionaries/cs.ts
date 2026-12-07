@@ -838,9 +838,9 @@ export const cs = {
     schedules: { MANUAL: 'Ručně (tlačítkem Odeslat)', WEEKLY: 'Každý týden (po)', BIWEEKLY: 'Každý druhý týden (po)' },
   },
   seo: {
-    homeTitle: 'Burza nákladů a TMS: výměny návěsů, kontejnery',
+    homeTitle: 'TMS a burza nákladů: výměny návěsů, kontejnery',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Burza nákladů a řízení dopravy pro dopravce: vozový park, řidiči, CMR a přímé zakázky. Výměny návěsů, kontejnery a expresní přeprava.',
+    homeMeta: 'Řízení dopravy a burza nákladů pro dopravce: vozový park, řidiči, CMR a přímé zakázky. Výměny návěsů, kontejnery a expresní přeprava.',
     applyTitle: 'Připojte se jako dopravce nebo objednatel',
     termsTitle: 'Podmínky služby pro dopravce a objednatele',
     privacyTitle: 'Zásady ochrany osobních údajů',

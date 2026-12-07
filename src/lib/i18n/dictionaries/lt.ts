@@ -825,9 +825,9 @@ export const lt = {
     schedules: { MANUAL: 'Kai paspaudžiu „Siųsti“', WEEKLY: 'Kas savaitę (pirm.)', BIWEEKLY: 'Kas antrą savaitę (pirm.)' },
   },
   seo: {
-    homeTitle: 'Krovinių birža ir TMS: priekabų keitimas, konteineriai',
+    homeTitle: 'TMS ir krovinių birža: priekabų keitimas, konteineriai',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Krovinių birža ir TMS sistema vežėjams: transporto parkas, vairuotojai, CMR važtaraščiai ir tiesioginiai užsakymai. Priekabų keitimas, konteineriai, skubūs pervežimai.',
+    homeMeta: 'TMS sistema ir krovinių birža vežėjams: transporto parkas, vairuotojai, CMR ir tiesioginiai užsakymai. Priekabų keitimas, konteineriai, skubūs pervežimai.',
     applyTitle: 'Prisijunkite kaip vežėjas arba užsakovas',
     termsTitle: 'Naudojimo sąlygos vežėjams ir užsakovams',
     privacyTitle: 'Privatumo politika: asmens duomenų tvarkymas',

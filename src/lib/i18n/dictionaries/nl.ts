@@ -837,9 +837,9 @@ export const nl = {
     schedules: { MANUAL: 'Als ik op Versturen druk', WEEKLY: 'Elke week (ma)', BIWEEKLY: 'Om de week (ma)' },
   },
   seo: {
-    homeTitle: 'Vrachtbeurs en TMS: trailerwissels, containers',
+    homeTitle: 'TMS en vrachtbeurs: trailerwissels, containers',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Vrachtbeurs en transportmanagement voor vervoerders: wagenpark, chauffeurs, CMR-vrachtbrieven en directe orders. Trailerwissels, containers en spoedtransport.',
+    homeMeta: 'Transportmanagement en vrachtbeurs voor vervoerders: wagenpark, chauffeurs, CMR-vrachtbrieven en directe orders. Trailerwissels, containers en spoedtransport.',
     applyTitle: 'Word lid als vervoerder of verlader',
     termsTitle: 'Gebruiksvoorwaarden voor vervoerders en verladers',
     privacyTitle: 'Privacyverklaring: zo gaan we om met persoonsgegevens',

@@ -825,9 +825,9 @@ export const lv = {
     schedules: { MANUAL: 'Kad nospiežu „Sūtīt“', WEEKLY: 'Katru nedēļu (pirmdienā)', BIWEEKLY: 'Katru otro nedēļu (pirmdienā)' },
   },
   seo: {
-    homeTitle: 'Kravu birža un TMS: piekabju maiņa un konteineri',
+    homeTitle: 'TMS un kravu birža: piekabju maiņa un konteineri',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Kravu birža un transporta vadība pārvadātājiem: auto, vadītāji, CMR un tiešie pasūtījumi. Piekabju maiņa, konteineri un ekspresa pārvadājumi.',
+    homeMeta: 'Transporta vadība un kravu birža pārvadātājiem: auto, vadītāji, CMR un tiešie pasūtījumi. Piekabju maiņa, konteineri un ekspresa pārvadājumi.',
     applyTitle: 'Pievienojieties kā pārvadātājs vai pasūtītājs',
     termsTitle: 'Lietošanas noteikumi pārvadātājiem un pasūtītājiem',
     privacyTitle: 'Privātuma paziņojums: personas datu apstrāde',

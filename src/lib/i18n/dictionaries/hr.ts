@@ -832,9 +832,9 @@ export const hr = {
     schedules: { MANUAL: 'Kad pritisnem Pošalji', WEEKLY: 'Svaki tjedan (pon)', BIWEEKLY: 'Svaki drugi tjedan (pon)' },
   },
   seo: {
-    homeTitle: 'Burza tereta i TMS: zamjena prikolica, kontejneri',
+    homeTitle: 'TMS i burza tereta: zamjena prikolica, kontejneri',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Burza tereta i upravljanje prijevozom za prijevoznike: vozni park, vozači, CMR i izravni nalozi. Zamjena prikolica, kontejneri i ekspresni prijevoz.',
+    homeMeta: 'Upravljanje prijevozom i burza tereta za prijevoznike: vozni park, vozači, CMR i izravni nalozi. Zamjena prikolica, kontejneri i ekspresni prijevoz.',
     applyTitle: 'Pridružite se kao prijevoznik ili naručitelj',
     termsTitle: 'Uvjeti korištenja za prijevoznike i naručitelje',
     privacyTitle: 'Obavijest o privatnosti: kako se obrađuju osobni podaci',

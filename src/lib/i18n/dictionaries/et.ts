@@ -825,9 +825,9 @@ export const et = {
     schedules: { MANUAL: 'Kui vajutan „Saada“', WEEKLY: 'Iga nädal (E)', BIWEEKLY: 'Iga teine nädal (E)' },
   },
   seo: {
-    homeTitle: 'Veobörs ja TMS: haagiste vahetus ja konteinerid',
+    homeTitle: 'TMS ja veobörs: haagiste vahetus ja konteinerid',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Veobörs ja veokorraldus vedajatele: autopark, juhid, veoselehed ja otsetellimused. Haagisevahetused, konteinerid ja ekspressveod 29 riigis.',
+    homeMeta: 'Veokorraldus ja veobörs vedajatele: autopark, juhid, veoselehed ja otsetellimused. Haagisevahetused, konteinerid ja ekspressveod 29 riigis.',
     applyTitle: 'Liitu vedaja või tellijana',
     termsTitle: 'Kasutustingimused vedajatele ja tellijatele',
     privacyTitle: 'Privaatsusteade: kuidas isikuandmeid töödeldakse',

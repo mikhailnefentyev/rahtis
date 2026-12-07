@@ -838,9 +838,9 @@ export const fr = {
     schedules: { MANUAL: 'Quand j’appuie sur Envoyer', WEEKLY: 'Chaque semaine (lun.)', BIWEEKLY: 'Toutes les deux semaines (lun.)' },
   },
   seo: {
-    homeTitle: 'Bourse de fret et TMS : échanges de remorques, conteneurs',
+    homeTitle: 'TMS et bourse de fret : échanges de remorques, conteneurs',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Bourse de fret et gestion du transport pour transporteurs : flotte, chauffeurs, CMR et commandes directes. Échanges de remorques, conteneurs, express.',
+    homeMeta: 'Gestion du transport et bourse de fret pour transporteurs : flotte, chauffeurs, CMR et commandes directes. Échanges de remorques, conteneurs, express.',
     applyTitle: 'Rejoindre comme transporteur ou chargeur',
     termsTitle: 'Conditions d’utilisation pour transporteurs et chargeurs',
     privacyTitle: 'Politique de confidentialité : traitement des données personnelles',

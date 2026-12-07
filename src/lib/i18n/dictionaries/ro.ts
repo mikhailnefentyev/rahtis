@@ -837,9 +837,9 @@ export const ro = {
     schedules: { MANUAL: 'Când apăs „Trimiteți”', WEEKLY: 'Săptămânal (luni)', BIWEEKLY: 'O dată la două săptămâni (luni)' },
   },
   seo: {
-    homeTitle: 'Bursă de transport și TMS: semiremorci, containere',
+    homeTitle: 'TMS și bursă de transport: semiremorci, containere',
     /* Описание для выдачи поиска: до 160 знаков, иначе обрезается. Длинное homeDescription — для разметки. */
-    homeMeta: 'Bursă de transport și management al transporturilor: flotă, șoferi, CMR și comenzi directe. Schimburi de semiremorci, containere și transport expres.',
+    homeMeta: 'Managementul transporturilor și bursă de transport: flotă, șoferi, CMR și comenzi directe. Schimburi de semiremorci, containere și transport expres.',
     applyTitle: 'Înscrieți-vă ca transportator sau expeditor',
     termsTitle: 'Condiții de utilizare pentru transportatori și expeditori',
     privacyTitle: 'Notă de confidențialitate: cum sunt prelucrate datele personale',
