@@ -2655,6 +2655,7 @@ export type Database = {
           driver_id: string
           expires_at: string
           id: string
+          reusable: boolean
           token_hash: string
           used_at: string | null
         }
@@ -2665,6 +2666,7 @@ export type Database = {
           driver_id: string
           expires_at: string
           id?: string
+          reusable?: boolean
           token_hash: string
           used_at?: string | null
         }
@@ -2675,6 +2677,7 @@ export type Database = {
           driver_id?: string
           expires_at?: string
           id?: string
+          reusable?: boolean
           token_hash?: string
           used_at?: string | null
         }

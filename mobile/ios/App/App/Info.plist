@@ -70,6 +70,10 @@
 	<string>RAHTIS lets you attach an existing photo of a document or the cargo to a job.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>RAHTIS records where you are when you mark a stop as arrived or done, and shows nearby truck parkings on the map.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>RAHTIS uses the microphone when you ask the assistant a question by voice.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>RAHTIS turns your spoken question to the assistant into text.</string>
 	<key>WKAppBoundDomains</key>
 	<array>
 		<string>www.rahtis.eu</string>
