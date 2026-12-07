@@ -1165,7 +1165,9 @@ export const nl = {
     menuService: 'Dienst',
     menuRoles: 'Voor wie',
     menuSteps: 'Zo werkt het',
-    menuAssistant: 'Assistent',
+    menuApp: 'App',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Binnenkort',
     menuSignIn: 'Inloggen',
     /*
      * The strapline names what actually moves.

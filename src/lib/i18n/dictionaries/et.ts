@@ -1152,7 +1152,9 @@ export const et = {
     menuService: 'Teenus',
     menuRoles: 'Kellele',
     menuSteps: 'Kuidas see töötab',
-    menuAssistant: 'Assistent',
+    menuApp: 'Rakendus',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Peagi',
     menuSignIn: 'Logi sisse',
     eyebrow: 'Veokorraldus · veobörs · otsetellimused',
     titleA: 'Haagis, konteiner, koorem.',

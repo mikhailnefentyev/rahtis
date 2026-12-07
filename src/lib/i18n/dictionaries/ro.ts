@@ -1164,7 +1164,9 @@ export const ro = {
     menuService: 'Serviciul',
     menuRoles: 'Pentru cine',
     menuSteps: 'Cum funcționează',
-    menuAssistant: 'Asistent',
+    menuApp: 'Aplicația',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'În curând',
     menuSignIn: 'Conectați-vă',
     /*
      * The strapline names what actually moves.

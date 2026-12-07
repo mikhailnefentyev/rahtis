@@ -1152,7 +1152,9 @@ export const pl = {
     menuService: 'Usługa',
     menuRoles: 'Dla kogo',
     menuSteps: 'Jak to działa',
-    menuAssistant: 'Asystent',
+    menuApp: 'Aplikacja',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Wkrótce',
     menuSignIn: 'Zaloguj się',
     eyebrow: 'Zarządzanie transportem · giełda ładunków · zlecenia bezpośrednie',
     titleA: 'Naczepa, kontener, ładunek.',

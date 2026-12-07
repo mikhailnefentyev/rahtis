@@ -1160,7 +1160,9 @@ export const sk = {
     menuService: 'Služba',
     menuRoles: 'Pre koho',
     menuSteps: 'Ako to funguje',
-    menuAssistant: 'Asistent',
+    menuApp: 'Aplikácia',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Čoskoro',
     menuSignIn: 'Prihlásiť sa',
     /*
      * The strapline names what actually moves.

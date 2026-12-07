@@ -1152,7 +1152,9 @@ export const ru = {
     menuService: 'Сервис',
     menuRoles: 'Для кого',
     menuSteps: 'Как это работает',
-    menuAssistant: 'Помощник',
+    menuApp: 'Приложение',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Скоро',
     menuSignIn: 'Войти',
     eyebrow: 'Управление перевозками · биржа грузов · прямые заказы',
     titleA: 'Полуприцеп, контейнер, груз.',

@@ -1160,7 +1160,9 @@ export const hu = {
     menuService: 'Szolgáltatás',
     menuRoles: 'Kinek szól',
     menuSteps: 'Hogyan működik',
-    menuAssistant: 'Asszisztens',
+    menuApp: 'Alkalmazás',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Hamarosan',
     menuSignIn: 'Bejelentkezés',
     /*
      * The strapline names what actually moves.

@@ -1152,7 +1152,9 @@ export const lv = {
     menuService: 'Pakalpojums',
     menuRoles: 'Kam tas paredzēts',
     menuSteps: 'Kā tas darbojas',
-    menuAssistant: 'Asistents',
+    menuApp: 'Lietotne',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Drīzumā',
     menuSignIn: 'Pieslēgties',
     eyebrow: 'Transporta vadība · kravu birža · tiešie pasūtījumi',
     titleA: 'Piekabe, konteiners, krava.',

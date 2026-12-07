@@ -98,7 +98,7 @@ export function SiteHeader({ showBlog = false }: { showBlog?: boolean }) {
     { href: '#roles', label: t.landing.menuRoles },
     { href: '#fleet', label: t.landing.menuFleet },
     { href: '#pricing', label: t.landing.menuPricing },
-    { href: '#assistant', label: t.landing.menuAssistant },
+    { href: '#assistant', label: t.landing.menuApp },
     { href: '#api', label: t.landing.footerApi },
     ...(showBlog ? [{ href: blogPath(locale), label: t.site.blog }] : []),
   ];

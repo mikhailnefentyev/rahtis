@@ -1160,7 +1160,9 @@ export const hr = {
     menuService: 'Usluga',
     menuRoles: 'Za koga',
     menuSteps: 'Kako funkcionira',
-    menuAssistant: 'Asistent',
+    menuApp: 'Aplikacija',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Uskoro',
     menuSignIn: 'Prijava',
     /*
      * The strapline names what actually moves.

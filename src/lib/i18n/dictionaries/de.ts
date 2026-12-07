@@ -1152,7 +1152,9 @@ export const de = {
     menuService: 'Service',
     menuRoles: 'Für wen',
     menuSteps: 'So funktioniert es',
-    menuAssistant: 'Assistent',
+    menuApp: 'App',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Demnächst',
     menuSignIn: 'Anmelden',
     eyebrow: 'Transportmanagement · Frachtenbörse · Direktaufträge',
     titleA: 'Trailer, Container, Ladung.',

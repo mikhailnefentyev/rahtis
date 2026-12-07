@@ -1152,7 +1152,9 @@ export const lt = {
     menuService: 'Paslauga',
     menuRoles: 'Kam skirta',
     menuSteps: 'Kaip veikia',
-    menuAssistant: 'Asistentas',
+    menuApp: 'Programėlė',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Netrukus',
     menuSignIn: 'Prisijungti',
     eyebrow: 'Transporto valdymas · krovinių birža · tiesioginiai užsakymai',
     titleA: 'Priekaba, konteineris, krovinys.',

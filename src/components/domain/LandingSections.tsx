@@ -14,6 +14,7 @@ import { equipmentSaleCopy, equipmentSalePath } from '@/lib/landing/equipmentSal
 import { FORWARDERS, forwardersPath } from '@/lib/landing/forwarders';
 import { TRAILER_SWAP, trailerSwapPath } from '@/lib/landing/trailerSwap';
 import { LandingFleet, LandingPricing } from './LandingFleet';
+import { StoreBadges } from './StoreBadges';
 
 /**
  * Всё, что лежит на главной ниже первого экрана.
@@ -376,6 +377,7 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
           </h2>
           <p className="mt-3 max-w-[62ch] text-[16px] text-night-muted">{l.aiLede}</p>
           <p className="mt-2.5 max-w-[62ch] text-[16px] text-night-muted">{l.aiLede2}</p>
+          <StoreBadges locale={locale} soon={l.storeSoon} />
 
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             <div className="assistant__stage">
@@ -737,7 +739,7 @@ Rahtis-Event: order.stop_arrived`}</code>
                   { href: '#fleet', label: l.menuFleet },
                   { href: '#pricing', label: l.menuPricing },
                   { href: '#steps', label: l.menuSteps },
-                  { href: '#assistant', label: l.menuAssistant },
+                  { href: '#assistant', label: l.menuApp },
                 ],
               },
             ],

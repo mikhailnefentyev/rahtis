@@ -1187,7 +1187,9 @@ export const fi = {
     menuService: 'Palvelu',
     menuRoles: 'Kenelle',
     menuSteps: 'Näin se toimii',
-    menuAssistant: 'Avustaja',
+    menuApp: 'Sovellus',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Tulossa',
     menuSignIn: 'Kirjaudu',
     /*
      * Kärki nimeää sen, mitä oikeasti liikutetaan.

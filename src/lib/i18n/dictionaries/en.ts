@@ -1169,7 +1169,9 @@ export const en = {
     menuService: 'Service',
     menuRoles: 'Who it’s for',
     menuSteps: 'How it works',
-    menuAssistant: 'Assistant',
+    menuApp: 'App',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Coming soon',
     menuSignIn: 'Sign in',
     /*
      * The strapline names what actually moves.

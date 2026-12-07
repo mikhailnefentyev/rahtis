@@ -1160,7 +1160,9 @@ export const bg = {
     menuService: 'Услуга',
     menuRoles: 'За кого е',
     menuSteps: 'Как работи',
-    menuAssistant: 'Асистент',
+    menuApp: 'Приложение',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Скоро',
     menuSignIn: 'Вход',
     /*
      * The strapline names what actually moves.

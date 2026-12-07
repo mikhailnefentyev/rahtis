@@ -1152,7 +1152,9 @@ export const sv = {
     menuService: 'Tjänsten',
     menuRoles: 'För vem',
     menuSteps: 'Så fungerar det',
-    menuAssistant: 'Assistent',
+    menuApp: 'Appen',
+    /* Значки App Store и Google Play, пока приложения нет в магазинах (07.12.2026). */
+    storeSoon: 'Kommer snart',
     menuSignIn: 'Logga in',
     eyebrow: 'Transportledning · lastbörs · direktorder',
     titleA: 'Trailer, container, last.',
