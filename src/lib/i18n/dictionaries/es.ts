@@ -1385,7 +1385,8 @@ export const es = {
     service1: 'Intercambio de semirremolques',
     service1Text:
       'Una cabeza tractora recoge el semirremolque en un puerto o terminal, realiza la carga y la descarga acordadas y entrega el semirremolque en el siguiente lugar acordado.',
-    service1Text2: 'Operamos en puertos del mar Báltico y del mar del Norte: Finlandia, Suecia, Noruega, Dinamarca, Estonia, Letonia, Lituania, Polonia, Alemania, Bélgica y los Países Bajos.',
+    service1Text2: 'Operamos en puertos del mar Báltico y del mar del Norte.',
+    countriesTitle: 'RAHTIS funciona en {n} países europeos',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2373,6 +2374,8 @@ export const es = {
     signedIn: 'Ha iniciado sesión',
     recent: 'Solicitudes tramitadas',
     decidedAt: 'Decisión',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Solicitud enviada',
     freeze: 'Congelar',
     unfreeze: 'Restablecer acceso',
     frozen: 'Congelada',

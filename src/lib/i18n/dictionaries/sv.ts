@@ -1338,7 +1338,8 @@ export const sv = {
     service1: 'Trailerbyten',
     service1Text:
       'En dragbil hämtar trailern i en hamn eller terminal, sköter avtalad lastning och lossning och levererar trailern till nästa avtalade plats.',
-    service1Text2: 'Vi verkar i hamnar vid Östersjön och Nordsjön: Finland, Sverige, Norge, Danmark, Estland, Lettland, Litauen, Polen, Tyskland, Belgien och Nederländerna.',
+    service1Text2: 'Vi verkar i hamnar vid Östersjön och Nordsjön.',
+    countriesTitle: 'RAHTIS finns i {n} europeiska länder',
     service2: 'Containertransport',
     service2Text:
       'Dragbilen hämtar containern i en hamn eller terminal – tom eller lastad – och levererar den dit det är avtalat. På returen går containern tillbaka till hamnen.',
@@ -2247,6 +2248,8 @@ export const sv = {
     signedIn: 'Inloggad',
     recent: 'Behandlade ansökningar',
     decidedAt: 'Beslut',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Ansökan inskickad',
     freeze: 'Spärra',
     unfreeze: 'Återställ åtkomst',
     frozen: 'Spärrad',

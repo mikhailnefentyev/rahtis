@@ -129,7 +129,7 @@ export default async function BlogIndex({ params }: Params) {
             <p className="label-micro text-accent-bright" lang={lang}>
               {t.blog}
             </p>
-            <h1 className="mt-3 max-w-[22ch] text-[clamp(30px,4.2vw,46px)] leading-[1.08] font-semibold tracking-tight text-balance text-white" lang={lang}>
+            <h1 className="font-display mt-3 max-w-[22ch] text-[clamp(30px,4.2vw,46px)] leading-[1.08] font-bold tracking-tight text-balance text-white" lang={lang}>
               {t.heading}
             </h1>
             <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-white/75">{t.intro}</p>

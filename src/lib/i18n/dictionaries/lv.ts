@@ -1338,7 +1338,8 @@ export const lv = {
     service1: 'Piekabju maiņa',
     service1Text:
       'Vilcējs paņem piekabi ostā vai terminālī, veic norunātās iekraušanas un izkraušanas un nogādā piekabi nākamajā norunātajā vietā.',
-    service1Text2: 'Strādājam Baltijas jūras un Ziemeļjūras ostās: Somijā, Zviedrijā, Norvēģijā, Dānijā, Igaunijā, Latvijā, Lietuvā, Polijā, Vācijā, Beļģijā un Nīderlandē.',
+    service1Text2: 'Strādājam Baltijas jūras un Ziemeļjūras ostās.',
+    countriesTitle: 'RAHTIS darbojas {n} Eiropas valstīs',
     service2: 'Konteineru pārvadājumi',
     service2Text:
       'Vilcējs paņem konteineru ostā vai terminālī — tukšu vai pilnu — un nogādā to norunātajā vietā. Atpakaļceļā konteiners atgriežas ostā.',
@@ -2247,6 +2248,8 @@ export const lv = {
     signedIn: 'Pieslēdzies',
     recent: 'Apstrādātie pieteikumi',
     decidedAt: 'Lēmums',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Pieteikums iesniegts',
     freeze: 'Iesaldēt',
     unfreeze: 'Atjaunot piekļuvi',
     frozen: 'Iesaldēts',

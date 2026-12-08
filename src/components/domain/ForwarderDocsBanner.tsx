@@ -43,9 +43,9 @@ export function ForwarderDocsBanner({
         </div>
         <ul className="flex flex-col gap-1.5 text-[13px]">
           {pendingKinds(gate).map(({ kind, state }) => (
-            <li key={kind} className="flex flex-wrap items-center gap-2">
+            <li key={kind} className="flex items-start gap-2">
               <Badge tone={stateTone[state]}>{g[`state${state}`]}</Badge>
-              <span>{g[`doc${kind}`]}</span>
+              <span className="min-w-0 pt-0.5">{g[`doc${kind}`]}</span>
             </li>
           ))}
         </ul>

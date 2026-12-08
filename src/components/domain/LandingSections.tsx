@@ -31,6 +31,8 @@ import { FORWARDERS, forwardersPath } from '@/lib/landing/forwarders';
 import { TRAILER_SWAP, trailerSwapPath } from '@/lib/landing/trailerSwap';
 import { LandingFleet, LandingPricing } from './LandingFleet';
 import { StoreBadges } from './StoreBadges';
+import { CountryRibbon } from './CountryRibbon';
+import { COUNTRY_CODES } from '@/lib/country';
 
 /**
  * Всё, что лежит на главной ниже первого экрана.
@@ -630,6 +632,16 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
             </CardBody>
           </Card>
         </div>
+
+        {/* Страны платформы лентой (08.12.2026) — вместо списка через запятую в карточке перецепок. */}
+        <div className="mt-12">
+          <p className="label-micro" data-accent>
+            {l.countriesTitle.replace('{n}', String(COUNTRY_CODES.length))}
+          </p>
+          <div className="mt-4">
+            <CountryRibbon locale={locale} />
+          </div>
+        </div>
       </section>
 
       {/* ── API для заказчиков ─────────────────────────────────── */}
@@ -852,7 +864,7 @@ Rahtis-Event: order.stop_arrived`}</code>
               <SocialLinks />
             </div>
             {/* Языки — своей строкой: двенадцать названий в общей строке рвали её посередине. */}
-            <nav aria-label="Language" className="flex flex-wrap gap-x-4 gap-y-0 border-t border-line/60 pt-2">
+            <nav aria-label={t.driverApp.language} className="flex flex-wrap gap-x-4 gap-y-0 border-t border-line/60 pt-2">
               {locales.map((l) => (
                 <Link key={l} href={`/${l}`} lang={l} hrefLang={l} className={locale === l ? 'inline-block py-2 font-semibold text-ink' : 'inline-block py-2 hover:text-ink'}>
                   {LOCALE_NAMES[l]}

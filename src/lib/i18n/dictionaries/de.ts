@@ -1338,7 +1338,8 @@ export const de = {
     service1: 'Trailertransporte',
     service1Text:
       'Die Zugmaschine holt den Trailer im Hafen oder Terminal ab, erledigt die vereinbarten Be- und Entladungen und bringt den Trailer zum nächsten vereinbarten Ort.',
-    service1Text2: 'Wir fahren in Häfen an Ostsee und Nordsee: Finnland, Schweden, Norwegen, Dänemark, Estland, Lettland, Litauen, Polen, Deutschland, Belgien und die Niederlande.',
+    service1Text2: 'Wir fahren in Häfen an Ostsee und Nordsee.',
+    countriesTitle: 'RAHTIS ist in {n} europäischen Ländern verfügbar',
     service2: 'Containertransport',
     service2Text:
       'Die Zugmaschine holt den Container im Hafen oder Terminal ab – leer oder beladen – und bringt ihn an den vereinbarten Ort. Auf dem Rückweg geht der Container zurück in den Hafen.',
@@ -2247,6 +2248,8 @@ export const de = {
     signedIn: 'Angemeldet',
     recent: 'Bearbeitete Registrierungen',
     decidedAt: 'Entscheidung',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Antrag eingereicht',
     freeze: 'Sperren',
     unfreeze: 'Zugang wiederherstellen',
     frozen: 'Gesperrt',

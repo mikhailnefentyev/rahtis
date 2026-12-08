@@ -1385,7 +1385,8 @@ export const hu = {
     service1: 'Félpótkocsi-csere',
     service1Text:
       'A nyerges vontató felveszi a pótkocsit egy kikötőből vagy terminálról, elvégzi a megbeszélt felrakodást és lerakodást, és leadja a pótkocsit a következő megbeszélt helyen.',
-    service1Text2: 'A Balti- és az Északi-tenger kikötőiben működünk: Finnország, Svédország, Norvégia, Dánia, Észtország, Lettország, Litvánia, Lengyelország, Németország, Belgium és Hollandia.',
+    service1Text2: 'A Balti- és az Északi-tenger kikötőiben működünk.',
+    countriesTitle: 'A RAHTIS {n} európai országban működik',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2373,6 +2374,8 @@ export const hu = {
     signedIn: 'Bejelentkezett',
     recent: 'Feldolgozott jelentkezések',
     decidedAt: 'Döntés',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Jelentkezés beküldve',
     freeze: 'Felfüggesztés',
     unfreeze: 'Hozzáférés visszaállítása',
     frozen: 'Felfüggesztve',

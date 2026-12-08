@@ -2352,3 +2352,59 @@
     transform: scale(0.94);
   }
 }
+/*
+ * ── Лента стран (08.12.2026, см. CountryRibbon.tsx) ─────────────────
+ * Плашки как карточки сайта: белая поверхность, кромка и тень с
+ * оттенком акцента; края ленты тают в фон. Две строки едут навстречу с
+ * разной скоростью, на наведение лента замирает — можно прочитать.
+ */
+.country-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding-block: 6px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.country-ribbon__track { display: flex; width: max-content; }
+.country-ribbon__copy { display: flex; gap: 10px; padding-inline-end: 10px; }
+.country-ribbon__pill {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 6px 16px -10px rgb(13 100 127 / 0.45);
+}
+.country-ribbon__flag {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 27px;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(12 22 38 / 0.12), 0 2px 4px -1px rgb(12 22 38 / 0.25);
+}
+.country-ribbon__flag > svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .country-ribbon__track { animation: country-ribbon 80s linear infinite; }
+  .country-ribbon__track[data-reverse] { animation-direction: reverse; animation-duration: 72s; }
+  .country-ribbon:hover .country-ribbon__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .country-ribbon { -webkit-mask-image: none; mask-image: none; }
+  .country-ribbon__track { width: auto; }
+  .country-ribbon__copy { flex-wrap: wrap; }
+  .country-ribbon__copy[aria-hidden] { display: none; }
+}
+@keyframes country-ribbon { to { transform: translateX(-50%); } }

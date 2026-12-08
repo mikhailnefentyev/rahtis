@@ -113,7 +113,7 @@ async function VehicleList({
                   {t.vehicleClass[v.vehicle_class]} · {v.make} · {EURO_LABEL[v.euro_class]}
                   {v.vehicle_class === 'TRACTOR' || v.vehicle_class === 'TIPPER'
                     ? ` · ${m('vehicle.axlesCount', { count: v.axles })}`
-                    : ` · ${v.payload_kg} kg · ${String(v.ldm).replace('.', ',')} ldm`}
+                    : ` · ${f.number(v.payload_kg)} kg · ${f.number(Number(v.ldm))} ldm`}
                 </p>
                 <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
                   <span className="font-semibold text-ink">{v.driver_name ?? '—'}</span>

@@ -144,8 +144,8 @@ export function FleetView({
                     {vehicle.vehicle_class === 'TRACTOR'
                       ? m('vehicle.axlesCount', { count: vehicle.axles })
                       : vehicle.vehicle_class === 'TIPPER'
-                        ? `${vehicle.body_type ? t.mass.bodies[vehicle.body_type] : ''} · ${m('vehicle.axlesCount', { count: vehicle.axles })}${vehicle.body_volume_m3 ? ` · ${Number(vehicle.body_volume_m3).toLocaleString('fi-FI')} m³` : ''}`
-                        : `${vehicle.payload_kg} kg · ${String(vehicle.ldm).replace('.', ',')} ldm`}
+                        ? `${vehicle.body_type ? t.mass.bodies[vehicle.body_type] : ''} · ${m('vehicle.axlesCount', { count: vehicle.axles })}${vehicle.body_volume_m3 ? ` · ${Number(vehicle.body_volume_m3).toLocaleString(t.meta.intl)} m³` : ''}`
+                        : `${Number(vehicle.payload_kg).toLocaleString(t.meta.intl)} kg · ${Number(vehicle.ldm).toLocaleString(t.meta.intl)} ldm`}
                     {vehicle.container_feet.length > 0 &&
                       ` · ${t.vehicle.containerFeet}: ${vehicle.container_feet
                         .slice()

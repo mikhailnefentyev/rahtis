@@ -1394,7 +1394,8 @@ export const en = {
     service1: 'Semi-trailer swaps',
     service1Text:
       'A tractor unit collects the trailer from a port or terminal, handles the agreed loading and unloading, and delivers the trailer to the next agreed place.',
-    service1Text2: 'We operate in Baltic Sea and North Sea ports: Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Belgium and the Netherlands.',
+    service1Text2: 'We operate in Baltic Sea and North Sea ports.',
+    countriesTitle: 'RAHTIS works in {n} European countries',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2382,6 +2383,8 @@ export const en = {
     signedIn: 'Signed in',
     recent: 'Processed applications',
     decidedAt: 'Decision',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Applied',
     freeze: 'Freeze',
     unfreeze: 'Restore access',
     frozen: 'Frozen',

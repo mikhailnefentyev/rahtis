@@ -24,8 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t.sites.title };
 }
 
-const tonnes = (kg: number) => (kg / 1000).toLocaleString('fi-FI', { maximumFractionDigits: 1 });
-
 /**
  * Объект: дни водителей (прибытие, конец, часы, рейсы, тонны,
  * подтверждение прораба), рейсы с весами и документом на перевозку,
@@ -39,6 +37,8 @@ export default async function SiteJobPage({ params }: { params: Promise<{ locale
   const company = viewer.company!;
   const [{ t, f }, supabase] = await Promise.all([getViewerI18n(locale), createClient()]);
   const s = t.sites;
+  /* Тонны — по языку зрителя: «1,5» в финском, «1.5» в английском. */
+  const tonnes = (kg: number) => (kg / 1000).toLocaleString(t.meta.intl, { maximumFractionDigits: 1 });
 
   const { data: job } = await supabase.from('site_jobs').select('*').eq('id', id).eq('company_id', company.id).maybeSingle();
   if (!job) notFound();

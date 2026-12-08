@@ -14,8 +14,9 @@ const LOADING_BODIES: readonly string[] = ['CURTAIN', 'ISOTHERM', 'REEFER', 'BOX
 const KINDS: TrailerKind[] = ['FULL', 'SEMI', 'CENTER_AXLE'];
 const initial: TrailerState = { error: null, done: false };
 
-const tonnes = (kg: number) => `${(kg / 1000).toLocaleString('fi-FI', { maximumFractionDigits: 1 })} t`;
-const metres = (m: number) => `${Number(m).toLocaleString('fi-FI', { maximumFractionDigits: 2 })} m`;
+/* Числа — по языку зрителя: «1,5 t» в финском, «1.5 t» в английском. */
+const tonnes = (kg: number, intl: string) => `${(kg / 1000).toLocaleString(intl, { maximumFractionDigits: 1 })} t`;
+const metres = (m: number, intl: string) => `${Number(m).toLocaleString(intl, { maximumFractionDigits: 2 })} m`;
 
 /**
  * Прицепы и полуприцепы перевозчика: вид, кузов (самосвал, тент, изотерм,
@@ -64,12 +65,12 @@ export function TrailersMass({ trailers }: { vehicles?: Vehicle[]; trailers: Tra
                         </Badge>
                       ) : null,
                     )}
-                  {trailer.tare_kg && <span className="text-ink-dim">· {t.mass.tare} {tonnes(trailer.tare_kg)}</span>}
-                  {trailer.length_m && <span className="text-ink-dim">· {metres(trailer.length_m)}</span>}
-                  {trailer.body_volume_m3 && <span className="text-ink-dim">· {Number(trailer.body_volume_m3).toLocaleString('fi-FI')} m³</span>}
+                  {trailer.tare_kg && <span className="text-ink-dim">· {t.mass.tare} {tonnes(trailer.tare_kg, t.meta.intl)}</span>}
+                  {trailer.length_m && <span className="text-ink-dim">· {metres(trailer.length_m, t.meta.intl)}</span>}
+                  {trailer.body_volume_m3 && <span className="text-ink-dim">· {Number(trailer.body_volume_m3).toLocaleString(t.meta.intl)} m³</span>}
                   {trailer.coupling_distance_m && (
                     <span className="text-ink-dim">
-                      · {t.mass.couplingShort} {metres(trailer.coupling_distance_m)}
+                      · {t.mass.couplingShort} {metres(trailer.coupling_distance_m, t.meta.intl)}
                     </span>
                   )}
                 </div>

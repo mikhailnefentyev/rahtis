@@ -1458,7 +1458,8 @@ export const fi = {
     service1: 'Irtoperävaunujen kuljetukset',
     service1Text:
       'Vetoauto noutaa perävaunun satamasta tai terminaalista, hoitaa sovitut lastaukset ja purut ja toimittaa perävaunun seuraavaan sovittuun paikkaan.',
-    service1Text2: 'Toimimme Itämeren ja Pohjanmeren satamissa: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola, Saksa, Belgia ja Alankomaat.',
+    service1Text2: 'Toimimme Itämeren ja Pohjanmeren satamissa.',
+    countriesTitle: 'RAHTIS toimii {n} Euroopan maassa',
     /*
      * Toinen palvelu on kontit, ei yleinen rahti.
      *
@@ -2478,6 +2479,8 @@ export const fi = {
     signedIn: 'Kirjautunut',
     recent: 'Käsitellyt hakemukset',
     decidedAt: 'Päätös',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Hakemus jätetty',
     freeze: 'Jäädytä',
     unfreeze: 'Palauta käyttöön',
     frozen: 'Jäädytetty',

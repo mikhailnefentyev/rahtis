@@ -1338,7 +1338,8 @@ export const lt = {
     service1: 'Puspriekabių keitimas',
     service1Text:
       'Vilkikas paima priekabą uoste ar terminale, atlieka sutartus pakrovimus ir iškrovimus ir nuveža priekabą į kitą sutartą vietą.',
-    service1Text2: 'Dirbame Baltijos ir Šiaurės jūrų uostuose: Suomijoje, Švedijoje, Norvegijoje, Danijoje, Estijoje, Latvijoje, Lietuvoje, Lenkijoje, Vokietijoje, Belgijoje ir Nyderlanduose.',
+    service1Text2: 'Dirbame Baltijos ir Šiaurės jūrų uostuose.',
+    countriesTitle: 'RAHTIS veikia {n} Europos šalyse',
     service2: 'Konteinerių pervežimas',
     service2Text:
       'Vilkikas paima konteinerį uoste ar terminale – tuščią arba pakrautą – ir nuveža į sutartą vietą. Atgal konteineris grąžinamas į uostą.',
@@ -2247,6 +2248,8 @@ export const lt = {
     signedIn: 'Prisijungė',
     recent: 'Apdorotos paraiškos',
     decidedAt: 'Sprendimo data',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Paraiška pateikta',
     freeze: 'Įšaldyti',
     unfreeze: 'Atkurti prieigą',
     frozen: 'Įšaldyta',

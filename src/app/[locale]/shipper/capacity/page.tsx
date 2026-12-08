@@ -76,7 +76,8 @@ export default async function ShipperCapacityPage({
     const pick = own.find((s) => s.role === 'PICKUP');
     const drop = [...own].reverse().find((s) => s.role === 'DELIVERY');
     const route = pick && drop ? ` · ${pick.city} → ${drop.city}` : '';
-    const size = o.ldm ? ` · ${String(o.ldm).replace('.', ',')} ldm` : '';
+    /* Десятичный знак — по языку: «2,4 ldm» по-немецки, «2.4 ldm» по-английски. */
+    const size = o.ldm ? ` · ${f.number(Number(o.ldm))} ldm` : '';
     return {
       id: o.id,
       label: `${o.ref}${o.shipper_ref ? ` (${o.shipper_ref})` : ''}${route}${size}`,

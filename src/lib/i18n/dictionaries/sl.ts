@@ -1385,7 +1385,8 @@ export const sl = {
     service1: 'Menjava polpriklopnikov',
     service1Text:
       'Vlačilec prevzame polpriklopnik v pristanišču ali terminalu, opravi dogovorjeno nakladanje in razkladanje ter polpriklopnik dostavi na naslednje dogovorjeno mesto.',
-    service1Text2: 'Delujemo v pristaniščih Baltskega in Severnega morja: Finska, Švedska, Norveška, Danska, Estonija, Latvija, Litva, Poljska, Nemčija, Belgija in Nizozemska.',
+    service1Text2: 'Delujemo v pristaniščih Baltskega in Severnega morja.',
+    countriesTitle: 'RAHTIS deluje v {n} evropskih državah',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2373,6 +2374,8 @@ export const sl = {
     signedIn: 'Prijava opravljena',
     recent: 'Obdelane prijave',
     decidedAt: 'Odločitev',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Prijava oddana',
     freeze: 'Zamrzni',
     unfreeze: 'Obnovi dostop',
     frozen: 'Zamrznjeno',

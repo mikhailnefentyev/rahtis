@@ -11,7 +11,8 @@ import type { Database } from '@/types/database';
 type Combo = Database['public']['Tables']['vehicle_combos']['Row'];
 
 const initial: ComboState = { error: null, done: false };
-const tonnes = (kg: number) => `${(kg / 1000).toLocaleString('fi-FI', { maximumFractionDigits: 1 })} t`;
+/* Тонны — по языку зрителя: «1,5 t» в финском, «1.5 t» в английском. */
+const tonnes = (kg: number, intl: string) => `${(kg / 1000).toLocaleString(intl, { maximumFractionDigits: 1 })} t`;
 
 /**
  * Конструктор сцепок (пользователь 28.10.2026): перевозчик сам собирает
@@ -57,10 +58,10 @@ export function CombosView({ vehicles, trailers, combos }: { vehicles: Vehicle[]
                     <span className="text-ink-muted">· {c.kinds[combo.kind as keyof typeof c.kinds]}</span>
                   </p>
                   <p className="mt-1 text-ink-muted">
-                    {combo.axles} {t.mass.axles.toLowerCase()} · {c.legal} {tonnes(combo.legal_kg)}
-                    {combo.payload_kg ? ` · ${c.payload} ${tonnes(combo.payload_kg)}` : ''}
-                    {combo.ldm ? ` · ${String(combo.ldm).replace('.', ',')} ldm` : ''}
-                    {combo.volume_m3 ? ` · ${String(combo.volume_m3).replace('.', ',')} m³` : ''}
+                    {combo.axles} {t.mass.axles.toLowerCase()} · {c.legal} {tonnes(combo.legal_kg, t.meta.intl)}
+                    {combo.payload_kg ? ` · ${c.payload} ${tonnes(combo.payload_kg, t.meta.intl)}` : ''}
+                    {combo.ldm ? ` · ${Number(combo.ldm).toLocaleString(t.meta.intl)} ldm` : ''}
+                    {combo.volume_m3 ? ` · ${Number(combo.volume_m3).toLocaleString(t.meta.intl)} m³` : ''}
                   </p>
                   {(combo.bodies.length > 0 || combo.loading.length > 0) && (
                     <p className="mt-1 flex flex-wrap gap-1.5">

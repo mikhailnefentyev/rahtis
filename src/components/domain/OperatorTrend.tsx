@@ -55,7 +55,8 @@ export function OperatorTrend({
             <Bars
               points={series.map((point) => ({
                 value: point.rate,
-                label: m('billingDesk.week', { no: point.no }),
+                /* Под столбиком только номер, как в pulse: «vko 48» на телефоне обрезалось до «vk…». */
+                label: m('pulse.week', { no: point.no }),
                 title: m('billingDesk.weekTrips', { no: point.no, count: point.trips }),
               }))}
             />

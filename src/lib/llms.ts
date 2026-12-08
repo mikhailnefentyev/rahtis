@@ -5,6 +5,7 @@ import { equipmentSalePath } from '@/lib/landing/equipmentSale';
 import { installmentPath } from '@/lib/landing/installment';
 import { forwardersPath } from '@/lib/landing/forwarders';
 import { trailerSwapPath } from '@/lib/landing/trailerSwap';
+import { COUNTRY_CODES } from '@/lib/country';
 import { SITE_URL } from '@/lib/seo';
 
 /**
@@ -29,8 +30,16 @@ const eur = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 const pct = (bps: number) => `${bps / 100} %`;
 const euroFi = (cents: number) => (cents / 100).toFixed(2).replace('.', ',');
 
-/* Бельгия и Нидерланды — с 25.11.2026 (решение владельца: объявить сразу); Чехия — с 03.12.2026, Северная Македония — с 04.12.2026. */
-const COUNTRIES = 'Finland, Sweden, Norway, Denmark, Estonia, Latvia, Lithuania, Poland, Germany, Romania, Belgium, the Netherlands, Austria, Luxembourg, Czechia and North Macedonia';
+/*
+ * Страны — из COUNTRY_PACKS, а не руками: до 08.12.2026 здесь стояли 16
+ * стран, а в финском абзаце 13, хотя платформа уже работала в 29.
+ */
+const countryList = (lang: string) => {
+  const names = new Intl.DisplayNames([lang], { type: 'region' });
+  const all = COUNTRY_CODES.map((c) => names.of(c) ?? c);
+  return new Intl.ListFormat(lang, { type: 'conjunction' }).format(all);
+};
+const COUNTRIES = countryList('en');
 /* Интеграции в пилоте (24.11.2026): ни одна не проверена на живом аккаунте клиента; ABAX ждёт регистрации приложения. */
 const GPS = 'Wialon, Mapon, Navirec, Ruptela, Navixy, Samsara and Webfleet; ABAX coming soon';
 
@@ -168,7 +177,7 @@ const FORWARDERS_SECTION = `## For freight forwarders
 const TRAILER_SWAP_SECTION = `## Trailer swaps in ports (for carriers)
 
 - Page: ${SITE_URL}${trailerSwapPath('en')} (${SITE_URL}${trailerSwapPath('fi')}).
-- For carriers doing unaccompanied semi-trailer swaps between ports, terminals and customers. Ports and ferry/container terminals in all eleven countries, for example Helsinki Vuosaari, Turku and HaminaKotka (FI), Muuga and Paldiski (EE), Riga and Ventspils (LV), Klaipėda (LT), Kapellskär, Stockholm and Gothenburg (SE), Oslo (NO), Copenhagen and Esbjerg (DK), Gdynia and Świnoujście (PL), Travemünde, Rostock, Kiel and Hamburg (DE), Antwerp and Zeebrugge (BE), Rotterdam, Hoek van Holland, IJmuiden and Amsterdam (NL).
+- For carriers doing unaccompanied semi-trailer swaps between ports, terminals and customers. Ports and ferry/container terminals on the Baltic Sea and North Sea, for example Helsinki Vuosaari, Turku and HaminaKotka (FI), Muuga and Paldiski (EE), Riga and Ventspils (LV), Klaipėda (LT), Kapellskär, Stockholm and Gothenburg (SE), Oslo (NO), Copenhagen and Esbjerg (DK), Gdynia and Świnoujście (PL), Travemünde, Rostock, Kiel and Hamburg (DE), Antwerp and Zeebrugge (BE), Rotterdam, Hoek van Holland, IJmuiden and Amsterdam (NL).
 - Load-board jobs near the carrier's trucks ranked by empty kilometres; own customers' jobs with a tracking link; order e-mails become drafts for the truck named in the order.
 - Driver app in 24 languages with stops, arrival, photos, signature, CMR scanner, offline mode; trailers and combinations with maximum weights by country; GPS integrations (pilot) and fuel; working time, driver pay estimate and profit per truck.
 - Price: the carrier subscription above — first vehicle free, no percentage on any job.`;
@@ -184,7 +193,7 @@ const ABOUT = `## Company
 
 const FI = `## Suomeksi
 
-RAHTIS on kalustonhallintajärjestelmä ja kuljetusten hallintajärjestelmä (TMS) sekä rahtipörssi kuljetusliikkeille ja rahdinantajille: Suomi, Ruotsi, Norja, Tanska, Viro, Latvia, Liettua, Puola, Saksa, Itävalta, Belgia, Alankomaat ja Luxemburg. Kuljetusliike hallitsee samassa paikassa kalustoa ja ajoneuvoyhdistelmiä, kuljettajia, polttoainetta, GPS-seurantaa, kannattavuutta, työaikaa, rahtikirjoja ja omia asiakkaitaan. Tarjouspöydältä eli rahtipörssistä hyväksytyt kuljetusliikkeet ottavat irtoperien vaihtoja, konttikuljetuksia ja pikakuljetuksia. Asiakkaan tilaussähköpostista syntyy tilausluonnos tilauksessa mainitulle autolle. Maansiirtoon kippiautoilla: kuormat punnituksineen, siirtoasiakirjat rakennusjätteelle ja pilaantuneelle maa-ainekselle, tunnit ja laskut työmaalta (${SITE_URL}/fi/maansiirto). Huolitsijoille: ${SITE_URL}${forwardersPath('fi')}. Perävaunun vaihto satamissa: ${SITE_URL}${trailerSwapPath('fi')}. Kuljetussopimus syntyy aina suoraan rahdinantajan ja kuljetusliikkeen välillä, eikä keikoista peritä prosenttia; rahdinantajalle palvelu on maksuton. Kuljetusliikkeen kuukausimaksu käytössä olevista autoista: ensimmäinen auto maksutta, jokainen seuraava ${euroFi(SUBSCRIPTION_LADDER[SUBSCRIPTION_LADDER.length - 1].cents)} € kuukaudessa (alv 0 %), ${ON_REQUEST_FROM} autosta alkaen tarjouksen mukaan; vuosi etukäteen −${ANNUAL_DISCOUNT_BPS / 100} %, ensimmäinen kuukausi maksutta. Ylläpitäjä ${APP.operator.legalName} (Y-tunnus ${APP.operator.businessId}).`;
+RAHTIS on kalustonhallintajärjestelmä ja kuljetusten hallintajärjestelmä (TMS) sekä rahtipörssi kuljetusliikkeille ja rahdinantajille: ${countryList('fi')}. Kuljetusliike hallitsee samassa paikassa kalustoa ja ajoneuvoyhdistelmiä, kuljettajia, polttoainetta, GPS-seurantaa, kannattavuutta, työaikaa, rahtikirjoja ja omia asiakkaitaan. Tarjouspöydältä eli rahtipörssistä hyväksytyt kuljetusliikkeet ottavat irtoperien vaihtoja, konttikuljetuksia ja pikakuljetuksia. Asiakkaan tilaussähköpostista syntyy tilausluonnos tilauksessa mainitulle autolle. Maansiirtoon kippiautoilla: kuormat punnituksineen, siirtoasiakirjat rakennusjätteelle ja pilaantuneelle maa-ainekselle, tunnit ja laskut työmaalta (${SITE_URL}/fi/maansiirto). Huolitsijoille: ${SITE_URL}${forwardersPath('fi')}. Perävaunun vaihto satamissa: ${SITE_URL}${trailerSwapPath('fi')}. Kuljetussopimus syntyy aina suoraan rahdinantajan ja kuljetusliikkeen välillä, eikä keikoista peritä prosenttia; rahdinantajalle palvelu on maksuton. Kuljetusliikkeen kuukausimaksu käytössä olevista autoista: ensimmäinen auto maksutta, jokainen seuraava ${euroFi(SUBSCRIPTION_LADDER[SUBSCRIPTION_LADDER.length - 1].cents)} € kuukaudessa (alv 0 %), ${ON_REQUEST_FROM} autosta alkaen tarjouksen mukaan; vuosi etukäteen −${ANNUAL_DISCOUNT_BPS / 100} %, ensimmäinen kuukausi maksutta. Ylläpitäjä ${APP.operator.legalName} (Y-tunnus ${APP.operator.businessId}).`;
 
 /** Короткая справка: суть, цены, ссылки на каждый язык. */
 export function llmsTxt(): string {

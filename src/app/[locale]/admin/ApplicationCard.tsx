@@ -162,7 +162,7 @@ export function ApplicationCard({
                   {t.partnerProgram.applicationInactive}
                 </p>
               )}
-              <Kv k={t.moderation.decidedAt} v={<Mono>{f.dateTime(company.created_at)}</Mono>} />
+              <Kv k={t.moderation.appliedAt} v={<Mono>{f.dateTime(company.created_at)}</Mono>} />
             </div>
             {docsRequired && <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-warn">{t.docsGate.adminApplication}</p>}
           </div>

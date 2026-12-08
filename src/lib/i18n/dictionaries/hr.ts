@@ -1385,7 +1385,8 @@ export const hr = {
     service1: 'Zamjena poluprikolica',
     service1Text:
       'Tegljač preuzima prikolicu u luci ili terminalu, obavlja dogovoreni utovar i istovar te dostavlja prikolicu na sljedeće dogovoreno mjesto.',
-    service1Text2: 'Radimo u lukama Baltičkog i Sjevernog mora: Finska, Švedska, Norveška, Danska, Estonija, Latvija, Litva, Poljska, Njemačka, Belgija i Nizozemska.',
+    service1Text2: 'Radimo u lukama Baltičkog i Sjevernog mora.',
+    countriesTitle: 'RAHTIS radi u {n} europskih zemalja',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2373,6 +2374,8 @@ export const hr = {
     signedIn: 'Prijava obavljena',
     recent: 'Obrađene prijave',
     decidedAt: 'Odluka',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Prijava podnesena',
     freeze: 'Zamrzni',
     unfreeze: 'Vrati pristup',
     frozen: 'Zamrznuto',

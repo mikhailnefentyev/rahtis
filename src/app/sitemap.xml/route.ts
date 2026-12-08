@@ -42,6 +42,8 @@ const PAGES: { fi: string; en: string; priority: number; updated: string; docs?:
   { fi: '/api-docs', en: '/api-docs', priority: 0.4, updated: '2026-09-29', docs: true },
   /* Правила площадки — на всех языках (6.11.2026). */
   { fi: '/rules', en: '/rules', priority: 0.4, updated: '2026-11-06' },
+  /* Открытая заявка в партнёрскую программу — на всех языках, ссылка в подвале (30.11.2026). */
+  { fi: '/partner-program', en: '/partner-program', priority: 0.5, updated: '2026-11-30' },
 ];
 
 /* Корень отвечает страницей (x-default главной), а не редиректом. */

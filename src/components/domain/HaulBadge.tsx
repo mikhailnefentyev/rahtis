@@ -48,7 +48,7 @@ export function HaulBadge({
   const size = container
     ? containerFeet && m('order.containerSize', { feet: containerFeet })
     : express
-      ? ldm && `${String(ldm).replace('.', ',')} ldm`
+      ? ldm && `${Number(ldm).toLocaleString(t.meta.intl)} ldm`
       : null;
 
   return (

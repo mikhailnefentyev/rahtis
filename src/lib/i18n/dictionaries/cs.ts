@@ -1391,7 +1391,8 @@ export const cs = {
     service1: 'Výměny návěsů',
     service1Text:
       'Tahač vyzvedne návěs v přístavu nebo terminálu, obslouží dohodnuté nakládky a vykládky a doveze návěs na další dohodnuté místo.',
-    service1Text2: 'Působíme v přístavech Baltského a Severního moře: Finsko, Švédsko, Norsko, Dánsko, Estonsko, Lotyšsko, Litva, Polsko, Německo, Belgie a Nizozemsko.',
+    service1Text2: 'Působíme v přístavech Baltského a Severního moře.',
+    countriesTitle: 'RAHTIS funguje v {n} evropských zemích',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2379,6 +2380,8 @@ export const cs = {
     signedIn: 'Přihlášení proběhlo',
     recent: 'Vyřízené žádosti',
     decidedAt: 'Rozhodnutí',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Žádost podána',
     freeze: 'Zmrazit',
     unfreeze: 'Obnovit přístup',
     frozen: 'Zmrazeno',

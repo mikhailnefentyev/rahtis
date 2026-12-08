@@ -102,7 +102,7 @@ export function LandingHero({
       <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:py-24 lg:py-28">
         <div className="max-w-[34rem]">
           <p className="label-micro text-accent-bright">{eyebrow}</p>
-          <h1 className="mt-3 max-w-[24ch] text-[clamp(30px,4.2vw,46px)] leading-[1.08] font-semibold tracking-tight text-balance text-white">
+          <h1 className="font-display mt-3 max-w-[24ch] text-[clamp(30px,4.2vw,46px)] leading-[1.08] font-bold tracking-tight text-balance text-white">
             {title}
           </h1>
           <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-white/75">

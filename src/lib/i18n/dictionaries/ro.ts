@@ -1389,7 +1389,8 @@ export const ro = {
     service1: 'Schimburi de semiremorci',
     service1Text:
       'Un cap tractor preia semiremorca dintr-un port sau terminal, efectuează încărcările și descărcările convenite și predă semiremorca în următorul loc convenit.',
-    service1Text2: 'Lucrăm în porturile de la Marea Baltică și Marea Nordului: Finlanda, Suedia, Norvegia, Danemarca, Estonia, Letonia, Lituania, Polonia, Germania, Belgia și Țările de Jos.',
+    service1Text2: 'Lucrăm în porturile de la Marea Baltică și Marea Nordului.',
+    countriesTitle: 'RAHTIS funcționează în {n} de țări europene',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2376,6 +2377,8 @@ export const ro = {
     signedIn: 'Conectat',
     recent: 'Cereri procesate',
     decidedAt: 'Decizie',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Cerere depusă',
     freeze: 'Suspendați',
     unfreeze: 'Restabiliți accesul',
     frozen: 'Suspendată',

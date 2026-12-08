@@ -1385,7 +1385,8 @@ export const it = {
     service1: 'Scambi di semirimorchi',
     service1Text:
       'Un trattore stradale ritira il semirimorchio da un porto o un terminal, esegue il carico e lo scarico concordati e consegna il semirimorchio nel luogo successivo concordato.',
-    service1Text2: 'Operiamo nei porti del Mar Baltico e del Mare del Nord: Finlandia, Svezia, Norvegia, Danimarca, Estonia, Lettonia, Lituania, Polonia, Germania, Belgio e Paesi Bassi.',
+    service1Text2: 'Operiamo nei porti del Mar Baltico e del Mare del Nord.',
+    countriesTitle: 'RAHTIS è attivo in {n} paesi europei',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2373,6 +2374,8 @@ export const it = {
     signedIn: 'Ha effettuato l’accesso',
     recent: 'Richieste elaborate',
     decidedAt: 'Decisione',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Domanda presentata',
     freeze: 'Sospendi',
     unfreeze: 'Ripristina accesso',
     frozen: 'Sospesa',

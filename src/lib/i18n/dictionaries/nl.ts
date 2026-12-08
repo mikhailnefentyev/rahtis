@@ -1390,7 +1390,8 @@ export const nl = {
     service1: 'Opleggerwissels',
     service1Text:
       'Een trekker haalt de trailer op in een haven of terminal, doet het afgesproken laden en lossen en levert de trailer af op de volgende afgesproken plek.',
-    service1Text2: 'We werken in havens aan de Oostzee en de Noordzee: Finland, Zweden, Noorwegen, Denemarken, Estland, Letland, Litouwen, Polen, Duitsland, België en Nederland.',
+    service1Text2: 'We werken in havens aan de Oostzee en de Noordzee.',
+    countriesTitle: 'RAHTIS werkt in {n} Europese landen',
     /*
      * The second service is containers, not general cargo.
      *
@@ -2378,6 +2379,8 @@ export const nl = {
     signedIn: 'Ingelogd',
     recent: 'Verwerkte aanvragen',
     decidedAt: 'Besluit',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Aanvraag ingediend',
     freeze: 'Bevriezen',
     unfreeze: 'Toegang herstellen',
     frozen: 'Bevroren',
@@ -5331,7 +5334,7 @@ export const nl = {
     offersText: 'Er zijn aanbiedingen binnengekomen op je orders.',
     runningTitle: 'Onderweg',
     runningText: 'Ritten waarbij de chauffeur onderweg is.',
-    claimsTitle: 'Open claims',
+    claimsTitle: 'Openstaande claims',
     claimsText: 'Claims in behandeling.',
     open: 'Openen',
     live: 'Bezig',

@@ -89,7 +89,7 @@ export function InstallmentLanding({ locale, country: query }: { locale: string;
       <main className="flex-1" lang={lang}>
         <section className={`${section} pt-12 pb-8`}>
           <p className="label-micro text-accent">{c.eyebrow}</p>
-          <h1 className="mt-3 max-w-[24ch] text-[clamp(28px,4vw,44px)] leading-[1.1] font-semibold tracking-tight text-balance">
+          <h1 className="font-display mt-3 max-w-[24ch] text-[clamp(28px,4vw,44px)] leading-[1.1] font-bold tracking-tight text-balance">
             {c.title}
           </h1>
           <p className="mt-4 max-w-[64ch] text-[17px] leading-relaxed text-ink-muted">{view.lede}</p>

@@ -107,6 +107,7 @@ function block(item: EmailBlock): string {
      * внутренние отступы у <a>, и «кнопка» схлопывается в текст.
      * Адрес продублирован строкой ниже — часть клиентов ломает ссылки
      * при пересылке, и человеку должно остаться что скопировать.
+     * Отступ под адресом — чтобы следующий абзац не лип к нему.
      */
     case 'button':
       return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 6px;">
@@ -114,7 +115,7 @@ function block(item: EmailBlock): string {
     <a href="${escape(item.href)}" style="display:inline-block;padding:12px 26px;font:600 15px/1 ${FONT};color:#ffffff;text-decoration:none;border-radius:6px;">${escape(item.label)}</a>
   </td></tr>
 </table>
-<p style="margin:8px 0 0;font:400 12px/1.5 ${FONT};color:${INK_FAINT};word-break:break-all;">${escape(item.href)}</p>`;
+<p style="margin:8px 0 14px;font:400 12px/1.5 ${FONT};color:${INK_FAINT};word-break:break-all;">${escape(item.href)}</p>`;
 
     /* Пары «поле — значение»: суммы, номера, сроки. Цифры моноширинным. */
     case 'facts':
@@ -150,6 +151,13 @@ export function renderEmail(input: {
   tagline?: string;
   neverAsk?: string;
 }): string {
+  /*
+   * Карточка — width:100% с max-width:600px, а не width:600px с
+   * max-width:100%: у ячейки вокруг нет своей ширины, процент считать не
+   * от чего, и на телефоне письмо выходило шире экрана (632 px при 390).
+   * Outlook (движок Word) max-width не знает — ему ширину держит
+   * условная таблица в 600 px вокруг.
+   */
   return `<!doctype html>
 <html${input.tagline ? '' : ' lang="fi"'}>
 <head>
@@ -165,7 +173,8 @@ export function renderEmail(input: {
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${GROUND};">
 <tr><td align="center" style="padding:28px 16px;">
 
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;max-width:100%;background:#ffffff;border:1px solid ${LINE};border-radius:10px;overflow:hidden;">
+  <!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600"><tr><td><![endif]-->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;max-width:600px;background:#ffffff;border:1px solid ${LINE};border-radius:10px;overflow:hidden;">
 
     <tr><td bgcolor="${INK}" style="padding:20px 28px;">
       <span style="font:700 20px/1 ${FONT};letter-spacing:0.14em;color:#ffffff;">RAHTI<span style="color:${ACCENT_BRIGHT};">S</span></span>
@@ -188,6 +197,7 @@ export function renderEmail(input: {
     </td></tr>
 
   </table>
+  <!--[if mso]></td></tr></table><![endif]-->
 
 </td></tr>
 </table>

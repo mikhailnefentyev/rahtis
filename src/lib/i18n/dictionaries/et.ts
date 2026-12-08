@@ -1338,7 +1338,8 @@ export const et = {
     service1: 'Haagisevahetused',
     service1Text:
       'Sadulveok võtab haagise sadamast või terminalist, teeb kokkulepitud laadimised ja mahalaadimised ning viib haagise järgmisesse kokkulepitud kohta.',
-    service1Text2: 'Tegutseme Läänemere ja Põhjamere sadamates: Soome, Rootsi, Norra, Taani, Eesti, Läti, Leedu, Poola, Saksamaa, Belgia ja Madalmaad.',
+    service1Text2: 'Tegutseme Läänemere ja Põhjamere sadamates.',
+    countriesTitle: 'RAHTIS tegutseb {n} Euroopa riigis',
     service2: 'Konteinervedu',
     service2Text:
       'Sadulveok võtab konteineri sadamast või terminalist — tühja või laaditud — ja viib selle kokkulepitud kohta. Tagasiteel naaseb konteiner sadamasse.',
@@ -2247,6 +2248,8 @@ export const et = {
     signedIn: 'Sisse logitud',
     recent: 'Töödeldud taotlused',
     decidedAt: 'Otsus',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Taotlus esitatud',
     freeze: 'Peata',
     unfreeze: 'Taasta ligipääs',
     frozen: 'Peatatud',

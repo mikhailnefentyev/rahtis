@@ -1338,7 +1338,8 @@ export const pl = {
     service1: 'Wymiany naczep',
     service1Text:
       'Ciągnik odbiera naczepę z portu lub terminalu, obsługuje ustalone załadunki i rozładunki i dostarcza naczepę w kolejne ustalone miejsce.',
-    service1Text2: 'Działamy w portach Bałtyku i Morza Północnego: Finlandia, Szwecja, Norwegia, Dania, Estonia, Łotwa, Litwa, Polska, Niemcy, Belgia i Holandia.',
+    service1Text2: 'Działamy w portach Bałtyku i Morza Północnego.',
+    countriesTitle: 'RAHTIS działa w {n} krajach Europy',
     service2: 'Przewozy kontenerowe',
     service2Text:
       'Ciągnik odbiera kontener z portu lub terminalu — pusty lub pełny — i dostarcza go w ustalone miejsce. W drodze powrotnej kontener wraca do portu.',
@@ -2246,6 +2247,8 @@ export const pl = {
     signedIn: 'Zalogowano',
     recent: 'Rozpatrzone wnioski',
     decidedAt: 'Decyzja',
+    /* Дата заявки в карточке очереди: «Решение» там вводило в заблуждение. */
+    appliedAt: 'Wniosek złożony',
     freeze: 'Zamroź',
     unfreeze: 'Przywróć dostęp',
     frozen: 'Zamrożona',
