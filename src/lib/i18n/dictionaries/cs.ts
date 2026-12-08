@@ -1392,7 +1392,7 @@ export const cs = {
     service1Text:
       'Tahač vyzvedne návěs v přístavu nebo terminálu, obslouží dohodnuté nakládky a vykládky a doveze návěs na další dohodnuté místo.',
     service1Text2: 'Působíme v přístavech Baltského a Severního moře.',
-    countriesTitle: 'RAHTIS funguje v {n} evropských zemích',
+    countriesTitle: 'RAHTIS funguje ve {n} evropských zemích',
     /*
      * The second service is containers, not general cargo.
      *

@@ -1386,7 +1386,7 @@ export const hr = {
     service1Text:
       'Tegljač preuzima prikolicu u luci ili terminalu, obavlja dogovoreni utovar i istovar te dostavlja prikolicu na sljedeće dogovoreno mjesto.',
     service1Text2: 'Radimo u lukama Baltičkog i Sjevernog mora.',
-    countriesTitle: 'RAHTIS radi u {n} europskih zemalja',
+    countriesTitle: 'RAHTIS je dostupan u {n} europskih zemalja',
     /*
      * The second service is containers, not general cargo.
      *

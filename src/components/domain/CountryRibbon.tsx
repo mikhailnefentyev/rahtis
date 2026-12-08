@@ -16,8 +16,9 @@ import type { Locale } from '@/lib/i18n';
  * prefers-reduced-motion плашки просто переносятся (globals.css,
  * .country-ribbon).
  */
-export function CountryRibbon({ locale }: { locale: Locale }) {
-  const names = new Intl.DisplayNames([locale, 'en'], { type: 'region' });
+export function CountryRibbon({ locale, intl }: { locale: Locale; intl: string }) {
+  /* intl — t.meta.intl: для pt это pt-PT («Macedónia»), а не бразильское «Macedônia». */
+  const names = new Intl.DisplayNames([intl, locale, 'en'], { type: 'region' });
   const codes = [...COUNTRY_CODES];
   const half = Math.ceil(codes.length / 2);
   const rows = [codes.slice(0, half), codes.slice(half)];

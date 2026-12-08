@@ -639,7 +639,7 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
             {l.countriesTitle.replace('{n}', String(COUNTRY_CODES.length))}
           </p>
           <div className="mt-4">
-            <CountryRibbon locale={locale} />
+            <CountryRibbon locale={locale} intl={t.meta.intl} />
           </div>
         </div>
       </section>
