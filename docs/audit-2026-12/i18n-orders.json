@@ -1,0 +1,58 @@
+{
+  "lifecycle.offersPending": {
+    "fi": "Tarjoukset on tehty nykyiseen hintaan, joten hintaa ei voi nyt muuttaa. Valitse tarjous tai palauta kuljetus pöydälle (tarjoukset perutaan) ja muuta hinta sen jälkeen.",
+    "en": "Offers have been made at the current price, so it can’t be changed now. Choose an offer, or return the order to the desk (the offers are withdrawn) and then change the price."
+  },
+  "lifecycle.quoteNoReprice": {
+    "fi": "Tämä on hintapyyntö: kuljetuksen hinta on valitsemasi tarjouksen hinta.",
+    "en": "This is a quote request: the order’s price is the price of the offer you choose."
+  },
+  "amend.offersPending": {
+    "fi": "Tarjoukset on tehty tälle reitille, joten pysähdyksiä ei voi nyt siirtää, lisätä tai poistaa. Valitse tarjous tai palauta kuljetus pöydälle (tarjoukset perutaan) ja muuta reittiä sen jälkeen. Päivämäärää, yhteystietoja ja lisätietoja voi muuttaa.",
+    "en": "Offers have been made on this route, so stops can’t be moved, added or removed now. Choose an offer, or return the order to the desk (the offers are withdrawn) and then change the route. Dates, contacts and notes can still be changed."
+  },
+  "orderEdit.hintOffersRoute": {
+    "fi": "Pysähdyksiä ei siirretä, lisätä eikä poisteta, kun tarjouksia odottaa: ne on tehty tälle reitille. Jos reitti muuttuu, palauta kuljetus pöydälle – tarjoukset perutaan.",
+    "en": "Stops aren’t moved, added or removed while offers are waiting: they were made for this route. If the route changes, return the order to the desk – the offers are withdrawn."
+  },
+  "trustWins.proposalExpired": {
+    "fi": "Vanhentunut",
+    "en": "Expired"
+  },
+  "matching.offerVehicleUnavailable": {
+    "fi": "Tarjouksen ajoneuvo ei ole nyt käytettävissä tähän kuljetukseen. Valitse toinen tarjous.",
+    "en": "The vehicle in this offer isn’t available for this order right now. Choose another offer."
+  },
+  "claims.directClaimNote": {
+    "fi": "Kuljetussopimus on suoraan teidän ja vastapuolen välinen. Reklamaatio menee suoraan vastapuolelle, ja käsittelette sen keskenänne RAHTIKSESSA – RAHTIS ei osallistu käsittelyyn.",
+    "en": "The contract of carriage is directly between you and the other party. The claim goes straight to them and you handle it together in RAHTIS – RAHTIS does not take part."
+  },
+  "claims.directChannel": {
+    "fi": "Suora kuljetussopimus: reklamaatio käsitellään suoraan osapuolten välillä tässä näkymässä. Molemmat voivat kirjoittaa ja lisätä liitteitä; reklamaation tekijä merkitsee sen ratkaistuksi, kun olette sopineet. RAHTIS ei osallistu käsittelyyn.",
+    "en": "Direct contract: the claim is handled directly between the parties here. Both of you can write and add attachments; the party that filed it marks it settled once you have agreed. RAHTIS does not take part."
+  },
+  "claims.directAdmin": {
+    "fi": "Suora kuljetussopimus: osapuolet käsittelevät reklamaation keskenään. Sitä ei välitetä sähköpostitse eikä se ole operaattorin jonossa.",
+    "en": "Direct contract: the parties handle this claim between themselves. It isn’t forwarded by email and isn’t in the operator queue."
+  },
+  "api.hooks.eventNames['offer.updated']": {
+    "fi": "Kuljetusliike muutti tarjouksensa hintaa (hintapyyntö)",
+    "en": "A carrier changed the price of its offer (quote request)"
+  },
+  "_note": {
+    "fi": "Olemassa olevat avaimet, joiden teksti on nyt vanhentunut (päätös 08.12.2026: suorien kuljetusten reklamaatiot osapuolten välillä): claims.directDeal (ei enää käytössä), claims.noneHint, claims.subtitle, orderEdit.hintOffers. Ehdotus alla.",
+    "en": "Existing keys whose text is now outdated (owner decision 08.12.2026: direct-order claims between the parties): claims.directDeal (no longer used), claims.noneHint, claims.subtitle, orderEdit.hintOffers. Suggested texts below."
+  },
+  "claims.noneHint": {
+    "fi": "Reklamaation voi tehdä kuljetuksen kortilta Valmiit-näkymässä 30 päivän kuluessa kuljetuksen päättymisestä.",
+    "en": "A claim can be filed from the job’s card under completed jobs, within 30 days of the job finishing."
+  },
+  "claims.subtitle": {
+    "fi": "Vauriot, vajaukset, odotusajat ja poikkeamat kuljetuksittain. Suorissa kuljetuksissa reklamaatio käsitellään suoraan osapuolten välillä; ennen 6.11.2026 julkaistuissa RAHTIS välittää sen vastapuolelle.",
+    "en": "Damage, shortages, waiting times and deviations, job by job. On direct jobs the claim is handled directly between the parties; on jobs published before 6 November 2026 RAHTIS passes it to the other party."
+  },
+  "orderEdit.hintOffers": {
+    "fi": "Tarjouksia on tullut: voit muuttaa pysähdysten päivämääriä, yhteystietoja ja lisätietoja, ja tarjoajat näkevät muutoksen. Kuljetuksen tiedot, hinta ja reitti pysyvät ennallaan, jotta kaikki tarjoukset koskevat samaa kuljetusta.",
+    "en": "Offers have come in: you can change stop dates, contacts and notes, and the bidders see the change. Cargo details, price and route stay as they are, so that all offers are for the same job."
+  }
+}

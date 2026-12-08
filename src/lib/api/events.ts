@@ -4,6 +4,7 @@
  */
 export const WEBHOOK_EVENTS = [
   'offer.received',
+  'offer.updated',
   'order.taken',
   'order.started',
   'order.reopened',

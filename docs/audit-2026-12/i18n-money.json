@@ -1,0 +1,22 @@
+{
+  "siteInvoice.resultVatManual": {
+    "fi": "Laskua ei voi laatia automaattisesti: asiakas on toisesta EU-maasta ilman oman maansa ALV-tunnistetta (tai yrityksenne ALV-tunnus puuttuu). Lisää asiakkaan ALV-tunniste työmaalle tai laadi lasku omasta laskutusohjelmastanne.",
+    "en": "The invoice can’t be created automatically: the customer is in another EU country and has no VAT number of its own country (or your company’s VAT number is missing). Add the customer’s VAT number to the site or issue the invoice from your own invoicing software."
+  },
+  "siteInvoice.customerVatHintRc": {
+    "fi": "Asiakkaan ALV-tunniste, esim. SE556677889901. Saman maan asiakkaalle lasku sisältää ALV:n yleisen verokannan mukaan. Toisen EU-maan asiakkaalle lasku laaditaan käännetyllä verovelvollisuudella (ALV 0 %), jos tunniste on asiakkaan omasta maasta.",
+    "en": "Customer’s VAT number, e.g. SE556677889901. A customer in your own country is invoiced with VAT at the standard rate. A customer in another EU country is invoiced under the reverse charge (VAT 0%) if the number is from the customer’s own country."
+  },
+  "sites.foremanRotate": {
+    "fi": "Luo uusi linkki",
+    "en": "Create a new link"
+  },
+  "sites.foremanRotateConfirm": {
+    "fi": "Nykyinen linkki lakkaa toimimasta heti. Lähetä uusi linkki työnjohtajalle. Jatketaanko?",
+    "en": "The current link stops working immediately. Send the new link to the foreman. Continue?"
+  },
+  "subscription.errOwnerOnly": {
+    "fi": "Vuosimaksun voi ostaa vain yrityksen pääkäyttäjä.",
+    "en": "Only the company’s main user can buy the annual plan."
+  }
+}

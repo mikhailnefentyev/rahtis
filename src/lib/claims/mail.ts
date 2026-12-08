@@ -85,7 +85,7 @@ export async function mailClaimEvent(
       await Promise.all([
         admin
           .from('orders')
-          .select('ref, shipper_company_id, closed_at, assigned_vehicle_id')
+          .select('ref, shipper_company_id, closed_at, assigned_vehicle_id, contract_party')
           .eq('id', claim.order_id)
           .single(),
         admin
@@ -120,6 +120,9 @@ export async function mailClaimEvent(
       return to ? { to, locale: emailLocaleOf(company.language) } : null;
     };
 
+    /* Прямой заказ: Aivomaa не сторона, спор ведут стороны без оператора (решение 08.12.2026). */
+    const direct = order.contract_party === 'CARRIER';
+
     const toParty = async (companyId: string) => {
       const target = reachable(companyId);
       if (!target) return;
@@ -137,9 +140,24 @@ export async function mailClaimEvent(
           resolution: claim.resolution,
           link: `${base}/${target.locale}${section(roleOf(companyId))}/${claim.id}`,
           operatorEmail: operator,
+          direct,
         }),
       );
     };
+
+    /*
+     * Прямой заказ: письмо — другой стороне (той, что не действовала), без
+     * зеркала от имени Aivomaa и без писем оператору. Действие оператора —
+     * обеим сторонам.
+     */
+    if (direct) {
+      for (const companyId of [claim.filed_by_company_id, claim.against_company_id]) {
+        if (event === 'CREATED' && companyId !== claim.against_company_id) continue;
+        if (actor !== 'ADMIN' && roleOf(companyId) === actor) continue;
+        await toParty(companyId);
+      }
+      return;
+    }
 
     const toOperator = (extraRows?: Array<[string, string]>) =>
       sendEmail(

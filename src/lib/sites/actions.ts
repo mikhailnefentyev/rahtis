@@ -95,6 +95,8 @@ export async function saveSiteJobAction(_previous: SiteJobState, formData: FormD
     customer_postal_code: text(formData, 'customer_postal_code'),
     customer_city: text(formData, 'customer_city'),
     customer_country: /^[A-Z]{2}$/.test(String(formData.get('customer_country') ?? '')) ? String(formData.get('customer_country')) : 'FI',
+    /* Номер НДС клиента (F2, 08.12.2026): по нему счёт клиенту из другой страны ЕС — с reverse charge. */
+    customer_vat_id: (text(formData, 'customer_vat_id') ?? '').replace(/\s+/g, '').toUpperCase().slice(0, 20) || null,
     invoice_schedule: formData.get('invoice_schedule') === 'MANUAL' ? 'MANUAL' : 'WEEKLY',
     /* 0 — оплата сразу: база это допускает, а `|| 14` молча делал из нуля две недели (22.11.2026). */
     payment_term_days: Number.isFinite(termDays) ? Math.min(90, Math.max(0, termDays)) : 14,
@@ -130,6 +132,25 @@ export async function setSiteJobStatusAction(formData: FormData): Promise<void> 
   const status = formData.get('status') === 'CLOSED' ? 'CLOSED' : 'ACTIVE';
   const supabase = await createClient();
   const { error } = await supabase.from('site_jobs').update({ status }).eq('id', String(formData.get('id') ?? ''));
+  if (error) await flashFailure(locale, error);
+  revalidatePath(`/${locale}/carrier/sites`, 'layout');
+}
+
+/**
+ * Новая ссылка прораба (F7, 08.12.2026): прежняя перестаёт работать сразу —
+ * ни просмотр, ни подтверждение дней по ней невозможны. Пишет перевозчик
+ * своей компании (RLS site_jobs_own); объект заказа платформы не меняется
+ * (триггер site_jobs_order_lock).
+ */
+export async function rotateForemanLinkAction(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get('locale'));
+  const viewer = await requireRole(locale, 'CARRIER');
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from('site_jobs')
+    .update({ foreman_token: crypto.randomUUID() })
+    .eq('id', String(formData.get('id') ?? ''))
+    .eq('company_id', viewer.company!.id);
   if (error) await flashFailure(locale, error);
   revalidatePath(`/${locale}/carrier/sites`, 'layout');
 }
@@ -234,6 +255,11 @@ export async function sendSiteInvoiceNowAction(_previous: SendInvoiceState, form
         return { message: s.resultNoAddress, ok: false };
       case 'PLATFORM_ORDER':
         return { message: s.resultPlatformOrder, ok: false };
+      /* НДС по правилу счёта за перевозки не определён — счёт вручную (F2, 08.12.2026). */
+      case 'NO_BUYER_VAT':
+      case 'NO_SELLER_VAT':
+      case 'NO_VAT_RATE':
+        return { message: s.resultVatManual, ok: false };
       case 'NOTHING':
       case 'BUSY':
         return { message: s.resultNothing, ok: false };

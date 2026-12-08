@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { COUNTRY_CODES } from '@/lib/country';
 import { blobFits } from '@/lib/driverApp/outboxPolicy';
+import { parseDriverNumber } from '@/lib/driverApp/number';
 import { compressPhoto } from '@/lib/driverApp/photo';
 import { useI18n } from '@/lib/i18n/provider';
 import { CURRENCIES, type Currency } from '@/lib/money/currency';
@@ -34,10 +35,8 @@ export type ExpenseState = {
 const BUTTON = 'h-14 w-full rounded-control px-4 text-[16px] font-semibold disabled:opacity-50';
 const INPUT = 'h-12 w-full rounded-control border border-line bg-surface px-3 text-[16px]';
 
-const number = (value: string) => {
-  const n = Number.parseFloat(value.replace(/\s/g, '').replace(',', '.'));
-  return Number.isFinite(n) ? n : null;
-};
+/* «1.234,56», «5.000», «12,5» — общий разбор полей водителя (аудит 08.12.2026, D6). */
+const number = (value: string) => parseDriverNumber(value);
 
 /** Сегодня по часам телефона — в формате поля даты. */
 function today(): string {

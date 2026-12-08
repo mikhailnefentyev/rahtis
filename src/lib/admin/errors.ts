@@ -23,6 +23,8 @@ export type AdminErrorCode =
   | 'onlyForward'
   | 'notDone'
   | 'inviteNotSent'
+  /* Почта заявки занята пользователем другой компании (прогон 08.12.2026, C5). */
+  | 'inviteEmailTaken'
   | 'noClauses'
   | 'reviewNoteRequired'
   /* Вторая роль компании (25.11.2026): нет заметки; есть незакрытая работа роли. */

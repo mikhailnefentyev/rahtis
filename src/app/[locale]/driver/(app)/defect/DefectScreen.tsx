@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { parseDriverWhole } from '@/lib/driverApp/number';
 import { blobFits } from '@/lib/driverApp/outboxPolicy';
 import { compressPhoto } from '@/lib/driverApp/photo';
 import { useI18n } from '@/lib/i18n/provider';
@@ -79,7 +80,8 @@ export function DefectScreen({ state }: { state: DefectState }) {
       setError(d.required);
       return;
     }
-    const km = Number.parseInt(odometer.replace(/\s/g, ''), 10);
+    /* «245.300» — тысячи, а не 245 (аудит 08.12.2026, D6). */
+    const km = parseDriverWhole(odometer) ?? Number.NaN;
 
     setBusy(true);
     try {

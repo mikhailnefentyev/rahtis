@@ -268,6 +268,8 @@ export type ClaimDetail = {
     mirrored_at: string | null;
     /** Только оператору. */
     mirrored_to: string | null;
+    /** Прямой заказ (contract_party = CARRIER): спор ведут стороны в кабинете, без оператора (08.12.2026). */
+    direct?: boolean;
   };
   order: {
     id: string;

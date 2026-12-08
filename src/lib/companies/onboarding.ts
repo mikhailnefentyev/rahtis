@@ -5,6 +5,7 @@ import { siteUrl } from '@/lib/config';
 import { operatorInbox, sendEmail } from '@/lib/email';
 import { onboardingEmail, type OnboardingStage } from '@/lib/email/templates/onboarding';
 import { emailLocaleOf } from '@/lib/email/text';
+import { isLocale } from '@/lib/i18n';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { CompanyRole } from '@/types/db';
 import { sendInvite } from './invite';
@@ -55,15 +56,17 @@ export async function sendOnboardingReminders(now = new Date()): Promise<Onboard
       let ok: boolean;
       if (c.stage === 'INVITE') {
         const role: CompanyRole = c.kind === 'SHIPPER' ? 'SHIPPER' : 'CARRIER';
-        ok = await sendInvite(c.company_id, c.name, c.contact_email, role, c.language);
+        ok = (await sendInvite(c.company_id, c.name, c.contact_email, role, c.language)) === 'sent';
       } else {
         const locale = emailLocaleOf(c.language);
+        /* Текст письма — fi/en, ссылка — на язык компании (прогон 08.12.2026, C6). */
+        const linkLocale = c.language && isLocale(c.language) ? c.language : locale;
         const path =
           c.stage === 'ACTIVATE'
-            ? accountPath(locale)
+            ? accountPath(linkLocale)
             : c.stage === 'SETUP'
-              ? `/${locale}/carrier`
-              : `/${locale}/shipper/orders`;
+              ? `/${linkLocale}/carrier`
+              : `/${linkLocale}/shipper/orders`;
         const sentMail = await sendEmail(
           onboardingEmail({
             to: c.contact_email,

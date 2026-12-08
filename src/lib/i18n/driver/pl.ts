@@ -855,5 +855,8 @@ export const pl = {
       '{count, plural, one {Jeden wpis nie został przyjęty} few {# wpisy nie zostały przyjęte} many {# wpisów nie zostało przyjętych} other {# wpisu nie zostało przyjęte}} — sprawdź zadanie. Dotknij, aby zamknąć.',
     'driverApp.pendingSignOut':
       '{count, plural, one {# wpis nie został jeszcze wysłany} few {# wpisy nie zostały jeszcze wysłane} many {# wpisów nie zostało jeszcze wysłanych} other {# wpisu nie zostało jeszcze wysłane}}. Jeśli wylogujesz się teraz, przepadną.',
+    'driverEvent.order.assigned': 'Zlecenie {ref} dla {plate} jest teraz Twoje',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# niewysłany wpis z poprzedniego logowania został usunięty z tego telefonu} few {# niewysłane wpisy z poprzedniego logowania zostały usunięte z tego telefonu} many {# niewysłanych wpisów z poprzedniego logowania zostało usuniętych z tego telefonu} other {# niewysłanego wpisu z poprzedniego logowania usunięto z tego telefonu}}. Dotknij, aby zamknąć.',
   },
 } satisfies DriverPack;

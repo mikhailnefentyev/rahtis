@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { blobFits } from '@/lib/driverApp/outboxPolicy';
+import { parseDriverNumber } from '@/lib/driverApp/number';
 import { compressPhoto } from '@/lib/driverApp/photo';
 import { FUEL_MAX_QUANTITY, fuelUnit, type FuelProduct } from '@/lib/fuel/fuel';
 import { useI18n } from '@/lib/i18n/provider';
@@ -37,10 +38,8 @@ const INPUT = 'h-12 w-full rounded-control border border-line bg-surface px-3 te
 
 type Line = { product: FuelProduct; quantity: string };
 
-const number = (value: string) => {
-  const n = Number.parseFloat(value.replace(/\s/g, '').replace(',', '.'));
-  return Number.isFinite(n) ? n : null;
-};
+/* «1.234,56», «5.000», «12,5» — общий разбор полей водителя (аудит 08.12.2026, D6). */
+const number = (value: string) => parseDriverNumber(value);
 
 /**
  * Форма заправки. Без связи заправка ложится в очередь телефона и уходит

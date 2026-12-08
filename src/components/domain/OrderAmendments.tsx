@@ -224,8 +224,15 @@ export function OrderAmendments({
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={fresh ? 'warn' : 'neutral'}>{kindLabel}</Badge>
                 {proposal && (
-                  <Badge tone={proposal === 'ACCEPTED' ? 'ok' : proposal === 'DECLINED' ? 'neutral' : 'warn'}>
-                    {proposal === 'ACCEPTED' ? tw.proposalAccepted : proposal === 'DECLINED' ? tw.proposalDeclined : tw.proposalOpen}
+                  <Badge tone={proposal === 'ACCEPTED' ? 'ok' : proposal === 'DECLINED' || proposal === 'EXPIRED' ? 'neutral' : 'warn'}>
+                    {proposal === 'ACCEPTED'
+                      ? tw.proposalAccepted
+                      : proposal === 'DECLINED'
+                        ? tw.proposalDeclined
+                        : /* Сменился перевозчик или рейс ушёл из работы (прогон 08.12.2026, O1). */
+                          proposal === 'EXPIRED'
+                          ? tw.proposalExpired
+                          : tw.proposalOpen}
                   </Badge>
                 )}
                 {amendment.stop_role !== null && (

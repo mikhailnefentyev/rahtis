@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Registered } from '@/components/layout/Registered';
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { enabledCountries } from '@/lib/country';
+import { LOCALE_COUNTRY } from '@/lib/landing/installmentCountry';
 import { signInPath } from '@/lib/auth/paths';
 import { LocaleSwitch } from '@/components/layout/LocaleSwitch';
 import { getI18n, isLocale } from '@/lib/i18n';
@@ -37,8 +40,19 @@ export default async function ApplyPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const [{ t }, { invite: token, kind, partner }] = await Promise.all([getI18n(locale), searchParams]);
+  const [{ t }, { invite: token, kind, partner }, h] = await Promise.all([getI18n(locale), searchParams, headers()]);
   const invite = token ? await inviteByToken(token) : null;
+
+  /*
+   * Страна по умолчанию (прогон 08.12.2026): форма всегда открывалась с
+   * Финляндией, и польский экспедитор отправлял NIP как Y-tunnus. Сначала
+   * страна посетителя по IP (заголовок Vercel), если заявки из неё
+   * принимаются, затем страна языка страницы (pl → PL), иначе Финляндия.
+   */
+  const enabled: readonly string[] = enabledCountries();
+  const byIp = (h.get('x-vercel-ip-country') ?? '').toUpperCase();
+  const byLocale = LOCALE_COUNTRY[locale] ?? '';
+  const defaultCountry = enabled.includes(byIp) ? byIp : enabled.includes(byLocale) ? byLocale : 'FI';
 
   return (
     <main className="relative flex flex-1 items-center justify-center px-5 py-12">
@@ -66,6 +80,7 @@ export default async function ApplyPage({
 
         <ApplyForm
           invite={invite}
+          defaultCountry={defaultCountry}
           defaultKind={kind === 'shipper' ? 'SHIPPER' : 'CARRIER'}
           /* Ссылка партнёра (26.11.2026): код только подставляется в видимое поле, ни куки, ни хранилища. */
           partnerCode={typeof partner === 'string' ? partner.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) : ''}

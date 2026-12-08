@@ -119,6 +119,23 @@ async function signInDriver(invite: {
 }): Promise<'ok' | 'invalid' | 'failed'> {
   const admin = createAdminClient();
 
+  /*
+   * Многоразовый код демо-водителя магазинов приложений (аудит 08.12.2026,
+   * D3): проверяющих несколько, и каждый новый вход гасил вход
+   * предыдущего. Для такого кода — вход тем же пользователем, без удаления
+   * прежнего. Только у тестовой компании: настоящему водителю новый вход
+   * по-прежнему гасит старый телефон.
+   */
+  const shared = await sharedDemoUser(invite);
+  if (shared) {
+    const { error: claimError } = await admin.rpc('claim_driver_invite', {
+      p_invite_id: invite.invite_id,
+      p_user_id: shared.id,
+    });
+    if (claimError) return 'invalid';
+    return openSession(shared.email);
+  }
+
   const email = `${invite.driver_id}.${Date.now()}@driver.rahtis.eu`;
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
@@ -139,13 +156,46 @@ async function signInDriver(invite: {
   /* Прежний вход водителя — на другом телефоне — гасится. */
   if (invite.auth_user_id) await admin.auth.admin.deleteUser(invite.auth_user_id);
 
-  const { data: link } = await admin.auth.admin.generateLink({ type: 'magiclink', email });
+  return openSession(email);
+}
+
+/** Сессия на этом устройстве: одноразовый токен generateLink → verifyOtp, без письма. */
+async function openSession(email: string): Promise<'ok' | 'failed'> {
+  const { data: link } = await createAdminClient().auth.admin.generateLink({ type: 'magiclink', email });
   const hashed = link?.properties?.hashed_token;
   if (!hashed) return 'failed';
 
   const supabase = await createClient();
   const { error: sessionError } = await supabase.auth.verifyOtp({ type: 'email', token_hash: hashed });
   return sessionError ? 'failed' : 'ok';
+}
+
+/**
+ * Пользователь, которым входят по многоразовому коду: нынешний вход
+ * водителя, если приглашение многоразовое, компания водителя тестовая и
+ * пользователь — служебный вход именно этого водителя. Иначе null —
+ * обычный путь с новым пользователем.
+ */
+async function sharedDemoUser(invite: {
+  invite_id: string;
+  driver_id: string;
+  auth_user_id: string | null;
+}): Promise<{ id: string; email: string } | null> {
+  if (!invite.auth_user_id) return null;
+  const admin = createAdminClient();
+
+  const { data: row } = await admin.from('driver_invites').select('reusable').eq('id', invite.invite_id).maybeSingle();
+  if (!row?.reusable) return null;
+
+  const { data: driver } = await admin.from('drivers').select('company_id').eq('id', invite.driver_id).maybeSingle();
+  if (!driver) return null;
+  const { data: company } = await admin.from('companies').select('is_test').eq('id', driver.company_id).maybeSingle();
+  if (!company?.is_test) return null;
+
+  const { data: found } = await admin.auth.admin.getUserById(invite.auth_user_id);
+  const user = found?.user;
+  if (!user?.email || user.app_metadata?.driver_id !== invite.driver_id) return null;
+  return { id: user.id, email: user.email };
 }
 
 export async function driverSignOutAction(formData: FormData): Promise<void> {

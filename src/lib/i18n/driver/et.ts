@@ -855,5 +855,8 @@ export const et = {
       '{count, plural, one {Üht märget ei võetud vastu} other {# märget ei võetud vastu}} — kontrolli ülesannet. Sulgemiseks puuduta.',
     'driverApp.pendingSignOut':
       '{count, plural, one {# märge on veel saatmata} other {# märget on veel saatmata}}. Kui logid nüüd välja, lähevad need kaduma.',
+    'driverEvent.order.assigned': 'Vedu {ref} autole {plate} on nüüd sinu',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# eelmise sisselogimise saatmata märge eemaldati sellest telefonist} other {# eelmise sisselogimise saatmata märget eemaldati sellest telefonist}}. Sulgemiseks puuduta.',
   },
 } satisfies DriverPack;

@@ -15,6 +15,7 @@ import {
   quoteOfferAction,
   takeOrderAction,
   updateQuoteAction,
+  withdrawOfferAction,
   withdrawQuoteAction,
   type MatchingState,
 } from '@/lib/orders/matching';
@@ -335,6 +336,26 @@ function MyQuote({ orderId, quote, currency }: { orderId: string; quote: DeskQuo
         </p>
       )}
     </div>
+  );
+}
+
+/** Отзыв своего отклика с фиксированной ценой или ценой за км, пока заказчик не выбрал (08.12.2026). */
+function WithdrawOffer({ orderId }: { orderId: string }) {
+  const { t, locale } = useI18n();
+  const [state, action, pending] = useActionState(withdrawOfferAction, initialTake);
+  return (
+    <form action={action} className="flex flex-col items-end gap-1">
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="order_id" value={orderId} />
+      <Button type="submit" size="sm" variant="danger" disabled={pending}>
+        {t.boardQuotes.withdraw}
+      </Button>
+      {state.error && (
+        <p role="alert" className="text-right text-xs text-danger">
+          {state.error}
+        </p>
+      )}
+    </form>
   );
 }
 
@@ -705,6 +726,7 @@ export function DeskList({
                     <>
                       <Badge tone="warn">{t.matching.taken}</Badge>
                       <span className="text-xs text-ink-faint">{t.matching.waitingChoice}</span>
+                      <WithdrawOffer orderId={order.id} />
                     </>
                   ) : order.offers_count >= maxOffers ? (
                     <Badge tone="neutral">

@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, registryLink, stopTimeZone, validAtUid, validBgEik, validBgVat, validCyTic, validCzIco, validCzVat, validEsNif, validFrSiren, validFrVat, validGrAfm, validHrOib, validHuAdoszam, validHuVat, validIeVat, validItPiva, validMkEmbs, validLuVat, validMtVat, validNlVat, validPtNif, validSiTax, validSkIco, validSkVat, vatNumberFor, vatNumberValid } from './index.ts';
+import { ADDRESS_COUNTRIES, businessIdLabel, businessIdLabelByShape, checkBusinessId, COUNTRY_CODES, COUNTRY_PACKS, COUNTRY_TZ, countryPack, normalizeIntlPhone, phonePrefixForLocale, registryLink, stopTimeZone, validAtUid, validBgEik, validBgVat, validCyTic, validCzIco, validCzVat, validEsNif, validFrSiren, validFrVat, validGrAfm, validHrOib, validHuAdoszam, validHuVat, validIeVat, validItPiva, validMkEmbs, validLuVat, validMtVat, validNlVat, validPtNif, validSiTax, validSkIco, validSkVat, vatNumberFor, vatNumberValid, normalizeVatNumber, vatExample, vatRequired, asksVatPayer } from './index.ts';
 
 const REAL = {
   FI: ['3592993-6', '0112038-9'], // Aivomaa Oy, Nokia Oyj
@@ -446,4 +446,36 @@ test('Венгрия: adószám с контрольной в törzsszám, НДС
   assert.equal(countryPack('HU').currency, 'HUF');
   assert.equal(normalizeIntlPhone('+36 06 30 123 4567'), '+36301234567');
   assert.doesNotMatch('Fő utca 1234', COUNTRY_PACKS.HU.postcode);
+});
+
+/*
+ * Номер НДС вне ЕС (решение владельца 08.12.2026): необязателен для NO и MK,
+ * а введённый проверяется. Список стран вне ЕС продублирован в базе
+ * (app.vat_number_required, 20261217100000_audit_onboarding) — тест держит их вместе.
+ */
+test('НДС вне ЕС: NO и MK необязательны, формат проверяется; RO-неплательщик без номера', () => {
+  assert.deepEqual(COUNTRY_CODES.filter((c) => !COUNTRY_PACKS[c].eu).sort(), ['MK', 'NO']);
+  assert.equal(vatRequired('NO', true), false);
+  assert.equal(vatRequired('MK', true), false);
+  assert.equal(vatRequired('FI', true), true);
+  assert.equal(vatRequired('RO', false), false);
+  assert.equal(vatRequired('RO', true), true);
+  assert.equal(asksVatPayer('RO'), true);
+  assert.equal(asksVatPayer('FI'), false);
+  assert.equal(vatNumberValid('MK', 'MK4030995123456'), true);
+  assert.equal(vatNumberValid('MK', 'MK403099512345'), false);
+  assert.equal(vatNumberValid('NO', 'NO923609016MVA'), true);
+  assert.equal(vatNumberValid('NO', 'NO923609017MVA'), false);
+  assert.equal(vatNumberValid('NO', 'NO923609016'), false);
+  assert.equal(normalizeVatNumber('NO', '923 609 016'), 'NO923609016MVA');
+  assert.equal(normalizeVatNumber('NO', 'no923609016mva'), 'NO923609016MVA');
+  assert.equal(normalizeVatNumber('MK', '4030995123456'), 'MK4030995123456');
+  assert.equal(normalizeVatNumber('GR', '094019245'), 'EL094019245');
+  assert.equal(normalizeVatNumber('FI', ''), null);
+  for (const c of COUNTRY_CODES) {
+    const example = vatExample(c);
+    assert.match(example, /^[A-Z]{2}[A-Z0-9]{2,13}$/, c);
+  }
+  assert.equal(vatNumberValid('MK', vatExample('MK')), true);
+  assert.equal(vatNumberValid('NO', vatExample('NO')), true);
 });

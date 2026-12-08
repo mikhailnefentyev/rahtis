@@ -89,10 +89,11 @@ export default async function AdminPartnersPage({ params }: { params: Promise<{ 
                     </Td>
                     <Td>{region.of(row.country) ?? row.country}</Td>
                     <Td numeric>{f.decimal(row.commission_bps / 100, row.commission_bps % 100 === 0 ? 0 : 2)} %</Td>
-                    <Td numeric>{data?.clients.filter((c) => c.attributed_at).length ?? 0}</Td>
-                    <Td numeric>{f.eur(data?.balance.accrued_cents ?? 0)}</Td>
+                    {/* Данные не прочитались целиком — прочерк, а не ноль (F5, 08.12.2026). */}
+                    <Td numeric>{data ? data.clients.filter((c) => c.attributed_at).length : '—'}</Td>
+                    <Td numeric>{data ? f.eur(data.balance.accrued_cents) : '—'}</Td>
                     <Td numeric className="font-semibold">
-                      {f.eur(data?.balance.balance_cents ?? 0)}
+                      {data ? f.eur(data.balance.balance_cents) : '—'}
                     </Td>
                     <Td>
                       {/* Предложения · встречи · компании · машины: факт / план; не дотянул — красным. */}

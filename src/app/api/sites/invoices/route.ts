@@ -2,8 +2,8 @@ import { bearerMatches } from '@/lib/auth/bearer';
 import { runScheduledSiteInvoices } from '@/lib/sites/invoicing';
 
 /**
- * Счета по объектам по расписанию: понедельник утром (app.run_site_invoices
- * через pg_net). Счета за прямые перевозки — свой ежедневный маршрут
+ * Счета по объектам по расписанию: каждое утро с 08.12.2026 (app.run_site_invoices
+ * через pg_net; граница периода — invoiceCutoff, пропущенный понедельник навёрстывается). Счета за прямые перевозки — свой ежедневный маршрут
  * /api/invoices/freight (17.11.2026). Защита — общий секрет планировщика
  * REPORTS_CRON_SECRET.
  */

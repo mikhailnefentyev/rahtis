@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { cn } from '@/lib/cn';
+import { parseDriverWhole } from '@/lib/driverApp/number';
 import { useI18n } from '@/lib/i18n/provider';
 import {
   INSPECTION_ITEMS,
@@ -61,7 +62,11 @@ export function InspectionScreen({ state }: { state: InspectionState }) {
     }
     setBusy(true);
     try {
-      const payload = inspectionPayload(answers as Record<InspectionItem, InspectionAnswer>, odometer);
+      const payload = inspectionPayload(
+        answers as Record<InspectionItem, InspectionAnswer>,
+        /* «245.300» — тысячи, а не 245 (аудит 08.12.2026, D6). */
+        String(parseDriverWhole(odometer) ?? ''),
+      );
       /* Машина на экране в момент нажатия: без связи осмотр уйдёт позже, а водителя могут пересадить. */
       const kept = await enqueue('INSPECTION', { data: JSON.stringify({ ...payload, vehicle_id: state.vehicle?.id ?? null }) });
       /* Не записалось и не ушло — ответы остаются на экране. */

@@ -1,0 +1,90 @@
+{
+  "requisites.vatOwnerOnly": {
+    "fi": "Arvonlisäverotunnistetta voi muuttaa vain yrityksen pääkäyttäjä.",
+    "en": "Only the company’s main user can change the VAT number."
+  },
+  "requisites.ovtHintOther": {
+    "fi": "Verkkolaskuosoitteesi (esimerkiksi Peppol-tunnus), jos sinulla on sellainen",
+    "en": "Your e-invoicing address (for example a Peppol ID), if you have one"
+  },
+  "msg.requisites.vatInvalidFor": {
+    "fi": "Tarkista arvonlisäverotunniste. Esimerkki: {example}",
+    "en": "Check the VAT number. Example: {example}"
+  },
+  "msg.requisites.vatHintEntered": {
+    "fi": "Arvonlisäverotunniste maatunnuksen kanssa, esimerkiksi {example}",
+    "en": "Your VAT number with the country code, for example {example}"
+  },
+  "msg.requisites.vatHintOptional": {
+    "fi": "Ei pakollinen. Jos yrityksellä on arvonlisäverotunniste, kirjoita se muodossa {example}",
+    "en": "Optional. If the company has a VAT number, enter it as {example}"
+  },
+
+  "company.vatPayerQuestion": {
+    "fi": "Onko yritys arvonlisäverovelvollinen?",
+    "en": "Is the company registered for VAT?"
+  },
+  "company.vatPayerYes": {
+    "fi": "Kyllä",
+    "en": "Yes"
+  },
+  "company.vatPayerNo": {
+    "fi": "Ei",
+    "en": "No"
+  },
+  "company.vatPayerNoHint": {
+    "fi": "Arvonlisäverotunnistetta ei tarvita. Tarkistamme yrityksen kaupparekisteristä.",
+    "en": "No VAT number is needed. We’ll check the company in the trade register."
+  },
+
+  "moderation.inviteEmailTaken": {
+    "fi": "Kutsua ei lähetetty: sähköpostiosoite kuuluu jo toisen yrityksen käyttäjälle. Pyydä hakijalta toinen osoite.",
+    "en": "Invite not sent: this email address already belongs to a user of another company. Ask the applicant for a different address."
+  },
+
+  "members.emailOtherCompany": {
+    "fi": "Tällä sähköpostiosoitteella on jo käyttäjätili toisessa yrityksessä. Käytä toista osoitetta.",
+    "en": "This email address already has an account in another company. Use a different address."
+  },
+  "members.alreadyMember": {
+    "fi": "Tämä henkilö on jo yrityksesi käyttäjä.",
+    "en": "This person is already a user in your company."
+  },
+
+  "documents.reminderButton": {
+    "fi": "Päivitä asiakirja",
+    "en": "Update the document"
+  },
+  "msg.documents.expiringReminderTitle": {
+    "fi": "{document} vanhenee {date}",
+    "en": "{document} expires on {date}"
+  },
+  "msg.documents.expiringReminderLead": {
+    "fi": "{document} on voimassa {date} asti. Lataa uusi asiakirja ajoissa – muuten autosi eivät enää saa keikkoja tarjouspöydältä, kun voimassaolo päättyy.",
+    "en": "Your {document} is valid until {date}. Upload the new document in good time – otherwise your trucks stop getting jobs from the load board when it expires."
+  },
+  "msg.documents.expiredReminderTitle": {
+    "fi": "{document} vanheni {date}",
+    "en": "{document} expired on {date}"
+  },
+  "msg.documents.expiredReminderLead": {
+    "fi": "{document} vanheni {date}. Autosi eivät saa keikkoja tarjouspöydältä, ennen kuin lataat voimassa olevan asiakirjan.",
+    "en": "Your {document} expired on {date}. Your trucks won’t get jobs from the load board until you upload a valid document."
+  },
+  "msg.event.carrier.document_expiring": {
+    "fi": "{document} vanhenee {date}",
+    "en": "{document} expires on {date}"
+  },
+  "msg.event.carrier.document_expiring.body": {
+    "fi": "Lataa uusi asiakirja ajoissa – muuten autosi eivät enää saa keikkoja tarjouspöydältä, kun voimassaolo päättyy.",
+    "en": "Upload the new document in good time – otherwise your trucks stop getting jobs from the load board when it expires."
+  },
+  "msg.event.carrier.document_expired": {
+    "fi": "{document} vanheni {date}",
+    "en": "{document} expired on {date}"
+  },
+  "msg.event.carrier.document_expired.body": {
+    "fi": "Autosi eivät saa keikkoja tarjouspöydältä, ennen kuin lataat voimassa olevan asiakirjan.",
+    "en": "Your trucks won’t get jobs from the load board until you upload a valid document."
+  }
+}

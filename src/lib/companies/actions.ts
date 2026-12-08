@@ -18,7 +18,7 @@ import { createClient } from '@/lib/supabase/server';
 import { flashError, flashFailure } from '@/lib/forms/flash';
 import { sendInvite } from './invite';
 import { getViewer } from '@/lib/auth/viewer';
-import { checkBusinessId, countryPack, isCountryCode, registryLink, registryName, vatNumberFor, vatNumberValid } from '@/lib/country';
+import { asksVatPayer, checkBusinessId, countryPack, isCountryCode, registryLink, registryName, vatNumberFor, vatNumberValid } from '@/lib/country';
 import { getDictionary, getI18n, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
 import { checkCompanyRegistry, type RegistryCheck } from '@/lib/registry';
 import { lookupCompany } from '@/lib/registry/prh';
@@ -112,9 +112,15 @@ export async function submitApplicationAction(
    * LV, PL, DE) — выводим, где нет (EE, LT) — обязателен из формы. Он
    * нужен для обратного начисления НДС в счетах и для сверки с VIES.
    */
-  const vatNumber = vatNumberFor(country, businessId, String(formData.get('vat_number') ?? ''));
+  /*
+   * Румынская фирма может не быть плательщиком НДС (прогон 08.12.2026):
+   * тогда номер RO+CUI не строится и в VIES не проверяется — оператор
+   * смотрит компанию в ONRC сам.
+   */
+  const vatPayer = asksVatPayer(country) ? formData.get('vat_payer') !== 'no' : true;
+  const vatNumber = vatPayer ? vatNumberFor(country, businessId, String(formData.get('vat_number') ?? '')) : null;
   /* Нидерландский btw-id проверяется по контрольной цифре (vatIsValid в пакете, 25.11.2026). */
-  if (pack.registry === 'VIES' && (!vatNumber || !/^[A-Z]{2}[A-Z0-9]{2,12}$/.test(vatNumber) || !vatNumberValid(country, vatNumber))) {
+  if (vatPayer && pack.registry === 'VIES' && (!vatNumber || !/^[A-Z]{2}[A-Z0-9]{2,12}$/.test(vatNumber) || !vatNumberValid(country, vatNumber))) {
     return { error: t.validation.vatNumber, done: false };
   }
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: t.validation.email, done: false };
@@ -155,14 +161,16 @@ export async function submitApplicationAction(
       legal_country: country,
       business_id: businessId,
       vat_number: vatNumber,
+      vat_payer: vatPayer,
       contact_email: email,
       /*
        * Язык переписки — тот, на котором открыта форма. Человек уже
        * выбрал, на каком языке ему читать; спрашивать второй раз о том,
        * на что он ответил действием, значит не доверять собственному
-       * переключателю.
+       * переключателю. Сам язык, а не fi/en (прогон 08.12.2026): текст
+       * писем выбирает emailLocaleOf, а ссылки в них ведут на этот язык.
        */
-      language: emailLocaleOf(locale),
+      language: locale,
       partner_code: partnerCode || null,
     })
     .select('id')
@@ -198,7 +206,7 @@ export async function submitApplicationAction(
    * checkRegistry не бросает; снимок пишется до писем, чтобы оператор,
    * открыв очередь по письму, уже видел то же, что в письме.
    */
-  const registry = await checkCompanyRegistry({ country, businessId, vatNumber, name });
+  const registry = await checkCompanyRegistry({ country, businessId, vatNumber, vatPayer, name });
   await admin.from('companies').update({ registry_check: registry }).eq('id', company.id);
 
   await announceApplication({
@@ -360,9 +368,11 @@ export async function approveCompanyAction(formData: FormData): Promise<void> {
     /*
      * Компанию одобрили в любом случае — это решение уже записано в базе.
      * Но оператор должен знать, что письмо не собралось: иначе он будет
-     * ждать, пока человек войдёт по приглашению, которого нет.
+     * ждать, пока человек войдёт по приглашению, которого нет. Почта
+     * занята пользователем другой компании — своим текстом: повтор тут не
+     * поможет, нужен другой адрес (прогон 08.12.2026, C5).
      */
-    if (!sent) redirect(withAdminError(`/${locale}/admin`, 'inviteNotSent'));
+    if (sent !== 'sent') redirect(withAdminError(`/${locale}/admin`, sent === 'otherCompany' ? 'inviteEmailTaken' : 'inviteNotSent'));
     return;
   }
   revalidatePath(`/${locale}/admin`);
@@ -458,7 +468,7 @@ export async function resendInviteAction(formData: FormData): Promise<void> {
     );
     revalidatePath(`/${locale}/admin`);
     revalidatePath(`/${locale}/admin/onboarding`);
-    if (!sent) redirect(withAdminError(`/${locale}/admin`, 'inviteNotSent'));
+    if (sent !== 'sent') redirect(withAdminError(`/${locale}/admin`, sent === 'otherCompany' ? 'inviteEmailTaken' : 'inviteNotSent'));
     return;
   }
 
@@ -483,7 +493,7 @@ export async function recheckRegistryAction(formData: FormData): Promise<void> {
 
   const { data: company } = await admin
     .from('companies')
-    .select('name, business_id, country, vat_number')
+    .select('name, business_id, country, vat_number, vat_payer')
     .eq('id', companyId)
     .single();
 
@@ -492,6 +502,7 @@ export async function recheckRegistryAction(formData: FormData): Promise<void> {
       country: company.country,
       businessId: company.business_id,
       vatNumber: company.vat_number,
+      vatPayer: company.vat_payer,
       name: company.name,
     });
     await admin.from('companies').update({ registry_check: registry }).eq('id', companyId);

@@ -262,6 +262,7 @@ export const lv = {
     errTerms: "Gada maksa atvērsies ar jaunajiem lietošanas noteikumiem.",
     errNotSubscriber: "Gada maksa attiecas uz ikmēneša abonementu.",
     errGeneric: "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
+    errOwnerOnly: 'Samaksāt gadu uz priekšu var tikai uzņēmuma galvenais lietotājs.',
   },
   economics: {
     download: "Lejupielādēt atskaiti",
@@ -779,6 +780,8 @@ export const lv = {
     vihbMissing: 'Uzņēmuma iestatījumos nav VIHB numura. Lai Nīderlandē par samaksu pārvadātu citu atkritumus, nepieciešams ieraksts VIHB sarakstā (Wm 10.55) – pievienojiet numuru sadaļā Konts → atkritumu pārvadātāja reģistrācijas.',
     vihbFormat: 'VIHB numurs izskatās neparasts (gaidāmi cipari un pēc tiem burti V/I/H/B, piem., 512345VIxx). Pārbaudiet to pēc NIWO apliecības.',
     pricingOptions: { HOUR: 'Par stundu', LOAD: 'Par kravu', TONNE: 'Par tonnu' },
+    foremanRotate: 'Izveidot jaunu saiti',
+    foremanRotateConfirm: 'Pašreizējā saite uzreiz pārstās darboties. Nosūtiet jauno saiti darbu vadītājam. Turpināt?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -823,6 +826,10 @@ export const lv = {
     invoiced: 'Iekļauts rēķinā',
     due: 'Termiņš',
     schedules: { MANUAL: 'Kad nospiežu „Sūtīt“', WEEKLY: 'Katru nedēļu (pirmdienā)', BIWEEKLY: 'Katru otro nedēļu (pirmdienā)' },
+    resultVatManual:
+      'Rēķinu nevar sagatavot automātiski: klients ir citā ES valstī, un tam nav savas valsts PVN numura (vai trūkst jūsu uzņēmuma PVN numura). Ievadiet objektā klienta PVN numuru vai sagatavojiet rēķinu savā rēķinu programmā.',
+    customerVatHintRc:
+      'Klienta PVN numurs, piem., SE556677889901. Klientam jūsu valstī rēķinā piemēro standarta PVN likmi. Klientam citā ES valstī rēķinu sagatavo ar PVN apgriezto maksāšanu (PVN 0 %), ja numurs ir no klienta valsts.',
   },
   seo: {
     homeTitle: 'TMS un kravu birža: piekabju maiņa un konteineri',
@@ -1128,6 +1135,8 @@ export const lv = {
     acknowledged: 'Redzēts',
     failed: 'Izmaiņas neizdevās. Atsvaidziniet lapu un mēģiniet vēlreiz.',
     notYours: 'Maršrutu var mainīt tikai pārvadājuma pasūtītājs.',
+    offersPending:
+      'Piedāvājumi ir iesniegti šim maršrutam, tāpēc punktus tagad nevar pārvietot, pievienot vai noņemt. Izvēlieties piedāvājumu vai atgrieziet pārvadājumu biržā (piedāvājumi tiek atsaukti) un pēc tam mainiet maršrutu. Datumus, kontaktus un piezīmes joprojām var mainīt.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1136,7 +1145,8 @@ export const lv = {
     title: 'Mainīt pārvadājumu',
     hintDraft: 'Melnraksts pārvadātājiem nav redzams. Varat mainīt kravas datus, cenu, savu atsauci, papildu informāciju un maršruta punktus.',
     hintOpen: 'Pārvadātājs vēl nav izvēlēts: varat mainīt kravas datus, cenu, savu atsauci, papildu informāciju un maršruta punktus. Kravu birža uzreiz rāda jauno versiju, un pārvadātāji, kas jau iesnieguši piedāvājumu, saņem paziņojumu.',
-    hintOffers: 'Ir saņemti piedāvājumi: maršruta punktus var mainīt, un piedāvājumu iesniedzēji redz izmaiņas. Kravas dati un cena paliek nemainīgi, lai visi piedāvājumi attiektos uz vienu un to pašu pārvadājumu.',
+    hintOffers:
+      'Ir saņemti piedāvājumi: punktu datumus, kontaktus un piezīmes var mainīt, un piedāvājumu iesniedzēji redz izmaiņas. Kravas dati, cena un maršruts paliek nemainīgi, lai visi piedāvājumi attiektos uz vienu un to pašu pārvadājumu.',
     hintAssigned: 'Pārvadātājs ir izvēlēts: varat mainīt punktus, kas vēl nav apmeklēti. Pārvadātājs un vadītājs izmaiņas redz uzreiz un apstiprina. Cenas izmaiņas tiek nosūtītas kā priekšlikums, ko pārvadātājs apstiprina.',
     detailsOpen: 'Mainīt kravu, cenu un papildu informāciju',
     detailsTitle: 'Krava, cena un papildu informācija',
@@ -1146,6 +1156,8 @@ export const lv = {
     locked: 'Šo pārvadājumu šeit vairs nevar mainīt: pārvadātājs jau ir izvēlēts vai brīvās vietas pieprasījums gaida atbildi. Mainiet maršruta punktus zemāk vai piedāvājiet jaunu cenu.',
     invalid: 'Pārbaudiet laukus: skaitļi lielāki par nulli, ne vairāk kā 20 kravas metri, reģistrācijas numurā 4–15 rakstzīmes.',
     kind: 'Dati mainīti',
+    hintOffersRoute:
+      'Kamēr piedāvājumi gaida, punktus nevar pārvietot, pievienot vai noņemt: tie ir iesniegti šim maršrutam. Ja maršruts mainās, atgrieziet pārvadājumu biržā – piedāvājumi tiek atsaukti.',
   },
 
   landing: {
@@ -1626,6 +1638,9 @@ export const lv = {
     cleanupHint:
       'Melnraksti, biržā esošie un atceltie pasūtījumi, par kuriem nav izrakstīts rēķins. Dzēšana ir galīga: ja ir rēķins vai dokumenti, dzēst nevar.',
     cleanupEmpty: 'Nav ko dzēst',
+    offersPending:
+      'Piedāvājumi ir iesniegti par pašreizējo cenu, tāpēc to tagad nevar mainīt. Izvēlieties piedāvājumu vai atgrieziet pārvadājumu biržā (piedāvājumi tiek atsaukti) un pēc tam mainiet cenu.',
+    quoteNoReprice: 'Šis ir cenas pieprasījums: pārvadājuma cena ir jūsu izvēlētā piedāvājuma cena.',
   },
 
   tripDocument: {
@@ -1959,6 +1974,8 @@ export const lv = {
     vehicleNotReady: 'Šis auto šobrīd nevar ņemt reisus: pārbaudiet, vai tam ir vadītājs un vai uzņēmuma dokumenti ir derīgi.',
     noSlotsLeft: 'Vietas aizpildītas: šim pārvadājumam jau ir trīs piedāvājumi.',
     alreadyTaken: 'Jūs jau esat iesnieguši piedāvājumu šim pārvadājumam.',
+    offerVehicleUnavailable:
+      'Piedāvājumā norādītais transportlīdzeklis šim pārvadājumam pašlaik nav pieejams. Izvēlieties citu piedāvājumu.',
   },
 
   desk: {
@@ -2263,6 +2280,8 @@ export const lv = {
     reviewNoteRequired: 'Ierakstiet noraidīšanas iemeslu – uzņēmums to redzēs paziņojumā.',
     removed: 'Uzņēmums dzēsts',
     inviteNotSent: 'Ielūgumu neizdevās nosūtīt. Pārbaudiet e-pasta iestatījumus un nosūtiet vēlreiz.',
+    inviteEmailTaken:
+      'Ielūgums netika nosūtīts: šī e-pasta adrese jau pieder cita uzņēmuma lietotājam. Palūdziet pieteicējam citu adresi.',
   },
 
   apply: {
@@ -2410,6 +2429,8 @@ export const lv = {
     fillToActivate: 'Papildiniet uzņēmuma datus, un uzņēmums tiks aktivizēts',
     openForm: 'Papildināt datus',
     open: 'Uzņēmuma rekvizīti',
+    vatOwnerOnly: 'PVN numuru var mainīt tikai uzņēmuma galvenais lietotājs.',
+    ovtHintOther: 'Uzņēmuma e-rēķinu adrese (piemēram, Peppol ID), ja tāda ir',
   },
 
   recovery: {
@@ -2442,6 +2463,8 @@ export const lv = {
     emailTaken: 'Šai e-pasta adresei pakalpojumā jau ir konts.',
     ownerOnly: 'Lietotājus pievieno un noņem uzņēmuma galvenais lietotājs.',
     tooMany: 'Lietotāju skaits jau ir maksimālais. Sazinieties ar RAHTIS atbalstu.',
+    emailOtherCompany: 'Šai e-pasta adresei jau ir konts citā uzņēmumā. Izmantojiet citu adresi.',
+    alreadyMember: 'Šī persona jau ir jūsu uzņēmuma lietotājs.',
   },
 
   transfer: {
@@ -2675,12 +2698,12 @@ export const lv = {
   claims: {
     title: 'Pretenzijas',
     subtitle:
-      'Bojājumi, iztrūkumi, gaidīšana un novirzes pa reisiem. RAHTIS nodod pretenziju otrai pusei; par kompensāciju vienojas pasūtītājs un pārvadātājs.',
+      'Bojājumi, iztrūkumi, gaidīšana un novirzes pa reisiem. Tiešajos pārvadājumos pretenziju izskata tieši puses savā starpā; pārvadājumos, kas publicēti pirms 2026. gada 6. novembra, RAHTIS to nodod otrai pusei.',
     subtitleAdmin: 'Visas pretenzijas. Atvērtās un izskatāmās augšā.',
     directDeal:
       'Šis ir tiešais līgums starp jums un pārvadātāju, tāpēc pretenzijas risināt tieši savā starpā. Pārvadājuma dokumenti un foto ir redzami abām pusēm.',
     none: 'Nav pretenziju',
-    noneHint: 'Pretenziju var iesniegt tāda pasūtījuma kartītē, kas publicēts pirms 2026. gada 6. novembra. Tiešo pasūtījumu gadījumā sazinieties tieši ar otru pusi.',
+    noneHint: 'Pretenziju var iesniegt izpildīta pārvadājuma kartītē 30 dienu laikā pēc pārvadājuma beigām.',
     all: 'Visas',
     back: 'Pretenzijas',
     file: 'Iesniegt pretenziju',
@@ -2748,6 +2771,12 @@ export const lv = {
       STATUS: 'mainīja statusu',
       ATTACHMENT: 'pievienoja failu',
     },
+    directClaimNote:
+      'Pārvadājuma līgums ir noslēgts tieši starp jums un otru pusi. Pretenzija nonāk tieši pie otras puses, un jūs to izskatāt savā starpā RAHTIS – RAHTIS izskatīšanā nepiedalās.',
+    directChannel:
+      'Tiešais līgums: pretenziju šeit izskata tieši puses savā starpā. Abas puses var rakstīt un pievienot pielikumus; pretenzijas iesniedzējs atzīmē to kā atrisinātu, kad esat vienojušies. RAHTIS nepiedalās.',
+    directAdmin:
+      'Tiešais līgums: šo pretenziju puses izskata savā starpā. Tā netiek pārsūtīta pa e-pastu un nav operatora rindā.',
   },
 
   claimKind: {
@@ -3112,6 +3141,7 @@ export const lv = {
     attention: 'Jāpievērš uzmanība',
     attentionHint:
       'Šiem uzņēmumiem ir apstiprināti auto, bet dokumentiem drīz beigsies vai jau beidzies termiņš.',
+    reminderButton: 'Atjaunināt dokumentu',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3364,6 +3394,10 @@ export const lv = {
     vatNumberHint: 'Pārbaudām to ES VIES reģistrā.',
     license: 'Pārvadājumu licence',
     insurance: 'Apdrošināšana (CMR / civiltiesiskā)',
+    vatPayerQuestion: 'Vai uzņēmums ir reģistrēts PVN maksātājs?',
+    vatPayerYes: 'Jā',
+    vatPayerNo: 'Nē',
+    vatPayerNoHint: 'PVN numurs nav vajadzīgs. Uzņēmumu pārbaudīsim komercreģistrā.',
   },
 
   doc: {
@@ -4957,6 +4991,7 @@ export const lv = {
         'order.cancelled': 'pasūtījums atcelts',
         'document.added': 'pievienota pavadzīme vai foto',
         'claim.updated': 'iesniegta pretenzija vai mainījās tās ziņas, pielikumi vai statuss',
+        'offer.updated': 'pārvadātājs mainīja sava piedāvājuma cenu (cenas pieprasījums)',
       },
       create: 'Pievienot webhook',
       createdTitle: 'Paraksta slepenā atslēga',
@@ -5400,6 +5435,7 @@ export const lv = {
     dismissRequest: 'Noraidīt',
     applyFailed: 'Adresi neizdevās atrast. Labojiet punktu paši.',
     fromDriver: 'Vadītājs ziņoja',
+    proposalExpired: 'Novecojis',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7064,5 +7100,23 @@ export const lv = {
     'driverEvent.cmr.missing': 'Reisam {ref} nav pavadzīmes – noskenējiet to lietotnē.',
     'drivers.smsBody': 'RAHTIS vadītāja lietotne: {link} – vai pieslēdzieties lietotnē ar kodu {code}',
     'drivers.emailSent': 'Uzaicinājums nosūtīts uz {email}.',
+    'requisites.vatInvalidFor': 'Pārbaudiet PVN numuru. Piemērs: {example}',
+    'requisites.vatHintEntered': 'PVN numurs ar valsts kodu, piemēram, {example}',
+    'requisites.vatHintOptional': 'Nav obligāts. Ja uzņēmumam ir PVN numurs, ierakstiet to formātā {example}',
+    'documents.expiringReminderTitle': '{document}: derīguma termiņš beidzas {date}',
+    'documents.expiringReminderLead':
+      'Dokuments “{document}” ir derīgs līdz {date}. Augšupielādējiet jauno dokumentu laikus – citādi pēc termiņa beigām jūsu auto vairs nesaņems reisus no biržas.',
+    'documents.expiredReminderTitle': '{document}: derīguma termiņš beidzās {date}',
+    'documents.expiredReminderLead':
+      'Dokumenta “{document}” derīguma termiņš beidzās {date}. Jūsu auto nesaņems reisus no biržas, kamēr neaugšupielādēsiet derīgu dokumentu.',
+    'event.carrier.document_expiring': '{document}: derīguma termiņš beidzas {date}',
+    'event.carrier.document_expiring.body':
+      'Augšupielādējiet jauno dokumentu laikus – citādi pēc termiņa beigām jūsu auto vairs nesaņems reisus no biržas.',
+    'event.carrier.document_expired': '{document}: derīguma termiņš beidzās {date}',
+    'event.carrier.document_expired.body':
+      'Jūsu auto nesaņems reisus no biržas, kamēr neaugšupielādēsiet derīgu dokumentu.',
+    'driverEvent.order.assigned': 'Reiss {ref} auto {plate} tagad ir jūsu',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, zero {# iepriekšējās pieteikšanās nenosūtītās atzīmes tika dzēstas no šī tālruņa} one {# iepriekšējās pieteikšanās nenosūtītā atzīme tika dzēsta no šī tālruņa} other {# iepriekšējās pieteikšanās nenosūtītās atzīmes tika dzēstas no šī tālruņa}}. Pieskarieties, lai aizvērtu.',
   },
 } as const satisfies Dictionary;

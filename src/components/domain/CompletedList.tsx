@@ -203,7 +203,7 @@ export function CompletedList({
                                   {t.trustWins.invoiceTitle}
                                 </Button>
                               )}
-                              {canClaim && order.contract_party !== 'CARRIER' && (
+                              {canClaim && (
                                 <Button size="sm" onClick={() => openAt(order.id, 'claim')} aria-label={`${t.claims.file} ${order.ref}`}>
                                   {t.claims.file}
                                 </Button>
@@ -267,26 +267,29 @@ export function CompletedList({
                             </div>
   
                             {/*
-                             * Прямой рейс перевозчика на подписке: Aivomaa не сторона
-                             * договора, спор стороны решают сами (решение 29.09.2026).
+                             * Прямой рейс: Aivomaa не сторона договора. Решение владельца
+                             * 08.12.2026 — претензия подаётся здесь же и уходит второй
+                             * стороне напрямую, без оператора (было: «решайте сами», 29.09.2026).
                              */}
-                            {canClaim &&
-                              (order.contract_party === 'CARRIER' ? (
-                                <div id={`done-${order.id}-invoice`} className="scroll-mt-24">
-                                  <p className="mt-4 border-t border-line pt-4 text-xs text-ink-muted">{t.claims.directDeal}</p>
-                                  {/* Оплата прямого рейса: отметка перевозчика для сводки о заказчике. */}
-                                  {freightInvoices[order.id] && (
-                                    <FreightInvoiceControl orderId={order.id} target={freightInvoices[order.id]} className="mt-3" />
-                                  )}
-                                  {paymentReports[order.id] && (
-                                    <PaymentReportControl orderId={order.id} value={paymentReports[order.id]} className="mt-3" />
-                                  )}
-                                </div>
-                              ) : (
-                                <div id={`done-${order.id}-claim`} className="mt-4 scroll-mt-24 border-t border-line pt-4">
-                                  <FileClaim orderId={order.id} stops={stops} />
-                                </div>
-                              ))}
+                            {canClaim && order.contract_party === 'CARRIER' && (
+                              <div id={`done-${order.id}-invoice`} className="scroll-mt-24">
+                                {/* Оплата прямого рейса: отметка перевозчика для сводки о заказчике. */}
+                                {freightInvoices[order.id] && (
+                                  <FreightInvoiceControl orderId={order.id} target={freightInvoices[order.id]} className="mt-3" />
+                                )}
+                                {paymentReports[order.id] && (
+                                  <PaymentReportControl orderId={order.id} value={paymentReports[order.id]} className="mt-3" />
+                                )}
+                              </div>
+                            )}
+                            {canClaim && (
+                              <div id={`done-${order.id}-claim`} className="mt-4 scroll-mt-24 border-t border-line pt-4">
+                                {order.contract_party === 'CARRIER' && (
+                                  <p className="mb-3 text-xs text-ink-muted">{t.claims.directClaimNote}</p>
+                                )}
+                                <FileClaim orderId={order.id} stops={stops} />
+                              </div>
+                            )}
   
                             {/*
                              * Право оценить решает база: у заказчика рейса с

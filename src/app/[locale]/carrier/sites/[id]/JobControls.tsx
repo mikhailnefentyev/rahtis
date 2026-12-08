@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button, Card, CardBody, Mono } from '@/components/ui';
-import { setSiteJobStatusAction } from '@/lib/sites/actions';
+import { rotateForemanLinkAction, setSiteJobStatusAction } from '@/lib/sites/actions';
 import { useI18n } from '@/lib/i18n/provider';
 import type { ScaleSite, SiteJob } from '@/types/db';
 import { SiteJobForm } from '../SiteJobForm';
@@ -62,6 +62,19 @@ export function JobControls({
             <Button size="sm" onClick={copy}>
               {copied ? s.copied : s.copy}
             </Button>
+            {/* Новая ссылка (F7, 08.12.2026): прежняя сразу перестаёт работать. */}
+            <form
+              action={rotateForemanLinkAction}
+              onSubmit={(e) => {
+                if (!window.confirm(s.foremanRotateConfirm)) e.preventDefault();
+              }}
+            >
+              <input type="hidden" name="locale" value={locale} />
+              <input type="hidden" name="id" value={job.id} />
+              <Button type="submit" size="sm" variant="ghost">
+                {s.foremanRotate}
+              </Button>
+            </form>
           </div>
         </CardBody>
       </Card>

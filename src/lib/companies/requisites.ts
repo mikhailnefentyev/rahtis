@@ -12,8 +12,11 @@ import {
   isValidVatNumber,
   normalizeIban,
 } from '@/lib/banking';
-import { getDictionary, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
+import { asksVatPayer, normalizeVatNumber, vatExample, vatNumberValid, vatRequired } from '@/lib/country';
+import { getI18n, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
+import { checkCompanyRegistry } from '@/lib/registry';
 import { lookupCompany } from '@/lib/registry/prh';
 import { deliverSensitiveChanges } from '@/lib/trust/sensitive';
 
@@ -50,6 +53,13 @@ const text = (form: FormData, key: string): string | null => {
   return value.length > 0 ? value : null;
 };
 
+/*
+ * Язык переписки — любой язык интерфейса (прогон 08.12.2026: раньше только
+ * fi/en, и румынская компания получала ссылки на /en). Неизвестное —
+ * английский: колонка ограничена тем же списком.
+ */
+const languageOf = (value: string | null): Locale => (value && isLocale(value) ? value : 'en');
+
 /**
  * Сохранение реквизитов и активация компании.
  *
@@ -68,7 +78,7 @@ export async function saveRequisitesAction(
 ): Promise<RequisitesState> {
   const rawLocale = String(formData.get('locale') ?? '');
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-  const t = await getDictionary(locale);
+  const { t, m } = await getI18n(locale);
 
   const viewer = await getViewer();
   if (viewer.status !== 'ready' || !viewer.company) {
@@ -79,14 +89,35 @@ export async function saveRequisitesAction(
   /* Без полей счёта заказчика — только у чистого перевозчика; со второй ролью заказчика они нужны (25.11.2026). */
   const isCarrier = !companyHasRole(company, 'SHIPPER');
 
-  const vat = text(formData, 'vat_number')?.replace(/\s+/g, '').toUpperCase() ?? null;
+  /*
+   * Номер НДС — по стране компании (прогон 08.12.2026): вне ЕС (NO, MK) он
+   * необязателен, румынская фирма-неплательщик НДС его не имеет вовсе.
+   * Введённый проверяется по правилу страны (MK + 13 цифр, NO…MVA).
+   */
+  const country = company.country ?? 'FI';
+  const vatPayer = asksVatPayer(country) ? formData.get('vat_payer') !== 'no' : true;
+  const vat = vatPayer ? normalizeVatNumber(country, text(formData, 'vat_number')) : null;
   const iban = text(formData, 'iban');
   const bic = text(formData, 'bic')?.replace(/\s+/g, '').toUpperCase() ?? null;
   const ovt = text(formData, 'einvoice_ovt')?.replace(/\s+/g, '') ?? null;
   const operator = text(formData, 'einvoice_operator')?.replace(/\s+/g, '') ?? null;
 
   /* Те же правила стоят ограничениями в таблице — здесь ради понятного текста. */
-  if (vat && !isValidVatNumber(vat)) return { error: t.requisites.vatInvalid, done: false };
+  if (vat && (!isValidVatNumber(vat) || !vatNumberValid(country, vat))) {
+    return { error: m('requisites.vatInvalidFor', { example: vatExample(country) }), done: false };
+  }
+  if (!vat && vatRequired(country, vatPayer)) return { error: t.requisites.incomplete, done: false };
+
+  /*
+   * Номер НДС сверен с реестром при заявке; менять его (и отметку
+   * «плательщик НДС») может только главный пользователь — то же правило
+   * стоит триггером в базе (companies_vat_owner_guard). После смены
+   * реестр перепроверяется ниже.
+   */
+  const vatChanged = vat !== (company.vat_number ?? null) || vatPayer !== (company.vat_payer ?? true);
+  if (vatChanged && viewer.profile.member_kind !== 'OWNER') {
+    return { error: t.requisites.vatOwnerOnly, done: false };
+  }
   if (iban && !isValidIban(iban)) return { error: t.requisites.ibanInvalid, done: false };
   if (bic && !isValidBic(bic)) return { error: t.requisites.bicInvalid, done: false };
   if (ovt && !isValidOvt(ovt)) return { error: t.requisites.ovtInvalid, done: false };
@@ -105,13 +136,14 @@ export async function saveRequisitesAction(
     legal_country: (text(formData, 'legal_country') ?? 'FI').toUpperCase(),
 
     /*
-     * Язык переписки. Значение из формы принимается только известное:
-     * колонка ограничена check-ограничением, и присланное браузером
-     * «de» отвергла бы база отказом на весь патч — а вместе с ним и
-     * реквизиты, которые человек как раз заполнял.
+     * Язык переписки. Значение из формы принимается только известное
+     * (языки интерфейса): колонка ограничена check-ограничением, и
+     * присланное браузером «xx» отвергла бы база отказом на весь патч — а
+     * вместе с ним и реквизиты, которые человек как раз заполнял.
      */
-    language: text(formData, 'language') === 'fi' ? 'fi' : 'en',
+    language: languageOf(text(formData, 'language')),
     vat_number: vat,
+    vat_payer: vatPayer,
 
     billing_street: isCarrier || sameAddress ? null : text(formData, 'billing_street'),
     billing_postal_code: isCarrier || sameAddress ? null : text(formData, 'billing_postal_code'),
@@ -159,6 +191,27 @@ export async function saveRequisitesAction(
 
   /* Смена счёта или почты: триггер записал событие — письма людям компании и на прежний адрес сразу. */
   await deliverSensitiveChanges().catch((cause: unknown) => console.error('письма о смене реквизитов:', cause));
+
+  /*
+   * Номер НДС сменился — снимок реестра (VIES, PRH…) относится к прежнему
+   * номеру. Перепроверяем сразу, служебным ключом: снимок пишет только
+   * сервер. Реестр не ответил — в снимке так и будет (ERROR), оператор
+   * увидит это в карточке компании и перепроверит.
+   */
+  if (vatChanged) {
+    try {
+      const registry = await checkCompanyRegistry({
+        country,
+        businessId: company.business_id,
+        vatNumber: vat,
+        vatPayer,
+        name: patch.legal_name ?? company.name,
+      });
+      await createAdminClient().from('companies').update({ registry_check: registry }).eq('id', company.id);
+    } catch (cause) {
+      console.error('перепроверка реестра после смены номера НДС:', cause);
+    }
+  }
 
   /*
    * Согласие записывается до активации, а не после.

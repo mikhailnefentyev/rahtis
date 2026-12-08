@@ -7,6 +7,7 @@ import { deliverSensitiveChanges } from '@/lib/trust/sensitive';
 import { sendInvoiceReminders } from '@/lib/invoices/reminders';
 import { syncCapacity } from '@/lib/capacity/load';
 import { sendMaintenanceReminders } from '@/lib/maintenance/reminders';
+import { sendCarrierDocumentReminders } from '@/lib/fleet/reminders';
 
 /* Перепроверка реестра идёт по одной компании с паузой — нужен запас (pg_net ждёт 60 с). */
 export const maxDuration = 60;
@@ -40,6 +41,9 @@ export const maxDuration = 60;
  *
  * С 13.11.2026 им же — напоминания о сроках обслуживания машин и
  * прицепов (src/lib/maintenance/reminders.ts): ТО, katsastus, тахограф.
+ *
+ * С 08.12.2026 им же — напоминания о конце лицензии и страховки
+ * перевозчика (src/lib/fleet/reminders.ts): без них машины молча уходили со стола.
  */
 export async function POST(request: Request) {
   const expected = process.env.REPORTS_CRON_SECRET?.trim();
@@ -53,7 +57,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'forbidden' }, { status: 401 });
   }
 
-  const [result, verification, forwarder, registry, invoices, sensitive, capacity, maintenance] = await Promise.all([
+  const [result, verification, forwarder, registry, invoices, sensitive, capacity, maintenance, carrierDocuments] = await Promise.all([
     sendCertificateReminders(),
     sendVerificationReminders(),
     sendForwarderReminders(),
@@ -86,6 +90,11 @@ export async function POST(request: Request) {
       blocked: 0,
       errors: [error instanceof Error ? error.message : String(error)],
     })),
+    sendCarrierDocumentReminders().catch((error: unknown) => ({
+      checked: 0,
+      sent: 0,
+      errors: [error instanceof Error ? error.message : String(error)],
+    })),
   ]);
   const failed =
     result.errors.length > 0 ||
@@ -93,6 +102,7 @@ export async function POST(request: Request) {
     forwarder.errors.length > 0 ||
     invoices.errors.length > 0 ||
     sensitive.errors.length > 0 ||
-    maintenance.errors.length > 0;
-  return Response.json({ ...result, verification, forwarder, registry, invoices, sensitive, capacity, maintenance }, { status: failed ? 207 : 200 });
+    maintenance.errors.length > 0 ||
+    carrierDocuments.errors.length > 0;
+  return Response.json({ ...result, verification, forwarder, registry, invoices, sensitive, capacity, maintenance, carrierDocuments }, { status: failed ? 207 : 200 });
 }

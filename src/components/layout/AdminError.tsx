@@ -24,6 +24,7 @@ export async function AdminError({
     freezeBlocked: t.moderation.freezeBlocked,
     removeBlocked: t.moderation.removeBlocked,
     inviteNotSent: t.moderation.inviteNotSent,
+    inviteEmailTaken: t.moderation.inviteEmailTaken,
     noClauses: t.legal.noClauses,
     reviewNoteRequired: t.moderation.reviewNoteRequired,
     onlyForward: t.billing.onlyForward,

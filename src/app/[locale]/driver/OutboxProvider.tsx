@@ -14,6 +14,8 @@ type Outbox = {
   sending: boolean;
   /** Сколько действий база отклонила по существу с последнего показа. */
   rejected: number;
+  /** Сколько неотправленных действий прежнего водителя этого телефона стёрто при смене входа (аудит 08.12.2026, D8). */
+  dropped: number;
   /** Последнее нажатие не записано и не отправлено — показать ошибку. */
   problem: boolean;
   /**
@@ -25,6 +27,7 @@ type Outbox = {
    */
   enqueue: (kind: OutboxKind, fields: Record<string, string>, blob?: Blob, id?: string) => Promise<boolean>;
   dismissRejected: () => void;
+  dismissDropped: () => void;
   dismissProblem: () => void;
 };
 
@@ -132,6 +135,7 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
   const [sending, setSending] = useState(false);
   const [rejected, setRejected] = useState(0);
+  const [dropped, setDropped] = useState(0);
   const [problem, setProblem] = useState(false);
   const busy = useRef(false);
 
@@ -156,6 +160,8 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
         /* Действие прежнего водителя этого телефона: от имени нынешнего оно уйти не должно. */
         if (event.driverId && event.driverId !== driverId) {
           await deleteEvent(event.id);
+          /* Не молча (аудит 08.12.2026, D8): водитель видит, сколько записей прежнего входа стёрто. */
+          setDropped((n) => n + 1);
           continue;
         }
 
@@ -321,9 +327,11 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
         online,
         sending,
         rejected,
+        dropped,
         problem,
         enqueue,
         dismissRejected: () => setRejected(0),
+        dismissDropped: () => setDropped(0),
         dismissProblem: () => setProblem(false),
       }}
     >
@@ -338,7 +346,7 @@ export function OutboxProvider({ driverId, children }: { driverId: string; child
  */
 export function OutboxBanner() {
   const { t, m } = useI18n();
-  const { pending, online, sending, rejected, problem, dismissRejected, dismissProblem } = useOutbox();
+  const { pending, online, sending, rejected, dropped, problem, dismissRejected, dismissDropped, dismissProblem } = useOutbox();
 
   /* Нажатие не записано и не отправлено — важнее всего остального: водитель должен повторить. */
   if (problem) {
@@ -362,6 +370,20 @@ export function OutboxBanner() {
         className="mb-3 w-full rounded-card bg-danger/10 px-4 py-2.5 text-left text-[15px] text-danger"
       >
         {m('driverApp.rejected', { count: rejected })}
+      </button>
+    );
+  }
+
+  /* Сменился вход на телефоне: неотправленные записи прежнего водителя стёрты — сказать сколько. */
+  if (dropped > 0) {
+    return (
+      <button
+        type="button"
+        role="alert"
+        onClick={dismissDropped}
+        className="mb-3 w-full rounded-card bg-warn/10 px-4 py-2.5 text-left text-[15px] text-warn"
+      >
+        {m('driverApp.droppedOnSwitch', { count: dropped })}
       </button>
     );
   }

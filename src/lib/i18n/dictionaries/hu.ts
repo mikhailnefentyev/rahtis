@@ -269,6 +269,7 @@ export const hu = {
     errTerms: "Az éves díj az új felhasználási feltételekkel válik elérhetővé.",
     errNotSubscriber: "Az éves díj a havi csomagra vonatkozik.",
     errGeneric: "Hiba történt. Kérjük, próbálja újra.",
+    errOwnerOnly: 'Egy évre előre csak a cég fő felhasználója fizethet.',
   },
   economics: {
     download: "Jelentés letöltése",
@@ -786,6 +787,9 @@ export const hu = {
     vihbMissing: 'Cége beállításaiban nincs VIHB-szám. Hollandiában más felek hulladékának díj ellenében történő szállításához VIHB-nyilvántartás kell (Wm 10.55) – adja meg a számot a Fiók → hulladékszállítói nyilvántartások alatt.',
     vihbFormat: 'A VIHB-szám szokatlannak tűnik (számjegyek, majd a V/I/H/B betűk, pl. 512345VIxx). Vesse össze a NIWO-tanúsítvánnyal.',
     pricingOptions: { HOUR: 'Óradíjas', LOAD: 'Fuvaronként', TONNE: 'Tonnánként' },
+    foremanRotate: 'Új link létrehozása',
+    foremanRotateConfirm:
+      'A jelenlegi link azonnal megszűnik működni. Küldje el az új linket az építésvezetőnek. Folytatja?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -830,6 +834,10 @@ export const hu = {
     invoiced: 'Kiszámlázva',
     due: 'Esedékes',
     schedules: { MANUAL: 'Amikor a Küldés gombra kattintok', WEEKLY: 'Hetente (hétfő)', BIWEEKLY: 'Kéthetente (hétfő)' },
+    resultVatManual:
+      'A számla nem állítható ki automatikusan: az ügyfél másik EU-országban van, és nincs saját országa szerinti közösségi adószáma (vagy hiányzik cége közösségi adószáma). Adja meg az ügyfél közösségi adószámát a munkaterületnél, vagy állítsa ki a számlát saját számlázóprogramjában.',
+    customerVatHintRc:
+      'Az ügyfél közösségi adószáma, pl. SE556677889901. Az Ön országában lévő ügyfél számláján általános kulcsú áfa szerepel. Másik EU-országban lévő ügyfélnek fordított adózással (0% áfa) számlázunk, ha az adószám az ügyfél saját országából származik.',
   },
   seo: {
     homeTitle: 'TMS és fuvarbörze: pótkocsicsere, konténerek',
@@ -1136,6 +1144,8 @@ export const hu = {
     acknowledged: 'Tudomásul véve',
     failed: 'A módosítás nem sikerült. Frissítse az oldalt, és próbálja újra.',
     notYours: 'Az útvonalat csak a megrendelést leadó megbízó módosíthatja.',
+    offersPending:
+      'Az ajánlatok erre az útvonalra szólnak, ezért a megállók most nem helyezhetők át, nem adhatók hozzá és nem törölhetők. Válasszon ajánlatot, vagy tegye vissza a megrendelést a börzére (az ajánlatok visszavonásra kerülnek), és utána módosítsa az útvonalat. A dátumok, a kapcsolattartók és a megjegyzések továbbra is módosíthatók.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1144,7 +1154,8 @@ export const hu = {
     title: 'Fuvar szerkesztése',
     hintDraft: 'A piszkozatok a fuvarozók számára nem láthatók. Módosíthatja a rakomány adatait, az árat, saját hivatkozását, a megjegyzéseket és az útvonal megállóit.',
     hintOpen: 'Még nincs kiválasztott fuvarozó: módosíthatja a rakomány adatait, az árat, saját hivatkozását, a megjegyzéseket és az útvonal megállóit. A fuvarbörze azonnal az új változatot mutatja, és a már ajánlatot tett fuvarozók értesítést kapnak.',
-    hintOffers: 'Ajánlatok érkeztek: az útvonal megállóit módosíthatja, és az ajánlattevők látják a változást. A rakomány adatai és az ár változatlanok maradnak, hogy minden ajánlat ugyanarra a fuvarra vonatkozzon.',
+    hintOffers:
+      'Ajánlatok érkeztek: a megállók dátumait, kapcsolattartóit és megjegyzéseit módosíthatja, és az ajánlattevők látják a változást. A rakomány adatai, az ár és az útvonal változatlanok maradnak, hogy minden ajánlat ugyanarra a fuvarra vonatkozzon.',
     hintAssigned: 'A fuvarozó ki van választva: a még nem érintett megállókat módosíthatja. A fuvarozó és a sofőr azonnal látja a változást, és tudomásul veszi. Az ármódosítás javaslatként megy a fuvarozóhoz elfogadásra.',
     detailsOpen: 'Rakomány, ár és megjegyzések szerkesztése',
     detailsTitle: 'Rakomány, ár és megjegyzések',
@@ -1154,6 +1165,8 @@ export const hu = {
     locked: 'Ez a fuvar itt már nem szerkeszthető: a fuvarozót már kiválasztották, vagy egy kapacitáskérés válaszra vár. Módosítsa lent az útvonal megállóit, vagy javasoljon új árat.',
     invalid: 'Ellenőrizze a mezőket: nullánál nagyobb számok, legfeljebb 20 rakodóméter, 4–15 karakteres rendszám.',
     kind: 'Adatok módosítva',
+    hintOffersRoute:
+      'Amíg ajánlatok várnak, a megállók nem helyezhetők át, nem adhatók hozzá és nem törölhetők: az ajánlatok erre az útvonalra szólnak. Ha az útvonal változik, tegye vissza a megrendelést a börzére – az ajánlatok visszavonásra kerülnek.',
   },
 
   landing: {
@@ -1724,6 +1737,9 @@ export const hu = {
     cleanupHint:
       'Piszkozatok, börzén lévő és törölt megrendelések, amelyeket sosem számláztak ki. A törlés végleges: ami kiszámlázott vagy dokumentált, nem távolítható el.',
     cleanupEmpty: 'Nincs mit törölni',
+    offersPending:
+      'Az ajánlatok a jelenlegi áron érkeztek, ezért az ár most nem módosítható. Válasszon ajánlatot, vagy tegye vissza a megrendelést a börzére (az ajánlatok visszavonásra kerülnek), és utána módosítsa az árat.',
+    quoteNoReprice: 'Ez árajánlatkérés: a megrendelés ára a kiválasztott ajánlat ára.',
   },
 
   tripDocument: {
@@ -2085,6 +2101,8 @@ export const hu = {
     vehicleNotReady: 'Ez a jármű most nem vállalhat fuvart: ellenőrizze, hogy van-e sofőrje, és érvényesek-e a cég dokumentumai.',
     noSlotsLeft: 'A helyek beteltek – erre a megrendelésre már három jármű tett ajánlatot.',
     alreadyTaken: 'Erre a megrendelésre már tett ajánlatot.',
+    offerVehicleUnavailable:
+      'Az ajánlatban szereplő jármű most nem áll rendelkezésre ehhez a megrendeléshez. Válasszon másik ajánlatot.',
   },
 
   desk: {
@@ -2389,6 +2407,8 @@ export const hu = {
     reviewNoteRequired: 'Írja meg az elutasítás okát – a cég az üzenetben látja.',
     removed: 'Cég törölve',
     inviteNotSent: 'A meghívót nem sikerült elküldeni. Ellenőrizze az e-mail-beállításokat, és küldje el újra.',
+    inviteEmailTaken:
+      'A meghívó nem ment el: ez az e-mail-cím már egy másik cég felhasználójáé. Kérjen másik címet a jelentkezőtől.',
   },
 
   apply: {
@@ -2536,6 +2556,8 @@ export const hu = {
     fillToActivate: 'Töltse ki a cégadatokat, és a cég aktívvá válik',
     openForm: 'Adatok kitöltése',
     open: 'Cégadatok',
+    vatOwnerOnly: 'A közösségi adószámot csak a cég fő felhasználója módosíthatja.',
+    ovtHintOther: 'A cég e-számlázási címe (például Peppol-azonosító), ha van ilyen',
   },
 
   recovery: {
@@ -2568,6 +2590,8 @@ export const hu = {
     emailTaken: 'Ehhez az e-mail-címhez már tartozik fiók a szolgáltatásban.',
     ownerOnly: 'Felhasználókat a cég fő felhasználója vehet fel és távolíthat el.',
     tooMany: 'Elérte a felhasználók maximális számát. Forduljon a RAHTIS ügyfélszolgálatához.',
+    emailOtherCompany: 'Ehhez az e-mail-címhez már tartozik fiók egy másik cégnél. Adjon meg másik címet.',
+    alreadyMember: 'Ez a személy már a cége felhasználója.',
   },
 
   transfer: {
@@ -2815,12 +2839,13 @@ export const hu = {
   claims: {
     title: 'Reklamációk',
     subtitle:
-      'Károk, hiányok, várakozási idők és eltérések fuvaronként. A RAHTIS továbbítja a reklamációt a másik félnek; a kártérítésről a megbízó és a fuvarozó állapodik meg.',
+      'Károk, hiányok, várakozási idők és eltérések fuvaronként. Közvetlen fuvaroknál a reklamációt a felek közvetlenül egymással rendezik; a 2026. november 6. előtt közzétett fuvaroknál a RAHTIS továbbítja a másik félnek.',
     subtitleAdmin: 'Minden reklamáció. Elöl a nyitottak és a vizsgálat alattiak.',
     directDeal:
       'Ez közvetlen szerződés Ön és a fuvarozó között, ezért a reklamációkat egymással közvetlenül rendezik. Mindketten látják a fuvar dokumentumait és fényképeit.',
     none: 'Nincs reklamáció',
-    noneHint: 'Reklamációt a 2026. november 6. előtt közzétett megrendelések kártyájáról lehet benyújtani. Közvetlen megrendeléseknél forduljon közvetlenül a másik félhez.',
+    noneHint:
+      'Reklamációt egy teljesített fuvar kártyájáról lehet benyújtani, a fuvar befejezésétől számított 30 napon belül.',
     all: 'Mind',
     back: 'Reklamációk',
     file: 'Reklamáció benyújtása',
@@ -2888,6 +2913,12 @@ export const hu = {
       STATUS: 'módosította az állapotot',
       ATTACHMENT: 'fájlt csatolt',
     },
+    directClaimNote:
+      'A fuvarozási szerződés közvetlenül Ön és a másik fél között jött létre. A reklamáció közvetlenül hozzá kerül, és a RAHTIS-ban egymással rendezik – a RAHTIS ebben nem vesz részt.',
+    directChannel:
+      'Közvetlen szerződés: a reklamációt itt a felek közvetlenül egymással rendezik. Mindkét fél írhat és csatolhat fájlokat; a reklamációt benyújtó fél rendezettnek jelöli, amikor megegyeztek. A RAHTIS nem vesz részt benne.',
+    directAdmin:
+      'Közvetlen szerződés: ezt a reklamációt a felek egymás között rendezik. Nem továbbítjuk e-mailben, és nem szerepel az üzemeltető sorában.',
   },
 
   claimKind: {
@@ -3252,6 +3283,7 @@ export const hu = {
     attention: 'Figyelmet igényel',
     attentionHint:
       'Ezeknek a cégeknek jóváhagyott járműveik vannak, de dokumentumaik lejárnak vagy már lejártak.',
+    reminderButton: 'Dokumentum frissítése',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3504,6 +3536,10 @@ export const hu = {
     vatNumberHint: 'Az uniós VIES-nyilvántartásban ellenőrizzük.',
     license: 'Fuvarozói engedély',
     insurance: 'Biztosítás (CMR / felelősség)',
+    vatPayerQuestion: 'Rendelkezik a cég közösségi adószámmal?',
+    vatPayerYes: 'Igen',
+    vatPayerNo: 'Nem',
+    vatPayerNoHint: 'Közösségi adószámra nincs szükség. A céget a cégjegyzékben ellenőrizzük.',
   },
 
   doc: {
@@ -5099,6 +5135,7 @@ export const hu = {
         'order.cancelled': 'a megrendelést visszavonták',
         'document.added': 'CMR fuvarlevelet vagy fényképet csatoltak',
         'claim.updated': 'reklamációt nyújtottak be, vagy üzenetet, fájlt vagy új állapotot kapott',
+        'offer.updated': 'egy fuvarozó módosította ajánlata árát (árajánlatkérés)',
       },
       create: 'Webhook hozzáadása',
       createdTitle: 'Aláírási titok',
@@ -5554,6 +5591,7 @@ export const hu = {
     dismissRequest: 'Elvetés',
     applyFailed: 'A címet nem találtuk. Módosítsa a megállót kézzel.',
     fromDriver: 'A sofőr jelezte',
+    proposalExpired: 'Lejárt',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7220,5 +7258,24 @@ export const hu = {
     'driverEvent.cmr.missing': 'Fuvar {ref}: nincs CMR fuvarlevél – szkennelje be az alkalmazásban.',
     'drivers.smsBody': 'RAHTIS sofőralkalmazás: {link} – vagy jelentkezzen be az alkalmazásba ezzel a kóddal: {code}',
     'drivers.emailSent': 'Meghívó elküldve ide: {email}.',
+    'requisites.vatInvalidFor': 'Ellenőrizze a közösségi adószámot. Példa: {example}',
+    'requisites.vatHintEntered': 'Közösségi adószám országkóddal, például {example}',
+    'requisites.vatHintOptional':
+      'Nem kötelező. Ha a cégnek van közösségi adószáma, ebben a formában adja meg: {example}',
+    'documents.expiringReminderTitle': '{document} – lejár: {date}',
+    'documents.expiringReminderLead':
+      '„{document}” – érvényes eddig: {date}. Töltse fel időben az új dokumentumot, különben a lejárat után járművei nem kapnak több fuvart a börzéről.',
+    'documents.expiredReminderTitle': '{document} – lejárt: {date}',
+    'documents.expiredReminderLead':
+      '„{document}” – lejárt: {date}. Járművei addig nem kapnak fuvart a börzéről, amíg fel nem tölt egy érvényes dokumentumot.',
+    'event.carrier.document_expiring': '{document} – lejár: {date}',
+    'event.carrier.document_expiring.body':
+      'Töltse fel időben az új dokumentumot, különben a lejárat után járművei nem kapnak több fuvart a börzéről.',
+    'event.carrier.document_expired': '{document} – lejárt: {date}',
+    'event.carrier.document_expired.body':
+      'Járművei addig nem kapnak fuvart a börzéről, amíg fel nem tölt egy érvényes dokumentumot.',
+    'driverEvent.order.assigned': 'Fuvar {ref} · {plate}: mostantól az Öné',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {Az előző bejelentkezés # el nem küldött bejegyzése törlődött erről a telefonról} other {Az előző bejelentkezés # el nem küldött bejegyzése törlődött erről a telefonról}}. Koppintson a bezáráshoz.',
   },
 } as const satisfies Dictionary;

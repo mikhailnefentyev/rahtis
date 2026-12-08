@@ -1,0 +1,13 @@
+{
+  "_note": "Прогон 08.12.2026, раздел «Приложение водителя, push, помощник» (D1, D8). Оба ключа — в messages и относятся к СЛОВАРЮ ПРИЛОЖЕНИЯ ВОДИТЕЛЯ: src/lib/i18n/driver*.ts / src/lib/i18n/driver/*.ts (24 языка, фильтр driverApp.* и driverEvent.* в src/lib/i18n/driver.ts), плюс messages кабинетных словарей dictionaries/*.ts, откуда driver.ts их берёт. driverEvent.order.assigned также нужен push (src/lib/driverApp/push.ts) и входящим (InboxScreen) — без ключа там показывается сырой код события.",
+  "driverEvent.order.assigned": {
+    "fi": "Keikka {ref} autolle {plate} on nyt sinun",
+    "en": "Job {ref} for {plate} is now yours",
+    "_dictionary": "driver-app (24 languages); params: ref, plate"
+  },
+  "driverApp.droppedOnSwitch": {
+    "fi": "{count, plural, one {Edellisen kirjautumisen # lähettämätön merkintä poistettiin tästä puhelimesta} other {Edellisen kirjautumisen # lähettämätöntä merkintää poistettiin tästä puhelimesta}}. Sulje napauttamalla.",
+    "en": "{count, plural, one {# unsent entry from the previous sign-in was removed from this phone} other {# unsent entries from the previous sign-in were removed from this phone}}. Tap to close.",
+    "_dictionary": "driver-app (24 languages); ICU plural, param: count"
+  }
+}

@@ -50,9 +50,12 @@ export function isValidBic(value: string): boolean {
   return /^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(value.replace(/\s+/g, '').toUpperCase());
 }
 
-/** Номер НДС: код страны и от двух до двенадцати знаков. */
+/**
+ * Номер НДС: код страны и от двух до тринадцати знаков. Тринадцать — у
+ * македонского (MK + ЕДБ из 13 цифр, прогон 08.12.2026); в ЕС не длиннее 12.
+ */
 export function isValidVatNumber(value: string): boolean {
-  return /^[A-Z]{2}[A-Z0-9]{2,12}$/.test(value.replace(/\s+/g, '').toUpperCase());
+  return /^[A-Z]{2}[A-Z0-9]{2,13}$/.test(value.replace(/\s+/g, '').toUpperCase());
 }
 
 /**

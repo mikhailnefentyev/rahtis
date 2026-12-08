@@ -262,6 +262,7 @@ export const et = {
     errTerms: "Aastatasu avaneb uute kasutustingimustega.",
     errNotSubscriber: "Aastatasu kehtib kuutasuga kasutajatele.",
     errGeneric: "Midagi läks valesti. Proovi uuesti.",
+    errOwnerOnly: 'Aasta ette saab maksta ainult ettevõtte peakasutaja.',
   },
   economics: {
     download: "Laadi aruanne alla",
@@ -779,6 +780,8 @@ export const et = {
     vihbMissing: 'Ettevõtte seadetes pole VIHB-numbrit. Teiste jäätmete tasu eest vedamiseks Hollandis on vaja kannet VIHB-nimekirjas (Wm 10.55) – lisa number jaotises Konto → jäätmeveo registreeringud.',
     vihbFormat: 'VIHB-number tundub ebatavaline (oodatakse numbreid ja nende järel tähti V/I/H/B, nt 512345VIxx). Kontrolli seda NIWO tõendi järgi.',
     pricingOptions: { HOUR: 'Tunnitöö', LOAD: 'Koormalt', TONNE: 'Tonnilt' },
+    foremanRotate: 'Loo uus link',
+    foremanRotateConfirm: 'Praegune link lakkab kohe töötamast. Saada uus link töödejuhatajale. Kas jätkata?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -823,6 +826,10 @@ export const et = {
     invoiced: 'Arveldatud',
     due: 'Tähtaeg',
     schedules: { MANUAL: 'Kui vajutan „Saada“', WEEKLY: 'Iga nädal (E)', BIWEEKLY: 'Iga teine nädal (E)' },
+    resultVatManual:
+      'Arvet ei saa automaatselt koostada: klient asub teises ELi riigis ja tal pole oma riigi käibemaksunumbrit (või puudub sinu ettevõtte KMKR number). Lisa objektile kliendi KMKR number või koosta arve oma arveprogrammis.',
+    customerVatHintRc:
+      'Kliendi KMKR number, nt SE556677889901. Sinu riigi kliendile esitatakse arve tavalise käibemaksumääraga. Teise ELi riigi kliendile esitatakse arve pöördmaksustamisega (käibemaks 0%), kui number on kliendi enda riigist.',
   },
   seo: {
     homeTitle: 'TMS ja veobörs: haagiste vahetus ja konteinerid',
@@ -1128,6 +1135,8 @@ export const et = {
     acknowledged: 'Nähtud',
     failed: 'Muudatus ei õnnestunud. Värskenda lehte ja proovi uuesti.',
     notYours: 'Marsruuti saab muuta ainult veo tellija.',
+    offersPending:
+      'Pakkumised on tehtud sellele marsruudile, seega punkte ei saa praegu liigutada, lisada ega eemaldada. Vali pakkumine või pane vedu tagasi börsile (pakkumised tühistatakse) ja muuda marsruuti pärast seda. Kuupäevi, kontakte ja märkusi saab endiselt muuta.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1136,7 +1145,8 @@ export const et = {
     title: 'Muuda vedu',
     hintDraft: 'Mustand ei ole vedajatele nähtav. Saad muuta veose andmeid, hinda, oma viidet, lisainfot ja marsruudi punkte.',
     hintOpen: 'Vedajat pole veel valitud: saad muuta veose andmeid, hinda, oma viidet, lisainfot ja marsruudi punkte. Veobörsil on uus versioon kohe näha ja juba pakkumise teinud vedajad saavad teate.',
-    hintOffers: 'Pakkumised on tulnud: marsruudi punkte saab muuta ja pakkujad näevad muudatust. Veose andmed ja hind jäävad samaks, et kõik pakkumised puudutaksid sama vedu.',
+    hintOffers:
+      'Pakkumised on tulnud: punktide kuupäevi, kontakte ja märkusi saab muuta ning pakkujad näevad muudatust. Veose andmed, hind ja marsruut jäävad samaks, et kõik pakkumised puudutaksid sama vedu.',
     hintAssigned: 'Vedaja on valitud: saad muuta punkte, mida pole veel läbitud. Vedaja ja juht näevad muudatust kohe ja kinnitavad selle. Hinnamuudatus saadetakse ettepanekuna, mille vedaja kinnitab.',
     detailsOpen: 'Muuda veost, hinda ja lisainfot',
     detailsTitle: 'Veos, hind ja lisainfo',
@@ -1146,6 +1156,8 @@ export const et = {
     locked: 'Seda vedu ei saa siin enam muuta: vedaja on juba valitud või vaba ruumi päring ootab vastust. Muuda allpool marsruudi punkte või tee uus hinnaettepanek.',
     invalid: 'Kontrolli välju: arvud nullist suuremad, kuni 20 laadimismeetrit, registreerimisnumbris 4–15 märki.',
     kind: 'Andmed muudetud',
+    hintOffersRoute:
+      'Kui pakkumised ootavad, ei saa punkte liigutada, lisada ega eemaldada: need on tehtud sellele marsruudile. Kui marsruut muutub, pane vedu tagasi börsile – pakkumised tühistatakse.',
   },
 
   landing: {
@@ -1626,6 +1638,9 @@ export const et = {
     cleanupHint:
       'Mustandid, börsil olevad ja tühistatud veod, mida pole arveldatud. Kustutamine on lõplik: arveldatud või dokumentidega vedu ei saa kustutada.',
     cleanupEmpty: 'Pole midagi kustutada',
+    offersPending:
+      'Pakkumised on tehtud praeguse hinnaga, seega hinda ei saa praegu muuta. Vali pakkumine või pane vedu tagasi börsile (pakkumised tühistatakse) ja muuda hinda pärast seda.',
+    quoteNoReprice: 'See on hinnapäring: veo hind on sinu valitud pakkumise hind.',
   },
 
   tripDocument: {
@@ -1959,6 +1974,7 @@ export const et = {
     vehicleNotReady: 'See auto ei saa praegu vedusid võtta: kontrolli, et autol on juht ja ettevõtte dokumendid kehtivad.',
     noSlotsLeft: 'Kohad on täis: sellele veole on juba kolm pakkumist.',
     alreadyTaken: 'Oled sellele veole juba pakkumise teinud.',
+    offerVehicleUnavailable: 'Pakkumise sõiduk pole praegu selle veo jaoks saadaval. Vali teine pakkumine.',
   },
 
   desk: {
@@ -2263,6 +2279,8 @@ export const et = {
     reviewNoteRequired: 'Kirjuta tagasilükkamise põhjus – ettevõte näeb seda teates.',
     removed: 'Ettevõte kustutatud',
     inviteNotSent: 'Kutset ei õnnestunud saata. Kontrolli e-posti seadeid ja saada uuesti.',
+    inviteEmailTaken:
+      'Kutset ei saadetud: see e-posti aadress kuulub juba teise ettevõtte kasutajale. Küsi taotlejalt muu aadress.',
   },
 
   apply: {
@@ -2410,6 +2428,8 @@ export const et = {
     fillToActivate: 'Täida ettevõtte andmed, siis võetakse ettevõte kasutusele',
     openForm: 'Täida andmed',
     open: 'Ettevõtte andmed',
+    vatOwnerOnly: 'KMKR numbrit saab muuta ainult ettevõtte peakasutaja.',
+    ovtHintOther: 'Ettevõtte e-arve aadress (näiteks Peppoli ID), kui see on olemas',
   },
 
   recovery: {
@@ -2442,6 +2462,8 @@ export const et = {
     emailTaken: 'Selle e-posti aadressiga on teenuses juba konto.',
     ownerOnly: 'Kasutajaid lisab ja eemaldab ettevõtte peakasutaja.',
     tooMany: 'Kasutajate arv on jõudnud ülempiirini. Võta ühendust RAHTISe toega.',
+    emailOtherCompany: 'Selle e-posti aadressiga on juba konto teises ettevõttes. Kasuta muud aadressi.',
+    alreadyMember: 'See inimene on juba sinu ettevõtte kasutaja.',
   },
 
   transfer: {
@@ -2675,12 +2697,12 @@ export const et = {
   claims: {
     title: 'Pretensioonid',
     subtitle:
-      'Kahjustused, puudujäägid, ooteajad ja kõrvalekalded veo kaupa. RAHTIS edastab pretensiooni teisele poolele; hüvitises lepivad kokku tellija ja vedaja omavahel.',
+      'Kahjustused, puudujäägid, ooteajad ja kõrvalekalded veo kaupa. Otsevedude puhul lahendavad pooled pretensiooni otse omavahel; enne 6.11.2026 avaldatud vedude puhul edastab RAHTIS selle teisele poolele.',
     subtitleAdmin: 'Kõik pretensioonid. Avatud ja läbivaatusel olevad eespool.',
     directDeal:
       'See on otseleping sinu ja vedaja vahel, seega lepite pretensioonid kokku otse omavahel. Veo dokumendid ja fotod on mõlemale näha.',
     none: 'Pretensioone pole',
-    noneHint: 'Pretensiooni saab esitada enne 6.11.2026 avaldatud tellimuse kaardilt. Otsetellimuste puhul võta otse ühendust teise poolega.',
+    noneHint: 'Pretensiooni saab esitada lõpetatud veo kaardilt 30 päeva jooksul pärast veo lõppu.',
     all: 'Kõik',
     back: 'Pretensioonid',
     file: 'Esita pretensioon',
@@ -2748,6 +2770,12 @@ export const et = {
       STATUS: 'muutis staatust',
       ATTACHMENT: 'lisas faili',
     },
+    directClaimNote:
+      'Veoleping on otse sinu ja teise poole vahel. Pretensioon läheb otse teisele poolele ja lahendate selle omavahel RAHTISes – RAHTIS menetluses ei osale.',
+    directChannel:
+      'Otseleping: pretensiooni lahendavad pooled siin otse omavahel. Mõlemad saavad kirjutada ja lisada manuseid; pretensiooni esitaja märgib selle lahendatuks, kui olete kokku leppinud. RAHTIS ei osale.',
+    directAdmin:
+      'Otseleping: pooled lahendavad selle pretensiooni omavahel. Seda ei edastata e-postiga ja see pole operaatori järjekorras.',
   },
 
   claimKind: {
@@ -3112,6 +3140,7 @@ export const et = {
     attention: 'Vajab tähelepanu',
     attentionHint:
       'Neil ettevõtetel on kinnitatud autod, aga dokumendid on aegumas või juba aegunud.',
+    reminderButton: 'Uuenda dokumenti',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3364,6 +3393,10 @@ export const et = {
     vatNumberHint: 'Kontrollime seda ELi VIES-registrist.',
     license: 'Tegevusluba',
     insurance: 'Kindlustus (CMR / vastutus)',
+    vatPayerQuestion: 'Kas ettevõte on käibemaksukohustuslane?',
+    vatPayerYes: 'Jah',
+    vatPayerNo: 'Ei',
+    vatPayerNoHint: 'KMKR numbrit pole vaja. Kontrollime ettevõtet äriregistrist.',
   },
 
   doc: {
@@ -4917,6 +4950,7 @@ export const et = {
         'order.cancelled': 'tellimus tühistati',
         'document.added': 'lisati veoseleht või foto',
         'claim.updated': 'esitati pretensioon või lisandus sõnum, fail või uus staatus',
+        'offer.updated': 'vedaja muutis oma pakkumise hinda (hinnapäring)',
       },
       create: 'Lisa webhook',
       createdTitle: 'Allkirjastamise saladus',
@@ -5360,6 +5394,7 @@ export const et = {
     dismissRequest: 'Jäta kõrvale',
     applyFailed: 'Aadressi ei leitud. Muuda peatust ise.',
     fromDriver: 'Juht teatas',
+    proposalExpired: 'Aegunud',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7025,5 +7060,22 @@ export const et = {
     'driverEvent.cmr.missing': 'Veo {ref} veoseleht puudub – skaneeri see rakenduses.',
     'drivers.smsBody': 'RAHTISe juhi rakendus: {link} – või logi rakendusse sisse koodiga {code}',
     'drivers.emailSent': 'Kutse saadetud aadressile {email}.',
+    'requisites.vatInvalidFor': 'Kontrolli KMKR numbrit. Näide: {example}',
+    'requisites.vatHintEntered': 'KMKR number koos riigikoodiga, näiteks {example}',
+    'requisites.vatHintOptional': 'Ei ole kohustuslik. Kui ettevõttel on KMKR number, sisesta see kujul {example}',
+    'documents.expiringReminderTitle': '{document} aegub {date}',
+    'documents.expiringReminderLead':
+      '{document} kehtib kuni {date}. Laadi uus dokument aegsasti üles – muidu ei saa sinu autod pärast selle aegumist enam börsilt vedusid.',
+    'documents.expiredReminderTitle': '{document} aegus {date}',
+    'documents.expiredReminderLead':
+      '{document} aegus {date}. Sinu autod ei saa börsilt vedusid, kuni laadid üles kehtiva dokumendi.',
+    'event.carrier.document_expiring': '{document} aegub {date}',
+    'event.carrier.document_expiring.body':
+      'Laadi uus dokument aegsasti üles – muidu ei saa sinu autod pärast selle aegumist enam börsilt vedusid.',
+    'event.carrier.document_expired': '{document} aegus {date}',
+    'event.carrier.document_expired.body': 'Sinu autod ei saa börsilt vedusid, kuni laadid üles kehtiva dokumendi.',
+    'driverEvent.order.assigned': 'Vedu {ref} autole {plate} on nüüd sinu',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# eelmise sisselogimise saatmata märge eemaldati sellest telefonist} other {# eelmise sisselogimise saatmata märget eemaldati sellest telefonist}}. Sulgemiseks puuduta.',
   },
 } as const satisfies Dictionary;

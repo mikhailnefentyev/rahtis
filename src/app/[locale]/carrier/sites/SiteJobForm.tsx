@@ -218,6 +218,10 @@ export function SiteJobForm({
               </Select>
             )}
           </Field>
+          {/* Номер НДС клиента (F2, 08.12.2026): клиенту из другой страны ЕС счёт — с reverse charge. */}
+          <Field label={t.siteInvoice.customerVatId} hint={t.siteInvoice.customerVatHintRc}>
+            {(p) => <InputMono {...p} name="customer_vat_id" maxLength={20} defaultValue={job?.customer_vat_id ?? ''} />}
+          </Field>
           <Field label={t.siteInvoice.schedule} hint={t.siteInvoice.scheduleHint}>
             {(p) => (
               <Select {...p} name="invoice_schedule" defaultValue={job?.invoice_schedule === 'MANUAL' ? 'MANUAL' : 'WEEKLY'}>

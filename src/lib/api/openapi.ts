@@ -20,7 +20,7 @@ const CLAIM_KINDS = ['CARGO_DAMAGE', 'SHORTAGE', 'DOWNTIME', 'DEVIATION', 'OTHER
 
 /* Пояснения к перечислениям — то же, что таблицы на странице документации. */
 const STATUS_DOC =
-  'OPEN — on the offer table, waiting for offers (at most three; at most ten when pricing_mode is QUOTE). REQUESTED — offers have arrived; choose one, there is no deadline (the offers stand until you choose; on a QUOTE order a carrier may withdraw its own). AWAIT_DRIVER — a vehicle is chosen or assigned and waits for the carrier or driver to confirm (15 min after choosing an offer; no deadline after a direct assignment). IN_PROGRESS — confirmed, the trip is under way. DONE — the trip has ended; fees and the waiting surcharge are fixed. CANCELLED — withdrawn. DRAFT — a cabinet draft; API orders are published at once. If the chosen carrier does not confirm in time or declines, only its offer is removed: the order returns to REQUESTED when other offers remain, otherwise to OPEN.';
+  'OPEN — on the offer table, waiting for offers (at most three; at most ten when pricing_mode is QUOTE). REQUESTED — offers have arrived; choose one, there is no deadline (the offers stand until you choose; a carrier may withdraw its own offer until then). AWAIT_DRIVER — a vehicle is chosen or assigned and waits for the carrier or driver to confirm (15 min after choosing an offer; no deadline after a direct assignment). IN_PROGRESS — confirmed, the trip is under way. DONE — the trip has ended; fees and the waiting surcharge are fixed. CANCELLED — withdrawn. DRAFT — a cabinet draft; API orders are published at once. If the chosen carrier does not confirm in time or declines, only its offer is removed: the order returns to REQUESTED when other offers remain, otherwise to OPEN.';
 const ORDER_TYPE_DOC =
   'TRAILER_SWAP (TRAILER, CONTAINER): PICKUP → at least one DELIVERY / EXTRA_LOAD / EXTRA_UNLOAD → TRAILER_RETURN; or a transfer run, PICKUP → TRAILER_RETURN with nothing in between (the unit is only moved; closed with a handover photo instead of a waybill). ONE_WAY: PICKUP → at least one DELIVERY / EXTRA_LOAD / EXTRA_UNLOAD; for VAN and TRUCK always ONE_WAY with PICKUP → DELIVERY. ROUND_TRIP: like ONE_WAY, the unit comes back — end with TRAILER_RETURN.';
 const HAUL_DOC =
@@ -89,7 +89,7 @@ export function openApi(serverUrl: string) {
       title: 'RAHTIS Shipper API',
       version: '1.2.0',
       description:
-        'Work with your company\'s orders on RAHTIS from start to finish: create orders, choose offers or assign known vehicles, follow the trip with arrivals, stop confirmations, photos and their positions, amend the route in progress, rate the carrier, handle claims, and receive webhooks when anything changes. Webhooks are delivered in parallel and may arrive out of order: order them by created_at. Keys are issued in the cabinet (API tab) of an approved shipper company — apply at https://www.rahtis.eu/en/apply; using the API is free. A key from a test company starts with rhs_test_ and only sees the test environment; responses then carry Rahtis-Environment: test. Timestamps are UTC (ISO 8601); a stop\'s scheduled_date and scheduled_time are local time in the stop\'s country. All amounts are euros excluding VAT. New fields, events and enum values may appear — ignore what you do not know.',
+        'Work with your company\'s orders on RAHTIS from start to finish: create orders, choose offers or assign known vehicles, follow the trip with arrivals, stop confirmations, photos and their positions, amend the route in progress, rate the carrier, handle claims, and receive webhooks when anything changes. Webhooks are delivered in parallel and may arrive out of order: order them by created_at. Keys are issued in the cabinet (API tab) of an approved shipper company — apply at https://www.rahtis.eu/en/apply; using the API is free. A key from a test company starts with rhs_test_ and only sees the test environment; responses then carry Rahtis-Environment: test. Timestamps are UTC (ISO 8601); a stop\'s scheduled_date and scheduled_time are local time in the stop\'s country. Order amounts (rate, offer prices, reprice) are in the order currency (rate.currency; EUR unless the order says otherwise), excluding VAT; claim amounts are in euros. New fields, events and enum values may appear — ignore what you do not know.',
     },
     servers: [{ url: `${serverUrl}/api/v1` }],
     security: [{ bearer: [] }],
@@ -240,11 +240,28 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'Choose an offer',
           operationId: 'chooseOffer',
+          description:
+            'On a QUOTE order send the offer price you saw (GET /orders/{ref}/offers or the offer.received / offer.updated webhook) as price.amount — the total in the order currency, VAT excluded. If the carrier has changed its price since, nothing is chosen and the answer is 409: fetch the offers and choose again. On FIXED and PER_KM orders the body may be empty. An offer whose vehicle is no longer available for the order (documents, out of service on the order dates) cannot be chosen (409).',
           parameters: [refParam, { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }, idempotencyHeader],
+          requestBody: {
+            required: false,
+            content: json({
+              type: 'object',
+              properties: {
+                price: {
+                  type: 'object',
+                  required: ['amount'],
+                  description: 'QUOTE orders only (required there): the offer price you saw.',
+                  properties: { amount: { type: 'number', exclusiveMinimum: 0, description: 'In the order currency, VAT excluded.' } },
+                },
+              },
+            }),
+          },
           responses: {
             '200': { description: 'The order with the chosen vehicle.', content: json(ref('Order')) },
+            '400': errorResponse('price.amount is missing on a QUOTE order.'),
             '404': errorResponse('No such order or offer.'),
-            '409': errorResponse('Offers can no longer be chosen in the order\'s current status.'),
+            '409': errorResponse('Offers can no longer be chosen in the order\'s current status, the offer price has changed, or the offer\'s vehicle is not available.'),
             ...COMMON_ERRORS,
           },
         },
@@ -318,7 +335,8 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'Add a stop to a trip in progress',
           operationId: 'addStop',
-          description: 'An extra loading or unloading. The truck route and distance are recalculated; use POST /orders/{ref}/reprice to adjust the rate.',
+          description:
+            'An extra loading or unloading. The truck route and distance are recalculated; on a PER_KM order the rate follows the new distance (as in the cabinet), otherwise use POST /orders/{ref}/reprice to adjust the rate. Not while offers are waiting for your choice (REQUESTED, 409): the offers were made on the current route.',
           parameters: [refParam, idempotencyHeader],
           requestBody: { required: true, content: json(ref('NewStop')) },
           responses: {
@@ -335,7 +353,8 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'Amend a stop in a trip in progress',
           operationId: 'amendStop',
-          description: 'The carrier is notified of the change. A completed stop cannot be changed.',
+          description:
+            'The carrier is notified of the change (while offers are waiting, the bidders). A completed stop cannot be changed. A moved stop recalculates the route; on a PER_KM order the rate follows the new distance. While offers are waiting for your choice (REQUESTED) a stop cannot be moved (409) — dates, contacts and notes can.',
           parameters: [refParam, sequenceParam, idempotencyHeader],
           requestBody: { required: true, content: json(ref('StopPatch')) },
           responses: {
@@ -350,7 +369,7 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'Remove a stop from a trip in progress',
           operationId: 'removeStop',
-          description: 'Pickup and trailer return cannot be removed, nor a completed stop.',
+          description: 'Pickup and trailer return cannot be removed, nor a completed stop. Not while offers are waiting for your choice (REQUESTED, 409).',
           parameters: [refParam, sequenceParam],
           responses: {
             '200': { description: 'The order without the stop.', content: json(ref('Order')) },
@@ -366,7 +385,8 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'Change the rate',
           operationId: 'repriceOrder',
-          description: 'distance_km defaults to the truck route calculated after the latest amendments. Once a carrier is assigned the rate can only be raised; a lower rate is rejected with 409.',
+          description:
+            'rate.amount is the new total in the order currency (Order.rate.currency; it does not change), VAT excluded. distance_km defaults to the truck route calculated after the latest amendments. Once a carrier is assigned the rate can only be raised; a lower rate is rejected with 409. While offers are waiting for your choice (status REQUESTED) the rate does not change — the offers were made on it (409): choose an offer, or return the order to the desk with POST /orders/{ref}/unassign first. A QUOTE order has no rate of its own until you choose an offer (409).',
           parameters: [refParam, idempotencyHeader],
           requestBody: {
             required: true,
@@ -374,7 +394,11 @@ export function openApi(serverUrl: string) {
               type: 'object',
               required: ['rate'],
               properties: {
-                rate: { type: 'object', required: ['amount'], properties: { amount: { type: 'number', exclusiveMinimum: 0 } } },
+                rate: {
+                  type: 'object',
+                  required: ['amount'],
+                  properties: { amount: { type: 'number', exclusiveMinimum: 0, description: 'In the order currency, VAT excluded.' } },
+                },
                 distance_km: { type: 'integer', exclusiveMinimum: 0 },
               },
             }),
@@ -382,7 +406,7 @@ export function openApi(serverUrl: string) {
           responses: {
             '200': { description: 'The repriced order.', content: json(ref('Order')) },
             '404': errorResponse('No order with this number in your company.'),
-            '409': errorResponse('The order is completed or withdrawn.'),
+            '409': errorResponse('The order is completed or withdrawn, offers are waiting for your choice, it is a quote request without a chosen offer, or a lower rate after assignment.'),
             ...COMMON_ERRORS,
           },
         },
@@ -427,14 +451,15 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'File a claim',
           operationId: 'fileClaim',
-          description: 'For a trip in progress or completed (within 30 days after closing). One open claim per company per trip: add comments and attachments to it instead of filing another (409). The other party and the operator are notified by email.',
+          description:
+            'For a trip in progress or completed (within 30 days after closing). One open claim per company per trip: add comments and attachments to it instead of filing another (409). On a DIRECT order (contract DIRECT) the claim goes straight to the carrier: you and the carrier settle it between you in RAHTIS — both can add messages and attachments, and RAHTIS does not take part. On a RAHTIS order the claim is addressed to Aivomaa Oy: the operator handles it and forwards it to the carrier by email. The other party (and on RAHTIS orders the operator) is notified by email.',
           parameters: [idempotencyHeader],
           requestBody: { required: true, content: json(ref('ClaimInput')) },
           responses: {
             '201': { description: 'The filed claim.', content: json(ref('ClaimDetail')) },
             '400': errorResponse('A required field is missing. See error.details.'),
             '404': errorResponse('No such order or stop.'),
-            '409': errorResponse('The trip is not in progress or completed, or it is a direct transport with a carrier on the monthly plan (claims are then settled directly between the parties).'),
+            '409': errorResponse('The trip is not in progress or completed, more than 30 days have passed since it closed, or you already have an open claim on it.'),
             ...COMMON_ERRORS,
           },
         },
@@ -457,6 +482,8 @@ export function openApi(serverUrl: string) {
           tags: ['Write'],
           summary: 'Add a message to a claim',
           operationId: 'commentClaim',
+          description:
+            'The party that filed the claim can always write. A claim received on a DIRECT order is handled in RAHTIS by both parties, so you can reply to it too; a claim received on a RAHTIS order is handled by the operator by email (403).',
           parameters: [claimParam, idempotencyHeader],
           requestBody: {
             required: true,
@@ -894,11 +921,13 @@ export function openApi(serverUrl: string) {
                 },
                 offer: {
                   type: 'object',
-                  description: 'offer.received — see GET /orders/{ref}/offers',
+                  description:
+                    'offer.received, offer.updated — see GET /orders/{ref}/offers. offer.updated: on a QUOTE order the carrier changed its price or note; choose with the new price (POST /orders/{ref}/offers/{id}/choose).',
                   properties: {
                     id: { type: 'string', format: 'uuid' },
                     origin: { enum: ['DESK', 'DIRECT'] },
                     created_at: { type: 'string', format: 'date-time' },
+                    price_updated_at: nullable('string', { format: 'date-time', description: 'offer.updated: when the carrier changed its price.' }),
                     price: { ...ref('Money'), description: 'Only on a QUOTE order: the carrier\x27s price.' },
                     note: nullable('string', { description: 'Only on a QUOTE order: the carrier\x27s note.' }),
                   },

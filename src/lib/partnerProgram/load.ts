@@ -65,8 +65,16 @@ export async function loadPartnerData(
     if (me.error) console.error('Партнёр не прочитан:', me.error.code);
     return null;
   }
-  for (const failed of [clients.error, fees.error, payouts.error, refunds.error, subs.error, overrideFees.error, overrideRefunds.error]) {
-    if (failed) console.error('Данные партнёра прочитаны не полностью:', failed.code);
+  /*
+   * Любая выборка не прочиталась — данных нет целиком (F5, 08.12.2026):
+   * баланс по неполным строкам (без выплат — завышен, без кредит-нот —
+   * тоже) вёл бы к двойной выплате. Страницы показывают ошибку, выписка —
+   * не выгружается.
+   */
+  const failed = [clients.error, fees.error, payouts.error, refunds.error, subs.error, overrideFees.error, overrideRefunds.error].filter(Boolean);
+  if (failed.length > 0) {
+    for (const error of failed) console.error('Данные партнёра прочитаны не полностью:', error?.code);
+    return null;
   }
 
   const own = commissionLines(fees.data ?? [], partner, refunds.data ?? []);

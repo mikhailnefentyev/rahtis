@@ -388,26 +388,21 @@ async function createFreightInvoice(orders: OrderRow[], termDays: number): Promi
     return 'BUSY';
   }
 
-  const { data: number, error: numberError } = await admin.rpc('next_carrier_invoice_number', {
-    p_company_id: seller.id,
+  /*
+   * Номер выдаётся и записывается в счёт одной транзакцией базы
+   * (number_carrier_invoice, аудит 08.12.2026 F9): прежде номер брался
+   * отдельным вызовом, и сорвавшаяся запись отменяла счёт уже после
+   * выдачи номера — в серии оставался пропуск. Теперь при ошибке счётчик
+   * откатывается вместе с записью, и отмена черновика пропуска не даёт.
+   * Ссылку платежа ставит доставка (deliverFreightInvoice), если её нет.
+   */
+  const { data: number, error: numberError } = await admin.rpc('number_carrier_invoice', {
+    p_invoice_id: invoice.id,
     p_year: Number(issuedOn.slice(0, 4)),
   });
   if (numberError || !number) {
     await discard(admin, invoice.id);
     throw new Error(`номер счёта: ${numberError?.message}`);
-  }
-  /*
-   * Номер не записался — счёт отменяется, рейсы освобождаются и войдут в
-   * счёт следующего запуска (22.11.2026). Прежде ошибку не смотрели: счёт
-   * оставался с временным номером, рейсы — закреплёнными за ним навсегда.
-   */
-  const { error: numberSaveError } = await admin
-    .from('carrier_invoices')
-    .update({ number, reference: paymentReference(number, seller.country) })
-    .eq('id', invoice.id);
-  if (numberSaveError) {
-    await discard(admin, invoice.id);
-    throw new Error(`запись номера счёта: ${numberSaveError.message}`);
   }
 
   return deliverFreightInvoice(admin, invoice.id);
@@ -415,6 +410,9 @@ async function createFreightInvoice(orders: OrderRow[], termDays: number): Promi
 
 /** Отменить несостоявшийся счёт: освободить рейсы и убрать строку. */
 async function discard(admin: Admin, invoiceId: string): Promise<void> {
+  /* Счёт с номером не удаляется (номер мог записаться, а ответ — потеряться): его дошлёт redeliver. */
+  const { data: current, error: readError } = await admin.from('carrier_invoices').select('number').eq('id', invoiceId).maybeSingle();
+  if (readError || (current && !current.number.startsWith('DRAFT-'))) return;
   const { error: release } = await admin.from('orders').update({ carrier_invoice_id: null }).eq('carrier_invoice_id', invoiceId);
   if (release) console.error('счёт за перевозки: рейсы не освобождены:', release.message);
   const { error: remove } = await admin.from('carrier_invoices').delete().eq('id', invoiceId);
@@ -422,7 +420,7 @@ async function discard(admin: Admin, invoiceId: string): Promise<void> {
 }
 
 type StoredLine = { date: string; text: string; unit: string; unitCents: number; amountCents: number; orderId?: string };
-type StoredSeller = { name?: string; business_id?: string; vat_id?: string | null; iban?: string; address?: string; email?: string };
+type StoredSeller = { name?: string; business_id?: string; vat_id?: string | null; iban?: string; address?: string; email?: string; country?: string | null };
 type StoredCustomer = { name?: string; business_id?: string | null; vat_id?: string | null; address?: string; email?: string; reference?: string | null };
 
 /**
@@ -443,6 +441,13 @@ async function deliverFreightInvoice(admin: Admin, invoiceId: string): Promise<'
   if (inv.number.startsWith('DRAFT-')) throw new Error(`счёт без номера: ${invoiceId}`);
 
   const seller = (inv.seller ?? {}) as StoredSeller;
+  /* Ссылка платежа — по номеру, выданному в базе (F9, 08.12.2026); ставится один раз. */
+  if (!inv.reference) {
+    const reference = paymentReference(inv.number, seller.country ?? null);
+    const { error: refError } = await admin.from('carrier_invoices').update({ reference }).eq('id', inv.id).eq('reference', '');
+    if (refError) throw new Error(`счёт ${inv.number}: ссылка платежа не записана: ${refError.message}`);
+    inv.reference = reference;
+  }
   const customer = (inv.customer ?? {}) as StoredCustomer;
   const lines = (inv.lines ?? []) as StoredLine[];
   const currency = asCurrency(inv.currency);

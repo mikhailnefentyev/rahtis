@@ -43,6 +43,12 @@ export async function POST(request: Request) {
   }
   const result = asked as { error?: string; conversation_id?: string; message_id?: string };
   if (result.error === 'limit') return Response.json({ error: 'limit', left: 0 }, { status: 429 });
+  /*
+   * Прежний вопрос ещё ждёт ответа (аудит 08.12.2026, D4): новый пропуск
+   * перебил бы прежний, и ответ на первый вопрос не записался бы. База
+   * вопрос не записала и в счёт дня его не взяла.
+   */
+  if (result.error === 'pending') return Response.json({ error: 'pending' }, { status: 409 });
 
   /* Ответа воркфлоу ждём здесь: телефон уже показал вопрос и «думает». */
   if (result.conversation_id && result.message_id) {

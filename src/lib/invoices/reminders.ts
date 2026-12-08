@@ -7,9 +7,10 @@ import { renderEmail, renderText } from '@/lib/email/layout';
 import { emailLocaleOf, emailText } from '@/lib/email/text';
 import { freightReminderContent, siteReminderText } from '@/lib/email/templates/trustQuickWins';
 import { createFormat } from '@/lib/format';
+import { fetchAll, fetchIn } from '@/lib/money/paging';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { Json } from '@/types/database';
-import { reminderAction } from './schedule';
+import { addDaysIso, REMINDER_STALE_DAY, reminderAction } from './schedule';
 
 export type InvoiceReminderResult = { checked: number; emails: number; collections: number; errors: string[] };
 
@@ -60,24 +61,38 @@ async function notifyCarrier(admin: Admin, companyId: string, params: Record<str
   if (error) console.error('уведомление о взыскании не записано:', error.message);
 }
 
+/*
+ * Только счета, по которым ещё есть шаг (аудит 08.12.2026, F1): без
+ * подсказки о взыскании или без второго письма в пределах 60 дней. Прежде
+ * брались 500 старейших неоплаченных — старые долги, по которым всё уже
+ * сделано, со временем заняли бы весь список, и новые просроченные счета
+ * писем не получали. Выборка — страницами (fetchAll), без потолка.
+ */
+const pendingStep = (today: string) => `collection_hint_at.is.null,and(reminder_2_at.is.null,due_on.gte.${addDaysIso(today, -REMINDER_STALE_DAY)})`;
+
 async function freightReminders(admin: Admin, today: string, result: InvoiceReminderResult) {
-  const { data: invoices, error } = await admin
-    .from('freight_invoices')
-    .select('*')
-    .is('paid_at', null)
-    .lt('due_on', today)
-    .order('due_on')
-    .limit(500);
+  const { data: invoices, error } = await fetchAll((from, to) =>
+    admin
+      .from('freight_invoices')
+      .select('*')
+      .is('paid_at', null)
+      .lt('due_on', today)
+      .or(pendingStep(today))
+      .order('due_on')
+      .order('id')
+      .range(from, to),
+  );
   if (error) {
-    if (error.code !== '42P01' && error.code !== 'PGRST205') result.errors.push(`freight: ${error.message}`);
+    const code = (error as { code?: string }).code;
+    if (code !== '42P01' && code !== 'PGRST205') result.errors.push(`freight: ${error.message}`);
     return;
   }
-  if (!invoices || invoices.length === 0) return;
+  if (invoices.length === 0) return;
 
   const companyIds = [...new Set(invoices.flatMap((i) => [i.carrier_company_id, i.shipper_company_id]))];
   const [{ data: companies }, { data: orders }] = await Promise.all([
-    admin.from('companies').select('id, name, legal_name, language, billing_email, contact_email').in('id', companyIds),
-    admin.from('orders').select('id, ref').in('id', invoices.map((i) => i.order_id)),
+    fetchIn(companyIds, (part) => admin.from('companies').select('id, name, legal_name, language, billing_email, contact_email').in('id', part)),
+    fetchIn([...new Set(invoices.map((i) => i.order_id))], (part) => admin.from('orders').select('id, ref').in('id', part)),
   ]);
   const company = new Map((companies ?? []).map((c) => [c.id, c]));
   const refOf = new Map((orders ?? []).map((o) => [o.id, o.ref]));
@@ -205,26 +220,28 @@ function freightWeeklyReminderText(input: {
 }
 
 async function siteReminders(admin: Admin, today: string, result: InvoiceReminderResult) {
-  const { data: invoices, error } = await admin
-    .from('carrier_invoices')
-    .select('id, company_id, job_id, kind, number, reference, due_on, total_cents, currency, seller, sent_to, sent_at, reminder_1_at, reminder_2_at, collection_hint_at')
-    .is('paid_at', null)
-    .not('sent_at', 'is', null)
-    .lt('due_on', today)
-    /* Первый счёт рассрочки: к оплате не итог, а взнос + НДС; его оплату ведёт сделка (ревью 22.11.2026). */
-    .neq('kind', 'INSTALLMENT')
-    .order('due_on')
-    .limit(500);
+  const { data: invoices, error } = await fetchAll((from, to) =>
+    admin
+      .from('carrier_invoices')
+      .select('id, company_id, job_id, kind, number, reference, due_on, total_cents, currency, seller, sent_to, sent_at, reminder_1_at, reminder_2_at, collection_hint_at')
+      .is('paid_at', null)
+      .not('sent_at', 'is', null)
+      .lt('due_on', today)
+      /* Первый счёт рассрочки: к оплате не итог, а взнос + НДС; его оплату ведёт сделка (ревью 22.11.2026). */
+      .neq('kind', 'INSTALLMENT')
+      .or(pendingStep(today))
+      .order('due_on')
+      .order('id')
+      .range(from, to),
+  );
   if (error) {
-    if (error.code !== '42703') result.errors.push(`site: ${error.message}`);
+    if ((error as { code?: string }).code !== '42703') result.errors.push(`site: ${error.message}`);
     return;
   }
-  if (!invoices || invoices.length === 0) return;
+  if (invoices.length === 0) return;
 
   const jobIds = [...new Set(invoices.map((i) => i.job_id).filter((id): id is string => Boolean(id)))];
-  const { data: jobs } = jobIds.length
-    ? await admin.from('site_jobs').select('id, name').in('id', jobIds)
-    : { data: [] as { id: string; name: string }[] };
+  const { data: jobs } = await fetchIn(jobIds, (part) => admin.from('site_jobs').select('id, name').in('id', part));
   const jobName = new Map((jobs ?? []).map((j) => [j.id, j.name]));
   const f = createFormat('fi-FI');
 

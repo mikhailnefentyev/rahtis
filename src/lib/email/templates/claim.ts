@@ -52,6 +52,8 @@ const TEXT = {
     resolution: 'Ratkaisu',
     button: 'Avaa reklamaatio',
     operatorLead: 'Uusi reklamaatio odottaa käsittelyä.',
+    directLead:
+      'Kuljetuksesta on tehty reklamaatio. Kuljetussopimus on suoraan teidän ja vastapuolen välinen, joten käsittelette asian keskenänne RAHTIKSESSA – RAHTIS ei osallistu käsittelyyn.',
     filedBy: 'Reklamaation tekijä',
     party: { SHIPPER: 'Tilaaja', CARRIER: 'Kuljetusliike', ADMIN: 'RAHTIS' },
   },
@@ -89,6 +91,8 @@ const TEXT = {
     resolution: 'Resolution',
     button: 'Open claim',
     operatorLead: 'A new claim is waiting for review.',
+    directLead:
+      'A claim has been filed for a trip. The contract of carriage is directly between you and the other party, so you handle it together in RAHTIS – RAHTIS does not take part in it.',
     filedBy: 'Filed by',
     party: { SHIPPER: 'Shipper', CARRIER: 'Carrier', ADMIN: 'RAHTIS' },
   },
@@ -113,6 +117,12 @@ export type ClaimEmailInput = {
   extraRows?: Array<[string, string]>;
   /** Текст сообщения — только в письме оператору, сторонам он не пересылается. */
   message?: string | null;
+  /**
+   * Прямой заказ (contract_party = CARRIER): спор между сторонами без
+   * оператора (решение 08.12.2026) — свой вводный абзац, ответ на письмо
+   * не уходит оператору.
+   */
+  direct?: boolean;
 };
 
 export function claimEmail(input: ClaimEmailInput): EmailMessage {
@@ -121,7 +131,11 @@ export function claimEmail(input: ClaimEmailInput): EmailMessage {
 
   const subject = c.subject[input.event](input.claimRef);
   const lead =
-    input.forOperator && input.event === 'CREATED' ? c.operatorLead : c.lead[input.event];
+    input.forOperator && input.event === 'CREATED'
+      ? c.operatorLead
+      : input.direct && input.event === 'CREATED'
+        ? c.directLead
+        : c.lead[input.event];
 
   const rows: Array<[string, string]> = [
     [c.claim, input.claimRef],
@@ -145,8 +159,8 @@ export function claimEmail(input: ClaimEmailInput): EmailMessage {
   return {
     template: `claim.${input.event.toLowerCase()}`,
     to: input.to,
-    /* Ответ на любое письмо о claim — оператору: он ведёт спор. */
-    replyTo: input.operatorEmail,
+    /* Ответ на любое письмо о claim — оператору: он ведёт спор. У прямого заказа спор ведут стороны в кабинете. */
+    replyTo: input.direct ? null : input.operatorEmail,
     subject,
     companyId: input.companyId,
     text: renderText({

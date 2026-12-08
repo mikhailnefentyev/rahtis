@@ -1,12 +1,14 @@
 import 'server-only';
 
 import { renderToBuffer } from '@react-pdf/renderer';
-import { todayInHelsinki } from '@/lib/dates';
+import { operationsInstant, todayInHelsinki } from '@/lib/dates';
 import { sendEmail } from '@/lib/email';
 import { createFormat } from '@/lib/format';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { ibanHoldActive, maskIban } from '@/lib/trust/changes';
 import { lastIbanChange } from '@/lib/trust/sensitive';
+import { freightVat } from '@/lib/invoices/freightVat';
+import { invoiceCutoff } from '@/lib/invoices/terms';
 import { paymentReference, invoiceLines, invoiceTotals, quantityLabel, standardVatBps, type InvoiceDay, type InvoiceLine } from './invoice';
 import { SiteInvoicePdf } from './SiteInvoicePdf';
 import { dayMinutes } from './work';
@@ -22,7 +24,18 @@ export type SiteInvoiceResult =
   /* IBAN сменили меньше 48 часов назад: сам счёт не уходит, вручную — после подтверждения. */
   | { status: 'IBAN_RECENT'; changedAt: string; iban: string | null }
   | {
-      status: 'NOTHING' | 'BUSY' | 'NO_VAT_RATE' | 'NO_IBAN' | 'NO_CUSTOMER_EMAIL' | 'NO_CUSTOMER_ADDRESS' | 'NOT_FOUND' | 'PLATFORM_ORDER';
+      status:
+        | 'NOTHING'
+        | 'BUSY'
+        | 'NO_VAT_RATE'
+        /* Клиент из другой страны ЕС без номера НДС его страны / нет своего номера НДС: счёт вручную (F2, 08.12.2026). */
+        | 'NO_BUYER_VAT'
+        | 'NO_SELLER_VAT'
+        | 'NO_IBAN'
+        | 'NO_CUSTOMER_EMAIL'
+        | 'NO_CUSTOMER_ADDRESS'
+        | 'NOT_FOUND'
+        | 'PLATFORM_ORDER';
     };
 
 const addDays = (iso: string, days: number) => {
@@ -51,8 +64,16 @@ const fiDate = (iso: string) => {
 export async function createSiteInvoice(
   jobId: string,
   upTo: string,
-  /** Смена IBAN за 48 часов уже подтверждена перевозчиком (ручная отправка). */
-  options: { ibanConfirmed?: boolean } = {},
+  options: {
+    /** Смена IBAN за 48 часов уже подтверждена перевозчиком (ручная отправка). */
+    ibanConfirmed?: boolean;
+    /**
+     * Только дни, подтверждённые раньше этого момента (ISO): запуск по
+     * расписанию, навёрстывающий пропущенный понедельник (F11, 08.12.2026),
+     * не захватывает дни, подтверждённые уже после границы периода.
+     */
+    approvedBefore?: string;
+  } = {},
 ): Promise<SiteInvoiceResult> {
   const admin = createAdminClient();
 
@@ -84,20 +105,28 @@ export async function createSiteInvoice(
     const changedAt = await lastIbanChange(seller.id);
     if (changedAt && ibanHoldActive(changedAt)) return { status: 'IBAN_RECENT', changedAt, iban: maskIban(seller.iban) };
   }
-  /* НДС — обычный, по стране перевозчика (FI 25,5 %, SE 25 %…): заказы между странами не бывают. */
-  const vatBps = standardVatBps(seller.country);
-  if (vatBps === null) return { status: 'NO_VAT_RATE' };
+  /*
+   * НДС — по тем же правилам, что у счёта за перевозки (freightVat, F2
+   * 08.12.2026): клиент из той же страны — обычная ставка страны
+   * перевозчика; из другой страны ЕС с номером НДС своей страны — 0 % и
+   * пометка reverse charge; вне ЕС — 0 % с пометкой. Без номера НДС у
+   * клиента из другой страны ЕС (или без своего номера) счёт сам не
+   * выставляется — перевозчик выставляет его вручную.
+   */
+  const vat = freightVat(seller.country, job.customer_country, job.customer_vat_id, standardVatBps(seller.country), seller.vat_number ?? null);
+  if (!vat.ok) return { status: vat.reason };
   if (!job.customer_email) return { status: 'NO_CUSTOMER_EMAIL' };
   if (!job.customer_street || !job.customer_city) return { status: 'NO_CUSTOMER_ADDRESS' };
 
-  const { data: days } = await admin
+  let daysQuery = admin
     .from('site_days')
     .select('*')
     .eq('job_id', job.id)
     .is('invoice_id', null)
     .not('approved_at', 'is', null)
-    .lte('day', upTo)
-    .order('day');
+    .lte('day', upTo);
+  if (options.approvedBefore) daysQuery = daysQuery.lt('approved_at', options.approvedBefore);
+  const { data: days } = await daysQuery.order('day');
   /* Нового выставлять нечего — ответом будет досланный счёт, если он был. */
   if (!days || days.length === 0) return redelivered ?? { status: 'NOTHING' };
 
@@ -124,7 +153,7 @@ export async function createSiteInvoice(
   });
 
   const lines = invoiceLines(job.pricing, job.rate_cents, invoiceDays);
-  const totals = invoiceTotals(lines, vatBps);
+  const totals = invoiceTotals(lines, vat.vatBps);
   const issuedOn = todayInHelsinki();
   const dueOn = addDays(issuedOn, job.payment_term_days);
 
@@ -187,38 +216,39 @@ export async function createSiteInvoice(
    * забрал другой счёт, этот отменяется целиком — без номера и письма,
    * поэтому в серии не остаётся пропусков, а день не попадает в два счёта.
    */
+  /*
+   * И только подтверждённые (O6 22.11, 08.12.2026): между выборкой и
+   * закреплением день мог потерять подтверждение (новый рейс, правка
+   * конца) — такой день в счёт не идёт, счёт отменяется целиком (BUSY).
+   */
   const { data: claimed, error: claimError } = await admin
     .from('site_days')
     .update({ invoice_id: invoice.id })
     .in('id', dayIds)
     .is('invoice_id', null)
-    .select('id');
-  if (claimError || (claimed ?? []).length !== dayIds.length) {
+    .not('approved_at', 'is', null)
+    .select('id, approved_at');
+  /* Подтверждение сняли и поставили заново (день мог измениться) — отметка уже другая, счёт отменяется. */
+  const approvedAt = new Map(days.map((d) => [d.id, d.approved_at]));
+  const changed = (claimed ?? []).some((d) => d.approved_at !== approvedAt.get(d.id));
+  if (claimError || changed || (claimed ?? []).length !== dayIds.length) {
     await discard(admin, invoice.id);
     if (claimError) throw new Error(`закрепление дней: ${claimError.message}`);
     return { status: 'BUSY' };
   }
 
-  const { data: number, error: numberError } = await admin.rpc('next_carrier_invoice_number', {
-    p_company_id: job.company_id,
+  /*
+   * Номер выдаётся и записывается одной транзакцией базы (F9, 08.12.2026):
+   * сорвалась запись — откатывается и счётчик, отмена черновика пропуска
+   * в серии не оставляет. Ссылку платежа ставит доставка, если её нет.
+   */
+  const { data: number, error: numberError } = await admin.rpc('number_carrier_invoice', {
+    p_invoice_id: invoice.id,
     p_year: Number(issuedOn.slice(0, 4)),
   });
   if (numberError || !number) {
     await discard(admin, invoice.id);
     throw new Error(`номер счёта: ${numberError?.message}`);
-  }
-  /*
-   * Номер не записался — счёт отменяется, дни освобождаются (22.11.2026).
-   * Прежде ошибку не смотрели: счёт оставался с временным номером, а дни —
-   * закреплёнными за ним навсегда.
-   */
-  const { error: numberSaveError } = await admin
-    .from('carrier_invoices')
-    .update({ number, reference: paymentReference(number, seller.country) })
-    .eq('id', invoice.id);
-  if (numberSaveError) {
-    await discard(admin, invoice.id);
-    throw new Error(`запись номера счёта: ${numberSaveError.message}`);
   }
 
   const status = await deliverSiteInvoice(admin, invoice.id);
@@ -227,14 +257,17 @@ export async function createSiteInvoice(
 
 /** Отменить несостоявшийся счёт: освободить дни и убрать строку. */
 async function discard(admin: Admin, invoiceId: string): Promise<void> {
+  /* Счёт с номером не удаляется (номер мог записаться, а ответ — потеряться): его дошлёт досылка. */
+  const { data: current, error: readError } = await admin.from('carrier_invoices').select('number').eq('id', invoiceId).maybeSingle();
+  if (readError || (current && !current.number.startsWith('DRAFT-'))) return;
   const { error: release } = await admin.from('site_days').update({ invoice_id: null }).eq('invoice_id', invoiceId);
   if (release) console.error('счёт объекта: дни не освобождены:', release.message);
   const { error: remove } = await admin.from('carrier_invoices').delete().eq('id', invoiceId);
   if (remove) console.error('счёт объекта: черновик не удалён:', remove.message);
 }
 
-type StoredSeller = { name?: string; business_id?: string; vat_id?: string | null; iban?: string; address?: string; email?: string };
-type StoredCustomer = { name?: string; business_id?: string | null; vat_id?: string | null; address?: string; email?: string };
+type StoredSeller = { name?: string; business_id?: string; vat_id?: string | null; iban?: string; address?: string; email?: string; country?: string | null };
+type StoredCustomer = { name?: string; business_id?: string | null; vat_id?: string | null; address?: string; email?: string; country?: string | null };
 
 /**
  * PDF и письмо по уже записанному счёту объекта — и при первом
@@ -262,6 +295,19 @@ async function deliverSiteInvoice(admin: Admin, invoiceId: string): Promise<'SEN
   const currency = inv.currency;
   const seller = (inv.seller ?? {}) as StoredSeller;
   const customer = (inv.customer ?? {}) as StoredCustomer;
+  const sellerCountry = seller.country ?? company?.country ?? null;
+
+  /* Ссылка платежа — по номеру, выданному в базе (F9, 08.12.2026); ставится один раз. */
+  if (!inv.reference) {
+    const reference = paymentReference(inv.number, sellerCountry);
+    const { error: refError } = await admin.from('carrier_invoices').update({ reference }).eq('id', inv.id).eq('reference', '');
+    if (refError) throw new Error(`счёт ${inv.number}: ссылка платежа не записана: ${refError.message}`);
+    inv.reference = reference;
+  }
+
+  /* Пометка о 0 % (reverse charge / вне ЕС) — по тем же правилам, что при выставлении (F2). */
+  const vat = freightVat(sellerCountry, customer.country ?? sellerCountry, customer.vat_id, standardVatBps(sellerCountry), seller.vat_id ?? null);
+  const vatNote = inv.vat_bps === 0 && vat.ok && vat.vatBps === 0 ? vat.note : null;
   const lines = (inv.lines ?? []) as InvoiceLine[];
   const sellerName = seller.name ?? '';
   const replyTo = seller.email ?? '';
@@ -288,10 +334,15 @@ async function deliverSiteInvoice(admin: Admin, invoiceId: string): Promise<'SEN
         amount: f.money(l.amountCents, currency),
       })),
       net: f.money(inv.net_cents, currency),
-      vatLabel: `${company?.country === 'FI' ? 'ALV / VAT' : 'VAT'} ${(inv.vat_bps / 100).toLocaleString('fi-FI', { maximumFractionDigits: 1 })} %`,
+      vatLabel: `${sellerCountry === 'FI' ? 'ALV / VAT' : 'VAT'} ${(inv.vat_bps / 100).toLocaleString('fi-FI', { maximumFractionDigits: 1 })} %`,
       vat: f.money(inv.vat_cents, currency),
       total: f.money(inv.total_cents, currency),
-      note: 'Päivät ja kuormat on hyväksytty työmaalla. Kuormien ja punnitusten erittely toimitetaan pyynnöstä. / Days and loads have been approved at the site. A breakdown of loads and weighings is available on request.',
+      note: [
+        'Päivät ja kuormat on hyväksytty työmaalla. Kuormien ja punnitusten erittely toimitetaan pyynnöstä. / Days and loads have been approved at the site. A breakdown of loads and weighings is available on request.',
+        vatNote,
+      ]
+        .filter(Boolean)
+        .join('\n'),
     }),
   );
 
@@ -367,18 +418,33 @@ async function redeliverSiteInvoices(admin: Admin, jobId: string): Promise<SiteI
  * вчерашнего включительно. С 17.11.2026 и объекты из прямых заказов:
  * createSiteInvoice сама отсекает заказы старой схемы (PLATFORM_ORDER).
  */
-export async function runScheduledSiteInvoices(): Promise<{ sent: number; skipped: number; errors: string[] }> {
-  const { invoiceDue } = await import('./invoice');
+export async function runScheduledSiteInvoices(now: Date = new Date()): Promise<{ sent: number; skipped: number; errors: string[] }> {
   const admin = createAdminClient();
-  const today = todayInHelsinki();
-  const yesterday = addDays(today, -1);
+  const today = todayInHelsinki(now);
   const out = { sent: 0, skipped: 0, errors: [] as string[] };
 
-  const { data: jobs } = await admin.from('site_jobs').select('id, invoice_schedule').neq('invoice_schedule', 'MANUAL');
+  /*
+   * Запуск каждое утро (F11, 08.12.2026; задание — миграция
+   * 20261217120000): граница периода — последняя наступившая
+   * (invoiceCutoff, как у счетов за перевозки). Сорвался понедельник —
+   * счёт уйдёт наутро, а не через неделю. В день границы — все
+   * подтверждённые дни до неё, как прежде; в остальные дни — только
+   * подтверждённые до границы: день, подтверждённый позже, ждёт
+   * следующего периода, и среди недели лишних счетов нет.
+   */
+  const { data: jobs, error } = await admin.from('site_jobs').select('id, invoice_schedule').neq('invoice_schedule', 'MANUAL');
+  if (error) return { ...out, errors: [error.message] };
   for (const job of jobs ?? []) {
-    if (!invoiceDue(job.invoice_schedule, today)) continue;
+    if (job.invoice_schedule !== 'WEEKLY' && job.invoice_schedule !== 'BIWEEKLY') continue;
+    const cutoff = invoiceCutoff(job.invoice_schedule, today);
+    const boundary = operationsInstant(cutoff, '00:00', 'Europe/Helsinki');
+    if (boundary === null) continue;
     try {
-      const result = await createSiteInvoice(job.id, yesterday);
+      const result = await createSiteInvoice(
+        job.id,
+        addDays(cutoff, -1),
+        cutoff === today ? {} : { approvedBefore: new Date(boundary).toISOString() },
+      );
       if (result.status === 'SENT' || result.status === 'CREATED') out.sent++;
       else out.skipped++;
     } catch (cause) {

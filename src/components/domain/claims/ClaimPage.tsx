@@ -56,6 +56,8 @@ export async function ClaimPage({
   const stops = order.stops ?? [];
   const closed = claim.status === 'RESOLVED' || claim.status === 'REJECTED';
   const byEmail = detail.channel === 'EMAIL';
+  /* Прямой заказ: спор между сторонами в кабинете, оператор не участвует (решение 08.12.2026). */
+  const direct = claim.direct === true;
   const canWrite = !byEmail && (!closed || detail.viewer === 'ADMIN');
   const attachmentsById = new Map(detail.attachments.map((a) => [a.id, a]));
 
@@ -203,13 +205,19 @@ export async function ClaimPage({
             </p>
           )}
 
-          {!byEmail && detail.viewer !== 'ADMIN' && claim.mirrored_at && (
+          {direct && detail.viewer !== 'ADMIN' && (
+            <p className="rounded-control border border-line bg-sunken px-3 py-2 text-[13px]">{t.claims.directChannel}</p>
+          )}
+
+          {!byEmail && !direct && detail.viewer !== 'ADMIN' && claim.mirrored_at && (
             <p className="text-xs text-ink-dim">
               {m('claims.forwarded', { date: f.dateTime(claim.mirrored_at) })}
             </p>
           )}
 
-          {detail.viewer === 'ADMIN' && (
+          {detail.viewer === 'ADMIN' && direct && <p className="text-xs text-ink-dim">{t.claims.directAdmin}</p>}
+
+          {detail.viewer === 'ADMIN' && !direct && (
             <div className="flex flex-col gap-1.5 text-xs">
               {claim.mirrored_at ? (
                 <p className="text-ink-muted">

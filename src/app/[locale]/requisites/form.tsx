@@ -23,7 +23,8 @@ import { registryCompanyAction, saveRequisitesAction, type RequisitesState } fro
 import { useI18n } from '@/lib/i18n/provider';
 import type { Company } from '@/types/db';
 import { useKeepOnError } from '@/lib/forms/keepOnError';
-import { vatNumberFor } from '@/lib/country';
+import { asksVatPayer, countryPack, normalizeVatNumber, vatExample, vatNumberFor, vatNumberValid, vatRequired } from '@/lib/country';
+import { LOCALE_NAMES, locales } from '@/lib/i18n/config';
 import { StepUpPrompt } from '@/components/domain/TwoStep';
 
 const initial: RequisitesState = { error: null, done: false };
@@ -40,7 +41,7 @@ export function RequisitesForm({
    */
   prefill?: { name?: string; street: string; postalCode: string; city: string } | null;
 }) {
-  const { t, locale } = useI18n();
+  const { t, m, locale } = useI18n();
   const [state, formAction, pending] = useActionState(saveRequisitesAction, initial);
   const keepFormAction = useKeepOnError(state);
 
@@ -67,7 +68,22 @@ export function RequisitesForm({
    * подставлялся всем, и датский CVR из 8 цифр превращался в «FI…».
    */
   const country = company.country ?? 'FI';
-  const [vat, setVat] = useState(company.vat_number ?? vatNumberFor(country, company.business_id, null) ?? '');
+  const pack = countryPack(country);
+  /* Румыния: «плательщик НДС?»; неплательщику номер RO+CUI не подставляется (08.12.2026). */
+  const askPayer = asksVatPayer(country);
+  const [vatPayer, setVatPayer] = useState(company.vat_payer ?? true);
+  const [vat, setVat] = useState(
+    company.vat_number ?? (company.vat_payer === false ? '' : vatNumberFor(country, company.business_id, null)) ?? '',
+  );
+  /* Вне ЕС (NO, MK) номер необязателен — решение владельца 08.12.2026. */
+  const vatIsRequired = vatRequired(country, askPayer ? vatPayer : true);
+  /*
+   * Примеры в полях — страны компании, а не финские (прогон 08.12.2026):
+   * «Satamakatu 1, 10900 Hanko» польскому экспедитору ничего не говорит.
+   */
+  const sampleStreet = pack.sample.address.split(',')[0]?.trim() ?? '';
+  const samplePostal = pack.sample.address.match(pack.postcode)?.[0] ?? '';
+  const isFi = pack.code === 'FI';
   const [iban, setIban] = useState(company.iban ? formatIban(company.iban) : '');
   const [bic, setBic] = useState(company.bic ?? '');
   const [sameAddress, setSameAddress] = useState(!company.billing_street);
@@ -99,7 +115,11 @@ export function RequisitesForm({
     });
   }
 
-  const vatError = vat.trim() && !isValidVatNumber(vat) ? t.requisites.vatInvalid : undefined;
+  const vatNormalized = normalizeVatNumber(country, vat);
+  const vatError =
+    vatNormalized && (!isValidVatNumber(vatNormalized) || !vatNumberValid(country, vatNormalized))
+      ? m('requisites.vatInvalidFor', { example: vatExample(country) })
+      : undefined;
   const ibanError = iban.trim() && !isValidIban(iban) ? t.requisites.ibanInvalid : undefined;
   const bicError = bic.trim() && !isValidBic(bic) ? t.requisites.bicInvalid : undefined;
   const blocked = Boolean(vatError || ibanError || bicError);
@@ -162,7 +182,7 @@ export function RequisitesForm({
                   name="legal_street"
                   required
                   defaultValue={company.legal_street ?? prefill?.street ?? ''}
-                  placeholder="Satamakatu 1"
+                  placeholder={sampleStreet}
                 />
               )}
             </Field>
@@ -174,7 +194,7 @@ export function RequisitesForm({
                   name="legal_postal_code"
                   required
                   defaultValue={company.legal_postal_code ?? prefill?.postalCode ?? ''}
-                  placeholder="10900"
+                  placeholder={samplePostal}
                 />
               )}
             </Field>
@@ -186,7 +206,7 @@ export function RequisitesForm({
                   name="legal_city"
                   required
                   defaultValue={company.legal_city ?? prefill?.city ?? ''}
-                  placeholder="Hanko"
+                  placeholder={pack.sample.city}
                 />
               )}
             </Field>
@@ -199,23 +219,70 @@ export function RequisitesForm({
                   required
                   maxLength={2}
                   defaultValue={company.legal_country ?? country}
-                  placeholder="FI"
+                  placeholder={pack.code}
                 />
               )}
             </Field>
 
-            <Field label={t.requisites.vat} hint={t.requisites.vatHint} required error={vatError}>
-              {(p) => (
-                <InputMono
-                  {...p}
-                  name="vat_number"
-                  required
-                  value={vat}
-                  onChange={(e) => setVat(e.target.value)}
-                  placeholder="FI12345678"
-                />
-              )}
-            </Field>
+            {askPayer && (
+              <div className="flex flex-col gap-2 sm:col-span-2">
+                <span className="label-micro">{t.company.vatPayerQuestion}</span>
+                <input type="hidden" name="vat_payer" value={vatPayer ? 'yes' : 'no'} />
+                <div role="radiogroup" aria-label={t.company.vatPayerQuestion} className="grid grid-cols-2 gap-1 rounded-control border border-line bg-sunken p-1">
+                  {(
+                    [
+                      [true, t.company.vatPayerYes],
+                      [false, t.company.vatPayerNo],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={String(value)}
+                      type="button"
+                      role="radio"
+                      aria-checked={vatPayer === value}
+                      onClick={() => {
+                        setVatPayer(value);
+                        /* Плательщику — номер из CUI, если поле пустое; неплательщику номер не нужен. */
+                        if (value && !vat.trim()) setVat(vatNumberFor(country, company.business_id, null) ?? '');
+                      }}
+                      className={
+                        vatPayer === value
+                          ? 'cursor-pointer rounded-[4px] bg-accent px-2 py-2 text-[13px] leading-tight font-semibold text-accent-ink sm:px-3'
+                          : 'cursor-pointer rounded-[4px] px-2 py-2 text-[13px] leading-tight font-semibold text-ink-faint transition-colors duration-150 hover:text-ink sm:px-3'
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(!askPayer || vatPayer) && (
+              <Field
+                label={t.requisites.vat}
+                hint={
+                  !vatIsRequired
+                    ? m('requisites.vatHintOptional', { example: vatExample(country) })
+                    : pack.vatFromBusinessId
+                      ? t.requisites.vatHint
+                      : m('requisites.vatHintEntered', { example: vatExample(country) })
+                }
+                required={vatIsRequired}
+                error={vatError}
+              >
+                {(p) => (
+                  <InputMono
+                    {...p}
+                    name="vat_number"
+                    required={vatIsRequired}
+                    value={vat}
+                    onChange={(e) => setVat(e.target.value)}
+                    placeholder={vatExample(country)}
+                  />
+                )}
+              </Field>
+            )}
 
             {/*
               * Язык переписки, а не интерфейса.
@@ -233,8 +300,12 @@ export function RequisitesForm({
             <Field label={t.requisites.language} hint={t.requisites.languageHint} required>
               {(p) => (
                 <Select {...p} name="language" required defaultValue={company.language ?? 'en'}>
-                  <option value="fi">Suomi</option>
-                  <option value="en">English</option>
+                  {/* Любой язык интерфейса (08.12.2026): ссылки в письмах ведут на него, текст писем — по-фински или по-английски. */}
+                  {locales.map((code) => (
+                    <option key={code} value={code}>
+                      {LOCALE_NAMES[code]}
+                    </option>
+                  ))}
                 </Select>
               )}
             </Field>
@@ -262,7 +333,7 @@ export function RequisitesForm({
                       type="email"
                       required
                       defaultValue={company.billing_email ?? company.contact_email ?? ''}
-                      placeholder="laskutus@company.fi"
+                      placeholder={pack.sample.email}
                     />
                   )}
                 </Field>
@@ -337,7 +408,7 @@ export function RequisitesForm({
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t.requisites.ovt} hint={t.requisites.ovtHint}>
+                <Field label={t.requisites.ovt} hint={isFi ? t.requisites.ovtHint : t.requisites.ovtHintOther}>
                   {(p) => (
                     <InputMono
                       {...p}
@@ -353,7 +424,7 @@ export function RequisitesForm({
                       {...p}
                       name="einvoice_operator"
                       defaultValue={company.einvoice_operator ?? ''}
-                      placeholder="003721291126"
+                      placeholder={isFi ? '003721291126' : undefined}
                     />
                   )}
                 </Field>
@@ -391,19 +462,20 @@ export function RequisitesForm({
                   value={iban}
                   onChange={(e) => setIban(e.target.value)}
                   onBlur={() => setIban(formatIban(iban))}
-                  placeholder="FI21 1234 5600 0007 85"
+                  placeholder={isFi ? 'FI21 1234 5600 0007 85' : `${pack.code}…`}
                 />
               )}
             </Field>
 
-            <Field label={t.requisites.bic} hint={t.requisites.bicHint} error={bicError}>
+            {/* «Suomalaisille tileille ei tarvita» — только финской компании. */}
+            <Field label={t.requisites.bic} hint={isFi ? t.requisites.bicHint : undefined} error={bicError}>
               {(p) => (
                 <InputMono
                   {...p}
                   name="bic"
                   value={bic}
                   onChange={(e) => setBic(e.target.value)}
-                  placeholder="NDEAFIHH"
+                  placeholder={isFi ? 'NDEAFIHH' : undefined}
                 />
               )}
             </Field>

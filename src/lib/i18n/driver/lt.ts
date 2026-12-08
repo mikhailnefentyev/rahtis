@@ -855,5 +855,8 @@ export const lt = {
       '{count, plural, one {Vienas įrašas nepriimtas} few {# įrašai nepriimti} many {# įrašo nepriimta} other {# įrašų nepriimta}} — patikrink užduotį. Paliesk, kad uždarytum.',
     'driverApp.pendingSignOut':
       '{count, plural, one {# įrašas dar neišsiųstas} few {# įrašai dar neišsiųsti} many {# įrašo dar neišsiųsta} other {# įrašų dar neišsiųsta}}. Jei atsijungsi dabar, jie dings.',
+    'driverEvent.order.assigned': 'Reisas {ref} mašinai {plate} dabar tavo',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# neišsiųstas ankstesnio prisijungimo įrašas pašalintas iš šio telefono} few {# neišsiųsti ankstesnio prisijungimo įrašai pašalinti iš šio telefono} many {# neišsiųsto ankstesnio prisijungimo įrašo pašalinta iš šio telefono} other {# neišsiųstų ankstesnio prisijungimo įrašų pašalinta iš šio telefono}}. Paliesk, kad uždarytum.',
   },
 } satisfies DriverPack;

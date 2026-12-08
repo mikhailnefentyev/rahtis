@@ -106,19 +106,42 @@ export async function refreshShipperRegistry(): Promise<RegistryRefreshResult> {
     return result;
   }
 
+  /* Отметка «не плательщик НДС» (Румыния): номер из CUI тогда не строится и VIES не спрашивается. */
+  const ids = (due ?? []).map((c) => c.id);
+  const { data: snapshots } = ids.length
+    ? await admin.from('companies').select('id, vat_payer, registry_check').in('id', ids)
+    : { data: [] };
+  const byId = new Map((snapshots ?? []).map((s) => [s.id, s]));
+
   const started = Date.now();
   for (const [index, c] of (due ?? []).entries()) {
     if (Date.now() - started > BUDGET_MS) break;
     if (index > 0) await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
     result.checked += 1;
+    const snapshot = byId.get(c.id);
     const registry = await checkCompanyRegistry({
       country: c.country,
       businessId: c.business_id,
       vatNumber: c.vat_number,
+      vatPayer: snapshot?.vat_payer ?? true,
       name: c.name,
     });
     if (registry.verdict === 'ERROR') {
       result.errors.push(`${c.id}: ${registry.issues[0] ?? 'ERROR'}`);
+      /*
+       * Прежний снимок остаётся, но попытка отмечается (attemptedAt): без
+       * отметки компания оставалась самой «старой» и каждый день снова
+       * занимала пакет — восемь неотвечающих навсегда закрывали очередь
+       * остальным (прогон 08.12.2026, C4). Снимка нет вовсе — пишем этот,
+       * с вердиктом ERROR: оператор видит, что реестр не ответил.
+       */
+      const previous = snapshot?.registry_check;
+      const attempted =
+        previous && typeof previous === 'object' && !Array.isArray(previous)
+          ? { ...previous, attemptedAt: new Date().toISOString() }
+          : registry;
+      const { error: markError } = await admin.from('companies').update({ registry_check: attempted }).eq('id', c.id);
+      if (markError) result.errors.push(`${c.id}: ${markError.message}`);
       continue;
     }
     const { error: updateError } = await admin.from('companies').update({ registry_check: registry }).eq('id', c.id);

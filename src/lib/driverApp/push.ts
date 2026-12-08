@@ -50,6 +50,18 @@ export async function sendDriverPush(notificationId: number): Promise<PushResult
     .maybeSingle();
   if (!note) return { sent: 0, removed: 0, skipped: 'notification not found' };
 
+  /*
+   * Водитель в архиве (уволен, ушёл) push не получает (аудит 08.12.2026,
+   * D2): его подписки — телефон, которого у компании больше нет. База
+   * стирает их при архиве; здесь — вторая проверка на случай гонки.
+   */
+  const { data: driver } = await admin
+    .from('drivers')
+    .select('app_language, status')
+    .eq('id', note.driver_id)
+    .maybeSingle();
+  if (!driver || driver.status !== 'ACTIVE') return { sent: 0, removed: 0, skipped: 'driver is not active' };
+
   const [{ data: subscriptions }, { data: tokens }] = await Promise.all([
     web
       ? admin.from('driver_push_subscriptions').select('id, endpoint, p256dh, auth, locale').eq('driver_id', note.driver_id)
@@ -70,7 +82,6 @@ export async function sendDriverPush(notificationId: number): Promise<PushResult
    * водитель получал push по-фински). Адрес по нажатию строится с языком
    * сайта: норвежского и датского среди маршрутов нет — им /en.
    */
-  const { data: driver } = await admin.from('drivers').select('app_language').eq('id', note.driver_id).maybeSingle();
 
   let sent = 0;
   let removed = 0;

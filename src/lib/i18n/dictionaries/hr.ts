@@ -269,6 +269,7 @@ export const hr = {
     errTerms: "Godišnja naknada otvara se s novim uvjetima korištenja.",
     errNotSubscriber: "Godišnja naknada odnosi se na mjesečni plan.",
     errGeneric: "Nešto je pošlo po zlu. Pokušajte ponovno.",
+    errOwnerOnly: 'Godinu unaprijed može platiti samo glavni korisnik tvrtke.',
   },
   economics: {
     download: "Preuzmi izvješće",
@@ -786,6 +787,9 @@ export const hr = {
     vihbMissing: 'U postavkama vaše tvrtke nema broja VIHB. Prijevoz tuđeg otpada uz naknadu u Nizozemskoj zahtijeva upis na popis VIHB (Wm 10.55) – dodajte broj pod Račun → upisi prijevoznika otpada.',
     vihbFormat: 'Broj VIHB izgleda neuobičajeno (očekuju se znamenke iza kojih slijede slova V/I/H/B, npr. 512345VIxx). Provjerite ga prema certifikatu NIWO.',
     pricingOptions: { HOUR: 'Po satu', LOAD: 'Po turi', TONNE: 'Po toni' },
+    foremanRotate: 'Izradi novu poveznicu',
+    foremanRotateConfirm:
+      'Trenutačna poveznica odmah prestaje raditi. Pošaljite novu poveznicu voditelju gradilišta. Nastaviti?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -830,6 +834,10 @@ export const hr = {
     invoiced: 'Fakturirano',
     due: 'Dospijeće',
     schedules: { MANUAL: 'Kad pritisnem Pošalji', WEEKLY: 'Svaki tjedan (pon)', BIWEEKLY: 'Svaki drugi tjedan (pon)' },
+    resultVatManual:
+      'Račun se ne može izraditi automatski: naručitelj je u drugoj državi EU-a i nema PDV identifikacijski broj svoje države (ili nedostaje PDV broj vaše tvrtke). Dodajte PDV identifikacijski broj naručitelja gradilištu ili izdajte račun u vlastitom programu za fakturiranje.',
+    customerVatHintRc:
+      'PDV identifikacijski broj naručitelja, npr. SE556677889901. Naručitelju iz vaše države račun se izdaje s PDV-om po općoj stopi. Naručitelju iz druge države EU-a račun se izdaje uz prijenos porezne obveze (PDV 0 %) ako je broj iz njegove države.',
   },
   seo: {
     homeTitle: 'TMS i burza tereta: zamjena prikolica, kontejneri',
@@ -1136,6 +1144,8 @@ export const hr = {
     acknowledged: 'Primitak potvrđen',
     failed: 'Promjena nije uspjela. Osvježite stranicu i pokušajte ponovno.',
     notYours: 'Rutu može mijenjati samo naručitelj koji je zadao nalog.',
+    offersPending:
+      'Ponude su dane za ovu rutu pa se stajališta sada ne mogu premještati, dodavati ni uklanjati. Odaberite ponudu ili vratite nalog na burzu (ponude se povlače) pa zatim promijenite rutu. Datume, kontakte i napomene i dalje možete mijenjati.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1144,7 +1154,8 @@ export const hr = {
     title: 'Uredi prijevoz',
     hintDraft: 'Nacrti nisu vidljivi prijevoznicima. Možete mijenjati podatke o teretu, cijenu, vlastitu oznaku, napomene i stajališta rute.',
     hintOpen: 'Prijevoznik još nije odabran: možete mijenjati podatke o teretu, cijenu, vlastitu oznaku, napomene i stajališta rute. Burza tereta odmah prikazuje novu verziju, a prijevoznici koji su već dali ponudu dobivaju obavijest.',
-    hintOffers: 'Stigle su ponude: možete mijenjati stajališta rute, a ponuditelji vide promjenu. Podaci o teretu i cijena ostaju nepromijenjeni kako bi se sve ponude odnosile na isti prijevoz.',
+    hintOffers:
+      'Stigle su ponude: možete mijenjati datume, kontakte i napomene stajališta, a ponuditelji vide promjenu. Podaci o teretu, cijena i ruta ostaju nepromijenjeni kako bi se sve ponude odnosile na isti prijevoz.',
     hintAssigned: 'Prijevoznik je odabran: možete mijenjati stajališta koja još nisu obavljena. Prijevoznik i vozač odmah vide promjenu i potvrđuju je. Promjena cijene šalje se kao prijedlog koji prijevoznik treba prihvatiti.',
     detailsOpen: 'Uredi teret, cijenu i napomene',
     detailsTitle: 'Teret, cijena i napomene',
@@ -1154,6 +1165,8 @@ export const hr = {
     locked: 'Ovaj se prijevoz ovdje više ne može uređivati: prijevoznik je već odabran ili zahtjev za kapacitetom čeka odgovor. Promijenite stajališta rute niže ili predložite novu cijenu.',
     invalid: 'Provjerite polja: brojevi veći od nule, najviše 20 utovarnih metara, registarska oznaka od 4 do 15 znakova.',
     kind: 'Podaci promijenjeni',
+    hintOffersRoute:
+      'Dok ponude čekaju, stajališta se ne mogu premještati, dodavati ni uklanjati: ponude su dane za ovu rutu. Ako se ruta mijenja, vratite nalog na burzu – ponude se povlače.',
   },
 
   landing: {
@@ -1724,6 +1737,9 @@ export const hr = {
     cleanupHint:
       'Nacrti, nalozi na burzi i otkazani nalozi koji nikada nisu fakturirani. Brisanje je konačno: ništa što je fakturirano ili dokumentirano ne može se ukloniti.',
     cleanupEmpty: 'Nema ništa za brisanje',
+    offersPending:
+      'Ponude su dane po trenutačnoj cijeni pa se ona sada ne može mijenjati. Odaberite ponudu ili vratite nalog na burzu (ponude se povlače) pa zatim promijenite cijenu.',
+    quoteNoReprice: 'Ovo je zahtjev za ponudu: cijena naloga je cijena ponude koju odaberete.',
   },
 
   tripDocument: {
@@ -2085,6 +2101,7 @@ export const hr = {
     vehicleNotReady: 'Ovaj kamion trenutačno ne može preuzimati naloge: provjerite ima li vozača i jesu li dokumenti tvrtke valjani.',
     noSlotsLeft: 'Mjesta su popunjena – tri kamiona već su dala ponudu za ovaj nalog.',
     alreadyTaken: 'Već ste dali ponudu za ovaj nalog.',
+    offerVehicleUnavailable: 'Vozilo iz ove ponude trenutačno nije dostupno za ovaj nalog. Odaberite drugu ponudu.',
   },
 
   desk: {
@@ -2389,6 +2406,8 @@ export const hr = {
     reviewNoteRequired: 'Napišite razlog odbijanja – tvrtka ga vidi u poruci.',
     removed: 'Tvrtka izbrisana',
     inviteNotSent: 'Pozivnicu nije bilo moguće poslati. Provjerite postavke e-pošte i pošaljite je ponovno.',
+    inviteEmailTaken:
+      'Pozivnica nije poslana: ova adresa e-pošte već pripada korisniku druge tvrtke. Zatražite od podnositelja drugu adresu.',
   },
 
   apply: {
@@ -2536,6 +2555,8 @@ export const hr = {
     fillToActivate: 'Dopunite podatke o tvrtki i tvrtka postaje aktivna',
     openForm: 'Dopuni podatke',
     open: 'Podaci o tvrtki',
+    vatOwnerOnly: 'PDV broj može promijeniti samo glavni korisnik tvrtke.',
+    ovtHintOther: 'Adresa za e-račune tvrtke (na primjer Peppol ID), ako je imate',
   },
 
   recovery: {
@@ -2568,6 +2589,8 @@ export const hr = {
     emailTaken: 'Ova adresa e-pošte već ima račun u usluzi.',
     ownerOnly: 'Korisnike dodaje i uklanja glavni korisnik tvrtke.',
     tooMany: 'Dosegnut je najveći broj korisnika. Obratite se podršci RAHTIS-a.',
+    emailOtherCompany: 'Ova adresa e-pošte već ima korisnički račun u drugoj tvrtki. Upotrijebite drugu adresu.',
+    alreadyMember: 'Ta je osoba već korisnik vaše tvrtke.',
   },
 
   transfer: {
@@ -2815,12 +2838,12 @@ export const hr = {
   claims: {
     title: 'Reklamacije',
     subtitle:
-      'Oštećenja, manjkovi, vrijeme čekanja i odstupanja, nalog po nalog. RAHTIS prosljeđuje reklamaciju drugoj strani; naknada se dogovara između naručitelja i prijevoznika.',
+      'Oštećenja, manjkovi, vrijeme čekanja i odstupanja, nalog po nalog. Kod izravnih naloga reklamacija se rješava izravno između strana; kod naloga objavljenih prije 6. studenoga 2026. RAHTIS je prosljeđuje drugoj strani.',
     subtitleAdmin: 'Sve reklamacije. Najprije otvorene i one u obradi.',
     directDeal:
       'Ovo je izravan ugovor između vas i prijevoznika pa reklamacije rješavate izravno jedni s drugima. Oboje vidite dokumente i fotografije naloga.',
     none: 'Nema reklamacija',
-    noneHint: 'Reklamacija se može podnijeti s kartice naloga objavljenog prije 6. studenoga 2026. Kod izravnih naloga obratite se izravno drugoj strani.',
+    noneHint: 'Reklamacija se može podnijeti s kartice završenog naloga u roku od 30 dana od njegova završetka.',
     all: 'Sve',
     back: 'Reklamacije',
     file: 'Podnesi reklamaciju',
@@ -2888,6 +2911,12 @@ export const hr = {
       STATUS: 'status promijenjen',
       ATTACHMENT: 'datoteka priložena',
     },
+    directClaimNote:
+      'Ugovor o prijevozu sklopljen je izravno između vas i druge strane. Reklamacija ide izravno njoj i rješavate je zajedno u RAHTIS-u – RAHTIS ne sudjeluje.',
+    directChannel:
+      'Izravan ugovor: reklamacija se ovdje rješava izravno između strana. Obje strane mogu pisati i dodavati privitke; strana koja ju je podnijela označava je riješenom kada se dogovorite. RAHTIS ne sudjeluje.',
+    directAdmin:
+      'Izravan ugovor: strane ovu reklamaciju rješavaju međusobno. Ne prosljeđuje se e-poštom i nije u redu čekanja operatera.',
   },
 
   claimKind: {
@@ -3252,6 +3281,7 @@ export const hr = {
     attention: 'Potrebna pozornost',
     attentionHint:
       'Ove tvrtke imaju odobrena vozila, ali njihovi dokumenti istječu ili su istekli.',
+    reminderButton: 'Ažuriraj dokument',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3504,6 +3534,10 @@ export const hr = {
     vatNumberHint: 'Provjeravamo ga u registru EU VIES.',
     license: 'Licencija za prijevoz',
     insurance: 'Osiguranje (CMR / odgovornost)',
+    vatPayerQuestion: 'Je li tvrtka u sustavu PDV-a?',
+    vatPayerYes: 'Da',
+    vatPayerNo: 'Ne',
+    vatPayerNoHint: 'PDV broj nije potreban. Tvrtku ćemo provjeriti u sudskom registru.',
   },
 
   doc: {
@@ -5099,6 +5133,7 @@ export const hr = {
         'order.cancelled': 'nalog je povučen',
         'document.added': 'dodan je CMR ili fotografija',
         'claim.updated': 'podnesena je reklamacija ili je dobila poruku, datoteku ili novi status',
+        'offer.updated': 'prijevoznik je promijenio cijenu svoje ponude (zahtjev za ponudu)',
       },
       create: 'Dodaj webhook',
       createdTitle: 'Tajni ključ za potpis',
@@ -5554,6 +5589,7 @@ export const hr = {
     dismissRequest: 'Odbaci',
     applyFailed: 'Adresa nije pronađena. Sami uredite stajalište.',
     fromDriver: 'Prijava vozača',
+    proposalExpired: 'Isteklo',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7220,5 +7256,22 @@ export const hr = {
     'driverEvent.cmr.missing': 'Nalog {ref} nema CMR – skenirajte ga u aplikaciji.',
     'drivers.smsBody': 'Aplikacija RAHTIS za vozače: {link} – ili se prijavite u aplikaciju kodom {code}',
     'drivers.emailSent': 'Pozivnica poslana na {email}.',
+    'requisites.vatInvalidFor': 'Provjerite PDV broj. Primjer: {example}',
+    'requisites.vatHintEntered': 'PDV broj s oznakom države, na primjer {example}',
+    'requisites.vatHintOptional': 'Neobavezno. Ako tvrtka ima PDV broj, upišite ga u obliku {example}',
+    'documents.expiringReminderTitle': '{document}: valjanost istječe {date}',
+    'documents.expiringReminderLead':
+      'Dokument „{document}” vrijedi do {date}. Učitajte novi dokument na vrijeme – inače nakon isteka vaša vozila više neće dobivati naloge s burze.',
+    'documents.expiredReminderTitle': '{document}: valjanost je istekla {date}',
+    'documents.expiredReminderLead':
+      'Dokumentu „{document}” valjanost je istekla {date}. Vaša vozila neće dobivati naloge s burze dok ne učitate valjan dokument.',
+    'event.carrier.document_expiring': '{document}: valjanost istječe {date}',
+    'event.carrier.document_expiring.body':
+      'Učitajte novi dokument na vrijeme – inače nakon isteka vaša vozila više neće dobivati naloge s burze.',
+    'event.carrier.document_expired': '{document}: valjanost je istekla {date}',
+    'event.carrier.document_expired.body': 'Vaša vozila neće dobivati naloge s burze dok ne učitate valjan dokument.',
+    'driverEvent.order.assigned': 'Nalog {ref} za {plate} sada je vaš',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# neposlani unos iz prethodne prijave uklonjen je s ovog telefona} few {# neposlana unosa iz prethodne prijave uklonjena su s ovog telefona} other {# neposlanih unosa iz prethodne prijave uklonjeno je s ovog telefona}}. Dodirnite za zatvaranje.',
   },
 } as const satisfies Dictionary;

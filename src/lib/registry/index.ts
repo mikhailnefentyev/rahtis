@@ -30,10 +30,23 @@ function manual(issue: string): RegistryCheck {
   };
 }
 
-export async function checkCompanyRegistry(input: { country: string; businessId: string; vatNumber: string | null; name: string }): Promise<RegistryCheck> {
+export async function checkCompanyRegistry(input: {
+  country: string;
+  businessId: string;
+  vatNumber: string | null;
+  name: string;
+  /** false — компания сказала, что не плательщик НДС (Румыния): номер из CUI не строится, VIES не спрашивается. */
+  vatPayer?: boolean | null;
+}): Promise<RegistryCheck> {
   const pack = countryPack(input.country);
   if (pack.registry === 'PRH') return checkPrh(input.businessId, input.name);
   if (pack.registry === 'BRREG') return checkBrreg(input.businessId, input.name);
+  if (pack.registry === 'VIES' && input.vatPayer === false && !input.vatNumber) {
+    const url = pack.registryUrl?.(input.businessId);
+    return manual(
+      `Hakija ilmoittaa, ettei yritys ole ALV-rekisterissä (${pack.code}). Tarkista yritys ${pack.businessId.label} ${input.businessId} maan rekisteristä${url ? `: ${url}` : '.'}`,
+    );
+  }
   if (pack.registry === 'VIES') {
     const vat = input.vatNumber ?? vatNumberFor(pack.code, input.businessId, null);
     if (!vat) return manual(`ALV-numero puuttuu (${pack.code}). Pyydä se hakijalta ja tarkista VIES-palvelusta.`);

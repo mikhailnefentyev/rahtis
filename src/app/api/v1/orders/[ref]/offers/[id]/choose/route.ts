@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const POST = withApi<{ ref: string; id: string }>('WRITE', async (ctx, request, p) => {
   const raw = await request.text();
-  parseJson(raw, false);
+  const body = parseJson(raw, false);
   const ref = decodeURIComponent(p.ref).toUpperCase();
-  return idempotent(ctx, request, raw, async () => ({ status: 200, body: await chooseOffer(ctx, ref, decodeURIComponent(p.id)) }));
+  return idempotent(ctx, request, raw, async () => ({ status: 200, body: await chooseOffer(ctx, ref, decodeURIComponent(p.id), body) }));
 });

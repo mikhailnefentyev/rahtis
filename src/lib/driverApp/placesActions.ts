@@ -1,5 +1,6 @@
 'use server';
 
+import { throttleAllowed } from '@/lib/auth/throttle';
 import { driverLocaleOf } from '@/lib/driverApp/i18n';
 import { getDriver } from '@/lib/driverApp/session';
 import { isLocale, defaultLocale } from '@/lib/i18n';
@@ -80,6 +81,19 @@ export async function locateAreaAction(query: string): Promise<AreaState> {
   if (trimmed.length < 2) return { ok: false };
   const driver = await getDriver();
   if (!driver || !routingConfigured()) return { ok: false };
+
+  /*
+   * Вызов TomTom платный (аудит 08.12.2026, D3): вход демо-водителя
+   * магазинов приложений общий, и без предела им можно было бы крутить
+   * геокодер скриптом. 10 поисков в минуту и 200 в сутки на водителя —
+   * человеку с картой этого с запасом.
+   */
+  if (
+    !(await throttleAllowed(`driver-locate:${driver.id}`, { limit: 10, seconds: 60 })) ||
+    !(await throttleAllowed(`driver-locate-day:${driver.id}`, { limit: 200, seconds: 86_400 }))
+  ) {
+    return { ok: false };
+  }
 
   try {
     const found = await tomtom.suggest(normalizeQuery(trimmed), { limit: 3 });

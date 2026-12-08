@@ -855,5 +855,8 @@ export const lv = {
       '{count, plural, zero {# atzīmes netika pieņemtas} one {Viena atzīme netika pieņemta} other {# atzīmes netika pieņemtas}} — pārbaudi uzdevumu. Pieskaries, lai aizvērtu.',
     'driverApp.pendingSignOut':
       '{count, plural, zero {# atzīmes vēl nav nosūtītas} one {# atzīme vēl nav nosūtīta} other {# atzīmes vēl nav nosūtītas}}. Ja tagad iziesi, tās pazudīs.',
+    'driverEvent.order.assigned': 'Reiss {ref} mašīnai {plate} tagad ir tavs',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, zero {# iepriekšējās pieteikšanās nenosūtītās atzīmes tika dzēstas no šī tālruņa} one {# iepriekšējās pieteikšanās nenosūtītā atzīme tika dzēsta no šī tālruņa} other {# iepriekšējās pieteikšanās nenosūtītās atzīmes tika dzēstas no šī tālruņa}}. Pieskaries, lai aizvērtu.',
   },
 } satisfies DriverPack;

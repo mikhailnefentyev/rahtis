@@ -269,6 +269,7 @@ export const pt = {
     errTerms: "A anuidade fica disponível com os novos termos de utilização.",
     errNotSubscriber: "A anuidade aplica-se ao plano mensal.",
     errGeneric: "Algo correu mal. Tente novamente.",
+    errOwnerOnly: 'Só o utilizador principal da empresa pode pagar um ano antecipadamente.',
   },
   economics: {
     download: "Descarregar relatório",
@@ -786,6 +787,9 @@ export const pt = {
     vihbMissing: 'Não há número VIHB nas definições da sua empresa. Transportar resíduos de terceiros mediante pagamento nos Países Baixos exige inscrição VIHB (Wm 10.55) – adicione o número em Conta → registos de transportador de resíduos.',
     vihbFormat: 'O número VIHB parece invulgar (esperam-se algarismos seguidos das letras V/I/H/B, p. ex. 512345VIxx). Confira-o com o certificado NIWO.',
     pricingOptions: { HOUR: 'Por hora', LOAD: 'Por carga', TONNE: 'Por tonelada' },
+    foremanRotate: 'Criar uma nova ligação',
+    foremanRotateConfirm:
+      'A ligação atual deixa de funcionar de imediato. Envie a nova ligação ao encarregado. Continuar?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -830,6 +834,10 @@ export const pt = {
     invoiced: 'Faturado',
     due: 'Vencimento',
     schedules: { MANUAL: 'Quando eu carregar em Enviar', WEEKLY: 'Todas as semanas (seg.)', BIWEEKLY: 'Semana sim, semana não (seg.)' },
+    resultVatManual:
+      'A fatura não pode ser emitida automaticamente: o cliente está noutro país da UE e não tem número de IVA do seu próprio país (ou falta o número de IVA da sua empresa). Adicione o número de IVA do cliente à obra ou emita a fatura no seu próprio programa de faturação.',
+    customerVatHintRc:
+      'Número de IVA do cliente, p. ex. SE556677889901. A um cliente do seu país é faturado IVA à taxa normal. A um cliente de outro país da UE é faturado com autoliquidação (IVA 0 %) se o número for do país do cliente.',
   },
   seo: {
     homeTitle: 'TMS e bolsa de cargas: trocas de semirreboques, contentores',
@@ -1136,6 +1144,8 @@ export const pt = {
     acknowledged: 'Tomou conhecimento',
     failed: 'A alteração não foi aplicada. Atualize a página e tente novamente.',
     notYours: 'Só o expedidor que fez o pedido pode alterar o percurso.',
+    offersPending:
+      'As propostas foram feitas para este percurso, por isso agora não é possível mover, acrescentar ou remover paragens. Escolha uma proposta ou devolva o pedido à bolsa (as propostas são retiradas) e depois altere o percurso. As datas, os contactos e as notas continuam a poder ser alterados.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1144,7 +1154,8 @@ export const pt = {
     title: 'Editar transporte',
     hintDraft: 'Os rascunhos não são visíveis para os transportadores. Pode alterar os dados da carga, o preço, a sua própria referência, as notas e as paragens do percurso.',
     hintOpen: 'Ainda não foi escolhido nenhum transportador: pode alterar os dados da carga, o preço, a sua própria referência, as notas e as paragens do percurso. A bolsa de cargas mostra logo a nova versão e os transportadores que já fizeram uma proposta são avisados.',
-    hintOffers: 'Chegaram propostas: pode alterar as paragens do percurso e os proponentes veem a alteração. Os dados da carga e o preço mantêm-se, para que todas as propostas digam respeito ao mesmo transporte.',
+    hintOffers:
+      'Chegaram propostas: pode alterar as datas, os contactos e as notas das paragens e os proponentes veem a alteração. Os dados da carga, o preço e o percurso mantêm-se, para que todas as propostas digam respeito ao mesmo transporte.',
     hintAssigned: 'Foi escolhido um transportador: pode alterar as paragens ainda não visitadas. O transportador e o motorista veem a alteração de imediato e tomam conhecimento. Uma alteração de preço é enviada como proposta para o transportador aceitar.',
     detailsOpen: 'Editar carga, preço e notas',
     detailsTitle: 'Carga, preço e notas',
@@ -1154,6 +1165,8 @@ export const pt = {
     locked: 'Este transporte já não pode ser editado aqui: já foi escolhido um transportador ou um pedido de capacidade aguarda resposta. Altere as paragens do percurso abaixo ou proponha um novo preço.',
     invalid: 'Verifique os campos: números acima de zero, no máximo 20 metros de carga, matrícula com 4–15 caracteres.',
     kind: 'Dados alterados',
+    hintOffersRoute:
+      'Enquanto houver propostas pendentes, as paragens não podem ser movidas, acrescentadas nem removidas: as propostas foram feitas para este percurso. Se o percurso mudar, devolva o pedido à bolsa — as propostas são retiradas.',
   },
 
   landing: {
@@ -1724,6 +1737,9 @@ export const pt = {
     cleanupHint:
       'Rascunhos, pedidos na bolsa e pedidos cancelados que nunca foram faturados. A eliminação é definitiva: tudo o que foi faturado ou documentado não pode ser removido.',
     cleanupEmpty: 'Nada para eliminar',
+    offersPending:
+      'As propostas foram feitas ao preço atual, por isso não pode ser alterado agora. Escolha uma proposta ou devolva o pedido à bolsa (as propostas são retiradas) e depois altere o preço.',
+    quoteNoReprice: 'É um pedido de cotação: o preço do pedido é o da proposta que escolher.',
   },
 
   tripDocument: {
@@ -2085,6 +2101,8 @@ export const pt = {
     vehicleNotReady: 'Este camião não pode aceitar serviços neste momento: verifique se tem motorista e se os documentos da empresa são válidos.',
     noSlotsLeft: 'As vagas estão preenchidas — três camiões já fizeram proposta para este pedido.',
     alreadyTaken: 'Já fez uma proposta para este pedido.',
+    offerVehicleUnavailable:
+      'O veículo desta proposta não está disponível neste momento para este pedido. Escolha outra proposta.',
   },
 
   desk: {
@@ -2389,6 +2407,8 @@ export const pt = {
     reviewNoteRequired: 'Escreva o motivo da rejeição – a empresa vê-o na mensagem.',
     removed: 'Empresa eliminada',
     inviteNotSent: 'Não foi possível enviar o convite. Verifique as definições de e-mail e envie-o novamente.',
+    inviteEmailTaken:
+      'Convite não enviado: este endereço de e-mail já pertence a um utilizador de outra empresa. Peça ao requerente outro endereço.',
   },
 
   apply: {
@@ -2536,6 +2556,8 @@ export const pt = {
     fillToActivate: 'Complete os dados da empresa e a empresa fica ativa',
     openForm: 'Completar os dados',
     open: 'Dados da empresa',
+    vatOwnerOnly: 'Só o utilizador principal da empresa pode alterar o número de IVA.',
+    ovtHintOther: 'O endereço de faturação eletrónica da empresa (por exemplo, um ID Peppol), se tiver',
   },
 
   recovery: {
@@ -2568,6 +2590,8 @@ export const pt = {
     emailTaken: 'Este endereço de e-mail já tem uma conta no serviço.',
     ownerOnly: 'Os utilizadores são adicionados e removidos pelo utilizador principal da empresa.',
     tooMany: 'Foi atingido o número máximo de utilizadores. Contacte o apoio do RAHTIS.',
+    emailOtherCompany: 'Este endereço de e-mail já tem conta noutra empresa. Use outro endereço.',
+    alreadyMember: 'Esta pessoa já é utilizador da sua empresa.',
   },
 
   transfer: {
@@ -2815,12 +2839,13 @@ export const pt = {
   claims: {
     title: 'Reclamações',
     subtitle:
-      'Danos, faltas, tempos de espera e desvios, serviço a serviço. O RAHTIS encaminha a reclamação para a outra parte; a indemnização é acordada entre o expedidor e o transportador.',
+      'Danos, faltas, tempos de espera e desvios, serviço a serviço. Nos serviços diretos, a reclamação é tratada diretamente entre as partes; nos publicados antes de 6 de novembro de 2026, o RAHTIS encaminha-a para a outra parte.',
     subtitleAdmin: 'Todas as reclamações. Primeiro as abertas e em análise.',
     directDeal:
       'Trata-se de um contrato direto entre si e o transportador, por isso as reclamações são resolvidas diretamente entre ambos. Os dois podem ver os documentos e as fotografias do serviço.',
     none: 'Sem reclamações',
-    noneHint: 'Pode apresentar uma reclamação a partir da ficha de um pedido publicado antes de 6 de novembro de 2026. Nos pedidos diretos, contacte diretamente a outra parte.',
+    noneHint:
+      'Pode apresentar uma reclamação a partir da ficha de um serviço concluído, no prazo de 30 dias após o seu fim.',
     all: 'Todas',
     back: 'Reclamações',
     file: 'Apresentar reclamação',
@@ -2888,6 +2913,12 @@ export const pt = {
       STATUS: 'alterou o estado',
       ATTACHMENT: 'anexou um ficheiro',
     },
+    directClaimNote:
+      'O contrato de transporte é celebrado diretamente entre si e a outra parte. A reclamação segue diretamente para ela e é tratada entre ambos no RAHTIS — o RAHTIS não intervém.',
+    directChannel:
+      'Contrato direto: a reclamação é tratada aqui diretamente entre as partes. Ambos podem escrever e adicionar anexos; a parte que a apresentou marca-a como resolvida quando chegarem a acordo. O RAHTIS não intervém.',
+    directAdmin:
+      'Contrato direto: as partes tratam esta reclamação entre si. Não é reencaminhada por e-mail nem está na fila do operador.',
   },
 
   claimKind: {
@@ -3252,6 +3283,7 @@ export const pt = {
     attention: 'Requer atenção',
     attentionHint:
       'Estas empresas têm veículos aprovados, mas os seus documentos estão a expirar ou expiraram.',
+    reminderButton: 'Atualizar o documento',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3504,6 +3536,10 @@ export const pt = {
     vatNumberHint: 'Verificamo-lo no registo VIES da UE.',
     license: 'Licença de transporte',
     insurance: 'Seguro (CMR / responsabilidade civil)',
+    vatPayerQuestion: 'A empresa está registada para efeitos de IVA?',
+    vatPayerYes: 'Sim',
+    vatPayerNo: 'Não',
+    vatPayerNoHint: 'Não é necessário número de IVA. Vamos verificar a empresa no registo comercial.',
   },
 
   doc: {
@@ -5099,6 +5135,7 @@ export const pt = {
         'order.cancelled': 'o pedido foi retirado',
         'document.added': 'foi adicionada uma guia CMR ou uma fotografia',
         'claim.updated': 'foi apresentada uma reclamação, ou recebeu uma mensagem, um ficheiro ou um novo estado',
+        'offer.updated': 'um transportador alterou o preço da sua proposta (pedido de cotação)',
       },
       create: 'Adicionar webhook',
       createdTitle: 'Segredo de assinatura',
@@ -5554,6 +5591,7 @@ export const pt = {
     dismissRequest: 'Ignorar',
     applyFailed: 'Não foi possível encontrar a morada. Edite a paragem manualmente.',
     fromDriver: 'O motorista comunicou',
+    proposalExpired: 'Expirada',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7220,5 +7258,23 @@ export const pt = {
     'driverEvent.cmr.missing': 'O serviço {ref} não tem guia CMR — digitalize-a na aplicação.',
     'drivers.smsBody': 'Aplicação do motorista RAHTIS: {link} — ou inicie sessão na aplicação com o código {code}',
     'drivers.emailSent': 'Convite enviado para {email}.',
+    'requisites.vatInvalidFor': 'Verifique o número de IVA. Exemplo: {example}',
+    'requisites.vatHintEntered': 'O número de IVA com o código do país, por exemplo {example}',
+    'requisites.vatHintOptional': 'Opcional. Se a empresa tiver número de IVA, introduza-o no formato {example}',
+    'documents.expiringReminderTitle': '{document}: expira a {date}',
+    'documents.expiringReminderLead':
+      'O documento «{document}» é válido até {date}. Carregue o novo documento a tempo; caso contrário, quando expirar, os seus veículos deixam de receber serviços da bolsa.',
+    'documents.expiredReminderTitle': '{document}: expirou a {date}',
+    'documents.expiredReminderLead':
+      'O documento «{document}» expirou a {date}. Os seus veículos não recebem serviços da bolsa até carregar um documento válido.',
+    'event.carrier.document_expiring': '{document}: expira a {date}',
+    'event.carrier.document_expiring.body':
+      'Carregue o novo documento a tempo; caso contrário, quando expirar, os seus veículos deixam de receber serviços da bolsa.',
+    'event.carrier.document_expired': '{document}: expirou a {date}',
+    'event.carrier.document_expired.body':
+      'Os seus veículos não recebem serviços da bolsa até carregar um documento válido.',
+    'driverEvent.order.assigned': 'O serviço {ref} para {plate} é agora seu',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# registo não enviado da sessão anterior foi removido deste telemóvel} other {# registos não enviados da sessão anterior foram removidos deste telemóvel}}. Toque para fechar.',
   },
 } as const satisfies Dictionary;

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { payoutCents, COMMISSION_BPS, subscriptionLadderCents } from '@/lib/config';
+import { annualPlanCents, COMMISSION_BPS, freeUntil, payoutCents, subscriptionLadderCents, subscriptionMonthCharged } from '@/lib/config';
 import { buildDriverReport } from '@/lib/drivers/report';
 import { invoiceLines, standardVatBps, type InvoiceDay } from '@/lib/sites/invoice';
 import { dayMinutes } from '@/lib/sites/work';
@@ -46,8 +46,24 @@ const nextDay = (date: string) => {
   return d.toISOString().slice(0, 10);
 };
 
-/* Абонемент (евро): средняя цена за машину месяца по числу машин, у которых был доход (первая бесплатна). */
-function ladderUnits(revenue: EconomicsInput['revenue'], months: string[]): Record<string, number> {
+type AnnualPlan = { vehicles: number; starts_on: string; ends_on: string; cancelled_at: string | null };
+
+/**
+ * Абонемент месяца (евро) по действующему правилу (F10, 08.12.2026) — то же,
+ * что сбор (issue_monthly_subscriptions) и экран подписки:
+ *   · машины в использовании — из базы (carrier_vehicles_in_use);
+ *   · машины, покрытые годом вперёд, в месячный сбор не входят, а сам год —
+ *     двенадцатая часть его цены в каждом покрытом месяце;
+ *   · в бесплатный период и до начала начислений месячного сбора нет.
+ * Сумма месяца делится поровну между машинами с доходом в этом месяце:
+ * profit.ts ставит абонемент только им. Прежде считалось по числу машин с
+ * доходом, без года вперёд и бесплатного периода.
+ */
+function subscriptionMonthUnits(
+  revenue: EconomicsInput['revenue'],
+  months: string[],
+  rule: { inUse: Record<string, number>; plans: AnnualPlan[]; free: string | null; feesFrom: string | null },
+): Record<string, number> {
   const worked = new Map<string, Set<string>>();
   for (const r of revenue) {
     if (r.cents <= 0) continue;
@@ -57,8 +73,17 @@ function ladderUnits(revenue: EconomicsInput['revenue'], months: string[]): Reco
   }
   const out: Record<string, number> = {};
   for (const m of months) {
-    const n = worked.get(m)?.size ?? 0;
-    if (n > 0) out[m] = Math.round(subscriptionLadderCents(n) / n);
+    const workedCount = worked.get(m)?.size ?? 0;
+    if (workedCount === 0) continue;
+    const monthStart = `${m}-01`;
+    const monthEnd = endOf(m);
+    const n = rule.inUse[m] ?? 0;
+    const covering = rule.plans.find((p) => !p.cancelled_at && p.starts_on <= monthStart && p.ends_on >= monthEnd) ?? null;
+    const charged = subscriptionMonthCharged(monthStart, rule.feesFrom) && !(rule.free && rule.free >= monthEnd);
+    const monthly = charged ? subscriptionLadderCents(n) - subscriptionLadderCents(Math.min(n, covering?.vehicles ?? 0)) : 0;
+    const annual = covering ? annualPlanCents(covering.vehicles) / 12 : 0;
+    const total = monthly + annual;
+    if (total > 0) out[m] = Math.round(total / workedCount);
   }
   return out;
 }
@@ -311,6 +336,26 @@ export async function loadEconomics(
     return out;
   };
 
+  /* Правило абонемента (F10): машины в использовании по месяцам, год вперёд, бесплатный период, начало начислений. */
+  let subscriptionEur: Record<string, number> | null = null;
+  if (company.partnership === 'SUBSCRIBER') {
+    const [inUseRows, { data: plans }, { data: billing }] = await Promise.all([
+      Promise.all(months.map((m) => admin.rpc('carrier_vehicles_in_use', { p_company_id: company.id, p_month: `${m}-01` }).then(logged('машины в использовании')))),
+      admin.from('carrier_annual_plans').select('vehicles, starts_on, ends_on, cancelled_at').eq('company_id', company.id).then(logged('год вперёд')),
+      admin.from('companies').select('approved_at, subscription_fees_from').eq('id', company.id).maybeSingle().then(logged('компания')),
+    ]);
+    const inUse: Record<string, number> = {};
+    months.forEach((m, i) => {
+      inUse[m] = inUseRows[i].data ?? 0;
+    });
+    subscriptionEur = subscriptionMonthUnits(revenue, months, {
+      inUse,
+      plans: plans ?? [],
+      free: freeUntil(billing?.approved_at ?? null),
+      feesFrom: billing?.subscription_fees_from ?? null,
+    });
+  }
+
   const financeMap = new Map<string, VehicleFinance>((finance ?? []).map((f) => [f.vehicle_id, f as unknown as VehicleFinance]));
   const employerCostBps = settings?.employer_cost_bps ?? 2500;
 
@@ -329,7 +374,7 @@ export async function loadEconomics(
     /* Карточка машины — в своей валюте: курс первого числа месяца. */
     financeRate: (vehicleId, month) => conv.rate(financeMap.get(vehicleId)?.currency ?? currency, `${month}-01`),
     employerCostBps,
-    subscriptionUnitCents: company.partnership === 'SUBSCRIBER' ? subscriptionUnits(ladderUnits(revenue, months)) : null,
+    subscriptionUnitCents: subscriptionEur ? subscriptionUnits(subscriptionEur) : null,
   });
 
   return {

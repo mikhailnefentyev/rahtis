@@ -285,6 +285,7 @@ export const fi = {
     errTerms: "Vuosimaksu avautuu uusien käyttöehtojen myötä.",
     errNotSubscriber: "Vuosimaksu on tarkoitettu palvelua kuukausimaksulla käyttäville.",
     errGeneric: "Jokin meni pieleen. Yritä uudelleen.",
+    errOwnerOnly: 'Vuosimaksun voi maksaa vain yrityksen pääkäyttäjä.',
   },
   economics: {
     download: "Lataa raportti",
@@ -802,6 +803,8 @@ export const fi = {
     vihbMissing: 'Yrityksen asetuksissa ei ole VIHB-numeroa. Muiden jätteiden kuljettaminen maksua vastaan Alankomaissa vaatii merkinnän VIHB-luetteloon (Wm 10.55) – lisää numero kohdassa Tili → jätteenkuljettajan rekisteröinnit.',
     vihbFormat: 'VIHB-numero näyttää oudolta (odotetaan numeroita ja perään kirjaimet V/I/H/B, esim. 512345VIxx). Tarkista se NIWO:n todistuksesta.',
     pricingOptions: { HOUR: 'Tuntityö', LOAD: 'Kuormalta', TONNE: 'Tonnilta' },
+    foremanRotate: 'Luo uusi linkki',
+    foremanRotateConfirm: 'Nykyinen linkki lakkaa toimimasta heti. Lähetä uusi linkki työnjohtajalle. Jatketaanko?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -846,6 +849,10 @@ export const fi = {
     invoiced: 'Laskutettu',
     due: 'Eräpäivä',
     schedules: { MANUAL: 'Kun painan Lähetä-nappia', WEEKLY: 'Joka viikko (ma)', BIWEEKLY: 'Joka toinen viikko (ma)' },
+    resultVatManual:
+      'Laskua ei voi laatia automaattisesti: asiakas on toisessa EU-maassa, eikä sillä ole oman maansa ALV-tunnistetta (tai yrityksesi ALV-tunniste puuttuu). Lisää asiakkaan ALV-tunniste työmaan tietoihin tai laadi lasku omalla laskutusohjelmallasi.',
+    customerVatHintRc:
+      'Asiakkaan ALV-tunniste, esim. SE556677889901. Oman maasi asiakkaalle lasku tehdään yleisellä arvonlisäverokannalla. Toisen EU-maan asiakkaalle lasku tehdään käännetyllä verovelvollisuudella (alv 0 %), jos tunniste on asiakkaan omasta maasta.',
   },
   seo: {
     homeTitle: 'Kalustonhallinta, TMS ja rahtipörssi kuljetusliikkeille',
@@ -1163,6 +1170,8 @@ export const fi = {
     acknowledged: 'Kuitattu',
     failed: 'Muutos ei onnistunut. Päivitä sivu ja yritä uudelleen.',
     notYours: 'Vain kuljetuksen tilaaja voi muuttaa reittiä.',
+    offersPending:
+      'Tarjoukset on tehty tälle reitille, joten pisteitä ei voi nyt siirtää, lisätä eikä poistaa. Valitse tarjous tai palauta kuljetus tarjolle (tarjoukset perutaan) ja muuta reittiä vasta sitten. Päivämääriä, yhteystietoja ja lisätietoja voi edelleen muuttaa.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1171,7 +1180,8 @@ export const fi = {
     title: 'Muokkaa kuljetusta',
     hintDraft: 'Luonnos ei näy kuljetusliikkeille. Voit muuttaa kuorman tiedot, hinnan, oman viitteen, lisätiedot ja reitin pisteet.',
     hintOpen: 'Kuljetusliikettä ei ole vielä valittu: voit muuttaa kuorman tiedot, hinnan, oman viitteen, lisätiedot ja reitin pisteet. Tarjouspöydällä näkyy heti uusi versio, ja jo tarjouksen tehneet kuljetusliikkeet saavat ilmoituksen.',
-    hintOffers: 'Tarjouksia on tullut: reitin pisteitä voi muuttaa, ja tarjoajat näkevät muutoksen. Kuorman tiedot ja hinta pysyvät ennallaan, jotta kaikki tarjoukset koskevat samaa kuljetusta.',
+    hintOffers:
+      'Tarjouksia on tullut: voit muuttaa pisteiden päivämääriä, yhteystietoja ja lisätietoja, ja tarjoajat näkevät muutoksen. Kuorman tiedot, hinta ja reitti pysyvät ennallaan, jotta kaikki tarjoukset koskevat samaa kuljetusta.',
     hintAssigned: 'Kuljetusliike on valittu: voit muuttaa pisteitä, joilla ei ole vielä käyty. Kuljetusliike ja kuljettaja näkevät muutoksen heti ja kuittaavat sen. Hinnanmuutoksesta tehdään ehdotus, jonka kuljetusliike hyväksyy.',
     detailsOpen: 'Muokkaa kuormaa, hintaa ja lisätietoja',
     detailsTitle: 'Kuorma, hinta ja lisätiedot',
@@ -1181,6 +1191,8 @@ export const fi = {
     locked: 'Tätä kuljetusta ei voi enää muokata näin: kuljetusliike on jo valittu tai tilapyyntö odottaa vastausta. Muuta reitin pisteitä alla tai ehdota uutta hintaa.',
     invalid: 'Tarkista kentät: luvut suurempia kuin nolla, lavametrejä enintään 20, rekisterinumerossa 4–15 merkkiä.',
     kind: 'Tiedot muutettu',
+    hintOffersRoute:
+      'Pisteitä ei voi siirtää, lisätä eikä poistaa, kun tarjouksia on vireillä: ne on tehty tälle reitille. Jos reitti muuttuu, palauta kuljetus tarjolle – tarjoukset perutaan.',
   },
 
   landing: {
@@ -1822,6 +1834,9 @@ export const fi = {
     cleanupHint:
       'Luonnokset, tarjolla olevat ja peruutetut kuljetukset, joita ei ole laskutettu. Poisto on lopullinen: laskutettua tai dokumentoitua ei voi poistaa.',
     cleanupEmpty: 'Ei poistettavia kuljetuksia',
+    offersPending:
+      'Tarjoukset on tehty nykyiseen hintaan, joten hintaa ei voi nyt muuttaa. Valitse tarjous tai palauta kuljetus tarjolle (tarjoukset perutaan) ja muuta hinta vasta sitten.',
+    quoteNoReprice: 'Tämä on hintapyyntö: kuljetuksen hinta on valitsemasi tarjouksen hinta.',
   },
 
   tripDocument: {
@@ -2183,6 +2198,7 @@ export const fi = {
     noSlotsLeft: 'Paikat ovat täynnä: kuljetukseen on jo kolme tarjousta.',
     alreadyTaken: 'Olet jo tehnyt tarjouksen tähän kuljetukseen.',
     vehicleNotReady: 'Tämä auto ei voi nyt ottaa keikkoja: tarkista, että autolla on kuljettaja ja yrityksen asiakirjat ovat voimassa.',
+    offerVehicleUnavailable: 'Tarjouksen ajoneuvo ei ole nyt käytettävissä tähän kuljetukseen. Valitse toinen tarjous.',
   },
 
   desk: {
@@ -2494,6 +2510,8 @@ export const fi = {
     reviewNoteRequired: 'Kirjoita hylkäyksen syy – yritys näkee sen viestissä.',
     removed: 'Yritys poistettu',
     inviteNotSent: 'Kutsua ei saatu lähetettyä. Tarkista sähköpostiasetukset ja lähetä uudelleen.',
+    inviteEmailTaken:
+      'Kutsua ei lähetetty: sähköpostiosoite kuuluu jo toisen yrityksen käyttäjälle. Pyydä hakijalta toinen osoite.',
   },
 
   apply: {
@@ -2642,6 +2660,8 @@ export const fi = {
     fillToActivate: 'Täydennä yritystiedot, niin yritys otetaan käyttöön',
     openForm: 'Täydennä tiedot',
     open: 'Yritystiedot',
+    vatOwnerOnly: 'ALV-tunnistetta voi muuttaa vain yrityksen pääkäyttäjä.',
+    ovtHintOther: 'Yrityksen verkkolaskuosoite (esimerkiksi Peppol-tunnus), jos sellainen on',
   },
 
   recovery: {
@@ -2675,6 +2695,8 @@ export const fi = {
     emailTaken: 'Tällä sähköpostiosoitteella on jo tunnus palvelussa.',
     ownerOnly: 'Käyttäjiä lisää ja poistaa yrityksen pääkäyttäjä.',
     tooMany: 'Käyttäjiä on jo enimmäismäärä. Ota yhteyttä RAHTIS-tukeen.',
+    emailOtherCompany: 'Tällä sähköpostiosoitteella on jo käyttäjätili toisessa yrityksessä. Käytä toista osoitetta.',
+    alreadyMember: 'Tämä henkilö on jo yrityksesi käyttäjä.',
   },
 
   transfer: {
@@ -2929,12 +2951,12 @@ export const fi = {
   claims: {
     title: 'Reklamaatiot',
     subtitle:
-      'Vauriot, vajaukset, odotusajat ja poikkeamat kuljetuksittain. RAHTIS välittää reklamaation vastapuolelle; korvauksista sovitaan tilaajan ja kuljetusliikkeen kesken.',
+      'Vauriot, vajaukset, odotusajat ja poikkeamat kuljetuksittain. Suorissa kuljetuksissa reklamaatio käsitellään suoraan osapuolten välillä; ennen 6.11.2026 julkaistuissa kuljetuksissa RAHTIS välittää sen vastapuolelle.',
     subtitleAdmin: 'Kaikki reklamaatiot. Avoimet ja käsittelyssä olevat ensin.',
     directDeal:
       'Tämä on suora sopimus sinun ja kuljetusliikkeen välillä: reklamaatiot sovitaan suoraan tilaajan ja kuljetusliikkeen kesken. Kuljetuksen asiakirjat ja kuvat näkyvät molemmille.',
     none: 'Ei reklamaatioita',
-    noneHint: 'Reklamaation voi tehdä ennen 6.11.2026 julkaistun tilauksen kortilta. Suorissa tilauksissa ole yhteydessä suoraan vastapuoleen.',
+    noneHint: 'Reklamaation voi tehdä päättyneen kuljetuksen kortilta 30 päivän kuluessa kuljetuksen päättymisestä.',
     all: 'Kaikki',
     back: 'Reklamaatiot',
     file: 'Tee reklamaatio',
@@ -3002,6 +3024,12 @@ export const fi = {
       STATUS: 'muutti tilaa',
       ATTACHMENT: 'liitti tiedoston',
     },
+    directClaimNote:
+      'Kuljetussopimus on suoraan yrityksesi ja vastapuolen välinen. Reklamaatio menee suoraan vastapuolelle, ja käsittelette sen keskenänne RAHTIKSESSA – RAHTIS ei osallistu käsittelyyn.',
+    directChannel:
+      'Suora kuljetussopimus: reklamaatio käsitellään suoraan osapuolten välillä tässä näkymässä. Molemmat voivat kirjoittaa ja lisätä liitteitä; reklamaation tekijä merkitsee sen ratkaistuksi, kun olette sopineet. RAHTIS ei osallistu käsittelyyn.',
+    directAdmin:
+      'Suora kuljetussopimus: osapuolet käsittelevät reklamaation keskenään. Sitä ei välitetä sähköpostitse eikä se ole operaattorin jonossa.',
   },
 
   claimKind: {
@@ -3376,6 +3404,7 @@ export const fi = {
     attention: 'Huomiota vaativat',
     attentionHint:
       'Näillä yrityksillä on hyväksyttyjä ajoneuvoja, mutta asiakirjat ovat vanhentumassa tai jo vanhentuneet.',
+    reminderButton: 'Päivitä asiakirja',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3629,6 +3658,10 @@ export const fi = {
     vatNumberHint: 'Tarkistamme sen EU:n VIES-rekisteristä.',
     license: 'Liikennelupa',
     insurance: 'Vakuutus (CMR / vastuu)',
+    vatPayerQuestion: 'Onko yritys arvonlisäverovelvollinen?',
+    vatPayerYes: 'Kyllä',
+    vatPayerNo: 'Ei',
+    vatPayerNoHint: 'ALV-tunnistetta ei tarvita. Tarkistamme yrityksen kaupparekisteristä.',
   },
 
   doc: {
@@ -5217,6 +5250,7 @@ export const fi = {
         'order.cancelled': 'tilaus peruttu',
         'document.added': 'rahtikirja tai kuva lisätty',
         'claim.updated': 'reklamaatio jätetty, viesti, liite tai tila muuttui',
+        'offer.updated': 'kuljetusliike muutti tarjouksensa hintaa (hintapyyntö)',
       },
       create: 'Lisää webhook',
       createdTitle: 'Allekirjoitussalaisuus',
@@ -5687,6 +5721,7 @@ export const fi = {
     dismissRequest: 'Ohita',
     applyFailed: 'Osoitetta ei löytynyt. Muokkaa kohdetta itse.',
     fromDriver: 'Kuljettajan ilmoitus',
+    proposalExpired: 'Vanhentunut',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7370,6 +7405,24 @@ export const fi = {
     'driverEvent.cmr.missing': 'Keikan {ref} rahtikirja puuttuu — skannaa se sovelluksessa.',
     'drivers.smsBody': 'RAHTIS-kuljettajasovellus: {link} — tai kirjaudu sovelluksessa koodilla {code}',
     'drivers.emailSent': 'Kutsu lähetetty osoitteeseen {email}.',
+    'requisites.vatInvalidFor': 'Tarkista ALV-tunniste. Esimerkki: {example}',
+    'requisites.vatHintEntered': 'ALV-tunniste maatunnuksineen, esimerkiksi {example}',
+    'requisites.vatHintOptional': 'Ei pakollinen. Jos yrityksellä on ALV-tunniste, kirjoita se muodossa {example}',
+    'documents.expiringReminderTitle': '{document} vanhenee {date}',
+    'documents.expiringReminderLead':
+      '{document} on voimassa {date} asti. Lataa uusi asiakirja ajoissa – muuten autosi eivät enää saa keikkoja tarjouspöydältä, kun voimassaolo päättyy.',
+    'documents.expiredReminderTitle': '{document} vanheni {date}',
+    'documents.expiredReminderLead':
+      '{document} vanheni {date}. Autosi eivät saa keikkoja tarjouspöydältä, ennen kuin lataat voimassa olevan asiakirjan.',
+    'event.carrier.document_expiring': '{document} vanhenee {date}',
+    'event.carrier.document_expiring.body':
+      'Lataa uusi asiakirja ajoissa – muuten autosi eivät enää saa keikkoja tarjouspöydältä, kun voimassaolo päättyy.',
+    'event.carrier.document_expired': '{document} vanheni {date}',
+    'event.carrier.document_expired.body':
+      'Autosi eivät saa keikkoja tarjouspöydältä, ennen kuin lataat voimassa olevan asiakirjan.',
+    'driverEvent.order.assigned': 'Keikka {ref} autolle {plate} on nyt sinun',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {Edellisen kirjautumisen # lähettämätön merkintä poistettiin tästä puhelimesta} other {Edellisen kirjautumisen # lähettämätöntä merkintää poistettiin tästä puhelimesta}}. Sulje napauttamalla.',
   },
 /*
  * Без `satisfies Dictionary`: тип Dictionary выводится отсюда же, и

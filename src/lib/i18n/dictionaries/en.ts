@@ -278,6 +278,7 @@ export const en = {
     errTerms: "Annual payment becomes available with the new terms of use.",
     errNotSubscriber: "Annual payment is for customers on the monthly subscription.",
     errGeneric: "Something went wrong. Please try again.",
+    errOwnerOnly: 'Only the company’s main user can pay for the year in advance.',
   },
   economics: {
     download: "Download report",
@@ -795,6 +796,9 @@ export const en = {
     vihbMissing: 'No VIHB number in your company settings. Carrying other parties’ waste for payment in the Netherlands requires a VIHB listing (Wm 10.55) – add the number under Account → waste carrier registrations.',
     vihbFormat: 'The VIHB number looks unusual (expected digits followed by the letters V/I/H/B, e.g. 512345VIxx). Check it against the NIWO certificate.',
     pricingOptions: { HOUR: 'Hourly', LOAD: 'Per load', TONNE: 'Per tonne' },
+    foremanRotate: 'Create a new link',
+    foremanRotateConfirm:
+      'The current link stops working immediately. Send the new link to the site manager. Continue?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -839,6 +843,10 @@ export const en = {
     invoiced: 'Invoiced',
     due: 'Due',
     schedules: { MANUAL: 'When I press Send', WEEKLY: 'Every week (Mon)', BIWEEKLY: 'Every other week (Mon)' },
+    resultVatManual:
+      'The invoice can’t be created automatically: the customer is in another EU country and has no VAT number from its own country (or your company’s VAT number is missing). Add the customer’s VAT number to the site or issue the invoice from your own invoicing software.',
+    customerVatHintRc:
+      'Customer’s VAT number, e.g. SE556677889901. A customer in your own country is invoiced with VAT at the standard rate. A customer in another EU country is invoiced under the reverse charge (VAT 0%) if the number is from the customer’s own country.',
   },
   seo: {
     homeTitle: 'TMS and freight exchange: trailer swaps, containers',
@@ -1145,6 +1153,8 @@ export const en = {
     acknowledged: 'Acknowledged',
     failed: 'The change didn’t go through. Refresh the page and try again.',
     notYours: 'Only the shipper who placed the order can change the route.',
+    offersPending:
+      'Offers have been made on this route, so stops can’t be moved, added or removed now. Choose an offer, or put the order back on the board (the offers are withdrawn) and then change the route. Dates, contacts and notes can still be changed.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1153,7 +1163,8 @@ export const en = {
     title: 'Edit order',
     hintDraft: 'Drafts are not visible to carriers. You can change the cargo details, price, your own reference, notes and route stops.',
     hintOpen: 'No carrier has been chosen yet: you can change the cargo details, price, your own reference, notes and route stops. The load board shows the new version at once, and carriers who have already made an offer are notified.',
-    hintOffers: 'Offers have come in: you can change route stops, and the bidders see the change. Cargo details and price stay as they are, so that all offers are for the same job.',
+    hintOffers:
+      'Offers have come in: you can change stop dates, contacts and notes, and the bidders see the change. Cargo details, price and route stay as they are, so that all offers are for the same job.',
     hintAssigned: 'A carrier has been chosen: you can change stops not yet visited. The carrier and the driver see the change at once and acknowledge it. A price change is sent as a proposal for the carrier to accept.',
     detailsOpen: 'Edit cargo, price and notes',
     detailsTitle: 'Cargo, price and notes',
@@ -1163,6 +1174,8 @@ export const en = {
     locked: 'This order can no longer be edited here: a carrier has already been chosen or a capacity request is awaiting an answer. Change the route stops below or propose a new price.',
     invalid: 'Check the fields: numbers above zero, at most 20 loading metres, registration number of 4–15 characters.',
     kind: 'Details changed',
+    hintOffersRoute:
+      'Stops can’t be moved, added or removed while offers are waiting: they were made for this route. If the route changes, put the order back on the board – the offers are withdrawn.',
   },
 
   landing: {
@@ -1733,6 +1746,9 @@ export const en = {
     cleanupHint:
       'Drafts, orders on the board and cancelled orders that were never invoiced. Deletion is final: anything invoiced or documented can’t be removed.',
     cleanupEmpty: 'Nothing to delete',
+    offersPending:
+      'Offers have been made at the current price, so it can’t be changed now. Choose an offer, or put the order back on the board (the offers are withdrawn) and then change the price.',
+    quoteNoReprice: 'This is a quote request: the order’s price is the price of the offer you choose.',
   },
 
   tripDocument: {
@@ -2094,6 +2110,8 @@ export const en = {
     vehicleNotReady: 'This truck can’t take jobs right now: check that it has a driver and that the company documents are valid.',
     noSlotsLeft: 'Slots are full – three trucks have already made offers on this order.',
     alreadyTaken: 'You’ve already made an offer on this order.',
+    offerVehicleUnavailable:
+      'The vehicle in this offer isn’t available for this order right now. Choose another offer.',
   },
 
   desk: {
@@ -2398,6 +2416,8 @@ export const en = {
     reviewNoteRequired: 'Write the reason for the rejection – the company sees it in the message.',
     removed: 'Company deleted',
     inviteNotSent: 'Couldn’t send the invite. Check the email settings and send it again.',
+    inviteEmailTaken:
+      'Invite not sent: this email address already belongs to a user of another company. Ask the applicant for a different address.',
   },
 
   apply: {
@@ -2545,6 +2565,8 @@ export const en = {
     fillToActivate: 'Complete the company details and the company goes live',
     openForm: 'Complete the details',
     open: 'Company details',
+    vatOwnerOnly: 'Only the company’s main user can change the VAT number.',
+    ovtHintOther: 'Your e-invoicing address (for example a Peppol ID), if you have one',
   },
 
   recovery: {
@@ -2577,6 +2599,8 @@ export const en = {
     emailTaken: 'This email address already has an account in the service.',
     ownerOnly: 'Users are added and removed by the company’s main user.',
     tooMany: 'The maximum number of users has been reached. Contact RAHTIS support.',
+    emailOtherCompany: 'This email address already has an account in another company. Use a different address.',
+    alreadyMember: 'This person is already a user in your company.',
   },
 
   transfer: {
@@ -2824,12 +2848,12 @@ export const en = {
   claims: {
     title: 'Claims',
     subtitle:
-      'Damage, shortages, waiting times and deviations, job by job. RAHTIS passes the claim to the other party; compensation is agreed between the shipper and the carrier.',
+      'Damage, shortages, waiting times and deviations, job by job. On direct jobs the claim is handled directly between the parties; on jobs published before 6 November 2026, RAHTIS passes it to the other party.',
     subtitleAdmin: 'All claims. Open and in-review first.',
     directDeal:
       'This is a direct contract between you and the carrier, so you sort out claims directly with each other. You can both see the job’s documents and photos.',
     none: 'No claims',
-    noneHint: 'A claim can be filed from the card of an order published before 6 November 2026. On direct orders, contact the other party directly.',
+    noneHint: 'A claim can be filed from the card of a completed job within 30 days of the job finishing.',
     all: 'All',
     back: 'Claims',
     file: 'File a claim',
@@ -2897,6 +2921,12 @@ export const en = {
       STATUS: 'changed the status',
       ATTACHMENT: 'attached a file',
     },
+    directClaimNote:
+      'The contract of carriage is directly between you and the other party. The claim goes straight to them and you handle it together in RAHTIS – RAHTIS does not take part.',
+    directChannel:
+      'Direct contract: the claim is handled directly between the parties here. Both of you can write and add attachments; the party that filed it marks it settled once you have agreed. RAHTIS does not take part.',
+    directAdmin:
+      'Direct contract: the parties handle this claim between themselves. It isn’t forwarded by email and isn’t in the operator queue.',
   },
 
   claimKind: {
@@ -3261,6 +3291,7 @@ export const en = {
     attention: 'Needs attention',
     attentionHint:
       'These companies have approved vehicles, but their documents are expiring or have expired.',
+    reminderButton: 'Update the document',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3513,6 +3544,10 @@ export const en = {
     vatNumberHint: 'We check it in the EU VIES register.',
     license: 'Operating licence',
     insurance: 'Insurance (CMR / liability)',
+    vatPayerQuestion: 'Is the company registered for VAT?',
+    vatPayerYes: 'Yes',
+    vatPayerNo: 'No',
+    vatPayerNoHint: 'No VAT number is needed. We’ll check the company in the trade register.',
   },
 
   doc: {
@@ -5108,6 +5143,7 @@ export const en = {
         'order.cancelled': 'the order was withdrawn',
         'document.added': 'a CMR note or photo was added',
         'claim.updated': 'a claim was filed, or got a message, file or new status',
+        'offer.updated': 'a carrier changed the price of its offer (quote request)',
       },
       create: 'Add webhook',
       createdTitle: 'Signing secret',
@@ -5563,6 +5599,7 @@ export const en = {
     dismissRequest: 'Dismiss',
     applyFailed: 'Couldn’t find the address. Edit the stop yourself.',
     fromDriver: 'Driver reported',
+    proposalExpired: 'Expired',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7229,5 +7266,23 @@ export const en = {
     'driverEvent.cmr.missing': 'Job {ref} has no CMR note – scan it in the app.',
     'drivers.smsBody': 'RAHTIS driver app: {link} – or sign in to the app with code {code}',
     'drivers.emailSent': 'Invitation sent to {email}.',
+    'requisites.vatInvalidFor': 'Check the VAT number. Example: {example}',
+    'requisites.vatHintEntered': 'Your VAT number with the country code, for example {example}',
+    'requisites.vatHintOptional': 'Optional. If the company has a VAT number, enter it as {example}',
+    'documents.expiringReminderTitle': '{document} expires on {date}',
+    'documents.expiringReminderLead':
+      'Your {document} is valid until {date}. Upload the new document in good time – otherwise your trucks stop getting jobs from the load board when it expires.',
+    'documents.expiredReminderTitle': '{document} expired on {date}',
+    'documents.expiredReminderLead':
+      'Your {document} expired on {date}. Your trucks won’t get jobs from the load board until you upload a valid document.',
+    'event.carrier.document_expiring': '{document} expires on {date}',
+    'event.carrier.document_expiring.body':
+      'Upload the new document in good time – otherwise your trucks stop getting jobs from the load board when it expires.',
+    'event.carrier.document_expired': '{document} expired on {date}',
+    'event.carrier.document_expired.body':
+      'Your trucks won’t get jobs from the load board until you upload a valid document.',
+    'driverEvent.order.assigned': 'Job {ref} for {plate} is now yours',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# unsent entry from the previous sign-in was removed from this phone} other {# unsent entries from the previous sign-in were removed from this phone}}. Tap to close.',
   },
 } as const satisfies Dictionary;

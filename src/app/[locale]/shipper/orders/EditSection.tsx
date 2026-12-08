@@ -69,6 +69,8 @@ export function EditSection({
         {e.title}
       </h4>
       <p className="mt-1 text-[13px] text-ink-muted">{hint}</p>
+      {/* Под откликами маршрут не переносится (прогон 08.12.2026, O2): сказано до попытки. */}
+      {stage === 'offers' && <p className="mt-1 text-[13px] text-ink-muted">{e.hintOffersRoute}</p>}
 
       {stage === 'details' && (
         <div className="mt-3">

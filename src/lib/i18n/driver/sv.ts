@@ -855,5 +855,8 @@ export const sv = {
       '{count, plural, one {En notering godkändes inte} other {# noteringar godkändes inte}} – kontrollera uppdraget. Tryck för att stänga.',
     'driverApp.pendingSignOut':
       '{count, plural, one {# notering har inte skickats ännu} other {# noteringar har inte skickats ännu}}. Loggar du ut nu försvinner de.',
+    'driverEvent.order.assigned': 'Körning {ref} till {plate} är nu din',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# osänd notering från föregående inloggning togs bort från telefonen} other {# osända noteringar från föregående inloggning togs bort från telefonen}}. Tryck för att stänga.',
   },
 } satisfies DriverPack;

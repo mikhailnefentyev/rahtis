@@ -123,7 +123,7 @@ export async function saveDriverAction(_previous: FormState, formData: FormData)
     : await supabase.from('drivers').insert({ ...values, company_id: viewer.company!.id });
 
   if (error) {
-    /* 23505 — номер уже у действующего водителя, где бы тот ни работал. */
+    /* 23505 — номер уже у действующего водителя этой компании (с 08.12.2026 номер уникален в компании, а не на платформе). */
     return { error: error.code === '23505' ? t.drivers.phoneTaken : t.error.generic, done: false };
   }
 

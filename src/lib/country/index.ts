@@ -61,6 +61,11 @@ export type CountryPack = {
    * Нет — проверяется только общий вид, остальное скажет VIES.
    */
   vatIsValid?: (vat: string) => boolean;
+  /**
+   * Компания сама отвечает, плательщик ли она НДС (Румыния: не всякая
+   * фирма зарегистрирована). Неплательщику номер не выводится и не требуется.
+   */
+  vatPayerChoice?: boolean;
   registry: RegistryKind;
   /** Ссылка на карточку компании в реестре страны для оператора. */
   registryUrl: ((normalized: string) => string) | null;
@@ -549,6 +554,8 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
     },
     /* Норвегия не в ЕС: в VIES её нет — сверка по открытому Enhetsregisteret. */
     vatFromBusinessId: null,
+    /* MVA-nummer: NO + organisasjonsnummer (9 цифр, контрольная) + MVA. Необязателен (вне ЕС, решение владельца 08.12.2026). */
+    vatIsValid: (vat) => /^NO\d{9}MVA$/.test(vat) && validNoOrgnr(vat.slice(2, 11)),
     registry: 'BRREG',
     registryUrl: (id) => `https://virksomhet.brreg.no/oppslag/enheter/${encodeURIComponent(id)}`,
     phonePrefix: '+47',
@@ -718,8 +725,13 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
       isValid: validRoCui,
       normalize: (raw) => digits(raw.replace(/^\s*RO/i, '')),
     },
-    /* Не всякая румынская фирма — плательщик НДС; если нет, VIES ответит «не найден», и оператор проверит в ONRC сам. */
+    /*
+     * Не всякая румынская фирма — плательщик НДС: заявка и реквизиты
+     * спрашивают «плательщик НДС?» (vatPayerChoice, 08.12.2026). Неплательщику
+     * номер RO+CUI не строится, и оператор проверяет его в ONRC сам.
+     */
     vatFromBusinessId: (id) => `RO${id}`,
+    vatPayerChoice: true,
     registry: 'VIES',
     registryUrl: null,
     phonePrefix: '+40',
@@ -914,6 +926,8 @@ export const COUNTRY_PACKS: Record<CountryCode, CountryPack> = {
       },
     },
     vatFromBusinessId: null,
+    /* ДДВ-номер: MK + ЕДБ (13 цифр). Необязателен (вне ЕС, решение владельца 08.12.2026). */
+    vatIsValid: (vat) => /^MK\d{13}$/.test(vat),
     registry: 'MANUAL',
     registryUrl: null,
     phonePrefix: '+389',
@@ -1478,4 +1492,54 @@ export function vatNumberFor(country: string, businessId: string, entered: strin
   /* Греция в VIES — EL (её номер выводится из ΑΦΜ, но и введённый — с EL); прочие — по коду страны. */
   const prefix = pack.code === 'GR' ? 'EL' : pack.code;
   return v.startsWith(prefix) ? v : `${prefix}${v}`;
+}
+
+/**
+ * Введённый в реквизитах номер НДС в виде для хранения: без пробелов, точек
+ * и дефисов, заглавными; одни цифры — с кодом страны (GR — EL). Норвежский
+ * «923609016» или «NO923609016» — с хвостом MVA, как его пишут в Норвегии.
+ */
+export function normalizeVatNumber(country: string, raw: string | null | undefined): string | null {
+  const pack = countryPack(country);
+  let v = (raw ?? '').replace(/[\s.-]/g, '').toUpperCase();
+  if (!v) return null;
+  const prefix = pack.code === 'GR' ? 'EL' : pack.code;
+  if (/^\d/.test(v)) v = `${prefix}${v}`;
+  if (pack.code === 'NO' && /^NO\d{9}$/.test(v)) v = `${v}MVA`;
+  return v;
+}
+
+/** Пример номера НДС страны — для подсказки в поле и в тексте ошибки. */
+export function vatExample(country: string): string {
+  const pack = countryPack(country);
+  const fixed: Partial<Record<CountryCode, string>> = {
+    NO: 'NO923609016MVA',
+    MK: 'MK4030995123456',
+    NL: 'NL123456789B01',
+    LU: 'LU15550623',
+    CZ: 'CZ45274649',
+    IE: 'IE6388047V',
+    MT: 'MT12826209',
+    SK: 'SK2020273893',
+  };
+  const own = fixed[pack.code];
+  if (own) return own;
+  if (pack.vatFromBusinessId) return pack.vatFromBusinessId(pack.businessId.normalize(pack.businessId.example));
+  return `${pack.code === 'GR' ? 'EL' : pack.code}123456789`;
+}
+
+/** Спрашивать ли «плательщик НДС?» (Румыния). */
+export function asksVatPayer(country: string): boolean {
+  return countryPack(country).vatPayerChoice === true;
+}
+
+/**
+ * Обязателен ли номер НДС для активации. Вне ЕС (NO, MK) — нет (решение
+ * владельца 08.12.2026); в ЕС — да, кроме неплательщика НДС там, где это
+ * спрашивается. То же правило в базе: app.vat_number_required
+ * (20261217100000_audit_onboarding) — список стран вне ЕС там записан
+ * явно, тест country.test.mjs сверяет его с пакетами.
+ */
+export function vatRequired(country: string, vatPayer: boolean | null | undefined): boolean {
+  return countryPack(country).eu && vatPayer !== false;
 }

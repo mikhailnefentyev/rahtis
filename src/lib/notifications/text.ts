@@ -47,6 +47,9 @@ const LABELS: Record<string, (p: Values, t: I18n['t']) => Values> = {
   'maintenance.defect_unsafe': (p, t) => ({ area: label(t.maintenance.defects.areas, p.area) ?? p.area }),
   'company.document_approved': (p, t) => ({ document: documentLabel(p, t) }),
   'company.document_rejected': (p, t) => ({ document: documentLabel(p, t) }),
+  /* Конец лицензии и страховки перевозчика (fleet/reminders.ts, 08.12.2026). */
+  'carrier.document_expiring': (p, t) => ({ document: label(t.documents, p.document) ?? p.document }),
+  'carrier.document_expired': (p, t) => ({ document: label(t.documents, p.document) ?? p.document }),
   /* Новая техника в рассрочку (23.11.2026): класс машины — словом читающего. Цена — в MONEY ниже. */
   'installment.new_listing': (p, t) => ({ class: label(t.vehicleClass, p.vehicleClass) ?? p.vehicleClass }),
 };

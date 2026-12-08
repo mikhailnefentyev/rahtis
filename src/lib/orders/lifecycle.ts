@@ -59,6 +59,10 @@ async function explain(
   if (code === '55012') return t.lifecycle.started;
   /* 55013 — abandon_order: отказ от рейса без причины. */
   if (code === '55013') return t.lifecycle.reasonNeeded;
+  /* 55041 — reprice_order: отклики поданы на прежнюю цену (прогон 08.12.2026, O2). */
+  if (code === '55041') return t.lifecycle.offersPending;
+  /* 55042 — reprice_order: запрос цены до выбора — цена заказа = цена выбранного предложения (O9). */
+  if (code === '55042') return t.lifecycle.quoteNoReprice;
   /*
    * Текст ошибки базы — по-русски, для разработчика: на экран финскому
    * пользователю он не идёт (прогон 26.09.2026). Причина остаётся в журнале.

@@ -274,6 +274,7 @@ export const ro = {
     errTerms: "Taxa anuală devine disponibilă odată cu noile condiții de utilizare.",
     errNotSubscriber: "Taxa anuală se aplică planului lunar.",
     errGeneric: "A apărut o eroare. Încercați din nou.",
+    errOwnerOnly: 'Doar utilizatorul principal al firmei poate plăti un an în avans.',
   },
   economics: {
     download: "Descărcați raportul",
@@ -791,6 +792,9 @@ export const ro = {
     vihbMissing: 'În setările firmei lipsește numărul VIHB. Transportul deșeurilor altora contra cost în Țările de Jos necesită înscrierea pe lista VIHB (Wm 10.55) – adăugați numărul la Cont → Înregistrări ca transportator de deșeuri.',
     vihbFormat: 'Numărul VIHB pare neobișnuit (se așteaptă cifre urmate de literele V/I/H/B, de ex. 512345VIxx). Verificați-l pe certificatul NIWO.',
     pricingOptions: { HOUR: 'Pe oră', LOAD: 'Pe încărcătură', TONNE: 'Pe tonă' },
+    foremanRotate: 'Creați un link nou',
+    foremanRotateConfirm:
+      'Linkul actual nu va mai funcționa imediat. Trimiteți linkul nou șefului de șantier. Continuați?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -835,6 +839,10 @@ export const ro = {
     invoiced: 'Facturat',
     due: 'Scadență',
     schedules: { MANUAL: 'Când apăs „Trimiteți”', WEEKLY: 'Săptămânal (luni)', BIWEEKLY: 'O dată la două săptămâni (luni)' },
+    resultVatManual:
+      'Factura nu poate fi emisă automat: clientul este în altă țară UE și nu are cod de TVA din propria țară (sau lipsește codul de TVA al firmei dumneavoastră). Adăugați la șantier codul de TVA al clientului sau emiteți factura din propriul program de facturare.',
+    customerVatHintRc:
+      'Codul de TVA al clientului, de ex. SE556677889901. Clienților din țara dumneavoastră li se facturează TVA la cota standard. Clienților din altă țară UE li se facturează cu taxare inversă (TVA 0%) dacă codul este din țara clientului.',
   },
   seo: {
     homeTitle: 'TMS și bursă de transport: semiremorci, containere',
@@ -1141,6 +1149,8 @@ export const ro = {
     acknowledged: 'Luat la cunoștință',
     failed: 'Modificarea nu a reușit. Reîmprospătați pagina și încercați din nou.',
     notYours: 'Doar expeditorul care a plasat comanda poate modifica traseul.',
+    offersPending:
+      'Ofertele au fost făcute pentru acest traseu, așa că acum punctele nu pot fi mutate, adăugate sau șterse. Alegeți o ofertă sau repuneți comanda pe bursă (ofertele se retrag) și apoi modificați traseul. Datele, contactele și observațiile pot fi modificate în continuare.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1149,7 +1159,8 @@ export const ro = {
     title: 'Modificați transportul',
     hintDraft: 'Ciorna nu este vizibilă pentru transportatori. Puteți modifica datele încărcăturii, prețul, referința proprie, observațiile și punctele traseului.',
     hintOpen: 'Încă nu a fost ales niciun transportator: puteți modifica datele încărcăturii, prețul, referința proprie, observațiile și punctele traseului. Bursa afișează imediat noua versiune, iar transportatorii care au făcut deja o ofertă primesc o notificare.',
-    hintOffers: 'Au sosit oferte: punctele traseului se pot modifica, iar ofertanții văd schimbarea. Datele încărcăturii și prețul rămân neschimbate, pentru ca toate ofertele să privească același transport.',
+    hintOffers:
+      'Au sosit oferte: datele, contactele și observațiile punctelor se pot modifica, iar ofertanții văd schimbarea. Datele încărcăturii, prețul și traseul rămân neschimbate, pentru ca toate ofertele să privească același transport.',
     hintAssigned: 'Transportatorul a fost ales: puteți modifica punctele încă neparcurse. Transportatorul și șoferul văd schimbarea imediat și o confirmă. O modificare de preț se trimite ca propunere, pe care transportatorul o acceptă.',
     detailsOpen: 'Modificați încărcătura, prețul și observațiile',
     detailsTitle: 'Încărcătură, preț și observații',
@@ -1159,6 +1170,8 @@ export const ro = {
     locked: 'Acest transport nu mai poate fi modificat aici: transportatorul a fost deja ales sau o cerere de spațiu liber așteaptă răspuns. Modificați punctele traseului mai jos sau propuneți un preț nou.',
     invalid: 'Verificați câmpurile: numere mai mari decât zero, cel mult 20 de metri de încărcare, număr de înmatriculare de 4–15 caractere.',
     kind: 'Date modificate',
+    hintOffersRoute:
+      'Cât timp există oferte în așteptare, punctele nu pot fi mutate, adăugate sau șterse: ofertele au fost făcute pentru acest traseu. Dacă traseul se schimbă, repuneți comanda pe bursă – ofertele se retrag.',
   },
   landing: {
     menuService: 'Serviciul',
@@ -1728,6 +1741,9 @@ export const ro = {
     cleanupHint:
       'Ciorne, comenzi de pe bursă și comenzi anulate care nu au fost niciodată facturate. Ștergerea este definitivă: nimic din ce a fost facturat sau documentat nu poate fi eliminat.',
     cleanupEmpty: 'Nimic de șters',
+    offersPending:
+      'Ofertele au fost făcute la prețul actual, așa că acesta nu poate fi modificat acum. Alegeți o ofertă sau repuneți comanda pe bursă (ofertele se retrag) și apoi modificați prețul.',
+    quoteNoReprice: 'Aceasta este o cerere de preț: prețul comenzii este prețul ofertei pe care o alegeți.',
   },
 
   tripDocument: {
@@ -2088,6 +2104,8 @@ export const ro = {
     vehicleNotReady: 'Acest camion nu poate prelua comenzi momentan: verificați dacă are șofer și dacă documentele firmei sunt valabile.',
     noSlotsLeft: 'Locurile sunt ocupate — trei camioane au trimis deja oferte pentru această comandă.',
     alreadyTaken: 'Ați trimis deja o ofertă pentru această comandă.',
+    offerVehicleUnavailable:
+      'Vehiculul din această ofertă nu este disponibil acum pentru această comandă. Alegeți altă ofertă.',
   },
 
   desk: {
@@ -2392,6 +2410,8 @@ export const ro = {
     reviewNoteRequired: 'Scrieți motivul respingerii – firma îl va vedea în mesaj.',
     removed: 'Firma a fost ștearsă',
     inviteNotSent: 'Invitația nu a putut fi trimisă. Verificați setările de e-mail și trimiteți-o din nou.',
+    inviteEmailTaken:
+      'Invitația nu a fost trimisă: această adresă de e-mail aparține deja unui utilizator al altei firme. Cereți solicitantului o altă adresă.',
   },
 
   apply: {
@@ -2539,6 +2559,8 @@ export const ro = {
     fillToActivate: 'Completați datele firmei, iar firma devine activă',
     openForm: 'Completați datele',
     open: 'Datele firmei',
+    vatOwnerOnly: 'Codul de TVA poate fi modificat doar de utilizatorul principal al firmei.',
+    ovtHintOther: 'Adresa de facturare electronică a firmei (de exemplu un ID Peppol), dacă aveți una',
   },
 
   recovery: {
@@ -2571,6 +2593,8 @@ export const ro = {
     emailTaken: 'Această adresă de e-mail are deja un cont în serviciu.',
     ownerOnly: 'Utilizatorii sunt adăugați și eliminați de utilizatorul principal al firmei.',
     tooMany: 'S-a atins numărul maxim de utilizatori. Contactați asistența RAHTIS.',
+    emailOtherCompany: 'Această adresă de e-mail are deja un cont la altă firmă. Folosiți o altă adresă.',
+    alreadyMember: 'Această persoană este deja utilizator al firmei dumneavoastră.',
   },
 
   transfer: {
@@ -2818,12 +2842,13 @@ export const ro = {
   claims: {
     title: 'Reclamații',
     subtitle:
-      'Daune, lipsuri, timpi de așteptare și abateri, pe fiecare comandă. RAHTIS transmite reclamația celeilalte părți; despăgubirea se convine între expeditor și transportator.',
+      'Daune, lipsuri, timpi de așteptare și abateri, pe fiecare comandă. La comenzile directe, reclamația se soluționează direct între părți; la comenzile publicate înainte de 6 noiembrie 2026, RAHTIS o transmite celeilalte părți.',
     subtitleAdmin: 'Toate reclamațiile. Cele deschise și în analiză primele.',
     directDeal:
       'Acesta este un contract direct între dumneavoastră și transportator, așa că rezolvați reclamațiile direct unul cu celălalt. Amândoi puteți vedea documentele și fotografiile comenzii.',
     none: 'Nicio reclamație',
-    noneHint: 'O reclamație poate fi depusă din fișa unei comenzi publicate înainte de 6 noiembrie 2026. Pentru comenzile directe, contactați direct cealaltă parte.',
+    noneHint:
+      'O reclamație poate fi depusă din fișa unei comenzi finalizate, în termen de 30 de zile de la încheierea acesteia.',
     all: 'Toate',
     back: 'Reclamații',
     file: 'Depuneți o reclamație',
@@ -2891,6 +2916,12 @@ export const ro = {
       STATUS: 'a schimbat starea',
       ATTACHMENT: 'a atașat un fișier',
     },
+    directClaimNote:
+      'Contractul de transport este încheiat direct între dumneavoastră și cealaltă parte. Reclamația ajunge direct la aceasta și o soluționați împreună în RAHTIS – RAHTIS nu participă.',
+    directChannel:
+      'Contract direct: reclamația se soluționează aici direct între părți. Amândoi puteți scrie și adăuga atașamente; partea care a depus-o o marchează ca soluționată după ce v-ați înțeles. RAHTIS nu participă.',
+    directAdmin:
+      'Contract direct: părțile soluționează această reclamație între ele. Nu este transmisă prin e-mail și nu apare în coada operatorului.',
   },
 
   claimKind: {
@@ -3254,6 +3285,7 @@ export const ro = {
     attention: 'Necesită atenție',
     attentionHint:
       'Aceste firme au vehicule aprobate, dar documentele lor expiră în curând sau au expirat.',
+    reminderButton: 'Actualizați documentul',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3506,6 +3538,10 @@ export const ro = {
     vatNumberHint: 'Îl verificăm în registrul VIES al UE.',
     license: 'Licență de transport',
     insurance: 'Asigurare (CMR / răspundere civilă)',
+    vatPayerQuestion: 'Firma este înregistrată în scopuri de TVA?',
+    vatPayerYes: 'Da',
+    vatPayerNo: 'Nu',
+    vatPayerNoHint: 'Nu este nevoie de cod de TVA. Verificăm firma în registrul comerțului.',
   },
 
   doc: {
@@ -5101,6 +5137,7 @@ export const ro = {
         'order.cancelled': 'comanda a fost retrasă',
         'document.added': 'a fost adăugată o scrisoare de trăsură CMR sau o fotografie',
         'claim.updated': 'a fost depusă o reclamație sau aceasta a primit un mesaj, un fișier ori o stare nouă',
+        'offer.updated': 'un transportator a modificat prețul ofertei sale (cerere de preț)',
       },
       create: 'Adăugați webhook',
       createdTitle: 'Secret de semnare',
@@ -5555,6 +5592,7 @@ export const ro = {
     dismissRequest: 'Respingeți',
     applyFailed: 'Adresa nu a fost găsită. Editați personal punctul de oprire.',
     fromDriver: 'Semnalat de șofer',
+    proposalExpired: 'Expirată',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7221,5 +7259,23 @@ export const ro = {
     'driverEvent.cmr.missing': 'Comanda {ref} nu are CMR — scanați-l în aplicație.',
     'drivers.smsBody': 'Aplicația RAHTIS pentru șoferi: {link} — sau conectați-vă în aplicație cu codul {code}',
     'drivers.emailSent': 'Invitație trimisă la {email}.',
+    'requisites.vatInvalidFor': 'Verificați codul de TVA. Exemplu: {example}',
+    'requisites.vatHintEntered': 'Codul de TVA cu prefixul țării, de exemplu {example}',
+    'requisites.vatHintOptional': 'Opțional. Dacă firma are cod de TVA, introduceți-l în formatul {example}',
+    'documents.expiringReminderTitle': '{document}: valabilitatea expiră pe {date}',
+    'documents.expiringReminderLead':
+      'Documentul „{document}” este valabil până la {date}. Încărcați din timp documentul nou – altfel, după expirare, vehiculele dumneavoastră nu vor mai primi comenzi de pe bursă.',
+    'documents.expiredReminderTitle': '{document}: valabilitatea a expirat pe {date}',
+    'documents.expiredReminderLead':
+      'Documentul „{document}” a expirat pe {date}. Vehiculele dumneavoastră nu vor primi comenzi de pe bursă până nu încărcați un document valabil.',
+    'event.carrier.document_expiring': '{document}: valabilitatea expiră pe {date}',
+    'event.carrier.document_expiring.body':
+      'Încărcați din timp documentul nou – altfel, după expirare, vehiculele dumneavoastră nu vor mai primi comenzi de pe bursă.',
+    'event.carrier.document_expired': '{document}: valabilitatea a expirat pe {date}',
+    'event.carrier.document_expired.body':
+      'Vehiculele dumneavoastră nu vor primi comenzi de pe bursă până nu încărcați un document valabil.',
+    'driverEvent.order.assigned': 'Comanda {ref} pentru {plate} este acum a dumneavoastră',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# înregistrare netrimisă de la autentificarea anterioară a fost ștearsă de pe acest telefon} few {# înregistrări netrimise de la autentificarea anterioară au fost șterse de pe acest telefon} other {# de înregistrări netrimise de la autentificarea anterioară au fost șterse de pe acest telefon}}. Atingeți pentru a închide.',
   },
 } as const satisfies Dictionary;

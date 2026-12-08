@@ -30,6 +30,8 @@ import { DOCS_GATE_API_MESSAGE, isDocsGateError } from '@/lib/forwarders/docsGat
 
 type Action =
   | 'choose_offer'
+  | 'choose_quote'
+  | 'apply_route_distance'
   | 'cancel_order'
   | 'direct_assign_order'
   | 'amend_stop'
@@ -73,6 +75,24 @@ async function explain(action: Action, error: { code?: string; message?: string;
     return new ApiError(c, m);
   }
   if (code === '55009') return new ApiError('forbidden', 'The current terms must be accepted in the RAHTIS cabinet first.');
+  /* Прогон 08.12.2026: O2 — под поданными откликами цена и маршрут не меняются; O9 — запрос цены до выбора. */
+  if (code === '55041') {
+    return new ApiError(
+      'conflict',
+      'Offers have been made on the current route and price, so they cannot be changed now. Choose an offer, or return the order to the desk with POST /orders/{ref}/unassign (the offers are withdrawn) and then change it.',
+    );
+  }
+  if (code === '55042') {
+    return new ApiError('conflict', 'This order is a quote request: its rate is the price of the offer you choose.');
+  }
+  /* choose_quote: перевозчик поменял цену после того, как интеграция её прочитала. */
+  if ((action === 'choose_quote' || action === 'choose_offer') && code === '55000' && msg.includes('Цена предложения изменилась')) {
+    return new ApiError('conflict', 'The offer price has changed. Fetch GET /orders/{ref}/offers and choose again with the new price.');
+  }
+  /* choose_offer: машина отклика недопущена или вне работы в дни заказа. */
+  if ((action === 'choose_quote' || action === 'choose_offer') && ((code === '55000' && msg.includes('Машина отклика')) || code === '55003')) {
+    return new ApiError('conflict', 'The vehicle of this offer is not available for the order right now. Choose another offer.');
+  }
   if (code === 'P0002') return new ApiError('not_found', 'Not found.');
   if (code === '22P02') return new ApiError('bad_request', 'An identifier or value has the wrong format.');
 
@@ -113,14 +133,33 @@ async function stopIdOf(orderId: string, sequence: string): Promise<string> {
 
 /* ── Отклики и назначение ────────────────────────────────────────── */
 
-export async function chooseOffer(ctx: ApiContext, ref: string, offerId: string) {
+/**
+ * Выбор отклика — как в кабинете, через choose_quote (прогон 08.12.2026,
+ * O4): строка заказа блокируется, и у запроса цены сверяется цена,
+ * которую интеграция видела (тело { "price": { "amount": 900 } } — итог в
+ * валюте заказа без НДС). Не совпала — 409, ничего не выбрано. У FIXED и
+ * PER_KM цены в отклике нет, поле не нужно и не читается.
+ */
+export async function chooseOffer(ctx: ApiContext, ref: string, offerId: string, body?: unknown) {
   const order = await findOrder(ctx, ref);
   const admin = createAdminClient();
   const { data, error } = await admin.rpc('api_order_offers', { p_key_id: ctx.keyId, p_order_ids: [order.id] });
   if (error) throw error;
   if (!(data ?? []).some((o) => o.offer_id === offerId)) throw new ApiError('not_found', 'Offer not found for this order.');
 
-  await act(ctx, 'choose_offer', { offer_id: offerId });
+  let priceCents: number | null = null;
+  if (order.pricing_mode === 'QUOTE') {
+    const raw = isObj(body) && isObj(body.price) ? body.price.amount : undefined;
+    const amount = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : Number.NaN;
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new ApiError('bad_request', 'price.amount is required for a quote request.', [
+        { field: 'price.amount', issue: 'the offer price you saw, in the order currency, VAT excluded' },
+      ]);
+    }
+    priceCents = Math.round(amount * 100);
+  }
+
+  await act(ctx, 'choose_quote', { offer_id: offerId, price_cents: priceCents === null ? '' : priceCents });
   return getOrder(ctx, order.ref);
 }
 
@@ -280,7 +319,13 @@ async function refreshRoute(ctx: ApiContext, orderId: string) {
      * Километры от ключа пользователя база не принимает (цена за км,
      * 6.11.2026): права проверены вызовом выше, пробег пишет служебный ключ.
      */
-    await admin.rpc('store_route', { p_order_id: orderId, p_route: stored });
+    const { error: storeError } = await admin.rpc('store_route', { p_order_id: orderId, p_route: stored });
+    /*
+     * Цена за км — как после правки в кабинете (amend.ts, refreshRoute):
+     * apply_route_distance от имени ключа (прогон 08.12.2026, O5). Без
+     * этого пробег и сумма PER_KM-заказа оставались прежними.
+     */
+    if (!storeError) await act(ctx, 'apply_route_distance', { order_id: orderId });
   } catch (cause) {
     /* Маршрут не посчитался — правка остаётся, как в кабинете; пробег поправит пересчёт. */
     if (cause instanceof ApiError) throw cause;
@@ -339,10 +384,13 @@ export async function reprice(ctx: ApiContext, ref: string, body: unknown) {
   if (!isObj(body)) throw new ApiError('bad_request', 'Request body must be a JSON object.');
   const order = await findOrder(ctx, ref);
 
+  /* Сумма — в валюте заказа (orders.currency, она не меняется), не обязательно в евро (прогон 08.12.2026, O10). */
   const raw = isObj(body.rate) ? body.rate.amount : undefined;
-  const euros = typeof raw === 'number' ? raw : Number.NaN;
-  if (!Number.isFinite(euros) || euros <= 0) {
-    throw new ApiError('bad_request', 'rate.amount is required.', [{ field: 'rate.amount', issue: 'positive number of euros, VAT excluded' }]);
+  const amount = typeof raw === 'number' ? raw : Number.NaN;
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new ApiError('bad_request', 'rate.amount is required.', [
+      { field: 'rate.amount', issue: `positive number in the order currency (${order.currency || 'EUR'}), VAT excluded` },
+    ]);
   }
 
   let km = body.distance_km;
@@ -355,7 +403,7 @@ export async function reprice(ctx: ApiContext, ref: string, body: unknown) {
     throw new ApiError('bad_request', 'distance_km must be a positive integer.', [{ field: 'distance_km', issue: 'positive integer (km)' }]);
   }
 
-  await act(ctx, 'reprice_order', { order_id: order.id, distance_km: km, rate_cents: Math.round(euros * 100) });
+  await act(ctx, 'reprice_order', { order_id: order.id, distance_km: km, rate_cents: Math.round(amount * 100) });
   return getOrder(ctx, order.ref);
 }
 

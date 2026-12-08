@@ -48,6 +48,46 @@ export function AssistantScreen({ initial }: { initial: AssistantState }) {
   const recognition = useRef<Recognition | null>(null);
   const seq = useRef(0);
   const bottom = useRef<HTMLDivElement | null>(null);
+  /* Спросил голосом, а ответ пришёл позже опросом — прочитать его вслух. */
+  const voiceWaiting = useRef(false);
+  const speakRef = useRef<(message: AssistantMessage) => void>(() => {});
+
+  /*
+   * Ответ ещё в пути (pending): опрашиваем тред, пока он не придёт. Новый
+   * вопрос до ответа не отправляется (аудит 08.12.2026, D4). База держит
+   * «ждёт ответа» две минуты — дольше опрос не идёт.
+   */
+  useEffect(() => {
+    if (!state.pending || busy) return;
+    let stopped = false;
+    const started = Date.now();
+    const id = setInterval(async () => {
+      if (stopped) return;
+      if (Date.now() - started > 130_000) {
+        clearInterval(id);
+        setState((s) => ({ ...s, pending: false }));
+        return;
+      }
+      try {
+        const response = await fetch('/api/driver-assistant', { cache: 'no-store' });
+        if (!response.ok || stopped) return;
+        const data = (await response.json().catch(() => null)) as AssistantState | null;
+        if (!data?.messages || stopped) return;
+        setState(data);
+        if (!data.pending) {
+          const last = data.messages[data.messages.length - 1];
+          if (voiceWaiting.current && last?.sender === 'AGENT') speakRef.current(last);
+          voiceWaiting.current = false;
+        }
+      } catch {
+        /* Нет связи — следующая попытка через несколько секунд. */
+      }
+    }, 4000);
+    return () => {
+      stopped = true;
+      clearInterval(id);
+    };
+  }, [state.pending, busy]);
 
   /* Ушёл с экрана — чтение вслух замолкает. */
   useEffect(() => () => {
@@ -73,10 +113,13 @@ export function AssistantScreen({ initial }: { initial: AssistantState }) {
     setSpeaking(message.id);
     synth.speak(utterance);
   }
+  useEffect(() => {
+    speakRef.current = speak;
+  });
 
   async function ask(question: string, byVoice: boolean) {
     const q = question.trim();
-    if (!q || busy) return;
+    if (!q || busy || state.pending) return;
     setError(null);
     setBusy(true);
     setText('');
@@ -95,11 +138,23 @@ export function AssistantScreen({ initial }: { initial: AssistantState }) {
         setError(a.limit);
         return;
       }
+      /*
+       * Прежний вопрос ещё ждёт ответа (аудит 08.12.2026, D4): второй вопрос
+       * перебил бы пропуск первого, и ответ на первый потерялся бы. База
+       * вопрос не записала — возвращаем текст в поле, ждём ответа опросом.
+       */
+      if (response.status === 409 && data?.error === 'pending') {
+        setState((s) => ({ ...s, pending: true, messages: s.messages.filter((m) => m.id !== optimistic.id) }));
+        setText(q);
+        return;
+      }
       if (!response.ok || !data?.messages) throw new Error('failed');
       setState(data);
       const last = data.messages[data.messages.length - 1];
       if (byVoice && last?.sender === 'AGENT') speak(last);
-      if (last?.sender !== 'AGENT') setError(a.failed);
+      else if (byVoice && data.pending) voiceWaiting.current = true;
+      /* Ответ ещё в пути — «думает» остаётся, опрос ниже его дождётся. */
+      if (last?.sender !== 'AGENT' && !data.pending) setError(a.failed);
     } catch {
       setState((s) => ({ ...s, messages: s.messages.filter((m) => m.id !== optimistic.id) }));
       setText(q);
@@ -145,7 +200,8 @@ export function AssistantScreen({ initial }: { initial: AssistantState }) {
     }
   }
 
-  const disabled = busy || !online || state.left <= 0;
+  /* Пока ждём ответа на прежний вопрос, новый не уходит (D4). */
+  const disabled = busy || state.pending || !online || state.left <= 0;
   const empty = state.messages.length === 0;
 
   return (
@@ -226,7 +282,7 @@ export function AssistantScreen({ initial }: { initial: AssistantState }) {
           <button
             type="button"
             onClick={listen}
-            disabled={busy || !online || state.left <= 0}
+            disabled={disabled}
             aria-label={listening ? a.listening : a.mic}
             className={cn(
               'flex size-12 shrink-0 items-center justify-center rounded-full border border-line disabled:opacity-50',

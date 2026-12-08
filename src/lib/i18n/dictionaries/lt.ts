@@ -262,6 +262,7 @@ export const lt = {
     errTerms: "Metinis mokestis bus įjungtas su naujomis naudojimo sąlygomis.",
     errNotSubscriber: "Metinis mokestis taikomas mėnesinei prenumeratai.",
     errGeneric: "Kažkas nepavyko. Bandykite dar kartą.",
+    errOwnerOnly: 'Sumokėti metams iš anksto gali tik įmonės pagrindinis naudotojas.',
   },
   economics: {
     download: "Atsisiųsti ataskaitą",
@@ -779,6 +780,8 @@ export const lt = {
     vihbMissing: 'Įmonės nustatymuose nėra VIHB numerio. Norint Nyderlanduose už atlygį vežti kitų atliekas, reikia įrašo VIHB sąraše (Wm 10.55) – įrašykite numerį skiltyje Paskyra → atliekų vežėjo registracijos.',
     vihbFormat: 'VIHB numeris atrodo neįprastas (laukiama skaitmenų ir po jų raidžių V/I/H/B, pvz., 512345VIxx). Patikrinkite pagal NIWO pažymėjimą.',
     pricingOptions: { HOUR: 'Už valandą', LOAD: 'Už krovinį', TONNE: 'Už toną' },
+    foremanRotate: 'Sukurti naują nuorodą',
+    foremanRotateConfirm: 'Dabartinė nuoroda iškart nustos veikti. Nusiųskite naują nuorodą darbų vadovui. Tęsti?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -823,6 +826,10 @@ export const lt = {
     invoiced: 'Sąskaita išrašyta',
     due: 'Apmokėti iki',
     schedules: { MANUAL: 'Kai paspaudžiu „Siųsti“', WEEKLY: 'Kas savaitę (pirm.)', BIWEEKLY: 'Kas antrą savaitę (pirm.)' },
+    resultVatManual:
+      'Sąskaitos negalima sudaryti automatiškai: klientas yra kitoje ES šalyje ir neturi savo šalies PVM kodo (arba trūksta jūsų įmonės PVM kodo). Objekte įrašykite kliento PVM kodą arba išrašykite sąskaitą savo sąskaitų programoje.',
+    customerVatHintRc:
+      'Kliento PVM kodas, pvz., SE556677889901. Klientui jūsų šalyje sąskaita išrašoma taikant standartinį PVM tarifą. Klientui kitoje ES šalyje sąskaita išrašoma taikant atvirkštinį apmokestinimą (PVM 0 %), jei kodas yra kliento šalies.',
   },
   seo: {
     homeTitle: 'TMS ir krovinių birža: priekabų keitimas, konteineriai',
@@ -1128,6 +1135,8 @@ export const lt = {
     acknowledged: 'Susipažinta',
     failed: 'Pakeisti nepavyko. Atnaujinkite puslapį ir bandykite dar kartą.',
     notYours: 'Maršrutą keisti gali tik pervežimo užsakovas.',
+    offersPending:
+      'Pasiūlymai pateikti šiam maršrutui, todėl taškų dabar negalima perkelti, pridėti ar pašalinti. Pasirinkite pasiūlymą arba grąžinkite pervežimą į biržą (pasiūlymai atšaukiami) ir tada pakeiskite maršrutą. Datas, kontaktus ir pastabas vis dar galima keisti.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1136,7 +1145,8 @@ export const lt = {
     title: 'Keisti pervežimą',
     hintDraft: 'Juodraštis vežėjams nematomas. Galite keisti krovinio duomenis, kainą, savo nuorodą, papildomą informaciją ir maršruto taškus.',
     hintOpen: 'Vežėjas dar nepasirinktas: galite keisti krovinio duomenis, kainą, savo nuorodą, papildomą informaciją ir maršruto taškus. Krovinių birža iš karto rodo naują versiją, o jau pasiūlymą pateikę vežėjai gauna pranešimą.',
-    hintOffers: 'Gauta pasiūlymų: maršruto taškus galima keisti, ir pasiūlymų teikėjai mato pakeitimą. Krovinio duomenys ir kaina lieka tokie patys, kad visi pasiūlymai būtų dėl to paties pervežimo.',
+    hintOffers:
+      'Gauta pasiūlymų: taškų datas, kontaktus ir pastabas galima keisti, ir pasiūlymų teikėjai mato pakeitimą. Krovinio duomenys, kaina ir maršrutas lieka tokie patys, kad visi pasiūlymai būtų dėl to paties pervežimo.',
     hintAssigned: 'Vežėjas pasirinktas: galite keisti dar neaplankytus taškus. Vežėjas ir vairuotojas pakeitimą mato iš karto ir jį patvirtina. Kainos pakeitimas siunčiamas kaip pasiūlymas, kurį patvirtina vežėjas.',
     detailsOpen: 'Keisti krovinį, kainą ir papildomą informaciją',
     detailsTitle: 'Krovinys, kaina ir papildoma informacija',
@@ -1146,6 +1156,8 @@ export const lt = {
     locked: 'Šio pervežimo čia nebegalima keisti: vežėjas jau pasirinktas arba laisvos vietos užklausa laukia atsakymo. Keiskite maršruto taškus žemiau arba pasiūlykite naują kainą.',
     invalid: 'Patikrinkite laukus: skaičiai didesni už nulį, ne daugiau kaip 20 krovimo metrų, registracijos numeryje 4–15 simbolių.',
     kind: 'Duomenys pakeisti',
+    hintOffersRoute:
+      'Kol laukia pasiūlymų, taškų negalima perkelti, pridėti ar pašalinti: pasiūlymai pateikti šiam maršrutui. Jei maršrutas keičiasi, grąžinkite pervežimą į biržą – pasiūlymai atšaukiami.',
   },
 
   landing: {
@@ -1626,6 +1638,9 @@ export const lt = {
     cleanupHint:
       'Juodraščiai, biržoje esantys ir atšaukti pervežimai, už kuriuos sąskaita neišrašyta. Ištrinama galutinai: to, kas įtraukta į sąskaitas ar turi dokumentus, ištrinti negalima.',
     cleanupEmpty: 'Trinti nėra ko',
+    offersPending:
+      'Pasiūlymai pateikti už dabartinę kainą, todėl jos dabar pakeisti negalima. Pasirinkite pasiūlymą arba grąžinkite pervežimą į biržą (pasiūlymai atšaukiami) ir tada pakeiskite kainą.',
+    quoteNoReprice: 'Tai kainos užklausa: pervežimo kaina yra jūsų pasirinkto pasiūlymo kaina.',
   },
 
   tripDocument: {
@@ -1959,6 +1974,8 @@ export const lt = {
     vehicleNotReady: 'Ši transporto priemonė dabar negali imti pervežimų: patikrinkite, ar jai priskirtas vairuotojas ir ar įmonės dokumentai galioja.',
     noSlotsLeft: 'Vietų nebėra – šiam pervežimui jau yra trys pasiūlymai.',
     alreadyTaken: 'Šiam pervežimui jau pateikėte pasiūlymą.',
+    offerVehicleUnavailable:
+      'Pasiūlyme nurodyta transporto priemonė šiuo metu šiam pervežimui neprieinama. Pasirinkite kitą pasiūlymą.',
   },
 
   desk: {
@@ -2263,6 +2280,8 @@ export const lt = {
     reviewNoteRequired: 'Įrašykite atmetimo priežastį – įmonė ją matys pranešime.',
     removed: 'Įmonė ištrinta',
     inviteNotSent: 'Kvietimo išsiųsti nepavyko. Patikrinkite el. pašto nustatymus ir siųskite dar kartą.',
+    inviteEmailTaken:
+      'Kvietimas neišsiųstas: šis el. pašto adresas jau priklauso kitos įmonės naudotojui. Paprašykite pareiškėjo kito adreso.',
   },
 
   apply: {
@@ -2410,6 +2429,8 @@ export const lt = {
     fillToActivate: 'Užpildykite įmonės duomenis – paskyra bus aktyvuota',
     openForm: 'Užpildyti duomenis',
     open: 'Įmonės duomenys',
+    vatOwnerOnly: 'PVM mokėtojo kodą gali pakeisti tik įmonės pagrindinis naudotojas.',
+    ovtHintOther: 'Įmonės e. sąskaitų adresas (pavyzdžiui, Peppol ID), jei toks yra',
   },
 
   recovery: {
@@ -2442,6 +2463,8 @@ export const lt = {
     emailTaken: 'Šiuo el. pašto adresu paslaugoje jau yra paskyra.',
     ownerOnly: 'Naudotojus prideda ir šalina įmonės pagrindinis naudotojas.',
     tooMany: 'Pasiektas didžiausias naudotojų skaičius. Parašykite RAHTIS pagalbai.',
+    emailOtherCompany: 'Šiuo el. pašto adresu jau yra paskyra kitoje įmonėje. Naudokite kitą adresą.',
+    alreadyMember: 'Šis asmuo jau yra jūsų įmonės naudotojas.',
   },
 
   transfer: {
@@ -2675,12 +2698,12 @@ export const lt = {
   claims: {
     title: 'Pretenzijos',
     subtitle:
-      'Pažeidimai, trūkumai, prastovos ir nukrypimai pagal pervežimą. RAHTIS perduoda pretenziją kitai šaliai; dėl kompensacijos susitaria užsakovas ir vežėjas.',
+      'Pažeidimai, trūkumai, prastovos ir nukrypimai pagal pervežimą. Tiesioginių pervežimų pretenzijos nagrinėjamos tiesiogiai tarp šalių; pervežimų, paskelbtų iki 2026 m. lapkričio 6 d., pretenzijas RAHTIS perduoda kitai šaliai.',
     subtitleAdmin: 'Visos pretenzijos. Atviros ir nagrinėjamos – viršuje.',
     directDeal:
       'Tai tiesioginė sutartis tarp jūsų ir vežėjo, todėl dėl pretenzijų susitariate tiesiogiai tarpusavyje. Pervežimo dokumentai ir nuotraukos matomi abiem.',
     none: 'Pretenzijų nėra',
-    noneHint: 'Pretenziją galima pateikti užsakymo, paskelbto iki 2026 m. lapkričio 6 d., kortelėje. Dėl tiesioginių užsakymų kreipkitės tiesiai į kitą šalį.',
+    noneHint: 'Pretenziją galima pateikti atlikto pervežimo kortelėje per 30 dienų nuo pervežimo pabaigos.',
     all: 'Visos',
     back: 'Pretenzijos',
     file: 'Pateikti pretenziją',
@@ -2748,6 +2771,12 @@ export const lt = {
       STATUS: 'pakeitė būseną',
       ATTACHMENT: 'pridėjo failą',
     },
+    directClaimNote:
+      'Vežimo sutartis sudaryta tiesiogiai tarp jūsų ir kitos šalies. Pretenzija keliauja tiesiai kitai šaliai, ir ją nagrinėjate tarpusavyje RAHTIS – RAHTIS nagrinėjime nedalyvauja.',
+    directChannel:
+      'Tiesioginė sutartis: pretenzija čia nagrinėjama tiesiogiai tarp šalių. Abi šalys gali rašyti ir pridėti priedus; pretenziją pateikusi šalis pažymi ją kaip išspręstą, kai susitariate. RAHTIS nedalyvauja.',
+    directAdmin:
+      'Tiesioginė sutartis: šią pretenziją šalys nagrinėja tarpusavyje. Ji nepersiunčiama el. paštu ir nėra operatoriaus eilėje.',
   },
 
   claimKind: {
@@ -3112,6 +3141,7 @@ export const lt = {
     attention: 'Reikia dėmesio',
     attentionHint:
       'Šios įmonės turi patvirtintų transporto priemonių, bet jų dokumentai greitai baigs galioti arba jau nebegalioja.',
+    reminderButton: 'Atnaujinti dokumentą',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3364,6 +3394,10 @@ export const lt = {
     vatNumberHint: 'Tikriname ES VIES registre.',
     license: 'Transporto licencija',
     insurance: 'Draudimas (CMR / civilinė atsakomybė)',
+    vatPayerQuestion: 'Ar įmonė įregistruota PVM mokėtoja?',
+    vatPayerYes: 'Taip',
+    vatPayerNo: 'Ne',
+    vatPayerNoHint: 'PVM mokėtojo kodo nereikia. Įmonę patikrinsime Juridinių asmenų registre.',
   },
 
   doc: {
@@ -4959,6 +4993,7 @@ export const lt = {
         'order.cancelled': 'užsakymas atšauktas',
         'document.added': 'pridėtas važtaraštis arba nuotrauka',
         'claim.updated': 'pateikta pretenzija arba joje nauja žinutė, failas ar būsena',
+        'offer.updated': 'vežėjas pakeitė savo pasiūlymo kainą (kainos užklausa)',
       },
       create: 'Pridėti webhook',
       createdTitle: 'Pasirašymo paslaptis',
@@ -5402,6 +5437,7 @@ export const lt = {
     dismissRequest: 'Atmesti',
     applyFailed: 'Adreso rasti nepavyko. Pataisykite tašką patys.',
     fromDriver: 'Vairuotojas pranešė',
+    proposalExpired: 'Nebegalioja',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7066,5 +7102,24 @@ export const lt = {
     'driverEvent.cmr.missing': 'Pervežimui {ref} trūksta važtaraščio – nuskenuok jį programėlėje.',
     'drivers.smsBody': 'RAHTIS vairuotojo programėlė: {link} – arba prisijunk programėlėje su kodu {code}',
     'drivers.emailSent': 'Kvietimas išsiųstas adresu {email}.',
+    'requisites.vatInvalidFor': 'Patikrinkite PVM mokėtojo kodą. Pavyzdys: {example}',
+    'requisites.vatHintEntered': 'PVM mokėtojo kodas su šalies kodu, pavyzdžiui, {example}',
+    'requisites.vatHintOptional':
+      'Neprivaloma. Jei įmonė turi PVM mokėtojo kodą, įrašykite jį tokiu formatu: {example}',
+    'documents.expiringReminderTitle': '{document}: galiojimas baigiasi {date}',
+    'documents.expiringReminderLead':
+      '„{document}“ galioja iki {date}. Įkelkite naują dokumentą laiku – kitaip jam nustojus galioti jūsų transporto priemonės nebegaus pervežimų iš biržos.',
+    'documents.expiredReminderTitle': '{document}: galiojimas baigėsi {date}',
+    'documents.expiredReminderLead':
+      '„{document}“ galiojimas baigėsi {date}. Jūsų transporto priemonės negaus pervežimų iš biržos, kol neįkelsite galiojančio dokumento.',
+    'event.carrier.document_expiring': '{document}: galiojimas baigiasi {date}',
+    'event.carrier.document_expiring.body':
+      'Įkelkite naują dokumentą laiku – kitaip jam nustojus galioti jūsų transporto priemonės nebegaus pervežimų iš biržos.',
+    'event.carrier.document_expired': '{document}: galiojimas baigėsi {date}',
+    'event.carrier.document_expired.body':
+      'Jūsų transporto priemonės negaus pervežimų iš biržos, kol neįkelsite galiojančio dokumento.',
+    'driverEvent.order.assigned': 'Pervežimas {ref} transporto priemonei {plate} dabar tavo',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# neišsiųstas ankstesnio prisijungimo įrašas pašalintas iš šio telefono} few {# neišsiųsti ankstesnio prisijungimo įrašai pašalinti iš šio telefono} many {# neišsiųsto ankstesnio prisijungimo įrašo pašalinta iš šio telefono} other {# neišsiųstų ankstesnio prisijungimo įrašų pašalinta iš šio telefono}}. Paliesk, kad uždarytum.',
   },
 } as const satisfies Dictionary;

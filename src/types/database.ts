@@ -1546,6 +1546,7 @@ export type Database = {
           subscription_fees_from: string | null
           updated_at: string
           vat_number: string | null
+          vat_payer: boolean
           waste_registrations: Json
         }
         Insert: {
@@ -1603,6 +1604,7 @@ export type Database = {
           subscription_fees_from?: string | null
           updated_at?: string
           vat_number?: string | null
+          vat_payer?: boolean
           waste_registrations?: Json
         }
         Update: {
@@ -1660,6 +1662,7 @@ export type Database = {
           subscription_fees_from?: string | null
           updated_at?: string
           vat_number?: string | null
+          vat_payer?: boolean
           waste_registrations?: Json
         }
         Relationships: [
@@ -3558,6 +3561,38 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "exchange_connections_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carrier_document_reminders: {
+        Row: {
+          company_id: string
+          kind: Database["public"]["Enums"]["document_kind"]
+          sent_at: string
+          stage: number
+          valid_until: string
+        }
+        Insert: {
+          company_id: string
+          kind: Database["public"]["Enums"]["document_kind"]
+          sent_at?: string
+          stage: number
+          valid_until: string
+        }
+        Update: {
+          company_id?: string
+          kind?: Database["public"]["Enums"]["document_kind"]
+          sent_at?: string
+          stage?: number
+          valid_until?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carrier_document_reminders_company_id_fkey"
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
@@ -11658,6 +11693,10 @@ export type Database = {
         Args: { p_company_id: string; p_year: number }
         Returns: string
       }
+      number_carrier_invoice: {
+        Args: { p_invoice_id: string; p_year: number }
+        Returns: string
+      }
       notify_company: {
         Args: {
           p_body?: string
@@ -13096,6 +13135,15 @@ export type Database = {
       }
       tipper_order_summary: { Args: { p_order_id: string }; Returns: Json }
       training_sync: { Args: { p_cards: Json }; Returns: number }
+      auth_user_by_email: {
+        Args: { p_email: string }
+        Returns: {
+          company_id: string | null
+          has_profile: boolean
+          is_driver: boolean
+          user_id: string
+        }[]
+      }
       trust_registry_due: {
         Args: { p_limit?: number }
         Returns: {
@@ -13325,6 +13373,10 @@ export type Database = {
       withdraw_exchange_connection: {
         Args: { p_provider: string }
         Returns: undefined
+      }
+      withdraw_offer: {
+        Args: { p_order_id: string }
+        Returns: Database["public"]["Tables"]["orders"]["Row"]
       }
       withdraw_order: {
         Args: { p_order_id: string; p_reason?: string }

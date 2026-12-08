@@ -855,5 +855,8 @@ export const da = {
       '{count, plural, one {Én registrering blev ikke godkendt} other {# registreringer blev ikke godkendt}} — tjek opgaven. Tryk for at lukke.',
     'driverApp.pendingSignOut':
       '{count, plural, one {# registrering er ikke sendt endnu} other {# registreringer er ikke sendt endnu}}. Logger du ud nu, forsvinder de.',
+    'driverEvent.order.assigned': 'Opgave {ref} til {plate} er nu din',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# usendt registrering fra det forrige login blev slettet fra denne telefon} other {# usendte registreringer fra det forrige login blev slettet fra denne telefon}}. Tryk for at lukke.',
   },
 } satisfies DriverPack;

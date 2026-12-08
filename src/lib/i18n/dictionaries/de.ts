@@ -262,6 +262,7 @@ export const de = {
     errTerms: "Die Jahresgebühr wird mit den neuen Nutzungsbedingungen freigeschaltet.",
     errNotSubscriber: "Die Jahresgebühr gilt für das Monatsmodell.",
     errGeneric: "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    errOwnerOnly: 'Nur der Hauptbenutzer des Unternehmens kann ein Jahr im Voraus bezahlen.',
   },
   economics: {
     download: "Bericht herunterladen",
@@ -779,6 +780,9 @@ export const de = {
     vihbMissing: 'In den Firmeneinstellungen fehlt die VIHB-Nummer. Wer in den Niederlanden fremde Abfälle gegen Entgelt befördert, muss in der VIHB-Liste stehen (Wm 10.55) – Nummer unter Konto → Registrierungen als Abfallbeförderer eintragen.',
     vihbFormat: 'Die VIHB-Nummer sieht ungewöhnlich aus (erwartet: Ziffern, danach die Buchstaben V/I/H/B, z. B. 512345VIxx). Bitte mit dem NIWO-Zertifikat abgleichen.',
     pricingOptions: { HOUR: 'Stundenweise', LOAD: 'Pro Fuhre', TONNE: 'Pro Tonne' },
+    foremanRotate: 'Neuen Link erstellen',
+    foremanRotateConfirm:
+      'Der bisherige Link funktioniert sofort nicht mehr. Schicken Sie den neuen Link an den Bauleiter. Fortfahren?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -823,6 +827,10 @@ export const de = {
     invoiced: 'Abgerechnet',
     due: 'Fällig',
     schedules: { MANUAL: 'Manuell über „Senden“', WEEKLY: 'Jede Woche (Mo)', BIWEEKLY: 'Jede zweite Woche (Mo)' },
+    resultVatManual:
+      'Die Rechnung kann nicht automatisch erstellt werden: Der Kunde sitzt in einem anderen EU-Land und hat keine USt-IdNr. seines eigenen Landes (oder die USt-IdNr. Ihres Unternehmens fehlt). Tragen Sie bei der Baustelle die USt-IdNr. des Kunden ein oder erstellen Sie die Rechnung in Ihrer eigenen Rechnungssoftware.',
+    customerVatHintRc:
+      'USt-IdNr. des Kunden, z. B. SE556677889901. Kunden im eigenen Land wird die Umsatzsteuer zum Regelsatz berechnet. Kunden in einem anderen EU-Land wird im Reverse-Charge-Verfahren (USt 0 %) abgerechnet, wenn die Nummer aus dem Land des Kunden stammt.',
   },
   seo: {
     homeTitle: 'TMS und Frachtenbörse: Trailertausch und Container',
@@ -1128,6 +1136,8 @@ export const de = {
     acknowledged: 'Gelesen',
     failed: 'Die Änderung ist fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es noch einmal.',
     notYours: 'Nur der Auftraggeber des Transports kann die Route ändern.',
+    offersPending:
+      'Die Angebote gelten für diese Route, daher lassen sich Stationen jetzt nicht verschieben, hinzufügen oder entfernen. Wählen Sie ein Angebot oder geben Sie den Transport zurück in die Börse (die Angebote verfallen) und ändern Sie danach die Route. Termine, Kontakte und Hinweise können Sie weiterhin ändern.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1136,7 +1146,8 @@ export const de = {
     title: 'Transport ändern',
     hintDraft: 'Der Entwurf ist für Transportunternehmen nicht sichtbar. Sie können Ladungsangaben, Preis, Ihre eigene Referenz, Hinweise und die Stationen der Route ändern.',
     hintOpen: 'Es ist noch kein Transportunternehmen gewählt: Sie können Ladungsangaben, Preis, Ihre eigene Referenz, Hinweise und die Stationen der Route ändern. Die Frachtenbörse zeigt sofort die neue Fassung, und Unternehmen, die bereits ein Angebot abgegeben haben, werden benachrichtigt.',
-    hintOffers: 'Es liegen Angebote vor: Die Stationen der Route lassen sich ändern, und die Bieter sehen die Änderung. Ladungsangaben und Preis bleiben unverändert, damit sich alle Angebote auf denselben Transport beziehen.',
+    hintOffers:
+      'Es liegen Angebote vor: Termine, Kontakte und Hinweise der Stationen lassen sich ändern, und die Bieter sehen die Änderung. Ladungsangaben, Preis und Route bleiben unverändert, damit sich alle Angebote auf denselben Transport beziehen.',
     hintAssigned: 'Ein Transportunternehmen ist gewählt: Sie können Stationen ändern, die noch nicht angefahren wurden. Unternehmen und Fahrer sehen die Änderung sofort und bestätigen sie. Eine Preisänderung geht als Vorschlag an das Unternehmen, das ihn annimmt.',
     detailsOpen: 'Ladung, Preis und Hinweise ändern',
     detailsTitle: 'Ladung, Preis und Hinweise',
@@ -1146,6 +1157,8 @@ export const de = {
     locked: 'Dieser Transport lässt sich hier nicht mehr ändern: Ein Transportunternehmen ist bereits gewählt oder eine Laderaumanfrage wartet auf Antwort. Ändern Sie unten die Stationen der Route oder schlagen Sie einen neuen Preis vor.',
     invalid: 'Prüfen Sie die Felder: Zahlen größer als null, höchstens 20 Lademeter, Kennzeichen mit 4–15 Zeichen.',
     kind: 'Angaben geändert',
+    hintOffersRoute:
+      'Solange Angebote vorliegen, lassen sich Stationen nicht verschieben, hinzufügen oder entfernen: Die Angebote gelten für diese Route. Ändert sich die Route, geben Sie den Transport zurück in die Börse – die Angebote verfallen.',
   },
 
   landing: {
@@ -1626,6 +1639,9 @@ export const de = {
     cleanupHint:
       'Entwürfe, offene und stornierte Aufträge, die nicht abgerechnet wurden. Löschen ist endgültig: Was abgerechnet oder dokumentiert ist, lässt sich nicht löschen.',
     cleanupEmpty: 'Keine Aufträge zum Löschen',
+    offersPending:
+      'Die Angebote wurden zum aktuellen Preis abgegeben, daher lässt er sich jetzt nicht ändern. Wählen Sie ein Angebot oder geben Sie den Transport zurück in die Börse (die Angebote verfallen) und ändern Sie danach den Preis.',
+    quoteNoReprice: 'Dies ist eine Preisanfrage: Der Preis des Transports ist der Preis des Angebots, das Sie wählen.',
   },
 
   tripDocument: {
@@ -1959,6 +1975,8 @@ export const de = {
     vehicleNotReady: 'Dieses Fahrzeug kann gerade keine Aufträge übernehmen: Prüfen Sie, ob das Fahrzeug einen Fahrer hat und die Firmendokumente gültig sind.',
     noSlotsLeft: 'Plätze voll: Für diesen Auftrag gibt es schon drei Angebote.',
     alreadyTaken: 'Sie haben für diesen Auftrag bereits ein Angebot abgegeben.',
+    offerVehicleUnavailable:
+      'Das Fahrzeug aus diesem Angebot ist für diesen Transport gerade nicht verfügbar. Wählen Sie ein anderes Angebot.',
   },
 
   desk: {
@@ -2263,6 +2281,8 @@ export const de = {
     reviewNoteRequired: 'Geben Sie den Ablehnungsgrund ein – das Unternehmen sieht ihn in der Nachricht.',
     removed: 'Unternehmen gelöscht',
     inviteNotSent: 'Die Einladung konnte nicht gesendet werden. Prüfen Sie die E-Mail-Einstellungen und senden Sie sie erneut.',
+    inviteEmailTaken:
+      'Einladung nicht gesendet: Diese E-Mail-Adresse gehört bereits einem Benutzer eines anderen Unternehmens. Bitten Sie den Antragsteller um eine andere Adresse.',
   },
 
   apply: {
@@ -2410,6 +2430,8 @@ export const de = {
     fillToActivate: 'Vervollständigen Sie die Firmendaten, dann wird das Unternehmen aktiv',
     openForm: 'Daten vervollständigen',
     open: 'Firmendaten',
+    vatOwnerOnly: 'Die USt-IdNr. kann nur der Hauptbenutzer des Unternehmens ändern.',
+    ovtHintOther: 'Ihre E-Rechnungsadresse (zum Beispiel eine Peppol-ID), falls vorhanden',
   },
 
   recovery: {
@@ -2442,6 +2464,9 @@ export const de = {
     emailTaken: 'Mit dieser E-Mail-Adresse gibt es schon ein Konto bei RAHTIS.',
     ownerOnly: 'Benutzer werden vom Hauptbenutzer des Unternehmens hinzugefügt und entfernt.',
     tooMany: 'Die maximale Anzahl an Benutzern ist erreicht. Wenden Sie sich an den RAHTIS-Support.',
+    emailOtherCompany:
+      'Mit dieser E-Mail-Adresse gibt es bereits ein Konto bei einem anderen Unternehmen. Verwenden Sie eine andere Adresse.',
+    alreadyMember: 'Diese Person ist bereits Benutzer Ihres Unternehmens.',
   },
 
   transfer: {
@@ -2675,12 +2700,13 @@ export const de = {
   claims: {
     title: 'Reklamationen',
     subtitle:
-      'Schäden, Fehlmengen, Wartezeiten und Abweichungen, Transport für Transport. RAHTIS leitet die Reklamation an die Gegenseite weiter; eine Entschädigung vereinbaren Auftraggeber und Transportunternehmen untereinander.',
+      'Schäden, Fehlmengen, Wartezeiten und Abweichungen, Transport für Transport. Bei Direkttransporten wird die Reklamation direkt zwischen den Parteien geklärt; bei Transporten, die vor dem 6.11.2026 veröffentlicht wurden, leitet RAHTIS sie an die Gegenseite weiter.',
     subtitleAdmin: 'Alle Reklamationen. Offene und solche in Bearbeitung zuerst.',
     directDeal:
       'Das ist ein Direktvertrag zwischen Ihnen und dem Transportunternehmen, Reklamationen klären Sie also direkt miteinander. Dokumente und Fotos des Transports sehen beide Seiten.',
     none: 'Keine Reklamationen',
-    noneHint: 'Eine Reklamation erstellen Sie über die Karte eines Auftrags, der vor dem 6.11.2026 veröffentlicht wurde. Bei Direktaufträgen wenden Sie sich direkt an die Gegenseite.',
+    noneHint:
+      'Eine Reklamation erstellen Sie über die Karte eines abgeschlossenen Transports, innerhalb von 30 Tagen nach dessen Ende.',
     all: 'Alle',
     back: 'Reklamationen',
     file: 'Reklamation einreichen',
@@ -2748,6 +2774,12 @@ export const de = {
       STATUS: 'hat den Status geändert',
       ATTACHMENT: 'hat eine Datei angehängt',
     },
+    directClaimNote:
+      'Der Beförderungsvertrag besteht direkt zwischen Ihnen und der Gegenseite. Die Reklamation geht direkt an die Gegenseite, und Sie klären sie gemeinsam in RAHTIS – RAHTIS ist daran nicht beteiligt.',
+    directChannel:
+      'Direktvertrag: Die Reklamation wird hier direkt zwischen den Parteien geklärt. Beide Seiten können schreiben und Anhänge hinzufügen; wer die Reklamation erstellt hat, markiert sie als erledigt, sobald Sie sich geeinigt haben. RAHTIS ist nicht beteiligt.',
+    directAdmin:
+      'Direktvertrag: Die Parteien klären diese Reklamation untereinander. Sie wird nicht per E-Mail weitergeleitet und steht nicht in der Warteschlange des Betreibers.',
   },
 
   claimKind: {
@@ -3112,6 +3144,7 @@ export const de = {
     attention: 'Handlungsbedarf',
     attentionHint:
       'Diese Unternehmen haben freigegebene Fahrzeuge, aber ihre Dokumente laufen bald ab oder sind schon abgelaufen.',
+    reminderButton: 'Dokument aktualisieren',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3364,6 +3397,10 @@ export const de = {
     vatNumberHint: 'Wir prüfen sie im EU-Register VIES.',
     license: 'Güterkraftverkehrserlaubnis',
     insurance: 'Versicherung (CMR / Haftpflicht)',
+    vatPayerQuestion: 'Ist das Unternehmen umsatzsteuerlich registriert?',
+    vatPayerYes: 'Ja',
+    vatPayerNo: 'Nein',
+    vatPayerNoHint: 'Eine USt-IdNr. ist nicht nötig. Wir prüfen das Unternehmen im Handelsregister.',
   },
 
   doc: {
@@ -4957,6 +4994,7 @@ export const de = {
         'order.cancelled': 'der Auftrag wurde storniert',
         'document.added': 'ein Frachtbrief oder Foto wurde hinzugefügt',
         'claim.updated': 'eine Reklamation wurde eingereicht oder hat eine Nachricht, Datei oder einen neuen Status erhalten',
+        'offer.updated': 'ein Transportunternehmen hat den Preis seines Angebots geändert (Preisanfrage)',
       },
       create: 'Webhook hinzufügen',
       createdTitle: 'Signatur-Secret',
@@ -5400,6 +5438,7 @@ export const de = {
     dismissRequest: 'Verwerfen',
     applyFailed: 'Adresse nicht gefunden. Bearbeiten Sie die Station selbst.',
     fromDriver: 'Vom Fahrer gemeldet',
+    proposalExpired: 'Abgelaufen',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7064,5 +7103,24 @@ export const de = {
     'driverEvent.cmr.missing': 'Auftrag {ref} hat keinen Frachtbrief – scannen Sie ihn in der App.',
     'drivers.smsBody': 'RAHTIS Fahrer-App: {link} – oder melden Sie sich in der App mit dem Code {code} an',
     'drivers.emailSent': 'Einladung gesendet an {email}.',
+    'requisites.vatInvalidFor': 'Prüfen Sie die USt-IdNr. Beispiel: {example}',
+    'requisites.vatHintEntered': 'Ihre USt-IdNr. mit Länderkennzeichen, zum Beispiel {example}',
+    'requisites.vatHintOptional':
+      'Optional. Wenn das Unternehmen eine USt-IdNr. hat, geben Sie sie im Format {example} ein',
+    'documents.expiringReminderTitle': '{document} läuft am {date} ab',
+    'documents.expiringReminderLead':
+      '{document} ist gültig bis {date}. Laden Sie das neue Dokument rechtzeitig hoch – sonst erhalten Ihre Fahrzeuge nach Ablauf keine Aufträge mehr aus der Börse.',
+    'documents.expiredReminderTitle': '{document} ist am {date} abgelaufen',
+    'documents.expiredReminderLead':
+      '{document} ist am {date} abgelaufen. Ihre Fahrzeuge erhalten keine Aufträge aus der Börse, bis Sie ein gültiges Dokument hochladen.',
+    'event.carrier.document_expiring': '{document} läuft am {date} ab',
+    'event.carrier.document_expiring.body':
+      'Laden Sie das neue Dokument rechtzeitig hoch – sonst erhalten Ihre Fahrzeuge nach Ablauf keine Aufträge mehr aus der Börse.',
+    'event.carrier.document_expired': '{document} ist am {date} abgelaufen',
+    'event.carrier.document_expired.body':
+      'Ihre Fahrzeuge erhalten keine Aufträge aus der Börse, bis Sie ein gültiges Dokument hochladen.',
+    'driverEvent.order.assigned': 'Auftrag {ref} für {plate} ist Ihnen jetzt zugeteilt',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# nicht gesendeter Eintrag der vorherigen Anmeldung wurde von diesem Telefon entfernt} other {# nicht gesendete Einträge der vorherigen Anmeldung wurden von diesem Telefon entfernt}}. Zum Schließen tippen.',
   },
 } as const satisfies Dictionary;

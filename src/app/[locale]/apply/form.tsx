@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState, useTransition } from 'reac
 import { analytics } from '@heycatch/sdk';
 import { Button, Card, CardBody, Field, Input, InputMono, Select } from '@/components/ui';
 import { lookupApplicantAction, submitApplicationAction, type ApplyState } from '@/lib/companies/actions';
-import { checkBusinessId, countryPack, enabledCountries, isCountryCode, type CountryCode } from '@/lib/country';
+import { asksVatPayer, checkBusinessId, countryPack, enabledCountries, isCountryCode, vatExample, type CountryCode } from '@/lib/country';
 import { useI18n } from '@/lib/i18n/provider';
 import type { ApplyInvite } from '@/lib/partners/invites';
 import type { CompanyRole } from '@/types/db';
@@ -16,10 +16,13 @@ const initial: ApplyState = { error: null, done: false };
 
 export function ApplyForm({
   invite = null,
+  defaultCountry = 'FI',
   defaultKind = 'CARRIER',
   partnerCode: initialPartnerCode = '',
 }: {
   invite?: ApplyInvite | null;
+  /* Страна посетителя или языка страницы (page.tsx); приглашение со своей страной важнее. */
+  defaultCountry?: string;
   /* Ссылка «julkaise oma kuljetuksesi» со страницы отслеживания открывает ветку заказчика. */
   defaultKind?: CompanyRole;
   /* Код партнёра-реселлера из ссылки ?partner=КОД (26.11.2026). */
@@ -45,12 +48,17 @@ export function ApplyForm({
   const [name, setName] = useState(invite?.name ?? '');
   /*
    * Страна компании — от неё номер (Y-tunnus, NIP, USt-IdNr.…), его
-   * проверка и реестр, с которым сверяет оператор. Финляндия первой:
-   * так было до пакетов стран, и приглашения перевозчиков — финские.
+   * проверка и реестр, с которым сверяет оператор. По умолчанию — страна
+   * приглашения, иначе страна посетителя или языка страницы (page.tsx),
+   * а не всегда Финляндия (прогон 08.12.2026).
    */
-  const [country, setCountry] = useState<CountryCode>(isCountryCode(invite?.country) ? invite.country : 'FI');
+  const [country, setCountry] = useState<CountryCode>(
+    isCountryCode(invite?.country) ? invite.country : isCountryCode(defaultCountry) ? defaultCountry : 'FI',
+  );
   const [businessId, setBusinessId] = useState(invite?.businessId ?? '');
   const [vatNumber, setVatNumber] = useState('');
+  /* Румыния: «плательщик НДС?» — неплательщику номер не нужен (08.12.2026). */
+  const [vatPayer, setVatPayer] = useState(true);
   const [email, setEmail] = useState(invite?.email ?? '');
   const [partnerCode, setPartnerCode] = useState(initialPartnerCode);
   /*
@@ -142,7 +150,8 @@ export function ApplyForm({
       ? m('validation.businessIdFor', { label: pack.businessId.label, example: pack.businessId.example })
       : undefined;
   /* Номер плательщика НДС спрашиваем только там, где он не выводится из номера компании (EE, LT). */
-  const askVat = pack.registry === 'VIES' && !pack.vatFromBusinessId;
+  const askPayer = asksVatPayer(country);
+  const askVat = pack.registry === 'VIES' && !pack.vatFromBusinessId && (!askPayer || vatPayer);
   const regionName = new Intl.DisplayNames([locale], { type: 'region' });
 
   return (
@@ -285,6 +294,37 @@ export function ApplyForm({
             )}
           </Field>
 
+          {askPayer && (
+            <div className="flex flex-col gap-2">
+              <span className="label-micro">{t.company.vatPayerQuestion}</span>
+              <input type="hidden" name="vat_payer" value={vatPayer ? 'yes' : 'no'} />
+              <div role="radiogroup" aria-label={t.company.vatPayerQuestion} className="grid grid-cols-2 gap-1 rounded-control border border-line bg-sunken p-1">
+                {(
+                  [
+                    [true, t.company.vatPayerYes],
+                    [false, t.company.vatPayerNo],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={String(value)}
+                    type="button"
+                    role="radio"
+                    aria-checked={vatPayer === value}
+                    onClick={() => setVatPayer(value)}
+                    className={
+                      vatPayer === value
+                        ? 'cursor-pointer rounded-[4px] bg-accent px-2 py-2 text-[13px] leading-tight font-semibold text-accent-ink sm:px-3'
+                        : 'cursor-pointer rounded-[4px] px-2 py-2 text-[13px] leading-tight font-semibold text-ink-faint transition-colors duration-150 hover:text-ink sm:px-3'
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {!vatPayer && <span className="text-[12px] leading-relaxed text-ink-muted">{t.company.vatPayerNoHint}</span>}
+            </div>
+          )}
+
           {askVat && (
             <Field label={t.company.vatNumber} required hint={t.company.vatNumberHint}>
               {(p) => (
@@ -293,7 +333,7 @@ export function ApplyForm({
                   name="vat_number"
                   value={vatNumber}
                   onChange={(e) => setVatNumber(e.target.value)}
-                  placeholder={country === 'NL' ? 'NL123456789B01' : country === 'LU' ? 'LU15550623' : country === 'CZ' ? 'CZ45274649' : country === 'IE' ? 'IE6388047V' : country === 'MT' ? 'MT12826209' : country === 'SK' ? 'SK2020273893' : `${country}123456789`}
+                  placeholder={vatExample(country)}
                   required
                 />
               )}

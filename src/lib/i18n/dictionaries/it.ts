@@ -269,6 +269,7 @@ export const it = {
     errTerms: "Il canone annuale sarà disponibile con le nuove condizioni d’uso.",
     errNotSubscriber: "Il canone annuale vale per il piano mensile.",
     errGeneric: "Qualcosa è andato storto. Riprova.",
+    errOwnerOnly: 'Solo l’utente principale dell’azienda può pagare un anno in anticipo.',
   },
   economics: {
     download: "Scarica il report",
@@ -786,6 +787,9 @@ export const it = {
     vihbMissing: 'Nelle impostazioni aziendali manca il numero VIHB. Trasportare a pagamento rifiuti di terzi nei Paesi Bassi richiede l’iscrizione VIHB (Wm 10.55) – aggiungi il numero in Account → Iscrizioni come trasportatore di rifiuti.',
     vihbFormat: 'Il numero VIHB sembra insolito (attese cifre seguite dalle lettere V/I/H/B, ad es. 512345VIxx). Verificalo sul certificato NIWO.',
     pricingOptions: { HOUR: 'All’ora', LOAD: 'A carico', TONNE: 'A tonnellata' },
+    foremanRotate: 'Crea un nuovo link',
+    foremanRotateConfirm:
+      'Il link attuale smette subito di funzionare. Invia il nuovo link al capocantiere. Continuare?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -830,6 +834,10 @@ export const it = {
     invoiced: 'Fatturato',
     due: 'Scadenza',
     schedules: { MANUAL: 'Quando premo Invia', WEEKLY: 'Ogni settimana (lun)', BIWEEKLY: 'Ogni due settimane (lun)' },
+    resultVatManual:
+      'La fattura non può essere emessa automaticamente: il cliente si trova in un altro paese UE e non ha una partita IVA del proprio paese (oppure manca la partita IVA della tua azienda). Aggiungi la partita IVA del cliente al cantiere o emetti la fattura dal tuo programma di fatturazione.',
+    customerVatHintRc:
+      'Partita IVA del cliente, ad es. SE556677889901. A un cliente del tuo paese si fattura con l’IVA all’aliquota ordinaria. A un cliente di un altro paese UE si fattura in inversione contabile (IVA 0%) se il numero è del suo paese.',
   },
   seo: {
     homeTitle: 'TMS e borsa carichi: scambi semirimorchi, container',
@@ -1136,6 +1144,8 @@ export const it = {
     acknowledged: 'Presa visione',
     failed: 'La modifica non è andata a buon fine. Aggiorna la pagina e riprova.',
     notYours: 'Solo il committente che ha effettuato l’ordine può modificare il percorso.',
+    offersPending:
+      'Le offerte sono state fatte su questo percorso, quindi ora le tappe non si possono spostare, aggiungere o rimuovere. Scegli un’offerta oppure rimetti l’ordine nella borsa (le offerte vengono ritirate) e poi modifica il percorso. Date, contatti e note si possono ancora modificare.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1144,7 +1154,8 @@ export const it = {
     title: 'Modifica trasporto',
     hintDraft: 'Le bozze non sono visibili ai vettori. Puoi modificare dati della merce, prezzo, il tuo riferimento, note e tappe del percorso.',
     hintOpen: 'Nessun vettore è ancora stato scelto: puoi modificare dati della merce, prezzo, il tuo riferimento, note e tappe del percorso. La borsa carichi mostra subito la nuova versione e i vettori che hanno già fatto un’offerta vengono avvisati.',
-    hintOffers: 'Sono arrivate offerte: puoi modificare le tappe del percorso e gli offerenti vedono la modifica. Dati della merce e prezzo restano invariati, così tutte le offerte riguardano lo stesso trasporto.',
+    hintOffers:
+      'Sono arrivate offerte: puoi modificare date, contatti e note delle tappe e gli offerenti vedono la modifica. Dati della merce, prezzo e percorso restano invariati, così tutte le offerte riguardano lo stesso trasporto.',
     hintAssigned: 'È stato scelto un vettore: puoi modificare le tappe non ancora raggiunte. Vettore e autista vedono subito la modifica e ne prendono visione. Una modifica del prezzo viene inviata come proposta che il vettore deve accettare.',
     detailsOpen: 'Modifica merce, prezzo e note',
     detailsTitle: 'Merce, prezzo e note',
@@ -1154,6 +1165,8 @@ export const it = {
     locked: 'Questo trasporto non può più essere modificato qui: è già stato scelto un vettore oppure una richiesta di capacità attende risposta. Modifica le tappe qui sotto o proponi un nuovo prezzo.',
     invalid: 'Controlla i campi: numeri maggiori di zero, al massimo 20 metri di carico, targa di 4–15 caratteri.',
     kind: 'Dati modificati',
+    hintOffersRoute:
+      'Finché ci sono offerte in attesa, le tappe non si possono spostare, aggiungere o rimuovere: le offerte riguardano questo percorso. Se il percorso cambia, rimetti l’ordine nella borsa: le offerte vengono ritirate.',
   },
 
   landing: {
@@ -1724,6 +1737,9 @@ export const it = {
     cleanupHint:
       'Bozze, ordini nella borsa e ordini annullati mai fatturati. L’eliminazione è definitiva: ciò che è fatturato o documentato non può essere rimosso.',
     cleanupEmpty: 'Niente da eliminare',
+    offersPending:
+      'Le offerte sono state fatte al prezzo attuale, quindi ora non si può modificare. Scegli un’offerta oppure rimetti l’ordine nella borsa (le offerte vengono ritirate) e poi modifica il prezzo.',
+    quoteNoReprice: 'È una richiesta di preventivo: il prezzo dell’ordine è quello dell’offerta che scegli.',
   },
 
   tripDocument: {
@@ -2085,6 +2101,8 @@ export const it = {
     vehicleNotReady: 'Questo camion al momento non può prendere viaggi: controlla che abbia un autista e che i documenti aziendali siano validi.',
     noSlotsLeft: 'Posti esauriti — tre camion hanno già fatto un’offerta su questo ordine.',
     alreadyTaken: 'Hai già fatto un’offerta su questo ordine.',
+    offerVehicleUnavailable:
+      'Il mezzo di questa offerta al momento non è disponibile per questo ordine. Scegli un’altra offerta.',
   },
 
   desk: {
@@ -2389,6 +2407,8 @@ export const it = {
     reviewNoteRequired: 'Scrivi il motivo del rifiuto – l’azienda lo vede nel messaggio.',
     removed: 'Azienda eliminata',
     inviteNotSent: 'Impossibile inviare l’invito. Controlla le impostazioni email e invialo di nuovo.',
+    inviteEmailTaken:
+      'Invito non inviato: questo indirizzo e-mail appartiene già a un utente di un’altra azienda. Chiedi al richiedente un altro indirizzo.',
   },
 
   apply: {
@@ -2536,6 +2556,8 @@ export const it = {
     fillToActivate: 'Completa i dati aziendali e l’azienda diventa attiva',
     openForm: 'Completa i dati',
     open: 'Dati aziendali',
+    vatOwnerOnly: 'Solo l’utente principale dell’azienda può modificare la partita IVA.',
+    ovtHintOther: 'L’indirizzo di fatturazione elettronica dell’azienda (ad esempio un ID Peppol), se ce l’hai',
   },
 
   recovery: {
@@ -2568,6 +2590,8 @@ export const it = {
     emailTaken: 'Questo indirizzo email ha già un account nel servizio.',
     ownerOnly: 'Gli utenti vengono aggiunti e rimossi dall’utente principale dell’azienda.',
     tooMany: 'È stato raggiunto il numero massimo di utenti. Contatta l’assistenza RAHTIS.',
+    emailOtherCompany: 'Questo indirizzo e-mail ha già un account in un’altra azienda. Usa un altro indirizzo.',
+    alreadyMember: 'Questa persona è già un utente della tua azienda.',
   },
 
   transfer: {
@@ -2815,12 +2839,12 @@ export const it = {
   claims: {
     title: 'Reclami',
     subtitle:
-      'Danni, ammanchi, tempi di attesa e scostamenti, viaggio per viaggio. RAHTIS trasmette il reclamo all’altra parte; il risarcimento si concorda tra committente e vettore.',
+      'Danni, ammanchi, tempi di attesa e scostamenti, viaggio per viaggio. Nei viaggi diretti il reclamo si gestisce direttamente tra le parti; per i viaggi pubblicati prima del 6 novembre 2026 RAHTIS lo trasmette all’altra parte.',
     subtitleAdmin: 'Tutti i reclami. Prima quelli aperti e in esame.',
     directDeal:
       'Si tratta di un contratto diretto tra te e il vettore, quindi i reclami li risolvete direttamente tra voi. Entrambi vedete documenti e foto del viaggio.',
     none: 'Nessun reclamo',
-    noneHint: 'Un reclamo può essere presentato dalla scheda di un ordine pubblicato prima del 6 novembre 2026. Per gli ordini diretti, contatta direttamente l’altra parte.',
+    noneHint: 'Un reclamo può essere presentato dalla scheda di un viaggio concluso, entro 30 giorni dalla sua fine.',
     all: 'Tutti',
     back: 'Reclami',
     file: 'Presenta un reclamo',
@@ -2888,6 +2912,12 @@ export const it = {
       STATUS: 'ha cambiato lo stato',
       ATTACHMENT: 'ha allegato un file',
     },
+    directClaimNote:
+      'Il contratto di trasporto è direttamente tra te e l’altra parte. Il reclamo va direttamente a lei e lo gestite insieme in RAHTIS – RAHTIS non partecipa.',
+    directChannel:
+      'Contratto diretto: il reclamo si gestisce qui direttamente tra le parti. Entrambi potete scrivere e aggiungere allegati; la parte che l’ha presentato lo segna come risolto quando vi siete accordati. RAHTIS non partecipa.',
+    directAdmin:
+      'Contratto diretto: le parti gestiscono questo reclamo tra loro. Non viene inoltrato via e-mail e non è nella coda dell’operatore.',
   },
 
   claimKind: {
@@ -3252,6 +3282,7 @@ export const it = {
     attention: 'Richiede attenzione',
     attentionHint:
       'Queste aziende hanno veicoli approvati, ma i loro documenti sono in scadenza o scaduti.',
+    reminderButton: 'Aggiorna il documento',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3504,6 +3535,10 @@ export const it = {
     vatNumberHint: 'La verifichiamo nel registro UE VIES.',
     license: 'Licenza di trasporto',
     insurance: 'Assicurazione (CMR / responsabilità civile)',
+    vatPayerQuestion: 'L’azienda ha la partita IVA?',
+    vatPayerYes: 'Sì',
+    vatPayerNo: 'No',
+    vatPayerNoHint: 'La partita IVA non serve. Verificheremo l’azienda nel registro delle imprese.',
   },
 
   doc: {
@@ -5099,6 +5134,7 @@ export const it = {
         'order.cancelled': 'l’ordine è stato ritirato',
         'document.added': 'è stato aggiunto un CMR o una foto',
         'claim.updated': 'è stato aperto un reclamo, oppure ha ricevuto un messaggio, un file o un nuovo stato',
+        'offer.updated': 'un vettore ha modificato il prezzo della sua offerta (richiesta di preventivo)',
       },
       create: 'Aggiungi webhook',
       createdTitle: 'Segreto di firma',
@@ -5554,6 +5590,7 @@ export const it = {
     dismissRequest: 'Ignora',
     applyFailed: 'Indirizzo non trovato. Modifica tu la fermata.',
     fromDriver: 'Segnalato dall’autista',
+    proposalExpired: 'Scaduta',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7220,5 +7257,23 @@ export const it = {
     'driverEvent.cmr.missing': 'Il viaggio {ref} non ha il CMR — scansionalo nell’app.',
     'drivers.smsBody': 'App autista RAHTIS: {link} — oppure accedi all’app con il codice {code}',
     'drivers.emailSent': 'Invito inviato a {email}.',
+    'requisites.vatInvalidFor': 'Controlla la partita IVA. Esempio: {example}',
+    'requisites.vatHintEntered': 'La partita IVA con il codice paese, ad esempio {example}',
+    'requisites.vatHintOptional': 'Facoltativa. Se l’azienda ha una partita IVA, inseriscila nel formato {example}',
+    'documents.expiringReminderTitle': '{document}: validità in scadenza il {date}',
+    'documents.expiringReminderLead':
+      'Il documento «{document}» è valido fino al {date}. Carica per tempo il nuovo documento, altrimenti alla scadenza i tuoi mezzi non riceveranno più viaggi dalla borsa.',
+    'documents.expiredReminderTitle': '{document}: validità scaduta il {date}',
+    'documents.expiredReminderLead':
+      'Il documento «{document}» è scaduto il {date}. I tuoi mezzi non riceveranno viaggi dalla borsa finché non carichi un documento valido.',
+    'event.carrier.document_expiring': '{document}: validità in scadenza il {date}',
+    'event.carrier.document_expiring.body':
+      'Carica per tempo il nuovo documento, altrimenti alla scadenza i tuoi mezzi non riceveranno più viaggi dalla borsa.',
+    'event.carrier.document_expired': '{document}: validità scaduta il {date}',
+    'event.carrier.document_expired.body':
+      'I tuoi mezzi non riceveranno viaggi dalla borsa finché non carichi un documento valido.',
+    'driverEvent.order.assigned': 'Il viaggio {ref} per {plate} ora è tuo',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# registrazione non inviata dell’accesso precedente è stata rimossa da questo telefono} other {# registrazioni non inviate dell’accesso precedente sono state rimosse da questo telefono}}. Tocca per chiudere.',
   },
 } as const satisfies Dictionary;

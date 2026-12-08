@@ -187,6 +187,26 @@ export async function withdrawQuoteAction(_previous: MatchingState, formData: Fo
 }
 
 /**
+ * Перевозчик отзывает свой отклик с фиксированной ценой или ценой за км,
+ * пока заказчик не выбрал (withdraw_offer, прогон 08.12.2026, O3).
+ */
+export async function withdrawOfferAction(_previous: MatchingState, formData: FormData): Promise<MatchingState> {
+  const locale = toLocale(formData.get('locale'));
+  const t = await getDictionary(locale);
+
+  const viewer = await getViewer();
+  if (viewer.status !== 'ready' || viewer.role !== 'CARRIER') return { error: t.error.forbidden };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('withdraw_offer', {
+    p_order_id: String(formData.get('order_id') ?? ''),
+  });
+
+  revalidateOrder(locale);
+  return { error: error ? await explainQuote(locale, error.code, error.message, error.hint) : null };
+}
+
+/**
  * Перевозчик берёт заказ, предложенный группе машин заказчика: первый
  * получает, сразу подтверждено (group_take_order).
  */
@@ -259,6 +279,14 @@ export async function chooseOfferAction(
 
   if (error?.code === '55000' && error.message?.includes('Цена предложения изменилась')) {
     return { error: (await getDictionary(locale)).boardQuotes.priceChanged };
+  }
+  /*
+   * Машина отклика стала недопущенной или вне работы в дни заказа
+   * (choose_offer, прогон 08.12.2026, O3): заказчику — выбрать другое
+   * предложение, а не перевозчичье «ваша машина не готова».
+   */
+  if ((error?.code === '55000' && error.message?.includes('Машина отклика')) || error?.code === '55003') {
+    return { error: (await getDictionary(locale)).matching.offerVehicleUnavailable };
   }
   return { error: error ? await explain(locale, error.code, error.message, error.hint) : null };
 }

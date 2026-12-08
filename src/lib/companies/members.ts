@@ -12,6 +12,7 @@ import { emailLocaleOf } from '@/lib/email/text';
 import { getDictionary, isLocale, type Locale, defaultLocale } from '@/lib/i18n';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
+import { companyUserLink } from './invite';
 
 /**
  * Диспетчеры компании: приглашение и удаление.
@@ -69,44 +70,50 @@ export async function inviteMemberAction(_previous: MemberState, formData: FormD
   const admin = createAdminClient();
 
   /*
-   * generateLink(invite) заводит пользователя и возвращает ссылку, письмо
-   * шлём сами (почему — в companies/invite.ts). Занятая почта — отказ
-   * Auth: у одного адреса один вход, и чужой аккаунт в компанию так не
-   * перетянуть.
+   * Сначала — чей это адрес (companyUserLink, прогон 08.12.2026, M22).
+   * Раньше generateLink(invite) звался вслепую: у ещё не вошедшего
+   * пользователя другой компании он выдавал ссылку, и запись app_metadata
+   * ниже перетягивала его в эту компанию. Теперь пользователь другой
+   * компании — понятный отказ, уже свой — «уже в компании», а пользователь
+   * без кабинета (партнёр) привязывается и получает ссылку восстановления.
    */
-  const { data, error } = await admin.auth.admin.generateLink({ type: 'invite', email });
-  const user = data?.user;
-  const hashedToken = data?.properties?.hashed_token;
-
-  if (error || !user || !hashedToken) {
-    const taken = /already|registered|exists/i.test(error?.message ?? '');
-    if (!taken) console.error('Приглашение диспетчера не создано:', error?.message);
-    return { error: taken ? t.members.emailTaken : t.error.generic, done: false };
+  const access = await companyUserLink(email, owner.company.id, { sameCompanyIsError: true });
+  if (!access.ok) {
+    return {
+      error:
+        access.reason === 'otherCompany'
+          ? t.members.emailOtherCompany
+          : access.reason === 'sameCompany'
+            ? t.members.alreadyMember
+            : t.error.generic,
+      done: false,
+    };
   }
 
   /*
    * Роль, компания и вид участника — в app_metadata: записать его может
    * только секретный ключ. Триггер увидит роль и создаст профиль
-   * диспетчера.
+   * диспетчера. Имя в user_metadata — только новому: у партнёра оно своё.
    */
-  const { error: metaError } = await admin.auth.admin.updateUserById(user.id, {
+  const { error: metaError } = await admin.auth.admin.updateUserById(access.userId, {
     app_metadata: { role: owner.role, company_id: owner.company.id, member_kind: 'DISPATCHER' },
-    user_metadata: { full_name: fullName },
+    ...(access.existed ? {} : { user_metadata: { full_name: fullName } }),
   });
 
   if (metaError) {
     console.error('Не удалось записать app_metadata диспетчера:', metaError.message);
-    /* Пользователь без роли остался бы в Auth навсегда и занял бы почту. */
-    await admin.auth.admin.deleteUser(user.id);
+    /* Новый пользователь без роли остался бы в Auth навсегда и занял бы почту; прежнего не трогаем. */
+    if (!access.existed) await admin.auth.admin.deleteUser(access.userId);
     return { error: t.error.generic, done: false };
   }
+  const { userId: newUserId, hashedToken, type: linkType } = access;
 
   /*
    * Имя — прямо в профиль. Триггер срабатывает на запись app_metadata, а
    * user_metadata Auth пишет отдельным шагом, и профиль создавался без
    * имени: в списке диспетчер значился одной почтой (прогон 12.10.2026).
    */
-  await admin.from('profiles').update({ full_name: fullName }).eq('id', user.id);
+  await admin.from('profiles').update({ full_name: fullName }).eq('id', newUserId);
 
   await sendEmail(
     memberInviteEmail({
@@ -114,7 +121,7 @@ export async function inviteMemberAction(_previous: MemberState, formData: FormD
       toName: fullName,
       companyName: owner.company.name,
       companyId: owner.company.id,
-      link: confirmLink({ site: siteUrl(), locale, hashedToken, type: 'invite', next: '/set-password' }),
+      link: confirmLink({ site: siteUrl(), locale, hashedToken, type: linkType, next: '/set-password' }),
       operatorEmail: operatorInbox(),
       locale: emailLocaleOf(owner.company.language),
     }),

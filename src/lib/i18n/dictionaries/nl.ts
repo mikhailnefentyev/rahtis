@@ -274,6 +274,7 @@ export const nl = {
     errTerms: "De jaarvergoeding komt beschikbaar met de nieuwe gebruiksvoorwaarden.",
     errNotSubscriber: "De jaarvergoeding geldt voor het maandabonnement.",
     errGeneric: "Er ging iets mis. Probeer het opnieuw.",
+    errOwnerOnly: 'Alleen de hoofdgebruiker van het bedrijf kan een jaar vooruit betalen.',
   },
   economics: {
     download: "Rapport downloaden",
@@ -791,6 +792,8 @@ export const nl = {
     vihbMissing: 'Geen VIHB-nummer in de bedrijfsinstellingen. Voor het vervoeren van afvalstoffen van anderen tegen vergoeding in Nederland is vermelding op de VIHB-lijst verplicht (Wm 10.55) – voeg het nummer toe onder Account → registraties als afvalvervoerder.',
     vihbFormat: 'Het VIHB-nummer ziet er ongebruikelijk uit (verwacht: cijfers gevolgd door de letters V/I/H/B, bijv. 512345VIxx). Controleer het met het NIWO-certificaat.',
     pricingOptions: { HOUR: 'Per uur', LOAD: 'Per vracht', TONNE: 'Per ton' },
+    foremanRotate: 'Nieuwe link maken',
+    foremanRotateConfirm: 'De huidige link werkt direct niet meer. Stuur de nieuwe link naar de uitvoerder. Doorgaan?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -835,6 +838,10 @@ export const nl = {
     invoiced: 'Gefactureerd',
     due: 'Vervaldatum',
     schedules: { MANUAL: 'Als ik op Versturen druk', WEEKLY: 'Elke week (ma)', BIWEEKLY: 'Om de week (ma)' },
+    resultVatManual:
+      'De factuur kan niet automatisch worden gemaakt: de klant zit in een ander EU-land en heeft geen btw-nummer uit het eigen land (of het btw-nummer van je bedrijf ontbreekt). Voeg het btw-nummer van de klant toe aan de bouwplaats of maak de factuur in je eigen facturatiesoftware.',
+    customerVatHintRc:
+      'Btw-nummer van de klant, bijv. SE556677889901. Een klant in je eigen land krijgt een factuur met btw tegen het standaardtarief. Een klant in een ander EU-land krijgt een factuur met btw verlegd (btw 0%) als het nummer uit het eigen land van de klant komt.',
   },
   seo: {
     homeTitle: 'TMS en vrachtbeurs: trailerwissels, containers',
@@ -1141,6 +1148,8 @@ export const nl = {
     acknowledged: 'Gezien',
     failed: 'De wijziging is niet gelukt. Vernieuw de pagina en probeer het opnieuw.',
     notYours: 'Alleen de verlader die de order heeft geplaatst kan de route wijzigen.',
+    offersPending:
+      'De aanbiedingen zijn gedaan voor deze route, dus stops kunnen nu niet worden verplaatst, toegevoegd of verwijderd. Kies een aanbieding of zet het transport terug op de vrachtbeurs (de aanbiedingen vervallen) en wijzig daarna de route. Data, contactpersonen en opmerkingen kun je nog wel wijzigen.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1149,7 +1158,8 @@ export const nl = {
     title: 'Transport wijzigen',
     hintDraft: 'Het concept is niet zichtbaar voor vervoerders. Je kunt de ladinggegevens, de prijs, je eigen referentie, opmerkingen en de stops van de route wijzigen.',
     hintOpen: 'Er is nog geen vervoerder gekozen: je kunt de ladinggegevens, de prijs, je eigen referentie, opmerkingen en de stops van de route wijzigen. De vrachtbeurs toont meteen de nieuwe versie en vervoerders die al een aanbod hebben gedaan, krijgen een melding.',
-    hintOffers: 'Er zijn aanbiedingen binnen: je kunt de stops van de route wijzigen en de bieders zien de wijziging. Ladinggegevens en prijs blijven ongewijzigd, zodat alle aanbiedingen over hetzelfde transport gaan.',
+    hintOffers:
+      'Er zijn aanbiedingen binnen: je kunt data, contactpersonen en opmerkingen van de stops wijzigen en de bieders zien de wijziging. Ladinggegevens, prijs en route blijven ongewijzigd, zodat alle aanbiedingen over hetzelfde transport gaan.',
     hintAssigned: 'Er is een vervoerder gekozen: je kunt stops wijzigen die nog niet zijn bezocht. De vervoerder en de chauffeur zien de wijziging meteen en bevestigen die. Een prijswijziging gaat als voorstel naar de vervoerder, die het moet accepteren.',
     detailsOpen: 'Lading, prijs en opmerkingen wijzigen',
     detailsTitle: 'Lading, prijs en opmerkingen',
@@ -1159,6 +1169,8 @@ export const nl = {
     locked: 'Dit transport kan hier niet meer worden gewijzigd: er is al een vervoerder gekozen of een aanvraag voor vrije laadruimte wacht op antwoord. Wijzig hieronder de stops van de route of stel een nieuwe prijs voor.',
     invalid: 'Controleer de velden: getallen groter dan nul, maximaal 20 laadmeters, kenteken van 4–15 tekens.',
     kind: 'Gegevens gewijzigd',
+    hintOffersRoute:
+      'Zolang er aanbiedingen wachten, kunnen stops niet worden verplaatst, toegevoegd of verwijderd: die aanbiedingen gelden voor deze route. Verandert de route, zet het transport dan terug op de vrachtbeurs – de aanbiedingen vervallen.',
   },
 
   landing: {
@@ -1729,6 +1741,9 @@ export const nl = {
     cleanupHint:
       'Concepten, orders op de vrachtbeurs en geannuleerde orders die nooit zijn gefactureerd. Verwijderen is definitief: wat gefactureerd of gedocumenteerd is, kan niet worden verwijderd.',
     cleanupEmpty: 'Niets te verwijderen',
+    offersPending:
+      'De aanbiedingen zijn gedaan tegen de huidige prijs, dus die kan nu niet worden gewijzigd. Kies een aanbieding of zet het transport terug op de vrachtbeurs (de aanbiedingen vervallen) en wijzig daarna de prijs.',
+    quoteNoReprice: 'Dit is een prijsaanvraag: de prijs van het transport is de prijs van de aanbieding die je kiest.',
   },
 
   tripDocument: {
@@ -2090,6 +2105,8 @@ export const nl = {
     vehicleNotReady: 'Deze truck kan nu geen ritten aannemen: controleer of er een chauffeur is gekoppeld en of de bedrijfsdocumenten geldig zijn.',
     noSlotsLeft: 'De plaatsen zijn vol — drie trucks hebben al een aanbod gedaan op deze order.',
     alreadyTaken: 'Je hebt al een aanbod gedaan op deze order.',
+    offerVehicleUnavailable:
+      'Het voertuig uit deze aanbieding is nu niet beschikbaar voor dit transport. Kies een andere aanbieding.',
   },
 
   desk: {
@@ -2394,6 +2411,8 @@ export const nl = {
     reviewNoteRequired: 'Schrijf de reden van de afwijzing – het bedrijf ziet die in het bericht.',
     removed: 'Bedrijf verwijderd',
     inviteNotSent: 'De uitnodiging kon niet worden verzonden. Controleer de e-mailinstellingen en stuur hem opnieuw.',
+    inviteEmailTaken:
+      'Uitnodiging niet verzonden: dit e-mailadres hoort al bij een gebruiker van een ander bedrijf. Vraag de aanvrager om een ander adres.',
   },
 
   apply: {
@@ -2541,6 +2560,8 @@ export const nl = {
     fillToActivate: 'Vul de bedrijfsgegevens aan, dan gaat het bedrijf live',
     openForm: 'Gegevens aanvullen',
     open: 'Bedrijfsgegevens',
+    vatOwnerOnly: 'Alleen de hoofdgebruiker van het bedrijf kan het btw-nummer wijzigen.',
+    ovtHintOther: 'Het e-factuuradres van je bedrijf (bijvoorbeeld een Peppol-ID), als je er een hebt',
   },
 
   recovery: {
@@ -2573,6 +2594,8 @@ export const nl = {
     emailTaken: 'Dit e-mailadres heeft al een account in de dienst.',
     ownerOnly: 'Gebruikers worden toegevoegd en verwijderd door de hoofdgebruiker van het bedrijf.',
     tooMany: 'Het maximale aantal gebruikers is bereikt. Neem contact op met RAHTIS-support.',
+    emailOtherCompany: 'Dit e-mailadres heeft al een account bij een ander bedrijf. Gebruik een ander adres.',
+    alreadyMember: 'Deze persoon is al gebruiker van je bedrijf.',
   },
 
   transfer: {
@@ -2820,12 +2843,13 @@ export const nl = {
   claims: {
     title: 'Claims',
     subtitle:
-      'Schade, tekorten, wachttijden en afwijkingen, per rit. RAHTIS geeft de claim door aan de andere partij; de vergoeding spreken verlader en vervoerder onderling af.',
+      'Schade, tekorten, wachttijden en afwijkingen, per rit. Bij directe ritten wordt de claim rechtstreeks tussen de partijen afgehandeld; bij ritten die vóór 6 november 2026 zijn geplaatst, geeft RAHTIS hem door aan de andere partij.',
     subtitleAdmin: 'Alle claims. Open en in behandeling eerst.',
     directDeal:
       'Dit is een direct contract tussen jou en de vervoerder, dus claims regelen jullie rechtstreeks met elkaar. Jullie zien allebei de documenten en foto’s van de rit.',
     none: 'Geen claims',
-    noneHint: 'Een claim kan worden ingediend vanuit de kaart van een order die vóór 6 november 2026 is geplaatst. Bij directe orders neem je rechtstreeks contact op met de andere partij.',
+    noneHint:
+      'Een claim kun je indienen vanuit de kaart van een afgerond transport, binnen 30 dagen na het einde ervan.',
     all: 'Alle',
     back: 'Claims',
     file: 'Claim indienen',
@@ -2893,6 +2917,12 @@ export const nl = {
       STATUS: 'heeft de status gewijzigd',
       ATTACHMENT: 'heeft een bestand toegevoegd',
     },
+    directClaimNote:
+      'Het vervoerscontract is rechtstreeks tussen jou en de andere partij. De claim gaat direct naar hen en jullie handelen hem samen af in RAHTIS – RAHTIS doet daar niet aan mee.',
+    directChannel:
+      'Direct contract: de claim wordt hier rechtstreeks tussen de partijen afgehandeld. Jullie kunnen allebei schrijven en bijlagen toevoegen; de partij die de claim heeft ingediend, markeert hem als afgehandeld zodra jullie het eens zijn. RAHTIS doet niet mee.',
+    directAdmin:
+      'Direct contract: de partijen handelen deze claim onderling af. Hij wordt niet per e-mail doorgestuurd en staat niet in de wachtrij van de operator.',
   },
 
   claimKind: {
@@ -3257,6 +3287,7 @@ export const nl = {
     attention: 'Aandacht nodig',
     attentionHint:
       'Deze bedrijven hebben goedgekeurde voertuigen, maar hun documenten verlopen binnenkort of zijn verlopen.',
+    reminderButton: 'Document bijwerken',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3509,6 +3540,10 @@ export const nl = {
     vatNumberHint: 'We controleren het in het EU-register VIES.',
     license: 'Vervoersvergunning',
     insurance: 'Verzekering (CMR / aansprakelijkheid)',
+    vatPayerQuestion: 'Is het bedrijf btw-plichtig?',
+    vatPayerYes: 'Ja',
+    vatPayerNo: 'Nee',
+    vatPayerNoHint: 'Een btw-nummer is niet nodig. We controleren het bedrijf in het handelsregister.',
   },
 
   doc: {
@@ -5104,6 +5139,7 @@ export const nl = {
         'order.cancelled': 'de order is ingetrokken',
         'document.added': 'er is een CMR-vrachtbrief of foto toegevoegd',
         'claim.updated': 'er is een claim ingediend, of een claim kreeg een bericht, bestand of nieuwe status',
+        'offer.updated': 'een vervoerder heeft de prijs van zijn aanbieding gewijzigd (prijsaanvraag)',
       },
       create: 'Webhook toevoegen',
       createdTitle: 'Ondertekeningsgeheim',
@@ -5559,6 +5595,7 @@ export const nl = {
     dismissRequest: 'Negeren',
     applyFailed: 'Adres niet gevonden. Bewerk de stop zelf.',
     fromDriver: 'Gemeld door chauffeur',
+    proposalExpired: 'Verlopen',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7225,5 +7262,23 @@ export const nl = {
     'driverEvent.cmr.missing': 'Rit {ref} heeft geen CMR-vrachtbrief — scan hem in de app.',
     'drivers.smsBody': 'RAHTIS-chauffeursapp: {link} — of log in op de app met code {code}',
     'drivers.emailSent': 'Uitnodiging verstuurd naar {email}.',
+    'requisites.vatInvalidFor': 'Controleer het btw-nummer. Voorbeeld: {example}',
+    'requisites.vatHintEntered': 'Je btw-nummer met landcode, bijvoorbeeld {example}',
+    'requisites.vatHintOptional': 'Optioneel. Heeft het bedrijf een btw-nummer, vul het dan in als {example}',
+    'documents.expiringReminderTitle': '{document} verloopt op {date}',
+    'documents.expiringReminderLead':
+      '{document} is geldig tot {date}. Upload het nieuwe document op tijd – anders krijgen je voertuigen geen ritten meer van de vrachtbeurs zodra het verloopt.',
+    'documents.expiredReminderTitle': '{document} is verlopen op {date}',
+    'documents.expiredReminderLead':
+      '{document} is verlopen op {date}. Je voertuigen krijgen geen ritten van de vrachtbeurs tot je een geldig document uploadt.',
+    'event.carrier.document_expiring': '{document} verloopt op {date}',
+    'event.carrier.document_expiring.body':
+      'Upload het nieuwe document op tijd – anders krijgen je voertuigen geen ritten meer van de vrachtbeurs zodra het verloopt.',
+    'event.carrier.document_expired': '{document} is verlopen op {date}',
+    'event.carrier.document_expired.body':
+      'Je voertuigen krijgen geen ritten van de vrachtbeurs tot je een geldig document uploadt.',
+    'driverEvent.order.assigned': 'Rit {ref} voor {plate} is nu van jou',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# niet-verstuurde registratie van de vorige aanmelding is van deze telefoon verwijderd} other {# niet-verstuurde registraties van de vorige aanmelding zijn van deze telefoon verwijderd}}. Tik om te sluiten.',
   },
 } as const satisfies Dictionary;

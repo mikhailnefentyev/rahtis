@@ -262,6 +262,7 @@ export const sv = {
     errTerms: "Årsavgiften öppnas med de nya användarvillkoren.",
     errNotSubscriber: "Årsavgiften gäller bara för månadsabonnemanget.",
     errGeneric: "Något gick fel. Försök igen.",
+    errOwnerOnly: 'Endast företagets huvudanvändare kan betala ett år i förväg.',
   },
   economics: {
     download: "Ladda ner rapport",
@@ -779,6 +780,9 @@ export const sv = {
     vihbMissing: 'Inget VIHB-nummer i företagets inställningar. För att transportera andras avfall mot betalning i Nederländerna krävs registrering på VIHB-listan (Wm 10.55) – lägg till numret under Konto → registreringar som avfallstransportör.',
     vihbFormat: 'VIHB-numret ser ovanligt ut (väntat: siffror följda av bokstäverna V/I/H/B, t.ex. 512345VIxx). Kontrollera det mot NIWO-intyget.',
     pricingOptions: { HOUR: 'Per timme', LOAD: 'Per lass', TONNE: 'Per ton' },
+    foremanRotate: 'Skapa en ny länk',
+    foremanRotateConfirm:
+      'Den nuvarande länken slutar fungera direkt. Skicka den nya länken till arbetsledaren. Vill du fortsätta?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -823,6 +827,10 @@ export const sv = {
     invoiced: 'Fakturerad',
     due: 'Förfallodag',
     schedules: { MANUAL: 'När jag trycker på Skicka', WEEKLY: 'Varje vecka (mån)', BIWEEKLY: 'Varannan vecka (mån)' },
+    resultVatManual:
+      'Fakturan kan inte skapas automatiskt: kunden finns i ett annat EU-land och har inget momsnummer från sitt eget land (eller saknas ditt företags momsnummer). Lägg till kundens momsnummer i objektet eller gör fakturan i ditt eget faktureringsprogram.',
+    customerVatHintRc:
+      'Kundens momsnummer, t.ex. SE556677889901. En kund i ditt eget land faktureras med moms enligt normalskattesatsen. En kund i ett annat EU-land faktureras med omvänd skattskyldighet (moms 0 %) om numret är från kundens eget land.',
   },
   seo: {
     homeTitle: 'TMS och lastbörs: trailerbyten, containrar, express',
@@ -1128,6 +1136,8 @@ export const sv = {
     acknowledged: 'Kvitterad',
     failed: 'Ändringen gick inte igenom. Uppdatera sidan och försök igen.',
     notYours: 'Bara uppdragsgivaren som lade ordern kan ändra rutten.',
+    offersPending:
+      'Anbuden gäller den här rutten, så stopp kan inte flyttas, läggas till eller tas bort nu. Välj ett anbud eller lägg tillbaka transporten på börsen (anbuden dras tillbaka) och ändra sedan rutten. Datum, kontakter och anteckningar kan fortfarande ändras.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1136,7 +1146,8 @@ export const sv = {
     title: 'Ändra transporten',
     hintDraft: 'Utkastet syns inte för åkerier. Du kan ändra godsuppgifter, pris, din egen referens, tilläggsinformation och ruttens punkter.',
     hintOpen: 'Inget åkeri har valts ännu: du kan ändra godsuppgifter, pris, din egen referens, tilläggsinformation och ruttens punkter. Lastbörsen visar den nya versionen direkt, och åkerier som redan lämnat anbud får ett meddelande.',
-    hintOffers: 'Anbud har kommit in: du kan ändra ruttens punkter, och anbudsgivarna ser ändringen. Godsuppgifter och pris förblir oförändrade så att alla anbud gäller samma transport.',
+    hintOffers:
+      'Anbud har kommit in: du kan ändra datum, kontakter och anteckningar för stoppen, och anbudsgivarna ser ändringen. Godsuppgifter, pris och rutt förblir oförändrade så att alla anbud gäller samma transport.',
     hintAssigned: 'Ett åkeri har valts: du kan ändra punkter som ännu inte besökts. Åkeriet och föraren ser ändringen direkt och kvitterar den. En prisändring skickas som ett förslag som åkeriet godkänner.',
     detailsOpen: 'Ändra gods, pris och tilläggsinformation',
     detailsTitle: 'Gods, pris och tilläggsinformation',
@@ -1146,6 +1157,8 @@ export const sv = {
     locked: 'Transporten kan inte längre ändras här: ett åkeri har redan valts eller en förfrågan om ledigt utrymme väntar på svar. Ändra ruttens punkter nedan eller föreslå ett nytt pris.',
     invalid: 'Kontrollera fälten: tal större än noll, högst 20 flakmeter, registreringsnummer med 4–15 tecken.',
     kind: 'Uppgifter ändrade',
+    hintOffersRoute:
+      'Stopp kan inte flyttas, läggas till eller tas bort medan anbud väntar: de gäller den här rutten. Om rutten ändras, lägg tillbaka transporten på börsen – anbuden dras tillbaka.',
   },
 
   landing: {
@@ -1626,6 +1639,9 @@ export const sv = {
     cleanupHint:
       'Utkast, order på börsen och avbokade order som aldrig fakturerats. Raderingen är slutgiltig: inget som fakturerats eller dokumenterats kan tas bort.',
     cleanupEmpty: 'Inget att radera',
+    offersPending:
+      'Anbuden har lämnats på det nuvarande priset, så det kan inte ändras nu. Välj ett anbud eller lägg tillbaka transporten på börsen (anbuden dras tillbaka) och ändra sedan priset.',
+    quoteNoReprice: 'Det här är en prisförfrågan: transportens pris är priset i det anbud du väljer.',
   },
 
   tripDocument: {
@@ -1959,6 +1975,8 @@ export const sv = {
     vehicleNotReady: 'Fordonet kan inte ta uppdrag just nu: kontrollera att det har en förare och att företagets dokument är giltiga.',
     noSlotsLeft: 'Platserna är fulla – tre bilar har redan lämnat anbud på ordern.',
     alreadyTaken: 'Du har redan lämnat ett anbud på ordern.',
+    offerVehicleUnavailable:
+      'Fordonet i anbudet är inte tillgängligt för den här transporten just nu. Välj ett annat anbud.',
   },
 
   desk: {
@@ -2263,6 +2281,8 @@ export const sv = {
     reviewNoteRequired: 'Skriv orsaken till avslaget – företaget ser den i meddelandet.',
     removed: 'Företaget raderat',
     inviteNotSent: 'Inbjudan kunde inte skickas. Kontrollera e-postinställningarna och skicka den igen.',
+    inviteEmailTaken:
+      'Inbjudan skickades inte: e-postadressen tillhör redan en användare i ett annat företag. Be sökanden om en annan adress.',
   },
 
   apply: {
@@ -2410,6 +2430,8 @@ export const sv = {
     fillToActivate: 'Fyll i företagsuppgifterna så blir företaget aktivt',
     openForm: 'Fyll i uppgifterna',
     open: 'Företagsuppgifter',
+    vatOwnerOnly: 'Endast företagets huvudanvändare kan ändra momsregistreringsnumret.',
+    ovtHintOther: 'Företagets e-fakturaadress (till exempel ett Peppol-ID), om ni har en',
   },
 
   recovery: {
@@ -2442,6 +2464,8 @@ export const sv = {
     emailTaken: 'E-postadressen har redan ett konto i tjänsten.',
     ownerOnly: 'Användare läggs till och tas bort av företagets huvudanvändare.',
     tooMany: 'Maximalt antal användare är uppnått. Kontakta RAHTIS support.',
+    emailOtherCompany: 'E-postadressen har redan ett konto i ett annat företag. Använd en annan adress.',
+    alreadyMember: 'Personen är redan användare i ditt företag.',
   },
 
   transfer: {
@@ -2675,12 +2699,13 @@ export const sv = {
   claims: {
     title: 'Reklamationer',
     subtitle:
-      'Skador, manko, stillestånd och avvikelser, uppdrag för uppdrag. RAHTIS förmedlar reklamationen till motparten; ersättningen avtalas mellan uppdragsgivaren och åkeriet.',
+      'Skador, manko, stillestånd och avvikelser, uppdrag för uppdrag. Vid direktuppdrag hanteras reklamationen direkt mellan parterna; för uppdrag som publicerats före 6.11.2026 förmedlar RAHTIS den till motparten.',
     subtitleAdmin: 'Alla reklamationer. Öppna och under granskning först.',
     directDeal:
       'Det här är ett direktavtal mellan dig och åkeriet, så reklamationer reder ni ut direkt med varandra. Transportens dokument och foton syns för båda.',
     none: 'Inga reklamationer',
-    noneHint: 'En reklamation kan lämnas från kortet för en order som publicerats före 6.11.2026. Vid direktorder kontaktar du motparten direkt.',
+    noneHint:
+      'En reklamation kan lämnas från kortet för en avslutad transport inom 30 dagar efter att transporten avslutades.',
     all: 'Alla',
     back: 'Reklamationer',
     file: 'Lämna reklamation',
@@ -2748,6 +2773,12 @@ export const sv = {
       STATUS: 'ändrade status',
       ATTACHMENT: 'bifogade en fil',
     },
+    directClaimNote:
+      'Transportavtalet gäller direkt mellan er och motparten. Reklamationen går direkt till motparten och ni hanterar den tillsammans i RAHTIS – RAHTIS deltar inte.',
+    directChannel:
+      'Direktavtal: reklamationen hanteras här direkt mellan parterna. Båda kan skriva och lägga till bilagor; den part som gjorde reklamationen markerar den som avgjord när ni har kommit överens. RAHTIS deltar inte.',
+    directAdmin:
+      'Direktavtal: parterna hanterar reklamationen sinsemellan. Den vidarebefordras inte per e-post och ligger inte i operatörens kö.',
   },
 
   claimKind: {
@@ -3112,6 +3143,7 @@ export const sv = {
     attention: 'Kräver åtgärd',
     attentionHint:
       'Dessa företag har godkända fordon, men deras dokument håller på att gå ut eller har gått ut.',
+    reminderButton: 'Uppdatera dokumentet',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3364,6 +3396,10 @@ export const sv = {
     vatNumberHint: 'Vi kontrollerar det i EU:s VIES-register.',
     license: 'Trafiktillstånd',
     insurance: 'Försäkring (CMR / ansvar)',
+    vatPayerQuestion: 'Är företaget momsregistrerat?',
+    vatPayerYes: 'Ja',
+    vatPayerNo: 'Nej',
+    vatPayerNoHint: 'Inget momsregistreringsnummer behövs. Vi kontrollerar företaget i handelsregistret.',
   },
 
   doc: {
@@ -4931,6 +4967,7 @@ export const sv = {
         'order.cancelled': 'ordern drogs tillbaka',
         'document.added': 'en fraktsedel eller ett foto lades till',
         'claim.updated': 'en reklamation lämnades, eller fick ett meddelande, en fil eller ny status',
+        'offer.updated': 'ett åkeri ändrade priset i sitt anbud (prisförfrågan)',
       },
       create: 'Lägg till webhook',
       createdTitle: 'Signeringshemlighet',
@@ -5374,6 +5411,7 @@ export const sv = {
     dismissRequest: 'Avfärda',
     applyFailed: 'Adressen hittades inte. Ändra stoppet själv.',
     fromDriver: 'Föraren anmälde',
+    proposalExpired: 'Utgånget',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7038,5 +7076,24 @@ export const sv = {
     'driverEvent.cmr.missing': 'Körning {ref} saknar fraktsedel – skanna den i appen.',
     'drivers.smsBody': 'RAHTIS förarapp: {link} – eller logga in i appen med koden {code}',
     'drivers.emailSent': 'Inbjudan skickad till {email}.',
+    'requisites.vatInvalidFor': 'Kontrollera momsregistreringsnumret. Exempel: {example}',
+    'requisites.vatHintEntered': 'Momsregistreringsnumret med landskod, till exempel {example}',
+    'requisites.vatHintOptional':
+      'Valfritt. Om företaget har ett momsregistreringsnummer, skriv det i formatet {example}',
+    'documents.expiringReminderTitle': '{document} går ut {date}',
+    'documents.expiringReminderLead':
+      '{document} gäller till {date}. Ladda upp det nya dokumentet i god tid – annars slutar dina fordon få uppdrag från börsen när det går ut.',
+    'documents.expiredReminderTitle': '{document} gick ut {date}',
+    'documents.expiredReminderLead':
+      '{document} gick ut {date}. Dina fordon får inga uppdrag från börsen förrän du laddar upp ett giltigt dokument.',
+    'event.carrier.document_expiring': '{document} går ut {date}',
+    'event.carrier.document_expiring.body':
+      'Ladda upp det nya dokumentet i god tid – annars slutar dina fordon få uppdrag från börsen när det går ut.',
+    'event.carrier.document_expired': '{document} gick ut {date}',
+    'event.carrier.document_expired.body':
+      'Dina fordon får inga uppdrag från börsen förrän du laddar upp ett giltigt dokument.',
+    'driverEvent.order.assigned': 'Körning {ref} till {plate} är nu din',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# osänd notering från föregående inloggning togs bort från telefonen} other {# osända noteringar från föregående inloggning togs bort från telefonen}}. Tryck för att stänga.',
   },
 } as const satisfies Dictionary;

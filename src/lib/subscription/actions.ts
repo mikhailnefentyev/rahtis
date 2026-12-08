@@ -22,7 +22,9 @@ export type AnnualState = { error: string | null; done: boolean };
 export async function buyAnnualPlanAction(_prev: AnnualState, formData: FormData): Promise<AnnualState> {
   const locale = toLocale(formData.get('locale'));
   const t = (await getDictionary(locale)).subscription;
-  await requireRole(locale, 'CARRIER');
+  const viewer = await requireRole(locale, 'CARRIER');
+  /* Год вперёд — крупный платёж: только главный пользователь компании, не диспетчер (F3, 08.12.2026; база проверяет то же). */
+  if (viewer.status !== 'ready' || viewer.profile.member_kind === 'DISPATCHER') return { error: t.errOwnerOnly, done: false };
 
   const vehicles = Number(String(formData.get('vehicles') ?? '').trim());
   if (!Number.isInteger(vehicles) || vehicles < ANNUAL_MIN_VEHICLES || vehicles >= ON_REQUEST_FROM) return { error: t.errVehicles, done: false };
@@ -31,8 +33,17 @@ export async function buyAnnualPlanAction(_prev: AnnualState, formData: FormData
   const supabase = await createClient();
   const { error } = await supabase.rpc('carrier_annual_plan_create', { p_vehicles: vehicles });
   if (error) {
+    /* 42501 с подсказкой OWNER — не главный пользователь (F3); иначе — не на подписке. */
     const msg =
-      error.code === '23505' ? t.errExists : error.code === '55000' ? t.errTerms : error.code === '42501' ? t.errNotSubscriber : t.errGeneric;
+      error.code === '23505'
+        ? t.errExists
+        : error.code === '55000'
+          ? t.errTerms
+          : error.code === '42501'
+            ? error.hint === 'OWNER'
+              ? t.errOwnerOnly
+              : t.errNotSubscriber
+            : t.errGeneric;
     return { error: msg, done: false };
   }
 

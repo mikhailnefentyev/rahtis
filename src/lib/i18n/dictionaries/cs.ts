@@ -275,6 +275,7 @@ export const cs = {
     errTerms: "Roční poplatek bude dostupný s novými podmínkami používání.",
     errNotSubscriber: "Roční poplatek se vztahuje na měsíční tarif.",
     errGeneric: "Něco se pokazilo. Zkuste to prosím znovu.",
+    errOwnerOnly: 'Rok předem může zaplatit jen hlavní uživatel firmy.',
   },
   economics: {
     download: "Stáhnout přehled",
@@ -792,6 +793,8 @@ export const cs = {
     vihbMissing: 'V nastavení firmy chybí číslo VIHB. Přeprava cizího odpadu za úplatu v Nizozemsku vyžaduje zápis VIHB (Wm 10.55) – doplňte číslo v Účet → registrace přepravce odpadu.',
     vihbFormat: 'Číslo VIHB vypadá neobvykle (očekávají se číslice a za nimi písmena V/I/H/B, např. 512345VIxx). Ověřte ho podle certifikátu NIWO.',
     pricingOptions: { HOUR: 'Hodinově', LOAD: 'Za náklad', TONNE: 'Za tunu' },
+    foremanRotate: 'Vytvořit nový odkaz',
+    foremanRotateConfirm: 'Současný odkaz okamžitě přestane fungovat. Pošlete nový odkaz stavbyvedoucímu. Pokračovat?',
   },
   /* Админка: проверка пунктов приёмки, добавленных водителями. */
   scaleSites: {
@@ -836,6 +839,10 @@ export const cs = {
     invoiced: 'Vyfakturováno',
     due: 'Splatnost',
     schedules: { MANUAL: 'Ručně (tlačítkem Odeslat)', WEEKLY: 'Každý týden (po)', BIWEEKLY: 'Každý druhý týden (po)' },
+    resultVatManual:
+      'Fakturu nelze vystavit automaticky: zákazník je v jiné zemi EU a nemá DIČ své vlastní země (nebo chybí DIČ vaší firmy). Doplňte ke stavbě DIČ zákazníka, nebo vystavte fakturu ve vlastním fakturačním programu.',
+    customerVatHintRc:
+      'DIČ zákazníka, např. SE556677889901. Zákazníkovi ve vaší zemi se fakturuje DPH v základní sazbě. Zákazníkovi v jiné zemi EU se fakturuje v režimu přenesené daňové povinnosti (DPH 0 %), pokud je DIČ z jeho vlastní země.',
   },
   seo: {
     homeTitle: 'TMS a burza nákladů: výměny návěsů, kontejnery',
@@ -1142,6 +1149,8 @@ export const cs = {
     acknowledged: 'Vzato na vědomí',
     failed: 'Změnu se nepodařilo uložit. Obnovte stránku a zkuste to znovu.',
     notYours: 'Trasu může změnit jen objednatel, který zakázku zadal.',
+    offersPending:
+      'Nabídky byly podány na tuto trasu, proto teď nelze zastávky přesouvat, přidávat ani odebírat. Vyberte nabídku, nebo vraťte zakázku na burzu (nabídky se zruší) a trasu změňte potom. Data, kontakty a poznámky měnit můžete.',
   },
 
   /* Правка заказа заказчиком: кнопка «Muokkaa» и раздел в карточке (25.11.2026). */
@@ -1150,7 +1159,8 @@ export const cs = {
     title: 'Upravit přepravu',
     hintDraft: 'Koncepty dopravci nevidí. Můžete změnit údaje o nákladu, cenu, vlastní referenci, poznámky a zastávky trasy.',
     hintOpen: 'Dopravce ještě nebyl vybrán: můžete změnit údaje o nákladu, cenu, vlastní referenci, poznámky a zastávky trasy. Burza nákladů hned ukáže novou verzi a dopravci, kteří už podali nabídku, dostanou upozornění.',
-    hintOffers: 'Přišly nabídky: můžete měnit zastávky trasy a uchazeči změnu uvidí. Údaje o nákladu a cena zůstávají beze změny, aby se všechny nabídky týkaly stejné přepravy.',
+    hintOffers:
+      'Přišly nabídky: můžete měnit data, kontakty a poznámky u zastávek a uchazeči změnu uvidí. Údaje o nákladu, cena a trasa zůstávají beze změny, aby se všechny nabídky týkaly stejné přepravy.',
     hintAssigned: 'Dopravce byl vybrán: můžete měnit zastávky, na které se ještě nedojelo. Dopravce i řidič změnu hned uvidí a vezmou ji na vědomí. Změna ceny se posílá jako návrh, který musí dopravce přijmout.',
     detailsOpen: 'Upravit náklad, cenu a poznámky',
     detailsTitle: 'Náklad, cena a poznámky',
@@ -1160,6 +1170,8 @@ export const cs = {
     locked: 'Tuto přepravu už zde nelze upravit: dopravce byl vybrán nebo žádost o kapacitu čeká na odpověď. Změňte zastávky trasy níže nebo navrhněte novou cenu.',
     invalid: 'Zkontrolujte pole: čísla větší než nula, nejvýše 20 ložných metrů, registrační značka o délce 4–15 znaků.',
     kind: 'Údaje změněny',
+    hintOffersRoute:
+      'Dokud čekají nabídky, zastávky nelze přesouvat, přidávat ani odebírat: nabídky byly podány na tuto trasu. Pokud se trasa mění, vraťte zakázku na burzu – nabídky se zruší.',
   },
 
   landing: {
@@ -1730,6 +1742,9 @@ export const cs = {
     cleanupHint:
       'Koncepty, zakázky na burze a zrušené zakázky, které nebyly nikdy vyfakturovány. Smazání je konečné: nic vyfakturovaného ani doloženého odstranit nelze.',
     cleanupEmpty: 'Nic ke smazání',
+    offersPending:
+      'Nabídky byly podány za aktuální cenu, proto ji teď nelze změnit. Vyberte nabídku, nebo vraťte zakázku na burzu (nabídky se zruší) a cenu změňte potom.',
+    quoteNoReprice: 'Jde o poptávku ceny: cena zakázky je cena nabídky, kterou vyberete.',
   },
 
   tripDocument: {
@@ -2091,6 +2106,7 @@ export const cs = {
     vehicleNotReady: 'Toto vozidlo teď nemůže brát jízdy: zkontrolujte, že má řidiče a že doklady firmy jsou platné.',
     noSlotsLeft: 'Místa jsou obsazena – na tuto zakázku už nabídla tři vozidla.',
     alreadyTaken: 'Na tuto zakázku jste už nabídku podali.',
+    offerVehicleUnavailable: 'Vozidlo z této nabídky teď pro tuto zakázku není k dispozici. Vyberte jinou nabídku.',
   },
 
   desk: {
@@ -2395,6 +2411,8 @@ export const cs = {
     reviewNoteRequired: 'Napište důvod zamítnutí – firma ho uvidí ve zprávě.',
     removed: 'Firma smazána',
     inviteNotSent: 'Pozvánku se nepodařilo odeslat. Zkontrolujte nastavení e-mailu a pošlete ji znovu.',
+    inviteEmailTaken:
+      'Pozvánka nebyla odeslána: tato e-mailová adresa už patří uživateli jiné firmy. Požádejte žadatele o jinou adresu.',
   },
 
   apply: {
@@ -2542,6 +2560,8 @@ export const cs = {
     fillToActivate: 'Doplňte údaje o firmě a firma se aktivuje',
     openForm: 'Doplnit údaje',
     open: 'Údaje o firmě',
+    vatOwnerOnly: 'DIČ může změnit jen hlavní uživatel firmy.',
+    ovtHintOther: 'Adresa pro e-faktury (například Peppol ID), pokud ji máte',
   },
 
   recovery: {
@@ -2574,6 +2594,8 @@ export const cs = {
     emailTaken: 'Tato e-mailová adresa už ve službě má účet.',
     ownerOnly: 'Uživatele přidává a odebírá hlavní uživatel firmy.',
     tooMany: 'Bylo dosaženo maximálního počtu uživatelů. Kontaktujte podporu RAHTIS.',
+    emailOtherCompany: 'Tato e-mailová adresa už má účet v jiné firmě. Použijte jinou adresu.',
+    alreadyMember: 'Tato osoba už je uživatelem vaší firmy.',
   },
 
   transfer: {
@@ -2821,12 +2843,12 @@ export const cs = {
   claims: {
     title: 'Reklamace',
     subtitle:
-      'Škody, manka, čekací doby a odchylky, jízda po jízdě. RAHTIS předá reklamaci druhé straně; o náhradě se dohodnou objednatel a dopravce.',
+      'Škody, manka, čekací doby a odchylky, jízda po jízdě. U přímých přeprav se reklamace řeší přímo mezi stranami; u přeprav zveřejněných před 6. listopadem 2026 ji RAHTIS předá druhé straně.',
     subtitleAdmin: 'Všechny reklamace. Otevřené a posuzované jako první.',
     directDeal:
       'Jde o přímou smlouvu mezi vámi a dopravcem, takže reklamace řešíte přímo spolu. Oba vidíte dokumenty a fotky z jízdy.',
     none: 'Žádné reklamace',
-    noneHint: 'Reklamaci lze podat z karty zakázky zveřejněné před 6. listopadem 2026. U přímých zakázek kontaktujte druhou stranu přímo.',
+    noneHint: 'Reklamaci lze podat z karty dokončené přepravy do 30 dnů od jejího skončení.',
     all: 'Vše',
     back: 'Reklamace',
     file: 'Podat reklamaci',
@@ -2894,6 +2916,12 @@ export const cs = {
       STATUS: 'změnil(a) stav',
       ATTACHMENT: 'přiložil(a) soubor',
     },
+    directClaimNote:
+      'Přepravní smlouva je uzavřena přímo mezi vámi a druhou stranou. Reklamace jde rovnou k ní a řešíte ji spolu v RAHTIS – RAHTIS se na řešení nepodílí.',
+    directChannel:
+      'Přímá smlouva: reklamaci tu řeší strany přímo mezi sebou. Obě strany mohou psát a přidávat přílohy; strana, která ji podala, ji označí za vyřízenou, až se dohodnete. RAHTIS se neúčastní.',
+    directAdmin:
+      'Přímá smlouva: tuto reklamaci řeší strany mezi sebou. Nepřeposílá se e-mailem a není ve frontě operátora.',
   },
 
   claimKind: {
@@ -3258,6 +3286,7 @@ export const cs = {
     attention: 'Vyžaduje pozornost',
     attentionHint:
       'Tyto firmy mají schválená vozidla, ale jejich dokumenty brzy vyprší nebo už vypršely.',
+    reminderButton: 'Aktualizovat dokument',
   },
 
   /* Экспедитор без парка: роль, полис для договора напрямую (6.11.2026). */
@@ -3510,6 +3539,10 @@ export const cs = {
     vatNumberHint: 'Ověřujeme ho v registru EU VIES.',
     license: 'Licence k podnikání v silniční dopravě',
     insurance: 'Pojištění (CMR / odpovědnost)',
+    vatPayerQuestion: 'Je firma plátcem DPH?',
+    vatPayerYes: 'Ano',
+    vatPayerNo: 'Ne',
+    vatPayerNoHint: 'DIČ není potřeba. Firmu ověříme v obchodním rejstříku.',
   },
 
   doc: {
@@ -5105,6 +5138,7 @@ export const cs = {
         'order.cancelled': 'zakázka byla stažena',
         'document.added': 'byl přidán nákladní list CMR nebo fotografie',
         'claim.updated': 'byla podána reklamace nebo k ní přibyla zpráva, soubor či nový stav',
+        'offer.updated': 'dopravce změnil cenu své nabídky (poptávka ceny)',
       },
       create: 'Přidat webhook',
       createdTitle: 'Podpisový klíč',
@@ -5560,6 +5594,7 @@ export const cs = {
     dismissRequest: 'Zamítnout',
     applyFailed: 'Adresu se nepodařilo najít. Upravte zastávku sami.',
     fromDriver: 'Řidič nahlásil',
+    proposalExpired: 'Vypršelo',
   },
 
   /* Публичная страница правил площадки (/rules). */
@@ -7226,5 +7261,23 @@ export const cs = {
     'driverEvent.cmr.missing': 'Jízda {ref} nemá nákladní list CMR – naskenujte ho v aplikaci.',
     'drivers.smsBody': 'Aplikace řidiče RAHTIS: {link} – nebo se přihlaste kódem {code}',
     'drivers.emailSent': 'Pozvánka odeslána na {email}.',
+    'requisites.vatInvalidFor': 'Zkontrolujte DIČ. Příklad: {example}',
+    'requisites.vatHintEntered': 'DIČ s kódem země, například {example}',
+    'requisites.vatHintOptional': 'Nepovinné. Pokud má firma DIČ, zadejte ho ve tvaru {example}',
+    'documents.expiringReminderTitle': '{document}: platnost končí {date}',
+    'documents.expiringReminderLead':
+      'Dokument „{document}“ platí do {date}. Nahrajte nový dokument včas – jinak po skončení platnosti vaše vozidla přestanou dostávat jízdy z burzy.',
+    'documents.expiredReminderTitle': '{document}: platnost skončila {date}',
+    'documents.expiredReminderLead':
+      'Platnost dokumentu „{document}“ skončila {date}. Vaše vozidla nebudou dostávat jízdy z burzy, dokud nenahrajete platný dokument.',
+    'event.carrier.document_expiring': '{document}: platnost končí {date}',
+    'event.carrier.document_expiring.body':
+      'Nahrajte nový dokument včas – jinak po skončení platnosti vaše vozidla přestanou dostávat jízdy z burzy.',
+    'event.carrier.document_expired': '{document}: platnost skončila {date}',
+    'event.carrier.document_expired.body':
+      'Vaše vozidla nebudou dostávat jízdy z burzy, dokud nenahrajete platný dokument.',
+    'driverEvent.order.assigned': 'Jízda {ref} pro {plate} je teď vaše',
+    'driverApp.droppedOnSwitch':
+      '{count, plural, one {# neodeslaný záznam z předchozího přihlášení byl z tohoto telefonu odstraněn} few {# neodeslané záznamy z předchozího přihlášení byly z tohoto telefonu odstraněny} many {# neodeslaného záznamu z předchozího přihlášení bylo z tohoto telefonu odstraněno} other {# neodeslaných záznamů z předchozího přihlášení bylo z tohoto telefonu odstraněno}}. Klepnutím zavřete.',
   },
 } as const satisfies Dictionary;
