@@ -24,7 +24,6 @@ import { buttonClass, Card, CardBody, Mono } from '@/components/ui';
 import { signInPath } from '@/lib/auth/paths';
 import { APP } from '@/lib/config';
 import { getI18n, LOCALE_NAMES, locales, type Locale } from '@/lib/i18n';
-import { placeCountries } from '@/lib/routing/places';
 import { EARTHWORKS, earthworksPath } from '@/lib/landing/earthworks';
 import { equipmentSaleCopy, equipmentSalePath } from '@/lib/landing/equipmentSale';
 import { FORWARDERS, forwardersPath } from '@/lib/landing/forwarders';
@@ -64,31 +63,19 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
         * витрине город, куда заказ нельзя оформить, значит обещать
         * впустую.
         */}
+      {/*
+        * Страны платформы бегущей лентой — сразу под первым экраном
+        * (11.12.2026). Раньше здесь стояла строка названий через точку,
+        * а сама лента пряталась в середине страницы под услугами, и её
+        * не находили. Список стран — из COUNTRY_PACKS (CountryRibbon).
+        */}
       <div className="border-y border-line bg-surface py-7">
-        <p className="label-micro text-center">{l.regions}</p>
-        {/*
-          * Страны берутся из справочника, а не переписываются сюда:
-          * убранная оттуда страна не должна остаться на витрине
-          * обещанием, за которым уже нет ни одного порта.
-          *
-          * Одной строкой и словами, а не кодами. Двадцать девять городов
-          * стояли здесь четырьмя строками разной длины и читались как
-          * перенос по ширине; страна — то же обещание, сказанное с
-          * одного взгляда.
-          *
-          * Разделитель — отдельный элемент между пунктами, и на телефоне
-          * он не рисуется: четыре слова с разрядкой в 400 точек не
-          * помещаются, ряд переносится, и точка встала бы в начало
-          * второй строки. Расстояния там хватает и без неё.
-          */}
-        <p className="mt-3.5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-center font-mono text-[13px] tracking-[0.16em] text-ink-faint sm:gap-x-0">
-          {placeCountries().map((code, i) => (
-            <span key={code}>
-              {i > 0 && <span className="mx-4 hidden text-line-strong sm:inline">·</span>}
-              {(new Intl.DisplayNames([locale], { type: 'region' }).of(code) ?? code).toUpperCase()}
-            </span>
-          ))}
+        <p className="label-micro text-center">
+          {l.countriesTitle.replace('{n}', String(COUNTRY_CODES.length))}
         </p>
+        <div className="mx-auto mt-4 w-full max-w-6xl px-5">
+          <CountryRibbon locale={locale} intl={t.meta.intl} />
+        </div>
       </div>
 
       {/* ── Две ветки ──────────────────────────────────────────── */}
@@ -631,16 +618,6 @@ export async function LandingSections({ locale, showBlog = false }: { locale: Lo
               </Link>
             </CardBody>
           </Card>
-        </div>
-
-        {/* Страны платформы лентой (08.12.2026) — вместо списка через запятую в карточке перецепок. */}
-        <div className="mt-12">
-          <p className="label-micro" data-accent>
-            {l.countriesTitle.replace('{n}', String(COUNTRY_CODES.length))}
-          </p>
-          <div className="mt-4">
-            <CountryRibbon locale={locale} intl={t.meta.intl} />
-          </div>
         </div>
       </section>
 
