@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Badge, Button, Card, CardBody, Plate } from '@/components/ui';
+import { PhotoThumb } from '@/components/domain/PhotoThumb';
 import { useI18n } from '@/lib/i18n/provider';
 import { resolveDefectAction } from '@/lib/maintenance/actions';
 import type { VehicleDefect } from '@/lib/maintenance/load';
@@ -23,8 +24,7 @@ export function DefectCard({ defect, plate, showAsset = false }: { defect: Vehic
       <CardBody className="flex gap-3">
         {defect.photo_url && (
           <a href={defect.photo_url} target="_blank" rel="noreferrer" className="shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element -- подписанная ссылка на час, не статика */}
-            <img src={defect.photo_url} alt={s.photo} className="size-20 rounded-control border border-line object-cover" />
+            <PhotoThumb src={defect.photo_url} alt={s.photo} className="size-20 rounded-control border border-line object-cover" />
           </a>
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">

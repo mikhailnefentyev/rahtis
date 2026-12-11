@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui';
+import { PhotoThumb } from '@/components/domain/PhotoThumb';
 import type { DriverSpace } from '@/lib/capacity/compute';
 import type { Dictionary } from '@/lib/i18n';
 import { spaceText } from './CabotageNote';
@@ -31,8 +32,7 @@ export function DriverSpaceNote({
     <div className="flex items-start gap-3 rounded-control border border-line bg-sunken px-3 py-2">
       {photoUrl && (
         <a href={photoUrl} target="_blank" rel="noreferrer" className="shrink-0" aria-label={c.driverPhoto} title={c.driverPhoto}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- подписанная ссылка хранилища на десять минут */}
-          <img src={photoUrl} alt={c.driverPhoto} className="size-14 rounded-control border border-line object-cover" />
+          <PhotoThumb src={photoUrl} alt={c.driverPhoto} className="size-14 rounded-control border border-line object-cover" />
         </a>
       )}
       <div className="flex min-w-0 flex-col gap-1">

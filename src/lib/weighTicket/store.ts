@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createHash } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { storedPhoto } from '@/lib/driverApp/storedPhoto';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { Database, Json } from '@/types/database';
 import { extractWeighTicket } from './extract';
@@ -60,13 +61,18 @@ export async function storeWeighTicket(
 
   const bytes = await file.arrayBuffer();
   const sha256 = createHash('sha256').update(Buffer.from(bytes)).digest('hex');
-  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = `${ctx.company_id}/${input.jobId}/${input.id}.${ext}`;
+  /*
+   * Талон ложится PDF (11.12.2026), а модель читает исходную картинку
+   * (bytes ниже): PDF ей не отдаём. Отпечаток — тоже от снимка: тот же
+   * снимок, присланный повторно, узнаётся как раньше.
+   */
+  const stored = await storedPhoto(file);
+  const path = `${ctx.company_id}/${input.jobId}/${input.id}.${stored.ext}`;
 
   /* Без перезаписи: файл уже есть — это повтор, первая попытка не дождалась базы. */
   const admin = createAdminClient();
   let created = false;
-  const { error: uploadError } = await admin.storage.from(TICKET_BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+  const { error: uploadError } = await admin.storage.from(TICKET_BUCKET).upload(path, stored.body, { contentType: stored.mime, upsert: false });
   if (uploadError) {
     const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
     if (!exists) return { ok: false, error: 'retry' };
@@ -96,8 +102,8 @@ export async function storeWeighTicket(
     p_id: input.id,
     p_job_id: input.jobId,
     p_storage_path: path,
-    p_mime_type: file.type,
-    p_size_bytes: file.size,
+    p_mime_type: stored.mime,
+    p_size_bytes: stored.body.size,
     p_sha256: sha256,
     p_status: status,
     p_reading: (reading

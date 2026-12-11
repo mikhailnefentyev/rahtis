@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Badge, EmptyState } from '@/components/ui';
+import { PhotoThumb } from '@/components/domain/PhotoThumb';
+import { isPdfUrl } from '@/lib/pdf/imagePdf';
 import { requireRole } from '@/lib/auth/guard';
 import { handleRoadIncidentAction } from '@/lib/roadIncidents/actions';
 import { isLocale } from '@/lib/i18n';
@@ -118,11 +120,16 @@ export default async function CarrierIncidents({ params }: { params: Promise<{ l
 
                 {r.photos.length > 0 && (
                   <ul className="mt-3 flex flex-wrap gap-2">
-                    {r.photos.map((_, i) => (
+                    {r.photos.map((path, i) => (
                       <li key={i}>
                         <a href={`/api/incidents/${r.id}/photo/${i}`} target="_blank" rel="noreferrer" className="block">
-                          {/* eslint-disable-next-line @next/next/no-img-element -- подписанная ссылка на 5 минут, оптимизатор не нужен */}
-                          <img src={`/api/incidents/${r.id}/photo/${i}`} alt={`${d.photos} ${i + 1}`} className="size-20 rounded-control border border-line object-cover" loading="lazy" />
+                          <PhotoThumb
+                            src={`/api/incidents/${r.id}/photo/${i}`}
+                            pdf={isPdfUrl(path)}
+                            alt={`${d.photos} ${i + 1}`}
+                            className="size-20 rounded-control border border-line object-cover"
+                            loading="lazy"
+                          />
                         </a>
                       </li>
                     ))}

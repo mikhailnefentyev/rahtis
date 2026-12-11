@@ -19,6 +19,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { storeWeighTicket } from '@/lib/weighTicket/store';
 import type { Json } from '@/types/database';
+import { storedPhoto } from '@/lib/driverApp/storedPhoto';
 
 /**
  * Действия приложения водителя.
@@ -494,21 +495,22 @@ async function uploadPhoto(formData: FormData): Promise<EventResult> {
   const task = (tasks ?? []).find((x) => x.id === orderId);
   if (!task || (task.status !== 'IN_PROGRESS' && task.status !== 'DONE')) return { status: 'rejected' };
 
-  const ext = pdf ? 'pdf' : file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = `${orderId}/app/${stopId}/${eventId}.${ext}`;
+  /* Снимок ложится PDF (11.12.2026); скан накладной уже PDF. */
+  const stored = await storedPhoto(file);
+  const path = `${orderId}/app/${stopId}/${eventId}.${stored.ext}`;
 
   const admin = createAdminClient();
   const { error: uploadError } = await admin.storage
     .from('trip-docs')
-    .upload(path, file, { contentType: file.type, upsert: true });
+    .upload(path, stored.body, { contentType: stored.mime, upsert: true });
   if (uploadError) return { status: 'retry' };
 
   const { error } = await supabase.rpc('driver_register_photo', {
     p_order_id: orderId,
     p_stop_id: stopId,
     p_storage_path: path,
-    p_mime_type: file.type,
-    p_size_bytes: file.size,
+    p_mime_type: stored.mime,
+    p_size_bytes: stored.body.size,
     p_subject: subject,
     p_angle: angle || undefined,
     p_damage: formData.get('damage') === '1',
@@ -560,8 +562,8 @@ async function addFuel(formData: FormData): Promise<EventResult> {
     const company = (state as { company_id?: string } | null)?.company_id;
     if (!company) return { status: 'rejected' };
 
-    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-    receipt = `${company}/receipts/${eventId}.${ext}`;
+    const stored = await storedPhoto(file);
+    receipt = `${company}/receipts/${eventId}.${stored.ext}`;
     /*
      * Без перезаписи: повтор того же действия с другим файлом не должен
      * подменить уже сохранённый чек. Файл уже есть — это повтор из
@@ -569,7 +571,7 @@ async function addFuel(formData: FormData): Promise<EventResult> {
      */
     const { error: uploadError } = await createAdminClient()
       .storage.from('fuel-docs')
-      .upload(receipt, file, { contentType: file.type, upsert: false });
+      .upload(receipt, stored.body, { contentType: stored.mime, upsert: false });
     if (uploadError) {
       const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
       if (!exists) return { status: 'retry' };
@@ -619,11 +621,11 @@ async function addExpense(formData: FormData): Promise<EventResult> {
     const company = (state as { company_id?: string } | null)?.company_id;
     if (!company) return { status: 'rejected' };
 
-    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-    receipt = `${company}/expenses/${eventId}.${ext}`;
+    const stored = await storedPhoto(file);
+    receipt = `${company}/expenses/${eventId}.${stored.ext}`;
     const { error: uploadError } = await createAdminClient()
       .storage.from('fuel-docs')
-      .upload(receipt, file, { contentType: file.type, upsert: false });
+      .upload(receipt, stored.body, { contentType: stored.mime, upsert: false });
     if (uploadError) {
       const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
       if (!exists) return { status: 'retry' };
@@ -708,11 +710,11 @@ async function addIncidentPhoto(formData: FormData): Promise<EventResult> {
   const { data: company, error: lookupError } = await supabase.rpc('driver_incident_photo_add', { p_incident_event: incident });
   if (lookupError || !company) return outcome(lookupError);
 
-  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = `${company}/${incident}/${eventId}.${ext}`;
+  const stored = await storedPhoto(file);
+  const path = `${company}/${incident}/${eventId}.${stored.ext}`;
   const { error: uploadError } = await createAdminClient()
     .storage.from('incident-docs')
-    .upload(path, file, { contentType: file.type, upsert: false });
+    .upload(path, stored.body, { contentType: stored.mime, upsert: false });
   if (uploadError) {
     const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
     if (!exists) return { status: 'retry' };
@@ -754,11 +756,11 @@ async function addDefect(formData: FormData): Promise<EventResult> {
     const company = (state as { company_id?: string } | null)?.company_id;
     if (!company) return { status: 'rejected' };
 
-    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-    photo = `${company}/defects/${eventId}.${ext}`;
+    const stored = await storedPhoto(file);
+    photo = `${company}/defects/${eventId}.${stored.ext}`;
     const { error: uploadError } = await createAdminClient()
       .storage.from('fleet-docs')
-      .upload(photo, file, { contentType: file.type, upsert: false });
+      .upload(photo, stored.body, { contentType: stored.mime, upsert: false });
     if (uploadError) {
       const exists = /exists|duplicate/i.test(uploadError.message) || (uploadError as { statusCode?: string }).statusCode === '409';
       if (!exists) return { status: 'retry' };
@@ -828,12 +830,12 @@ async function addSpaceReport(formData: FormData): Promise<EventResult> {
   if (saved?.has_photo) return { status: 'ok' };
   const company = saved?.company_id;
   if (!company || !UUID.test(company)) return { status: 'ok' };
-  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = `${company}/space/${eventId}.${ext}`;
+  const stored = await storedPhoto(file);
+  const path = `${company}/space/${eventId}.${stored.ext}`;
 
   const { error: uploadError } = await createAdminClient()
     .storage.from('fleet-docs')
-    .upload(path, file, { contentType: file.type, upsert: true });
+    .upload(path, stored.body, { contentType: stored.mime, upsert: true });
   if (uploadError) return { status: 'retry' };
 
   const { error: photoError } = await supabase.rpc('driver_space_report', { ...args, p_photo_path: path });

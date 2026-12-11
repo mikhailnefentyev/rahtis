@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { TripPhoto } from '@/lib/driverApp/photos';
+import { PhotoThumb } from '@/components/domain/PhotoThumb';
 import { useI18n } from '@/lib/i18n/provider';
 import { PhotoCapture, useQueuedPhotos, type PhotoTarget } from './PhotoCapture';
 
@@ -104,15 +105,17 @@ export function Inspection({
               <div className="mt-2 flex gap-2">
                 {before?.url && (
                   <figure className="flex-1">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={before.url} alt="" className="h-24 w-full rounded-control object-cover" />
+                    <a href={before.url} target="_blank" rel="noreferrer" className="block">
+                      <PhotoThumb src={before.url} alt="" className="h-24 w-full rounded-control object-cover" />
+                    </a>
                     <figcaption className="mt-0.5 text-[13px] text-ink-muted">{t.driverApp.atPickup}</figcaption>
                   </figure>
                 )}
                 {shot?.url && (
                   <figure className="flex-1">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={shot.url} alt="" className="h-24 w-full rounded-control object-cover" />
+                    <a href={shot.url} target="_blank" rel="noreferrer" className="block">
+                      <PhotoThumb src={shot.url} alt="" className="h-24 w-full rounded-control object-cover" />
+                    </a>
                     <figcaption className="mt-0.5 text-[13px] text-ink-muted">
                       {shot.damage ? t.driverApp.damageToggle : t.driverApp.stopDone}
                       {shot.queued ? ` · ${t.driverApp.queuedBadge}` : ''}

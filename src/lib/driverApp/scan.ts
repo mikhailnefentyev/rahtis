@@ -13,6 +13,8 @@
  * сам.
  */
 
+import { buildPdfBytes } from '@/lib/pdf/imagePdf';
+
 export type Point = { x: number; y: number };
 /** Углы листа по часовой стрелке от левого верхнего, в пикселях снимка. */
 export type Quad = [Point, Point, Point, Point];
@@ -261,61 +263,10 @@ export async function renderPage(
   return { jpeg, width: W, height: H };
 }
 
-/**
- * PDF из страниц-JPEG. Писатель свой и маленький: JPEG ложится в PDF как
- * есть (DCTDecode), без перекодирования, и библиотека ради этого не нужна.
- * Ширина страницы — A4 (595 pt), высота — по пропорции листа.
- */
+/** PDF из страниц-JPEG; сам писатель — в lib/pdf/imagePdf (его зовёт и сервер). */
 export async function buildPdf(pages: Array<{ jpeg: Blob; width: number; height: number }>): Promise<Blob> {
-  const enc = new TextEncoder();
-  const parts: Uint8Array[] = [];
-  const offsets: number[] = [];
-  let length = 0;
-  const push = (chunk: Uint8Array | string) => {
-    const bytes = typeof chunk === 'string' ? enc.encode(chunk) : chunk;
-    parts.push(bytes);
-    length += bytes.length;
-  };
-  const object = (n: number, body: string) => {
-    offsets[n] = length;
-    push(`${n} 0 obj\n${body}\nendobj\n`);
-  };
-
-  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
-
-  const count = pages.length;
-  /* 1 — каталог, 2 — дерево страниц, далее по три объекта на страницу. */
-  const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
-  object(1, '<< /Type /Catalog /Pages 2 0 R >>');
-  object(2, `<< /Type /Pages /Kids [${kids}] /Count ${count} >>`);
-
-  for (let i = 0; i < count; i++) {
-    const page = pages[i]!;
-    const pageNo = 3 + i * 3;
-    const W = 595.28;
-    const H = +(W * (page.height / page.width)).toFixed(2);
-    object(
-      pageNo,
-      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${pageNo + 1} 0 R >> >> /Contents ${pageNo + 2} 0 R >>`,
-    );
-
-    const jpeg = new Uint8Array(await page.jpeg.arrayBuffer());
-    offsets[pageNo + 1] = length;
-    push(
-      `${pageNo + 1} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${page.width} /Height ${page.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
-    );
-    push(jpeg);
-    push('\nendstream\nendobj\n');
-
-    const content = `q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;
-    object(pageNo + 2, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
-  }
-
-  const total = 3 + count * 3;
-  const xref = length;
-  push(`xref\n0 ${total}\n0000000000 65535 f \n`);
-  for (let n = 1; n < total; n++) push(`${String(offsets[n]).padStart(10, '0')} 00000 n \n`);
-  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
-
-  return new Blob(parts as BlobPart[], { type: 'application/pdf' });
+  const bytes = buildPdfBytes(
+    await Promise.all(pages.map(async (p) => ({ jpeg: new Uint8Array(await p.jpeg.arrayBuffer()), width: p.width, height: p.height }))),
+  );
+  return new Blob([bytes as BlobPart], { type: 'application/pdf' });
 }
